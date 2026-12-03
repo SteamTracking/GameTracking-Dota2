@@ -3,6 +3,7 @@ class CVNodeTypeDesc
 	CUtlString m_name;
 	CUtlString m_iconName;
 	CUtlString m_prefix;
+	CUtlString m_shortName;
 	CUtlVector< CUtlString > m_inputNames;
 	CUtlVector< CUtlString > m_outputNames;
 	CUtlVector< int32 > m_inputTypeIds;

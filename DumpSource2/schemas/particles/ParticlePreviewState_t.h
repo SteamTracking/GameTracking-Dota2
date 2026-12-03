@@ -18,4 +18,5 @@ class ParticlePreviewState_t
 	bool m_bSequenceNameIsAnimClipPath;
 	Vector m_vecPreviewGravity; // = [ 0, 0, -800 ]
 	Vector m_vecPreviewWind;
+	bool m_bIsGroundplaneWater;
 };

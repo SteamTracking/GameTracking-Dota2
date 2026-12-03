@@ -5,6 +5,7 @@ class C_DOTA_PortraitEntity : public C_DOTA_BaseNPC
 	ParticleIndex_t m_nMouthFX;
 	int32 m_nMouthControlPoint;
 	ParticleIndex_t m_iPortraitParticle;
+	ParticleIndex_t m_iPortraitStatusEffect;
 	int32 m_PortraitActivity;
 	CUtlVector< CUtlSymbol > m_CustomActivityModifiers;
 	bool m_bIsSimulationActive;

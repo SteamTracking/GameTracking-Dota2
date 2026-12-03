@@ -794,9 +794,6 @@ cl_printfps (developmentonly clientdll defensive)
 cl_prop_debug (clientdll cheat)
 	Toggle prop debug mode. If on, props will show colorcoded bounding boxes. Red means ignore all damage. White means respond physically to damage but never break. Green maps health in the range of 100 down to 1.
 
-cl_querycache_stats (clientdll cheat)
-	Display status of the query cache (client only)
-
 cl_removedecals (clientdll cheat)
 	Remove the decals from the entity under the crosshair.
 
@@ -1491,8 +1488,32 @@ dota_cycle_prev_selected (developmentonly clientdll defensive)
 dota_cycle_selected (developmentonly clientdll defensive)
 	<no description>
 
+dota_dark_carnival_apply_health_lost_modifier (developmentonly gamedll client_can_execute)
+	<no description>
+
+dota_dark_carnival_blessings_show_page (developmentonly clientdll)
+	<no description>
+
 dota_dark_carnival_candy_shop_show_page (developmentonly clientdll)
 	<no description>
+
+dota_dark_carnival_cogliacci_next_phase (gamedll cheat)
+	Deals Cogliacci his max health in damage, pushing him into his next phase.
+
+dota_dark_carnival_create_item (developmentonly gamedll client_can_execute)
+	Creates an item for the selected unit with affixes, or a loose affix at the given level. <item name> [loose affix level] <affix> <level> <affix> <level> etc.
+
+dota_dark_carnival_create_souvenir (developmentonly gamedll client_can_execute)
+	Creates a souvenir. <souvenir name>
+
+dota_dark_carnival_debug_open_spaces (developmentonly gamedll cheat)
+	Draws the largest open spots in a box around the issuing player's hero. <box size> <min radius> <count> <trees block 0/1>
+
+dota_dark_carnival_debug_postgame_report (developmentonly gamedll client_can_execute)
+	Rebuilds the Dark Carnival post game scoreboard from the current live state and logs it.
+
+dota_dark_carnival_elite_roar (developmentonly gamedll client_can_execute)
+	Plays the elite roar effect at the mouse cursor
 
 dota_dark_carnival_encounter_blimp_jump (developmentonly clientdll)
 	<no description>
@@ -1511,6 +1532,66 @@ dota_dark_carnival_encounter_slark_jailbreak_debug (developmentonly clientdll)
 
 dota_dark_carnival_encounter_whack_a_mole (developmentonly clientdll)
 	<no description>
+
+dota_dark_carnival_game_mode_tutorial_dump (developmentonly clientdll defensive)
+	Print the state of every Dark Carnival tutorial tooltip.
+
+dota_dark_carnival_give_arcana_card (developmentonly gamedll client_can_execute)
+	<card_id>.
+
+dota_dark_carnival_make_elite (developmentonly gamedll client_can_execute)
+	Turns the enemy under the mouse cursor into an elite. <elite type: index or name, e.g. 4 or freezing; omit for random>
+
+dota_dark_carnival_open_event_npc (developmentonly gamedll client_can_execute)
+	Spawns an event NPC next to your hero and opens its options UI. <npc name, e.g. door_prize or rubick>
+
+dota_dark_carnival_player_warning (developmentonly gamedll client_can_execute)
+	Show a player warning for the calling player. <loc token>, or no args to clear.
+
+dota_dark_carnival_refresh_hero_unlocks (gamedll hidden client_can_execute)
+	<no description>
+
+dota_dark_carnival_show_auto_revive_notice (developmentonly clientdll)
+	Shows the auto revive notice. <gold charged, default 1000>. Pass 0 to hide.
+
+dota_dark_carnival_show_how_to_play (developmentonly clientdll defensive)
+	Show the Dark Carnival how to play popup.
+
+dota_dark_carnival_spawn_blue_lifestealer (developmentonly gamedll client_can_execute)
+	Spawns the blue Life Stealer Automaton (Teethy Teethums Mk1) as a boss next to your hero
+
+dota_dark_carnival_spawn_capture_point (gamedll cheat client_can_execute)
+	<no description>
+
+dota_dark_carnival_spawn_elite_chest (developmentonly gamedll client_can_execute)
+	Spawns an elite chest next to your hero. <reward: gold, tome, gold_life or gold_augment; omit for a weighted random roll>
+
+dota_dark_carnival_spawn_escort (gamedll cheat client_can_execute)
+	<no description>
+
+dota_dark_carnival_spawn_exit_threshold (developmentonly gamedll client_can_execute)
+	Spawns template_exit_threshold in front of your hero, across your facing direction
+
+dota_dark_carnival_spawn_optional_objective (gamedll cheat client_can_execute)
+	Spawns an optional objective in the current room, or around your hero in the gym. <capture|escort|rescue|retrieval|channel|press>
+
+dota_dark_carnival_spawn_pickup (developmentonly gamedll client_can_execute)
+	Usage: dota_dark_carnival_spawn_pickup <item_name>
+
+dota_dark_carnival_spawn_shrine (developmentonly gamedll client_can_execute)
+	Spawns a shrine next to your hero
+
+dota_dark_carnival_spawn_summoning_box (developmentonly gamedll client_can_execute)
+	Spawns an empty enemy summoning box next to your hero
+
+dota_dark_carnival_test_gameend (developmentonly clientdll)
+	<victory|defeat>: show the Dark Carnival game end screen with Radiant (victory) or Dire (defeat) winning
+
+dota_dark_carnival_trigger_notification (developmentonly gamedll client_can_execute)
+	Trigger notification. <item name> <affix> <level> <affix> <level> etc.
+
+dota_dark_carnival_trigger_round_summary_test (developmentonly clientdll)
+	Trigger Round Summary Test. Pass 'event' for an event round summary.
 
 dota_dark_carnival_visual_novel_dialogue (developmentonly clientdll)
 	<no description>
@@ -2246,6 +2327,9 @@ dota_test_glyph (developmentonly clientdll defensive)
 
 dota_test_hero_token_popup (developmentonly clientdll cheat)
 	Show the hero token popup.
+
+dota_test_in_game_prediction (developmentonly gamedll)
+	Tests the in-game prediction system
 
 dota_test_npc (developmentonly gamedll defensive)
 	Creates a testing npc
@@ -3036,6 +3120,10 @@ gfx_make_gpu_scrambled_halton_code (developmentonly defensive)
 
 give (gamedll vconsole_fuzzy_matching client_can_execute)
 	Give item to player.
+	Arguments: <item_name>
+
+give_bots (gamedll vconsole_fuzzy_matching client_can_execute)
+	Give item to all bots.
 	Arguments: <item_name>
 
 give_oriented (gamedll vconsole_fuzzy_matching client_can_execute)
@@ -4566,6 +4654,12 @@ snd_sos_cl_soundevent_unpause_last (developmentonly clientdll defensive)
 snd_sos_compare_operator_stacks (cheat)
 	Compares 2 operator stacks and spews any errors
 
+snd_sos_filter_clear (developmentonly defensive)
+	Clear every sound filter (mute / solo) rule, whichever front end set it: console, snd_filter, snd_sos_soundevent_filter or VConsole Filter Audio
+
+snd_sos_filter_list (developmentonly defensive)
+	List the sound filter (mute / solo) rules and the front end that set them
+
 snd_sos_flush_operators (cheat)
 	Flush and re-parse the sound operator system
 
@@ -4577,6 +4671,9 @@ snd_sos_list_global_opvars (developmentonly defensive)
 
 snd_sos_list_stack_fields (developmentonly defensive)
 	Lists the operators of each operator stack (library stack) and their fields, by the full names stackValues uses: snd_sos_list_stack_fields [stack name filter] [field name filter] ("" for any stack). Called from a tool stream tool it replies with them instead (stackFields records, one per stack)
+
+snd_sos_mute (cheat)
+	Mute (they keep running, silently): snd_sos_mute <entry> ...: name (exact sound event), ~text (sound event contains), vsnd:path, vsnd:~text, #guid (one sound event instance). Replaces another front end's rules (snd_filter, snd_sos_soundevent_filter, VConsole Filter Audio). No arguments: list.
 
 snd_sos_pause_soundevent (cheat)
 	Pause the specified soundevent in the list
@@ -4620,6 +4717,9 @@ snd_sos_set_operator_field (cheat)
 snd_sos_set_operator_field_by_guid (cheat)
 	Currently sets a single float operator field
 
+snd_sos_solo (cheat)
+	Solo (while anything is soloed only that is heard; mute wins): snd_sos_solo <entry> ...: name (exact sound event), ~text (sound event contains), vsnd:path, vsnd:~text, #guid (one sound event instance). Replaces another front end's rules (snd_filter, snd_sos_soundevent_filter, VConsole Filter Audio). No arguments: list.
+
 snd_sos_soundevent_profile (cheat)
 	Dump a record of current soundevents and profile data
 
@@ -4662,8 +4762,14 @@ snd_sos_sv_test_gender (developmentonly gamedll defensive)
 snd_sos_test_soundmessage (cheat)
 	test
 
+snd_sos_unmute (cheat)
+	Unmute: snd_sos_unmute <entry> ... (as given to snd_sos_mute). No arguments: unmute all.
+
 snd_sos_unpause_soundevent (cheat)
 	UnPause the first soundevent in the list
+
+snd_sos_unsolo (cheat)
+	Unsolo: snd_sos_unsolo <entry> ... (as given to snd_sos_solo). No arguments: unsolo all.
 
 snd_soundevent_clear_deferred (developmentonly cheat)
 	Clear the list of deferred soundevents for loading.
@@ -4893,9 +4999,6 @@ sv_metaduplication (cheat)
 
 sv_packstats (release)
 	Show entity packing stats, pass 'clear' as argument to reset counts.
-
-sv_querycache_stats (developmentonly gamedll defensive)
-	Display status of the query cache (client only)
 
 sv_setsteamaccount (release)
 	token
@@ -5209,6 +5312,9 @@ vprof_reset_peaks (developmentonly defensive)
 
 vprof_time_scale (developmentonly hidden)
 	Scale used when displaying time (0 = use default)
+
+vsnd_list_markers (developmentonly)
+	Lists the markers compiled into a vsnd. Usage: vsnd_list_markers <vsnd path>
 
 vtune (developmentonly defensive)
 	Controls VTune's sampling.

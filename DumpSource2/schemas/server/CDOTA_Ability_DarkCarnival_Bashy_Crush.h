@@ -1,0 +1,3 @@
+class CDOTA_Ability_DarkCarnival_Bashy_Crush : public CDOTA_Ability_DarkCarnival_SlardarTwin_Crush_Base
+{
+};

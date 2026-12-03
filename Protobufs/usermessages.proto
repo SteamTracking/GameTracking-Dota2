@@ -121,6 +121,7 @@ enum PARTICLE_MESSAGE {
 	GAME_PARTICLE_MANAGER_EVENT_CREATE_SMOKE_GRID = 40;
 	GAME_PARTICLE_MANAGER_EVENT_SET_OVERRIDE_TEXTURE = 41;
 	GAME_PARTICLE_MANAGER_EVENT_SET_CONTROL_POINT_CLIENT_SNAPSHOT = 42;
+	GAME_PARTICLE_MANAGER_EVENT_ADD_TRANSFORMED_INSTANCE = 43;
 }
 
 enum EHapticPulseType {
@@ -475,6 +476,10 @@ message CUserMsg_ParticleManager {
 		optional string snapshot_name = 2;
 	}
 
+	message AddTransformedInstance {
+		optional .CMsgTransform transform = 1;
+	}
+
 	message SetSceneObjectGenericFlag {
 		optional bool flag_value = 1;
 	}
@@ -646,6 +651,7 @@ message CUserMsg_ParticleManager {
 	optional .CUserMsg_ParticleManager.CreateSmokeGrid create_smoke_grid = 43;
 	optional .CUserMsg_ParticleManager.SetOverrideTexture set_override_texture = 44;
 	optional .CUserMsg_ParticleManager.SetControlPointClientSnapshot set_control_point_client_snapshot = 45;
+	optional .CUserMsg_ParticleManager.AddTransformedInstance add_transformed_instance = 46;
 
 	extensions 100 to 200;
 }

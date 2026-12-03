@@ -1,0 +1,3 @@
+class CDOTA_Modifier_DarkCarnival_TomeOfAghanim : public CDOTA_Modifier_DarkCarnival_TemporaryAghanimUpgrade
+{
+};

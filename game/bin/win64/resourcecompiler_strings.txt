@@ -303,6 +303,7 @@
 "%s": Missing 'script_path' key in .herolist file\n
 "%s": Unable to find script file: %s\n
 "%s": could not reduce the mesh to a flat convex pane.\n
+"%s": pane UVs aren't a planar projection on each face (front error %f, back error %f), shards can't continue them.\n
 "CDmeVtex"\n
 "Collide With Moving Bodies" has no effect unless one of the "Collide With World ..." shape types is also enabled
 "GAMEROOT" search path not set!\n
@@ -312,7 +313,7 @@
 # SplitLongEdges aborted on this island:\n
 #################################\n
 #%s_Title
-#<*kk<*kk<*kk<*kk<
+#<a\v6<a\v6<a\v6<a\v6<*kk<*kk<*kk<*kk<
 #define
 #else
 #endif
@@ -347,6 +348,7 @@ $key:FloatBitmap_t
 %d meshlets duplicated of %d total meshlets ( %d vert count ) : %f duplication ratio\n
 %d morphs.\n
 %d of %d driving bones have too few influences and were switched to simplified single-polygon shape-fit mode: {%s}\n%d matrices will shape-fit complex deformations: {%s}\n
+%d of %d lightmap charts have non-finite extents\n
 %d stream(s)
 %d vertices aren't rigidly skinned to a single bone; every glass piece must 1:1 with a bone
 %d warnings, while processing %s
@@ -395,6 +397,7 @@ $key:FloatBitmap_t
 %i%s|%2.1f%% 
 %lldkb -> %lldkb (%.1f%% savings): %lldms\n
 %lldms\n
+%s %.2f
 %s %.3f
 %s %s (%s)
 %s %s audio contains INF/NaN at index %d (%d samples)
@@ -440,6 +443,7 @@ $key:FloatBitmap_t
 %s failed because there is no DEFAULT_WRITE_PATH in filesystem search paths!\n
 %s has no graphs
 %s is duplicated!
+%s is not a valid child of %s
 %s mismatch! '%s' is required by parent vdata file
 %s missing asset %s
 %s morph %s: %d incomplatible strength/goal vertices. Please use cloth_goal_strength_v2 and cloth_goal_damping everywhere\n
@@ -450,7 +454,7 @@ $key:FloatBitmap_t
 %s references Shape Node '%s' already referenced by %s, ignoring
 %s references Shape Node '%s' which already specified detail layers, ignoring
 %s references unknown shape node '%s'
-%s took %8.6f seconds. %g iterations/sec
+%s%02d
 %s%c
 %s%d_%s
 %s%s : %s\n
@@ -518,6 +522,7 @@ $key:FloatBitmap_t
 %s: Targeting exactly the named value.
 %s: Warning: No compile targets specified! Shader will not be compiled!\n
 %s: called for a CDmeModel which uses CDmeFlexRules, CFlexCompiler should have been called\n
+%s: marker name '%s' is used more than once, only the earliest can be looked up by name\n
 %s:%s [ID=%d]
 %s:%u;
 %s:(%s)
@@ -618,7 +623,7 @@ $key:FloatBitmap_t
 (node %s) Found multiple outputs to send %s
 (unknown bone)
 (vdata subclass of %s)
-*** CVfx::StartupSanityCheck(7556): Programmer Error! The order of VfxVariableSourceType_t does not match s_shaderVariableSource!\n
+*** CVfx::StartupSanityCheck(7668): Programmer Error! The order of VfxVariableSourceType_t does not match s_shaderVariableSource!\n
 *** Error adding variable to array!\n
 *** Error masking unused parts! Equal sign not found after token "%s"! (line %d)\n
 *** Error! Multiple dynamic combos are putting the same constant (%s) in different descriptor sets. This won't work correctly.\n
@@ -626,10 +631,10 @@ $key:FloatBitmap_t
 *** Error! Multiple dynamic combos are putting the same sampler state (%s) in different bindless sampler indices. This won't work correctly.\n
 *** Error! Multiple dynamic combos are putting the same texure (%s) in different descriptor set slots. This won't work correctly.\n
 *** Problem remapping texture reference!\n
-*** VfxPopulateSourceCache(1221): Error opening file "%s"!\n\n
-*** VfxPopulateSourceCache(1229): Error opening file "%s"!\n\n
-*** VfxReadAndPrepForCrc(1381): Source cache incomplete, file "%s" missing!\n\n
-*** VfxReadAndPrepForCrc(1393): Error masking unused parts for "%s"!\n\n
+*** VfxPopulateSourceCache(1222): Error opening file "%s"!\n\n
+*** VfxPopulateSourceCache(1230): Error opening file "%s"!\n\n
+*** VfxReadAndPrepForCrc(1382): Source cache incomplete, file "%s" missing!\n\n
+*** VfxReadAndPrepForCrc(1394): Error masking unused parts for "%s"!\n\n
 *** error when packing 'rgb+a', bad sequence %s encountered for image '%s' after all rgba frames packed!\n
 *** error when packing 'rgb+a', bad sequence %s encountered for image '%s'!\n
 *** line %d: Bad command "%s"!\n
@@ -1311,6 +1316,7 @@ $key:FloatBitmap_t
 .?AUCAttr_m_bLockWhenWaning@?1??GetAttributeTable_Impl@CAnimGraphDoc_CycleControlClipNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bLockWhenWaning@?1??GetAttributeTable_Impl@CAnimGraphDoc_CycleControlNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bLockWhenWaning@?1??GetAttributeTable_Impl@CAnimGraphDoc_LookAtNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_bLogDomain@?1??GetAttributeTable_Impl@VMixDynamicsCompressorDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bLoop@?1??GetAttributeTable_Impl@CAnimGraphDoc_Blend2DNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bLoop@?1??GetAttributeTable_Impl@CAnimGraphDoc_DirectionalBlendNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bLoop@?1??GetAttributeTable_Impl@CAnimGraphDoc_MotionItem@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -1381,6 +1387,7 @@ $key:FloatBitmap_t
 .?AUCAttr_m_bSearchEveryTick@?1??GetAttributeTable_Impl@CAnimGraphDoc_MotionMatchingNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bSearchWhenGoalChanges@?1??GetAttributeTable_Impl@CAnimGraphDoc_MotionMatchingNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bSearchWhenMotionEnds@?1??GetAttributeTable_Impl@CAnimGraphDoc_MotionMatchingNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_bSoftMaxMakeup@?1??GetAttributeTable_Impl@VMixDynamicsCompressorDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bSolo@?1??GetAttributeTable_Impl@CMixPropertyBase@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bSolo@?1??GetAttributeTable_Impl@VMixDynamicsBand_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bStartEnabled@?1??GetAttributeTable_Impl@CAnimGraphDoc_Component@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -1434,6 +1441,7 @@ $key:FloatBitmap_t
 .?AUCAttr_m_blendValueSource@?1??GetAttributeTable_Impl@CAnimGraphDoc_BoneMaskNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_blendValueSource@?1??GetAttributeTable_Impl@CAnimGraphDoc_DirectionalBlendNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bodyGroupSettings@?1??GetAttributeTable_Impl@CBodyGroupAnimTag@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_boneMaskID@?1??GetAttributeTable_CChoreoEvent_ANIM_CLIP@CChoreoEvent_ANIM_CLIP@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_boneMaskName@?1??GetAttributeTable_Impl@CAnimGraphDoc_AimMatrixNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_boneName@?1??GetAttributeTable_Impl@BoneDemoCaptureSettings_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_boneName@?1??GetAttributeTable_Impl@CAnimGraphDoc_BonePositionMetric@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -1537,6 +1545,7 @@ $key:FloatBitmap_t
 .?AUCAttr_m_filterType@?1??GetAttributeTable_Impl@CMixFilter@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_filterType@?1??GetAttributeTable_Impl@CMixModDelay@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_filterType@?1??GetAttributeTable_Impl@VMixBoxverbDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_flAttackTime2Scale@?1??GetAttributeTable_Impl@VMixDynamicsCompressorDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flAttackTime@?1??GetAttributeTable_Impl@CMixDynamics@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flAttackTime@?1??GetAttributeTable_Impl@CMixEnvelope@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flAttackTime@?1??GetAttributeTable_Impl@CMixEnvelopeTrigger@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -1812,6 +1821,7 @@ $key:FloatBitmap_t
 .?AUCAttr_m_flRatio@?1??GetAttributeTable_Impl@VMixDynamicsDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flRatioAbove@?1??GetAttributeTable_Impl@VMixDynamicsBand_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flRatioBelow@?1??GetAttributeTable_Impl@VMixDynamicsBand_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_flReleaseTime2Scale@?1??GetAttributeTable_Impl@VMixDynamicsCompressorDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flReleaseTime@?1??GetAttributeTable_Impl@CMixDynamics@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flReleaseTime@?1??GetAttributeTable_Impl@CMixEnvelope@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flReleaseTime@?1??GetAttributeTable_Impl@CMixEnvelopeTrigger@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -1979,6 +1989,7 @@ $key:FloatBitmap_t
 .?AUCAttr_m_fldbOutputGain@?1??GetAttributeTable_Impl@VMixDynamicsCompressorDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_fldbOutputGain@?1??GetAttributeTable_Impl@VMixShaperDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_fldbOutputGain@?1??GetAttributeTable_Impl@VMixUtilityDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_fldbRange@?1??GetAttributeTable_Impl@VMixDynamicsCompressorDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_fldbThresholdAbove@?1??GetAttributeTable_Impl@VMixDynamicsBand_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_fldbThresholdBelow@?1??GetAttributeTable_Impl@VMixDynamicsBand_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_floatParamIn@?1??GetAttributeTable_Impl@CDampedValueItem@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -2055,7 +2066,7 @@ $key:FloatBitmap_t
 .?AUCAttr_m_nChannels@?1??GetAttributeTable_Impl@CMixTrack@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_nChildCursors@?1??GetAttributeTable_CPulseDoc_Step_FireCursors@CPulseDoc_Step_FireCursors@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_nChildCursors@?1??GetAttributeTable_CPulseDoc_Step_RaceCursors@CPulseDoc_Step_RaceCursors@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
-.?AUCAttr_m_nCompressorType@?1??GetAttributeTable_Impl@VMixDynamicsCompressorDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_nCompressorMode@?1??GetAttributeTable_Impl@VMixDynamicsCompressorDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_nCustomColorAndIcon@?1??GetAttributeTable_CVDataCustomNode_Example@CVDataCustomNode_Example@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_nCycleMode@?1??GetAttributeTable_CPulseDoc_Outflow_Cycle@CPulseDoc_Outflow_Cycle@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_nDebugBand@?1??GetAttributeTable_Impl@CMixVocoder@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -2254,15 +2265,16 @@ $key:FloatBitmap_t
 .?AUCAttr_m_weights@?1??GetAttributeTable_Impl@CAnimGraphDoc_RigidBodyWeightList@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_nChannels@?1??GetAttributeTable_Impl@CMixSubgraphSwitch@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetAttributeTable_CChoreoActor@CChoreoActor@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_AG2_EVENT_REQUIREMENT@CChoreoEvent_AG2_EVENT_REQUIREMENT@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_ANIMGRAPH_CONTROLLER@CChoreoEvent_ANIMGRAPH_CONTROLLER@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_ANIM_CLIP@CChoreoEvent_ANIM_CLIP@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_BaseLocalEvent@CChoreoEvent_BaseLocalEvent@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
-.?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_BaseMood@CChoreoEvent_BaseMood@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_CommonBase@CChoreoEvent_CommonBase@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_EXPRESSION@CChoreoEvent_EXPRESSION@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_EXTERNAL_ANIMGRAPH@CChoreoEvent_EXTERNAL_ANIMGRAPH@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_EXTERNAL_ANIMGRAPH_CONTROL@CChoreoEvent_EXTERNAL_ANIMGRAPH_CONTROL@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_FACE@CChoreoEvent_FACE@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_FACING_REQUIREMENT@CChoreoEvent_FACING_REQUIREMENT@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_FIRETRIGGER@CChoreoEvent_FIRETRIGGER@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_GESTURE@CChoreoEvent_GESTURE@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_INTERRUPT@CChoreoEvent_INTERRUPT@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -2351,13 +2363,15 @@ $key:FloatBitmap_t
 .?AUCAttr_no_member@?7??GetAttributeTable_CChoreoEvent_LOCATOR@CChoreoEvent_LOCATOR@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?7??GetAttributeTable_CChoreoEvent_LOOKAT@CChoreoEvent_LOOKAT@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?7??GetAttributeTable_CVDataEditorNode@CVDataEditorNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
-.?AUCAttr_no_member@?8??GetAttributeTable_CChoreoActor@CChoreoActor@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?8??GetAttributeTable_CChoreoEvent_ANIM_CLIP@CChoreoEvent_ANIM_CLIP@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?8??GetAttributeTable_CChoreoEvent_EXTERNAL_ANIMGRAPH@CChoreoEvent_EXTERNAL_ANIMGRAPH@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?8??GetAttributeTable_CChoreoEvent_LOCATOR@CChoreoEvent_LOCATOR@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?8??GetAttributeTable_CChoreoEvent_LOOKAT@CChoreoEvent_LOOKAT@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?9??GetAttributeTable_CChoreoEvent_ANIM_CLIP@CChoreoEvent_ANIM_CLIP@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?9??GetAttributeTable_CChoreoEvent_LOCATOR@CChoreoEvent_LOCATOR@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_no_member@?BA@??GetAttributeTable_CChoreoEvent_ANIM_CLIP@CChoreoEvent_ANIM_CLIP@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_no_member@?BB@??GetAttributeTable_CChoreoEvent_ANIM_CLIP@CChoreoEvent_ANIM_CLIP@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_no_member@?BC@??GetAttributeTable_CChoreoEvent_ANIM_CLIP@CChoreoEvent_ANIM_CLIP@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?L@??GetAttributeTable_CChoreoEvent_ANIM_CLIP@CChoreoEvent_ANIM_CLIP@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?L@??GetAttributeTable_CChoreoEvent_LOCATOR@CChoreoEvent_LOCATOR@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?M@??GetAttributeTable_CChoreoEvent_ANIM_CLIP@CChoreoEvent_ANIM_CLIP@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -2396,6 +2410,7 @@ $key:FloatBitmap_t
 .?AUCVoiceContainerAmpedDecayingSineWave@@
 .?AUCVoiceContainerAnalysisBase@@
 .?AUCVoiceContainerDecayingSineWave@@
+.?AUCVoiceContainerDiffuseGranulator@@
 .?AUCVoiceContainerEnvelopeAnalyzer@@
 .?AUCVoiceContainerGranulator@@
 .?AUCVoiceContainerRandomSampler@@
@@ -2407,15 +2422,12 @@ $key:FloatBitmap_t
 .?AUCWeightPreview@@
 .?AUEntityKeyValueData_t@@
 .?AUErrorListener@?6??GetInt@CBuilderEntityKeys@@QEBAHVCKV3MemberName@@H@Z@
-.?AUExplicitProducer@?$ConcurrentQueue@HUConcurrentQueueDefaultTraits@moodycamel@@@moodycamel@@
 .?AUIAccessor@CConstant@Reflection@@
 .?AUIFootMotionStatus@@
 .?AUIStringAccessor@?$StringAttrBase@VObjectGroup@Attribute@@@Detail@Attribute@@
 .?AUIStringAccessor@?$StringAttrBase@VObjectName@Attribute@@@Detail@Attribute@@
 .?AUIStringAccessor@?$StringAttrBase@VObjectUserData@Attribute@@@Detail@Attribute@@
-.?AUImplicitProducer@?$ConcurrentQueue@HUConcurrentQueueDefaultTraits@moodycamel@@@moodycamel@@
 .?AUPermEntityLumpData_t@@
-.?AUProducerBase@?$ConcurrentQueue@HUConcurrentQueueDefaultTraits@moodycamel@@@moodycamel@@
 .?AUPulseSystemEventBase_t@@
 .?AUPulseSystemEventCursorResult_t@@
 .?AUPulseSystemEventObservableVariableListenerNotify_t@@
@@ -2423,8 +2435,6 @@ $key:FloatBitmap_t
 .?AUPulseSystemEventYieldResume_t@@
 .?AV<lambda_10>@?1???0CPulseDoc_BaseFlow@@QEAA@XZ@
 .?AV<lambda_11>@?1???0CPulseDoc_BaseFlow@@QEAA@XZ@
-.?AV<lambda_1>@?1???$AddMatrixToMatrix@$00VCVariableMatrix@@V1@@MatrixMath@@YAXAEBVCVariableMatrix@@PEAV2@@Z@
-.?AV<lambda_1>@?1???$AddMatrixToMatrix@$0A@VCVariableMatrix@@V1@@MatrixMath@@YAXAEBVCVariableMatrix@@PEAV2@@Z@
 .?AV<lambda_1>@?1???$ApplyPortsForSignature_Inparams@VCPulseDoc_Outflow_Return@@@CPulsePortRebuildHelper_OwnsPorts@@QEAAXPEAVCPulseDoc_Outflow_Return@@AEBV?$CUtlVector@UParam_t@CSimplePulseLibraryFuncSignature@@HV?$CUtlVectorMemory_Growable@UParam_t@CSimplePulseLibraryFuncSignature@@H$0A@@@@@@Z@
 .?AV<lambda_1>@?1???$ApplyPortsForSignature_Inparams@VCPulseDoc_Step_CallExternalMethod@@@CPulsePortRebuildHelper_OwnsPorts@@QEAAXPEAVCPulseDoc_Step_CallExternalMethod@@AEBV?$CUtlVector@UParam_t@CSimplePulseLibraryFuncSignature@@HV?$CUtlVectorMemory_Growable@UParam_t@CSimplePulseLibraryFuncSignature@@H$0A@@@@@@Z@
 .?AV<lambda_1>@?1???$ApplyPortsForSignature_Inparams@VCPulseDoc_Step_CallMethod@@@CPulsePortRebuildHelper_OwnsPorts@@QEAAXPEAVCPulseDoc_Step_CallMethod@@AEBV?$CUtlVector@UParam_t@CSimplePulseLibraryFuncSignature@@HV?$CUtlVectorMemory_Growable@UParam_t@CSimplePulseLibraryFuncSignature@@H$0A@@@@@@Z@
@@ -2458,10 +2468,6 @@ $key:FloatBitmap_t
 .?AV<lambda_1>@?1???$MakeNetVarCallback@VCSelectorUpdateNode@@E@@YA?AV?$function@$$A6AXAEAVCAnimUpdateContext@@E@Z@std@@PEBVCSelectorUpdateNode@@P83@EBAXAEAVCAnimUpdateContext@@E@Z@Z@
 .?AV<lambda_1>@?1???$MakeNetVarCallback@VCStateMachineUpdateNode@@E@@YA?AV?$function@$$A6AXAEAVCAnimUpdateContext@@E@Z@std@@PEBVCStateMachineUpdateNode@@P83@EBAXAEAVCAnimUpdateContext@@E@Z@Z@
 .?AV<lambda_1>@?1???$MakeNetVarCallback@VCTargetSelectorUpdateNode@@E@@YA?AV?$function@$$A6AXAEAVCAnimUpdateContext@@E@Z@std@@PEBVCTargetSelectorUpdateNode@@P83@EBAXAEAVCAnimUpdateContext@@E@Z@Z@
-.?AV<lambda_1>@?1???$MatrixMultiply@$00VCVariableMatrix@@V1@@MatrixMath@@YAXAEBV?$CSparseMatrixBase@M@@AEBVCVariableMatrix@@PEAV3@@Z@
-.?AV<lambda_1>@?1???$MatrixMultiply@$0A@VCVariableMatrix@@V1@@MatrixMath@@YAXAEBV?$CSparseMatrixBase@M@@AEBVCVariableMatrix@@PEAV3@@Z@
-.?AV<lambda_1>@?1???$ScaleMatrix@$00VCVariableMatrix@@@MatrixMath@@YAXAEAVCVariableMatrix@@M@Z@
-.?AV<lambda_1>@?1???$ScaleMatrix@$0A@VCVariableMatrix@@@MatrixMath@@YAXAEAVCVariableMatrix@@M@Z@
 .?AV<lambda_1>@?1???0CBasePulseOutflowPort@@QEAA@PEBVCPulseDoc_BaseFlow@@VPulseSymbol_t@@@Z@
 .?AV<lambda_1>@?1???0CPulseDoc_BaseFlow@@QEAA@XZ@
 .?AV<lambda_1>@?1???0CPulseDoc_BaseInflow@@QEAA@XZ@
@@ -2533,7 +2539,6 @@ $key:FloatBitmap_t
 .?AV<lambda_1>@?1??GetUnfilteredDomainValueChoices@CPulseDoc@@QEBAXW4PulseDomainValueType_t@@PEAV?$CUtlVector@U?$ToolAttrChoice_t@VCUtlString@@@@HV?$CUtlVectorMemory_Growable@U?$ToolAttrChoice_t@VCUtlString@@@@H$0A@@@@@@Z@
 .?AV<lambda_1>@?1??GetWeightListChoices@CAnimGraphDoc_RagdollNode@@AEBA?AV?$CUtlVector@UChoice_t@UI@Attribute@@HV?$CUtlVectorMemory_Growable@UChoice_t@UI@Attribute@@H$0A@@@@@XZ@
 .?AV<lambda_1>@?1??HasRequirementChildNodes@CPulseDoc_BaseFlow@@IEBA_NXZ@
-.?AV<lambda_1>@?1??InitDependencyCounters@?$CSweepBlockProcessor@$00@@IEAAXXZ@
 .?AV<lambda_1>@?1??InitObservable@CBasePulseInparamPort@@QEAAXPEBVCPulseSequencePoint@@@Z@
 .?AV<lambda_1>@?1??IsSingleOpenPath@?A0x535451b4@unwrap@@YA_NAEBV?$vector@U?$pair@HH@std@@V?$allocator@U?$pair@HH@std@@@2@@std@@@Z@
 .?AV<lambda_1>@?1??KV3TransferLoad@CPulseDoc_Flow_ObservableSwitchState@@UEAAXPEAVCKV3TransferLoadContext@@@Z@
@@ -2551,23 +2556,20 @@ $key:FloatBitmap_t
 .?AV<lambda_1>@?1??SetNoOpCompilePoint@CPulseSequencePoint@@QEAAXXZ@
 .?AV<lambda_1>@?1??SetParamProvider@CAnimGraphDoc_MotionNodeManager@@QEAAXPEBVIAnimGraphDoc_ParameterProvider@@@Z@
 .?AV<lambda_1>@?1??SortTableMembersToMatch@KeyValues3@@QEAAXV?$span@$$CBVCKV3MemberName@@$0?0@std@@@Z@
+.?AV<lambda_1>@?1??StartSourceRender@CVoiceContainerDiffuseGranulator@@AEAAXXZ@
+.?AV<lambda_1>@?1??StartSourceRender@CVoiceContainerGranulator@@AEAAXXZ@
 .?AV<lambda_1>@?1??TryGenerateCompiledFloatAudioStream_Mono@CVoiceContainerBase@@QEAA_NAEAV?$CUtlVector@MHV?$CUtlVectorMemory_Growable@MH$0A@@@@@AEBUVoiceContainerParameterTableParams_t@@H@Z@
 .?AV<lambda_1>@?1??UpdateSpontaneousEntryPoint@CPulseDoc_Flow_Generic@@AEAAXXZ@
 .?AV<lambda_1>@?3??CompilePanoramaReferences@CResourceCompilerCS2EconItem@@AEAA_NPEAVIResourceCompilerContext@@PEAVKeyValues3@@@Z@
 .?AV<lambda_1>@?3??FindAndCompilePanoramaReferencesFromKV3@@YA_NPEAVIResourceCompilerContext@@PEAVKeyValues3@@@Z@
-.?AV<lambda_1>@?4???$InnerProduct@$00@MatrixMath@@YAMPEBM0H@Z@
-.?AV<lambda_1>@?4???$InnerProduct@$0A@@MatrixMath@@YAMPEBM0H@Z@
-.?AV<lambda_1>@?4???$SAXPY2@$00@MatrixMath@@YAXMV?$span@$$CBM$0?0@std@@V?$span@M$0?0@3@M01@Z@
-.?AV<lambda_1>@?4???$SAXPY2@$0A@@MatrixMath@@YAXMV?$span@$$CBM$0?0@std@@V?$span@M$0?0@3@M01@Z@
-.?AV<lambda_1>@?4??Finalize_Internal@CVoiceContainerGranulator@@UEAA_NPEBD@Z@
 .?AV<lambda_1>@?4??Finalize_Internal@CVoiceContainerTapePlayer@@UEAA_NPEBD@Z@
 .?AV<lambda_1>@?5???0CBasePulseInflowPort@@QEAA@PEBVCPulseDoc_BaseFlow@@PEBVCPulseSequencePoint@@_NVPulseSymbol_t@@W4PulseCursorInflowBehavior_t@@@Z@
 .?AV<lambda_1>@?5??AddParticleDomainBindings@@YAXAEAVGameData@@@Z@
 .?AV<lambda_1>@?5??RebuildExits@CPulseDocNodeDynamicOutflowsAttr@@QEAAXXZ@
 .?AV<lambda_1>@?5??UnzipVpk@@YAXPEBD00AEAVCVpkOutputFileRegistry@@_N@Z@
-.?AV<lambda_1>@?6??FilterInY@CSOAContainer@@QEAAXHVIntAABB_t@@HPEBM_N@Z@
-.?AV<lambda_1>@?6??FilterInZ@CSOAContainer@@QEAAXHVIntAABB_t@@HPEBM_N@Z@
 .?AV<lambda_1>@?6??RebuildExits@CPulseDoc_Outflow_Simultaneous@@EEAAXXZ@
+.?AV<lambda_1>@?7??Finalize_Internal@CVoiceContainerDiffuseGranulator@@UEAA_NPEBD@Z@
+.?AV<lambda_1>@?7??Finalize_Internal@CVoiceContainerGranulator@@UEAA_NPEBD@Z@
 .?AV<lambda_1>@?9??InitGeneric@CPulseDoc_Flow_Generic@@QEAA_NPEBD@Z@
 .?AV<lambda_1>@?BA@???R<lambda_3>@?1??FixTJunctionEdgeCracks@CWorldRendererBuilderNode@@QEAAXXZ@QEBAXH@Z@
 .?AV<lambda_1>@?BJ@??LoadInAndOutParamList@@YAXPEAVCKV3TransferLoadContext@@_NAEBV?$CUtlVector@PEAVCBasePulseParamPort@@HV?$CUtlVectorMemory_Growable@PEAVCBasePulseParamPort@@H$0A@@@@@@Z@
@@ -2611,7 +2613,6 @@ $key:FloatBitmap_t
 .?AV<lambda_2>@?1??CompileStyleResource@CResourceCompilerPanorama@@AEAA_NPEAVIResourceCompilerContext@@PEBURawContentSource@panorama@@AEBV?$CUtlVectorFixedGrowable@PEBD$07H@@PEA_N@Z@
 .?AV<lambda_2>@?1??FindAndCompilePanoramaReferencesFromKV3@@YA_NPEAVIResourceCompilerContext@@PEAVKeyValues3@@@Z@
 .?AV<lambda_2>@?1??InitObservable@CBasePulseInparamPort@@QEAAXPEBVCPulseSequencePoint@@@Z@
-.?AV<lambda_2>@?1??InitializeChartUVs@NUVChartPacker@@YAXAEAV?$CUtlVector@UChart_t@NUVChartPacker@@HV?$CUtlVectorMemory_Growable@UChart_t@NUVChartPacker@@H$0A@@@@@AEAV?$CUtlVector@PEAUChart_t@NUVChartPacker@@HV?$CUtlVectorMemory_Growable@PEAUChart_t@NUVChartPacker@@H$0A@@@@@PEBV?$Vec2D@M@@PEBIMII@Z@
 .?AV<lambda_2>@?1??KV3TransferLoad@CPulseDoc_Value_Switch@@UEAAXPEAVCKV3TransferLoadContext@@@Z@
 .?AV<lambda_2>@?1??PerformIsotropicSurfaceRemeshing@@YA?AUIsotropicSurfaceRemeshingResult_t@@AEBURemeshIsland_t@?A0xe3b3acf7@@AEBUIsotropicSurfaceRemeshingParams_t@@@Z@
 .?AV<lambda_2>@?1??UpdateSpontaneousEntryPoint@CPulseDoc_Flow_Generic@@AEAAXXZ@
@@ -2624,7 +2625,7 @@ $key:FloatBitmap_t
 .?AV<lambda_2>@?BH@??Normalized3x3SobelEdgeFilterFrom@CSOAContainer@@QEAAXAEBV2@HHH_N@Z@
 .?AV<lambda_2>@?CO@??SmoothSkinClothMeshToBones@CModelMeshUtils@@SAXPEAVCModelMesh@@AEBV?$CUtlVector@V?$Vec3D@M@@HV?$CUtlVectorMemory_Growable@V?$Vec3D@M@@H$0A@@@@@AEBUSmoothSkinToBonesOptions_t@2@@Z@
 .?AV<lambda_2>@?DG@??BuildAggregateRTProxies@CWorldRendererBuilderNode@@AEAAXHPEAVIMapBuilderContext@@@Z@
-.?AV<lambda_2>@?GE@??AddDeformableSurfaceDataToModelDoc@@YAXPEAVIMapBuilderContext@@PEAVCModelDoc@@AEBUMapBuilderDeformableSurfaceModelDocCompileParams_t@@PEAVIModelDocErrorHandler@@@Z@
+.?AV<lambda_2>@?FB@??AddDeformableSurfaceDataToModelDoc@@YAXPEAVIMapBuilderContext@@PEAVCModelDoc@@AEBUMapBuilderDeformableSurfaceModelDocCompileParams_t@@PEAVIModelDocErrorHandler@@@Z@
 .?AV<lambda_2>@CAnimGraphDoc_SelectorNode@@
 .?AV<lambda_2>@CAnimGraphDoc_StateStatusCondition@@
 .?AV<lambda_2>@CFloatAnimValue@@
@@ -2640,17 +2641,19 @@ $key:FloatBitmap_t
 .?AV<lambda_3>@?1??CompileLayoutResource@CResourceCompilerPanorama@@AEAA_NPEAVIResourceCompilerContext@@PEBURawContentSource@panorama@@AEBV?$CUtlVectorFixedGrowable@PEBD$07H@@PEA_N@Z@
 .?AV<lambda_3>@?1??SmoothSkinClothMeshToBones@CModelMeshUtils@@SAXPEAVCModelMesh@@AEBV?$CUtlVector@V?$Vec3D@M@@HV?$CUtlVectorMemory_Growable@V?$Vec3D@M@@H$0A@@@@@AEBUSmoothSkinToBonesOptions_t@2@@Z@
 .?AV<lambda_3>@?5???0CBasePulseInflowPort@@QEAA@PEBVCPulseDoc_BaseFlow@@PEBVCPulseSequencePoint@@_NVPulseSymbol_t@@W4PulseCursorInflowBehavior_t@@@Z@
+.?AV<lambda_3>@?HC@??AddDeformableSurfaceDataToModelDoc@@YAXPEAVIMapBuilderContext@@PEAVCModelDoc@@AEBUMapBuilderDeformableSurfaceModelDocCompileParams_t@@PEAVIModelDocErrorHandler@@@Z@
 .?AV<lambda_3>@CAnimGraphDoc_SelectorNode@@
 .?AV<lambda_3>@CAnimGraphDoc_StateStatusCondition@@
 .?AV<lambda_4>@?1???0CPulseDoc_BaseFlow@@QEAA@XZ@
 .?AV<lambda_4>@?1???0CPulseDoc_Outflow_BaseLoop@@QEAA@XZ@
 .?AV<lambda_4>@?1??BindInstanceParams@CVoiceContainerGranulator@@MEAAXAEBUVoiceParamNamespace_t@@AEAV?$CUtlVector@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@HV?$CUtlVectorMemory_Growable@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@H$0A@@@@@@Z@
 .?AV<lambda_4>@?1??BindInstanceParams@CVoiceContainerLoopXFade@@UEAAXAEBUVoiceParamNamespace_t@@AEAV?$CUtlVector@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@HV?$CUtlVectorMemory_Growable@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@H$0A@@@@@@Z@
+.?AV<lambda_4>@?HJ@??AddDeformableSurfaceDataToModelDoc@@YAXPEAVIMapBuilderContext@@PEAVCModelDoc@@AEBUMapBuilderDeformableSurfaceModelDocCompileParams_t@@PEAVIModelDocErrorHandler@@@Z@
 .?AV<lambda_5>@?1???0CPulseDoc_BaseFlow@@QEAA@XZ@
 .?AV<lambda_5>@?1???0CPulseDoc_Outflow_BaseLoop@@QEAA@XZ@
 .?AV<lambda_5>@?1??BindInstanceParams@CVoiceContainerGranulator@@MEAAXAEBUVoiceParamNamespace_t@@AEAV?$CUtlVector@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@HV?$CUtlVectorMemory_Growable@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@H$0A@@@@@@Z@
 .?AV<lambda_5>@?1??BindInstanceParams@CVoiceContainerLoopXFade@@UEAAXAEBUVoiceParamNamespace_t@@AEAV?$CUtlVector@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@HV?$CUtlVectorMemory_Growable@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@H$0A@@@@@@Z@
-.?AV<lambda_5>@?CF@??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@
+.?AV<lambda_5>@?HJ@??AddDeformableSurfaceDataToModelDoc@@YAXPEAVIMapBuilderContext@@PEAVCModelDoc@@AEBUMapBuilderDeformableSurfaceModelDocCompileParams_t@@PEAVIModelDocErrorHandler@@@Z@
 .?AV<lambda_6>@?1???0CPulseDoc_BaseFlow@@QEAA@XZ@
 .?AV<lambda_6>@?1???0CPulseDoc_Outflow_BaseLoop@@QEAA@XZ@
 .?AV<lambda_6>@?1??BindInstanceParams@CVoiceContainerGranulator@@MEAAXAEBUVoiceParamNamespace_t@@AEAV?$CUtlVector@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@HV?$CUtlVectorMemory_Growable@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@H$0A@@@@@@Z@
@@ -2781,6 +2784,7 @@ $key:FloatBitmap_t
 .?AV?$CBaseConcreteToolAttr@MVCChoreoEvent_ANIM_CLIP@@@@
 .?AV?$CBaseConcreteToolAttr@MVCChoreoEvent_BaseLocalEvent@@@@
 .?AV?$CBaseConcreteToolAttr@MVCChoreoEvent_CommonBase@@@@
+.?AV?$CBaseConcreteToolAttr@MVCChoreoEvent_FACING_REQUIREMENT@@@@
 .?AV?$CBaseConcreteToolAttr@MVCChoreoEvent_LOCATOR@@@@
 .?AV?$CBaseConcreteToolAttr@MVCChoreoEvent_LOOKAT@@@@
 .?AV?$CBaseConcreteToolAttr@MVCChoreoEvent_LOOP@@@@
@@ -2989,6 +2993,7 @@ $key:FloatBitmap_t
 .?AV?$CBaseConcreteToolAttr@VCGlobalSymbol@@VCAnimParameterBase@@@@
 .?AV?$CBaseConcreteToolAttr@VCGlobalSymbol@@VCAnimTagBase@@@@
 .?AV?$CBaseConcreteToolAttr@VCGlobalSymbol@@VCChoreoChannel@@@@
+.?AV?$CBaseConcreteToolAttr@VCGlobalSymbol@@VCChoreoEvent_ANIM_CLIP@@@@
 .?AV?$CBaseConcreteToolAttr@VCGlobalSymbol@@VCRagdollAnimTag@@@@
 .?AV?$CBaseConcreteToolAttr@VCGlobalSymbol@@VCSymbolAnimParameter@@@@
 .?AV?$CBaseConcreteToolAttr@VCJiggleBoneItem@@VCAnimGraphDoc_JiggleBoneNode@@@@
@@ -3058,9 +3063,9 @@ $key:FloatBitmap_t
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCBasePulseOutparamPort@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCBodyGroupSetting@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCChoreoActor@@@@
+.?AV?$CBaseConcreteToolAttr@VCUtlString@@VCChoreoEvent_AG2_EVENT_REQUIREMENT@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCChoreoEvent_ANIMGRAPH_CONTROLLER@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCChoreoEvent_ANIM_CLIP@@@@
-.?AV?$CBaseConcreteToolAttr@VCUtlString@@VCChoreoEvent_BaseMood@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCChoreoEvent_CommonBase@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCChoreoEvent_EXPRESSION@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCChoreoEvent_EXTERNAL_ANIMGRAPH@@@@
@@ -3235,7 +3240,7 @@ $key:FloatBitmap_t
 .?AV?$CBaseConcreteToolAttr@W4TargetWarpLinearRootMotionMode@@VCAnimGraphDoc_TargetWarpNode@@@@
 .?AV?$CBaseConcreteToolAttr@W4TargetWarpTimingMethod@@VCAnimGraphDoc_TargetWarpNode@@@@
 .?AV?$CBaseConcreteToolAttr@W4VMixChannelOperation_t@@UVMixUtilityDesc_t@@@@
-.?AV?$CBaseConcreteToolAttr@W4VMixCompressorType_t@@UVMixDynamicsCompressorDesc_t@@@@
+.?AV?$CBaseConcreteToolAttr@W4VMixCompressorMode_t@@UVMixDynamicsCompressorDesc_t@@@@
 .?AV?$CBaseConcreteToolAttr@W4VMixFilterChannelSet_t@@UVMixEQFilterDesc_t@@@@
 .?AV?$CBaseConcreteToolAttr@W4VMixFilterChannelSet_t@@VCFilterStage@@@@
 .?AV?$CBaseConcreteToolAttr@W4VMixFilterSlope_t@@UVMixFilterDesc_t@@@@
@@ -3473,6 +3478,7 @@ $key:FloatBitmap_t
 .?AV?$CBaseConcreteToolAttrValue@MVCChoreoEvent_ANIM_CLIP@@@@
 .?AV?$CBaseConcreteToolAttrValue@MVCChoreoEvent_BaseLocalEvent@@@@
 .?AV?$CBaseConcreteToolAttrValue@MVCChoreoEvent_CommonBase@@@@
+.?AV?$CBaseConcreteToolAttrValue@MVCChoreoEvent_FACING_REQUIREMENT@@@@
 .?AV?$CBaseConcreteToolAttrValue@MVCChoreoEvent_LOCATOR@@@@
 .?AV?$CBaseConcreteToolAttrValue@MVCChoreoEvent_LOOKAT@@@@
 .?AV?$CBaseConcreteToolAttrValue@MVCChoreoEvent_LOOP@@@@
@@ -3579,6 +3585,7 @@ $key:FloatBitmap_t
 .?AV?$CBaseConcreteToolAttrValue@VCGlobalSymbol@@VCAnimParameterBase@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCGlobalSymbol@@VCAnimTagBase@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCGlobalSymbol@@VCChoreoChannel@@@@
+.?AV?$CBaseConcreteToolAttrValue@VCGlobalSymbol@@VCChoreoEvent_ANIM_CLIP@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCGlobalSymbol@@VCRagdollAnimTag@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCGlobalSymbol@@VCSymbolAnimParameter@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@UBoneDemoCaptureSettings_t@@@@
@@ -3635,9 +3642,9 @@ $key:FloatBitmap_t
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCBasePulseOutparamPort@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCBodyGroupSetting@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCChoreoActor@@@@
+.?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCChoreoEvent_AG2_EVENT_REQUIREMENT@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCChoreoEvent_ANIMGRAPH_CONTROLLER@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCChoreoEvent_ANIM_CLIP@@@@
-.?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCChoreoEvent_BaseMood@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCChoreoEvent_CommonBase@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCChoreoEvent_EXPRESSION@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCChoreoEvent_EXTERNAL_ANIMGRAPH@@@@
@@ -3812,7 +3819,7 @@ $key:FloatBitmap_t
 .?AV?$CBaseConcreteToolAttrValue@W4TargetWarpLinearRootMotionMode@@VCAnimGraphDoc_TargetWarpNode@@@@
 .?AV?$CBaseConcreteToolAttrValue@W4TargetWarpTimingMethod@@VCAnimGraphDoc_TargetWarpNode@@@@
 .?AV?$CBaseConcreteToolAttrValue@W4VMixChannelOperation_t@@UVMixUtilityDesc_t@@@@
-.?AV?$CBaseConcreteToolAttrValue@W4VMixCompressorType_t@@UVMixDynamicsCompressorDesc_t@@@@
+.?AV?$CBaseConcreteToolAttrValue@W4VMixCompressorMode_t@@UVMixDynamicsCompressorDesc_t@@@@
 .?AV?$CBaseConcreteToolAttrValue@W4VMixFilterChannelSet_t@@UVMixEQFilterDesc_t@@@@
 .?AV?$CBaseConcreteToolAttrValue@W4VMixFilterChannelSet_t@@VCFilterStage@@@@
 .?AV?$CBaseConcreteToolAttrValue@W4VMixFilterSlope_t@@UVMixFilterDesc_t@@@@
@@ -4083,6 +4090,7 @@ $key:FloatBitmap_t
 .?AV?$CConcreteToolAttr@MVCChoreoEvent_ANIM_CLIP@@X@@
 .?AV?$CConcreteToolAttr@MVCChoreoEvent_BaseLocalEvent@@X@@
 .?AV?$CConcreteToolAttr@MVCChoreoEvent_CommonBase@@X@@
+.?AV?$CConcreteToolAttr@MVCChoreoEvent_FACING_REQUIREMENT@@X@@
 .?AV?$CConcreteToolAttr@MVCChoreoEvent_LOCATOR@@X@@
 .?AV?$CConcreteToolAttr@MVCChoreoEvent_LOOKAT@@X@@
 .?AV?$CConcreteToolAttr@MVCChoreoEvent_LOOP@@X@@
@@ -4291,6 +4299,7 @@ $key:FloatBitmap_t
 .?AV?$CConcreteToolAttr@VCGlobalSymbol@@VCAnimParameterBase@@X@@
 .?AV?$CConcreteToolAttr@VCGlobalSymbol@@VCAnimTagBase@@X@@
 .?AV?$CConcreteToolAttr@VCGlobalSymbol@@VCChoreoChannel@@X@@
+.?AV?$CConcreteToolAttr@VCGlobalSymbol@@VCChoreoEvent_ANIM_CLIP@@X@@
 .?AV?$CConcreteToolAttr@VCGlobalSymbol@@VCRagdollAnimTag@@X@@
 .?AV?$CConcreteToolAttr@VCGlobalSymbol@@VCSymbolAnimParameter@@X@@
 .?AV?$CConcreteToolAttr@VCJiggleBoneItem@@VCAnimGraphDoc_JiggleBoneNode@@X@@
@@ -4360,9 +4369,9 @@ $key:FloatBitmap_t
 .?AV?$CConcreteToolAttr@VCUtlString@@VCBasePulseOutparamPort@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCBodyGroupSetting@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCChoreoActor@@X@@
+.?AV?$CConcreteToolAttr@VCUtlString@@VCChoreoEvent_AG2_EVENT_REQUIREMENT@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCChoreoEvent_ANIMGRAPH_CONTROLLER@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCChoreoEvent_ANIM_CLIP@@X@@
-.?AV?$CConcreteToolAttr@VCUtlString@@VCChoreoEvent_BaseMood@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCChoreoEvent_CommonBase@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCChoreoEvent_EXPRESSION@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCChoreoEvent_EXTERNAL_ANIMGRAPH@@X@@
@@ -4537,7 +4546,7 @@ $key:FloatBitmap_t
 .?AV?$CConcreteToolAttr@W4TargetWarpLinearRootMotionMode@@VCAnimGraphDoc_TargetWarpNode@@X@@
 .?AV?$CConcreteToolAttr@W4TargetWarpTimingMethod@@VCAnimGraphDoc_TargetWarpNode@@X@@
 .?AV?$CConcreteToolAttr@W4VMixChannelOperation_t@@UVMixUtilityDesc_t@@X@@
-.?AV?$CConcreteToolAttr@W4VMixCompressorType_t@@UVMixDynamicsCompressorDesc_t@@X@@
+.?AV?$CConcreteToolAttr@W4VMixCompressorMode_t@@UVMixDynamicsCompressorDesc_t@@X@@
 .?AV?$CConcreteToolAttr@W4VMixFilterChannelSet_t@@UVMixEQFilterDesc_t@@X@@
 .?AV?$CConcreteToolAttr@W4VMixFilterChannelSet_t@@VCFilterStage@@X@@
 .?AV?$CConcreteToolAttr@W4VMixFilterSlope_t@@UVMixFilterDesc_t@@X@@
@@ -5059,7 +5068,7 @@ $key:FloatBitmap_t
 .?AV?$CConcreteToolAttrDirectMember@W4TargetWarpLinearRootMotionMode@@VCAnimGraphDoc_TargetWarpNode@@@@
 .?AV?$CConcreteToolAttrDirectMember@W4TargetWarpTimingMethod@@VCAnimGraphDoc_TargetWarpNode@@@@
 .?AV?$CConcreteToolAttrDirectMember@W4VMixChannelOperation_t@@UVMixUtilityDesc_t@@@@
-.?AV?$CConcreteToolAttrDirectMember@W4VMixCompressorType_t@@UVMixDynamicsCompressorDesc_t@@@@
+.?AV?$CConcreteToolAttrDirectMember@W4VMixCompressorMode_t@@UVMixDynamicsCompressorDesc_t@@@@
 .?AV?$CConcreteToolAttrDirectMember@W4VMixFilterChannelSet_t@@UVMixEQFilterDesc_t@@@@
 .?AV?$CConcreteToolAttrDirectMember@W4VMixFilterChannelSet_t@@VCFilterStage@@@@
 .?AV?$CConcreteToolAttrDirectMember@W4VMixFilterSlope_t@@UVMixFilterDesc_t@@@@
@@ -5206,6 +5215,7 @@ $key:FloatBitmap_t
 .?AV?$CConcreteToolAttrGetSet@MVCChoreoEvent_ANIM_CLIP@@@@
 .?AV?$CConcreteToolAttrGetSet@MVCChoreoEvent_BaseLocalEvent@@@@
 .?AV?$CConcreteToolAttrGetSet@MVCChoreoEvent_CommonBase@@@@
+.?AV?$CConcreteToolAttrGetSet@MVCChoreoEvent_FACING_REQUIREMENT@@@@
 .?AV?$CConcreteToolAttrGetSet@MVCChoreoEvent_LOCATOR@@@@
 .?AV?$CConcreteToolAttrGetSet@MVCChoreoEvent_LOOKAT@@@@
 .?AV?$CConcreteToolAttrGetSet@MVCChoreoEvent_LOOP@@@@
@@ -5217,14 +5227,15 @@ $key:FloatBitmap_t
 .?AV?$CConcreteToolAttrGetSet@V?$Vec3D@M@@VCChoreoActor@@@@
 .?AV?$CConcreteToolAttrGetSet@V?$Vec3D@M@@VCChoreoEvent_LOCATOR@@@@
 .?AV?$CConcreteToolAttrGetSet@VCGlobalSymbol@@VCChoreoChannel@@@@
+.?AV?$CConcreteToolAttrGetSet@VCGlobalSymbol@@VCChoreoEvent_ANIM_CLIP@@@@
 .?AV?$CConcreteToolAttrGetSet@VCUtlString@@UExampleStruct_t@@@@
 .?AV?$CConcreteToolAttrGetSet@VCUtlString@@UPulseDynamicOutflowDef_t@@@@
 .?AV?$CConcreteToolAttrGetSet@VCUtlString@@UPulseTimelineEventDefinition_t@@@@
 .?AV?$CConcreteToolAttrGetSet@VCUtlString@@VCBasePulseOutparamPort@@@@
 .?AV?$CConcreteToolAttrGetSet@VCUtlString@@VCChoreoActor@@@@
+.?AV?$CConcreteToolAttrGetSet@VCUtlString@@VCChoreoEvent_AG2_EVENT_REQUIREMENT@@@@
 .?AV?$CConcreteToolAttrGetSet@VCUtlString@@VCChoreoEvent_ANIMGRAPH_CONTROLLER@@@@
 .?AV?$CConcreteToolAttrGetSet@VCUtlString@@VCChoreoEvent_ANIM_CLIP@@@@
-.?AV?$CConcreteToolAttrGetSet@VCUtlString@@VCChoreoEvent_BaseMood@@@@
 .?AV?$CConcreteToolAttrGetSet@VCUtlString@@VCChoreoEvent_CommonBase@@@@
 .?AV?$CConcreteToolAttrGetSet@VCUtlString@@VCChoreoEvent_EXPRESSION@@@@
 .?AV?$CConcreteToolAttrGetSet@VCUtlString@@VCChoreoEvent_EXTERNAL_ANIMGRAPH@@@@
@@ -5484,6 +5495,7 @@ $key:FloatBitmap_t
 .?AV?$CDefaultToolAttrTableForStruct@VCBoolAnimParameter@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoActor@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoChannel@@@@
+.?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_AG2_EVENT_REQUIREMENT@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_ANIMGRAPH_CONTROLLER@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_ANIM_CLIP@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_BaseLocalEvent@@@@
@@ -5494,6 +5506,7 @@ $key:FloatBitmap_t
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_EXTERNAL_ANIMGRAPH@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_EXTERNAL_ANIMGRAPH_CONTROL@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_FACE@@@@
+.?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_FACING_REQUIREMENT@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_FIRETRIGGER@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_FLEXANIMATION@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_GESTURE@@@@
@@ -5503,8 +5516,6 @@ $key:FloatBitmap_t
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_LOCK_FACING@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_LOOKAT@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_LOOP@@@@
-.?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_MOOD@@@@
-.?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_MOOD_BODY@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_PERMIT_RESPONSES@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_PLAYER_CAMERA_CONTROL@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_PLAY_RESPONSE@@@@
@@ -5584,6 +5595,7 @@ $key:FloatBitmap_t
 .?AV?$CDefaultToolAttrTableForStruct@VCMixShaper@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCMixSplitter@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCMixSplitterBlend@@@@
+.?AV?$CDefaultToolAttrTableForStruct@VCMixSplitterSimple@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCMixSteamAudioDirect@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCMixSteamAudioHybridReverb@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCMixSteamAudioPathing@@@@
@@ -5592,6 +5604,7 @@ $key:FloatBitmap_t
 .?AV?$CDefaultToolAttrTableForStruct@VCMixSubgraph@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCMixSubgraphSwitch@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCMixSum@@@@
+.?AV?$CDefaultToolAttrTableForStruct@VCMixSumSimple@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCMixTrack@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCMixUtility@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCMixVocoder@@@@
@@ -5759,14 +5772,11 @@ $key:FloatBitmap_t
 .?AV?$CParallelLambdaJob@V<lambda_1>@?1???$ParallelForEach@AEAV?$CUtlVector@UMergeElement_t@CVisibilityMeshMerger@@HV?$CUtlVectorMemory_Growable@UMergeElement_t@CVisibilityMeshMerger@@H$0A@@@@@V<lambda_1>@?BB@??MergeMeshes@CVisibilityMeshMerger@@QEAAXAEBV?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@AEAV?$CUtlVector@V?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@HV?$CUtlVectorMemory_Growable@V?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@H$0A@@@@@PEAV5@@Z@@@YAXAEAV?$CUtlVector@UMergeElement_t@CVisibilityMeshMerger@@HV?$CUtlVectorMemory_Growable@UMergeElement_t@CVisibilityMeshMerger@@H$0A@@@@@PEBD$$QEAV1?BB@??MergeMeshes@CVisibilityMeshMerger@@QEAAXAEBV?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@AEAV?$CUtlVector@V?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@HV?$CUtlVectorMemory_Growable@V?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@H$0A@@@@@PEAV5@@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?1???$ParallelForEach@AEAV?$CUtlVector@USerializeInputDependencyWorkItem_t@@HV?$CUtlVectorMemory_Growable@USerializeInputDependencyWorkItem_t@@H$0A@@@@@V<lambda_1>@?9??SerializeInputDependencies@CResourceCompilerContext@@AEBA_NPEAV?$CUtlVector@UInputDependency_t@CResourceEditInfo@@HV?$CUtlVectorMemory_Growable@UInputDependency_t@CResourceEditInfo@@H$0A@@@@@AEBVInputFileDependencyList_t@@PEBD@Z@@@YAXAEAV?$CUtlVector@USerializeInputDependencyWorkItem_t@@HV?$CUtlVectorMemory_Growable@USerializeInputDependencyWorkItem_t@@H$0A@@@@@PEBD$$QEAV1?9??SerializeInputDependencies@CResourceCompilerContext@@AEBA_NPEAV?$CUtlVector@UInputDependency_t@CResourceEditInfo@@HV?$CUtlVectorMemory_Growable@UInputDependency_t@CResourceEditInfo@@H$0A@@@@@AEBVInputFileDependencyList_t@@1@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?1???$ParallelForEach@AEAV?$CUtlVectorFixedGrowable@H$0DA@H@@V<lambda_1>@?1???R2?O@??PrecomputeLightVisMembership@CWorldRendererBuilder@@QEAAXPEAVIMapBuilderContext@@@Z@QEBA@AEBUAABB_t@@AEBV?$CUtlVector@V?$Vec3D@M@@HV?$CUtlVectorMemory_Growable@V?$Vec3D@M@@H$0A@@@@@2@Z@@@YAXAEAV?$CUtlVectorFixedGrowable@H$0DA@H@@PEBD$$QEAV1?1???R1?O@??PrecomputeLightVisMembership@CWorldRendererBuilder@@QEAAXPEAVIMapBuilderContext@@@Z@QEBA@AEBUAABB_t@@AEBV?$CUtlVector@V?$Vec3D@M@@HV?$CUtlVectorMemory_Growable@V?$Vec3D@M@@H$0A@@@@@4@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?1???0AxisAlignedDualDepthMap_t@@QEAA@PEAVRayTracingEnvironment@@AEBUAABB_t@@W4AxisAlignedDualDepthMapAxis_t@@MHHH@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?1???R<lambda_3>@?1??TryPack@NUVChartPacker@@YA_NIIAEAV?$CUtlVector@PEAUChart_t@NUVChartPacker@@HV?$CUtlVectorMemory_Growable@PEAUChart_t@NUVChartPacker@@H$0A@@@@@AEAV?$CUtlVector@VIntVector2D@@HV?$CUtlVectorMemory_Growable@VIntVector2D@@H$0A@@@@@PEBDPEAVCBufferString@@PEAM@Z@QEBA_NHHH@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?1??AssignClusters@@YAXAEBV?$CUtlVector@V?$VectorND@$08@@HV?$CUtlVectorMemory_Growable@V?$VectorND@$08@@H$0A@@@@@AEAV?$CUtlVector@HHV?$CUtlVectorMemory_Growable@HH$0A@@@@@0AEBV?$KDTree@V?$VectorND@$08@@@kdt@@@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?1??FilterInX@CSOAContainer@@QEAAXHVIntAABB_t@@HPEBM_N@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?1??InitializeChartUVs@NUVChartPacker@@YAXAEAV?$CUtlVector@UChart_t@NUVChartPacker@@HV?$CUtlVectorMemory_Growable@UChart_t@NUVChartPacker@@H$0A@@@@@AEAV?$CUtlVector@PEAUChart_t@NUVChartPacker@@HV?$CUtlVectorMemory_Growable@PEAUChart_t@NUVChartPacker@@H$0A@@@@@PEBV?$Vec2D@M@@PEBIMII@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?1??LoadImages@CAmalgamatedTexture@@QEAA_NPEAVIResourceCompilerContext@@AEBV?$function@$$A6APEAVCAmalgamatedTexture@@PEBD@Z@std@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?1??VfxDynamicShaderCompile@@YAXAEAV?$CUtlVector@UVfxDynamicShaderCompileTask_t@@HV?$CUtlVectorMemory_Growable@UVfxDynamicShaderCompileTask_t@@H$0A@@@@@PEAVIVfx@@PEAVIRuntimeShaderCreateCallbacks@@P6AXH_NH@Z@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?4??BuildHybridSDF@@YAXPEAUFeBuildSDFRigid_t@@AEBV?$CUtlVector@V?$Vec3D@M@@HV?$CUtlVectorMemory_Growable@V?$Vec3D@M@@H$0A@@@@@M@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?7??Sanitize@FloatBitMap_t@@QEAAXM@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?BN@??GenerateMips_HemiOctAnisoRoughness2@CTextureFrame@@AEAA_NPEBVCImageProcessor@@AEAV?$CUtlVector@PEBVCTextureObject@@HV?$CUtlVectorMemory_Growable@PEBVCTextureObject@@H$0A@@@@@HAEBVCTextureObject@@PEAVIResourceCompilerContext@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?BN@??GenerateMips_HemiOctAnisoRoughness@CTextureFrame@@AEAA_NPEBVCImageProcessor@@AEAV?$CUtlVector@PEBVCTextureObject@@HV?$CUtlVectorMemory_Growable@PEBVCTextureObject@@H$0A@@@@@HAEBVCTextureObject@@PEAVIResourceCompilerContext@@@Z@@CParallelProcessLauncher@@
@@ -5774,39 +5784,29 @@ $key:FloatBitmap_t
 .?AV?$CParallelLambdaJob@V<lambda_1>@?DN@??GenerateMips_SphericalHarmonics@CTextureFrame@@AEAA_NPEBVCImageProcessor@@AEAV?$CUtlVector@PEBVCTextureObject@@HV?$CUtlVectorMemory_Growable@PEBVCTextureObject@@H$0A@@@@@HAEBVCTextureObject@@PEAVIResourceCompilerContext@@_NH@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?L@??IncrementalUpdate@CComputeBakedShadowAssignment@@QEAA_NXZ@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?1??DownsampleNiceFiltered@FloatBitMap_t@@QEAAXAEBUDownsampleInfo_t@@PEAV3@@Z@@@YAXHHPEBD$$QEAV1?1??DownsampleNiceFiltered@FloatBitMap_t@@QEAAXAEBUDownsampleInfo_t@@PEAV3@@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?1??GenerateDistanceFieldFromTrianglesWithVoting@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@@YAXHHPEBD$$QEAV1?1??GenerateDistanceFieldFromTrianglesWithVoting@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?1??PerformIsotropicSurfaceRemeshing@@YA?AUIsotropicSurfaceRemeshingResult_t@@PEBV?$Vec3D@M@@HPEBHHAEBUIsotropicSurfaceRemeshingParams_t@@@Z@@@YAXHHPEBD$$QEAV1?1??PerformIsotropicSurfaceRemeshing@@YA?AUIsotropicSurfaceRemeshingResult_t@@PEBV?$Vec3D@M@@HPEBHHAEBUIsotropicSurfaceRemeshingParams_t@@@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?1??PreProcessLights@@YAXPEAVCMapDoc@@AEAVCLightCookies@@@Z@@@YAXHHPEBD$$QEAV1?1??PreProcessLights@@YAXPEAVCMapDoc@@AEAVCLightCookies@@@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?1??ProjectLightmeshUVsOntoTarget@@YA_NAEAVCMeshListEntry@@AEBV?$CUtlVector@ULightmeshTriangle_t@@HV?$CUtlVectorMemory_Growable@ULightmeshTriangle_t@@H$0A@@@@@@Z@@@YAXHHPEBD$$QEAV1?1??ProjectLightmeshUVsOntoTarget@@YA_NAEAVCMeshListEntry@@AEBV?$CUtlVector@ULightmeshTriangle_t@@HV?$CUtlVectorMemory_Growable@ULightmeshTriangle_t@@H$0A@@@@@@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?1??ProjectVerticesToReference@?A0xe3b3acf7@@YAXAEAV?$CHalfEdgeMesh@URemeshVertexData_t@?A0xe3b3acf7@@URemeshEdgeData_t@2@URemeshFaceData_t@2@@@AEBURemeshReferenceMesh_t@3@AEBV?$CUtlVector@UComponentHandleWithListPointer_t@?$CHalfEdgeComponentList@UVertex_t@?$CHalfEdgeMesh@URemeshVertexData_t@?A0xe3b3acf7@@URemeshEdgeData_t@2@URemeshFaceData_t@2@@@$0BG@@@HV?$CUtlVectorMemory_Growable@UComponentHandleWithListPointer_t@?$CHalfEdgeComponentList@UVertex_t@?$CHalfEdgeMesh@URemeshVertexData_t@?A0xe3b3acf7@@URemeshEdgeData_t@2@URemeshFaceData_t@2@@@$0BG@@@H$0A@@@@@AEBUIsotropicSurfaceRemeshingParams_t@@@Z@@@YAXHHPEBD$$QEAV1?1??ProjectVerticesToReference@?A0xe3b3acf7@@YAXAEAV?$CHalfEdgeMesh@URemeshVertexData_t@?A0xe3b3acf7@@URemeshEdgeData_t@2@URemeshFaceData_t@2@@@AEBURemeshReferenceMesh_t@3@AEBV?$CUtlVector@UComponentHandleWithListPointer_t@?$CHalfEdgeComponentList@UVertex_t@?$CHalfEdgeMesh@URemeshVertexData_t@?A0xe3b3acf7@@URemeshEdgeData_t@2@URemeshFaceData_t@2@@@$0BG@@@HV?$CUtlVectorMemory_Growable@UComponentHandleWithListPointer_t@?$CHalfEdgeComponentList@UVertex_t@?$CHalfEdgeMesh@URemeshVertexData_t@?A0xe3b3acf7@@URemeshEdgeData_t@2@URemeshFaceData_t@2@@@$0BG@@@H$0A@@@@@AEBUIsotropicSurfaceRemeshingParams_t@@@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?1??Run@?$CSweepBlockProcessor@$00@@QEAAXXZ@@@YAXHHPEBD$$QEAV1?1??Run@?$CSweepBlockProcessor@$00@@QEAAXXZ@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?2??ScatterMeshToVisClusterMeshes@CVisibilityMeshMerger@@AEBAXAEBVCMeshListEntry@@AEBV?$CUtlVector@GHV?$CUtlVectorMemory_Growable@GH$0A@@@@@AEAV?$CUtlHashtable@UVisClusterMembership_t@@V?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@U?$DefaultHashFunctor@UVisClusterMembership_t@@@@U?$DefaultEqualFunctor@UVisClusterMembership_t@@@@V?$CUtlLeanVector@V?$CUtlHashtableEntry@UVisClusterMembership_t@@V?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@@@HVCMemAllocAllocator@@@@$0A@@@PEAV?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@@Z@@@YAXHHPEBD$$QEAV1?2??ScatterMeshToVisClusterMeshes@CVisibilityMeshMerger@@AEBAXAEBVCMeshListEntry@@AEBV?$CUtlVector@GHV?$CUtlVectorMemory_Growable@GH$0A@@@@@AEAV?$CUtlHashtable@UVisClusterMembership_t@@V?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@U?$DefaultHashFunctor@UVisClusterMembership_t@@@@U?$DefaultEqualFunctor@UVisClusterMembership_t@@@@V?$CUtlLeanVector@V?$CUtlHashtableEntry@UVisClusterMembership_t@@V?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@@@HVCMemAllocAllocator@@@@$0A@@@PEAV?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?2??ScatterMeshToVisClusterMeshes@CVisibilityMeshMerger@@AEBAXAEBVCMeshListEntry@@AEBV?$CUtlVector@GHV?$CUtlVectorMemory_Growable@GH$0A@@@@@PEAUScatteredMesh_t@3@@Z@@@YAXHHPEBD$$QEAV1?2??ScatterMeshToVisClusterMeshes@CVisibilityMeshMerger@@AEBAXAEBVCMeshListEntry@@AEBV?$CUtlVector@GHV?$CUtlVectorMemory_Growable@GH$0A@@@@@PEAUScatteredMesh_t@3@@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?3??PerformTangentialSmoothing@?A0xe3b3acf7@@YAXAEAV?$CHalfEdgeMesh@URemeshVertexData_t@?A0xe3b3acf7@@URemeshEdgeData_t@2@URemeshFaceData_t@2@@@AEBURemeshReferenceMesh_t@3@AEBUIsotropicSurfaceRemeshingParams_t@@@Z@@@YAXHHPEBD$$QEAV1?3??PerformTangentialSmoothing@?A0xe3b3acf7@@YAXAEAV?$CHalfEdgeMesh@URemeshVertexData_t@?A0xe3b3acf7@@URemeshEdgeData_t@2@URemeshFaceData_t@2@@@AEBURemeshReferenceMesh_t@3@AEBUIsotropicSurfaceRemeshingParams_t@@@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?8???$IterateRows@V<lambda_1>@?1???$TransformRGB@V<lambda_2>@?BA@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@FloatBitMap_t@@QEAAX$$QEAV<lambda_2>@?BA@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@Z@@CSOAContainer@@QEAAX$$QEAV1?1???$TransformRGB@V<lambda_2>@?BA@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@FloatBitMap_t@@QEAAX$$QEAV<lambda_2>@?BA@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@Z@_N@Z@@@YAXHHPEBD$$QEAV1?8???$IterateRows@V<lambda_1>@?1???$TransformRGB@V<lambda_2>@?BA@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@FloatBitMap_t@@QEAAX$$QEAV<lambda_2>@?BA@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@Z@@CSOAContainer@@QEAAX$$QEAV1?1???$TransformRGB@V<lambda_2>@?BA@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@FloatBitMap_t@@QEAAX$$QEAV<lambda_2>@?BA@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@Z@_N@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?8???$IterateRows@V<lambda_1>@?1???$TransformRGB@V<lambda_3>@?BJ@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@FloatBitMap_t@@QEAAX$$QEAV<lambda_3>@?BJ@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@Z@@CSOAContainer@@QEAAX$$QEAV1?1???$TransformRGB@V<lambda_3>@?BJ@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@FloatBitMap_t@@QEAAX$$QEAV<lambda_3>@?BJ@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@Z@_N@Z@@@YAXHHPEBD$$QEAV1?8???$IterateRows@V<lambda_1>@?1???$TransformRGB@V<lambda_3>@?BJ@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@FloatBitMap_t@@QEAAX$$QEAV<lambda_3>@?BJ@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@Z@@CSOAContainer@@QEAAX$$QEAV1?1???$TransformRGB@V<lambda_3>@?BJ@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@FloatBitMap_t@@QEAAX$$QEAV<lambda_3>@?BJ@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@Z@_N@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?8???$IterateRows@V<lambda_1>@?1??RemoveInteriorISOSurfaceSamples@CSOAContainer@@QEAAXHMH@Z@@CSOAContainer@@QEAAX$$QEAV1?1??RemoveInteriorISOSurfaceSamples@2@QEAAXHMH@Z@_N@Z@@@YAXHHPEBD$$QEAV1?8???$IterateRows@V<lambda_1>@?1??RemoveInteriorISOSurfaceSamples@CSOAContainer@@QEAAXHMH@Z@@CSOAContainer@@QEAAX$$QEAV1?1??RemoveInteriorISOSurfaceSamples@2@QEAAXHMH@Z@_N@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?8???$IterateRows@V<lambda_6>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@CSOAContainer@@QEAAX$$QEAV<lambda_6>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@_N@Z@@@YAXHHPEBD$$QEAV1?8???$IterateRows@V<lambda_6>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@CSOAContainer@@QEAAX$$QEAV<lambda_6>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@_N@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?8???$IterateSlices@V<lambda_3>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@CSOAContainer@@QEAAX$$QEAV<lambda_3>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@_N@Z@@@YAXHHPEBD$$QEAV1?8???$IterateSlices@V<lambda_3>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@CSOAContainer@@QEAAX$$QEAV<lambda_3>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@_N@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?8???$IterateSlices@V<lambda_3>@?1??GenerateDistanceFieldFromTrianglesWithVoting@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@CSOAContainer@@QEAAX$$QEAV<lambda_3>@?1??GenerateDistanceFieldFromTrianglesWithVoting@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@_N@Z@@@YAXHHPEBD$$QEAV1?8???$IterateSlices@V<lambda_3>@?1??GenerateDistanceFieldFromTrianglesWithVoting@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@CSOAContainer@@QEAAX$$QEAV<lambda_3>@?1??GenerateDistanceFieldFromTrianglesWithVoting@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@_N@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?BD@??ChartMeshes@@YA?AW4StaticLightingResult_t@@PEAVIMapBuilderContext@@W4LightmapEncoding_t@NStaticLightingConstants@@AEBV?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@_NPEAV?$CUtlVector@UPartitionedMeshData_t@@HV?$CUtlVectorMemory_Growable@UPartitionedMeshData_t@@H$0A@@@@@@Z@@@YAXHHPEBD$$QEAV1?BD@??ChartMeshes@@YA?AW4StaticLightingResult_t@@PEAVIMapBuilderContext@@W4LightmapEncoding_t@NStaticLightingConstants@@AEBV?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@_NPEAV?$CUtlVector@UPartitionedMeshData_t@@HV?$CUtlVectorMemory_Growable@UPartitionedMeshData_t@@H$0A@@@@@@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_2>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@@YAXHHPEBD$$QEAV<lambda_2>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_2>@?3??PerformTangentialSmoothing@?A0xe3b3acf7@@YAXAEAV?$CHalfEdgeMesh@URemeshVertexData_t@?A0xe3b3acf7@@URemeshEdgeData_t@2@URemeshFaceData_t@2@@@AEBURemeshReferenceMesh_t@3@AEBUIsotropicSurfaceRemeshingParams_t@@@Z@@@YAXHHPEBD$$QEAV<lambda_2>@?3??PerformTangentialSmoothing@?A0xe3b3acf7@@YAXAEAV?$CHalfEdgeMesh@URemeshVertexData_t@?A0xe3b3acf7@@URemeshEdgeData_t@2@URemeshFaceData_t@2@@@AEBURemeshReferenceMesh_t@4@AEBUIsotropicSurfaceRemeshingParams_t@@@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_2>@?BN@??CompileClutterForLayer@CWorldRendererBuilderNode@@AEAAXHAEAUWorldNode_t@@PEAVIMapBuilderContext@@@Z@@@YAXHHPEBD$$QEAV<lambda_2>@?BN@??CompileClutterForLayer@CWorldRendererBuilderNode@@AEAAXHAEAUWorldNode_t@@PEAVIMapBuilderContext@@@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_2>@?CI@??GenerateDistanceFieldFromTrianglesWithVoting@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@@YAXHHPEBD$$QEAV<lambda_2>@?CI@??GenerateDistanceFieldFromTrianglesWithVoting@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_2>@?BC@??MergeMeshes@CVisibilityMeshMerger@@QEAAXAEBV?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@AEAV?$CUtlVector@V?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@HV?$CUtlVectorMemory_Growable@V?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@H$0A@@@@@PEAV4@@Z@@@YAXHHPEBD$$QEAV<lambda_2>@?BC@??MergeMeshes@CVisibilityMeshMerger@@QEAAXAEBV?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@AEAV?$CUtlVector@V?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@HV?$CUtlVectorMemory_Growable@V?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@H$0A@@@@@PEAV5@@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_3>@?BC@??MergeMeshes@CVisibilityMeshMerger@@QEAAXAEBV?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@AEAV?$CUtlVector@V?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@HV?$CUtlVectorMemory_Growable@V?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@H$0A@@@@@PEAV4@@Z@@@YAXHHPEBD$$QEAV<lambda_3>@?BC@??MergeMeshes@CVisibilityMeshMerger@@QEAAXAEBV?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@AEAV?$CUtlVector@V?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@HV?$CUtlVectorMemory_Growable@V?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@H$0A@@@@@PEAV5@@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_3>@?BD@??CompileClutterForLayer@CWorldRendererBuilderNode@@AEAAXHAEAUWorldNode_t@@PEAVIMapBuilderContext@@@Z@@@YAXHHPEBD$$QEAV<lambda_3>@?BD@??CompileClutterForLayer@CWorldRendererBuilderNode@@AEAAXHAEAUWorldNode_t@@PEAVIMapBuilderContext@@@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_3>@?BE@??ChartMeshes@@YA?AW4StaticLightingResult_t@@PEAVIMapBuilderContext@@W4LightmapEncoding_t@NStaticLightingConstants@@AEBV?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@_NPEAV?$CUtlVector@UPartitionedMeshData_t@@HV?$CUtlVectorMemory_Growable@UPartitionedMeshData_t@@H$0A@@@@@@Z@@@YAXHHPEBD$$QEAV<lambda_3>@?BE@??ChartMeshes@@YA?AW4StaticLightingResult_t@@PEAVIMapBuilderContext@@W4LightmapEncoding_t@NStaticLightingConstants@@AEBV?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@_NPEAV?$CUtlVector@UPartitionedMeshData_t@@HV?$CUtlVectorMemory_Growable@UPartitionedMeshData_t@@H$0A@@@@@@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_4>@?BE@??ChartMeshes@@YA?AW4StaticLightingResult_t@@PEAVIMapBuilderContext@@W4LightmapEncoding_t@NStaticLightingConstants@@AEBV?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@_NPEAV?$CUtlVector@UPartitionedMeshData_t@@HV?$CUtlVectorMemory_Growable@UPartitionedMeshData_t@@H$0A@@@@@@Z@@@YAXHHPEBD$$QEAV<lambda_4>@?BE@??ChartMeshes@@YA?AW4StaticLightingResult_t@@PEAVIMapBuilderContext@@W4LightmapEncoding_t@NStaticLightingConstants@@AEBV?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@_NPEAV?$CUtlVector@UPartitionedMeshData_t@@HV?$CUtlVectorMemory_Growable@UPartitionedMeshData_t@@H$0A@@@@@@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_2>@?1??GenerateRelaxedConesCPU@@YAXIIPEBEIIPEAEIIMM@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_2>@?1??MergeMeshes@CVisibilityMeshMerger@@QEAAXAEBV?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@AEAV?$CUtlVector@V?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@HV?$CUtlVectorMemory_Growable@V?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@H$0A@@@@@PEAV4@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_2>@?2??FlipEdges@?A0xe3b3acf7@@YA_NAEAV?$CHalfEdgeMesh@URemeshVertexData_t@?A0xe3b3acf7@@URemeshEdgeData_t@2@URemeshFaceData_t@2@@@AEBUIsotropicSurfaceRemeshingParams_t@@PEAVCGeoViewBuffer@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_2>@?4??FixTJunctionEdgeCracks@CWorldRendererBuilderNode@@QEAAXXZ@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_2>@?BA@??BuildHybridSDF@@YAXPEAUFeBuildSDFRigid_t@@AEBV?$CUtlVector@V?$Vec3D@M@@HV?$CUtlVectorMemory_Growable@V?$Vec3D@M@@H$0A@@@@@M@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_2>@?CC@??FinishCompileRigid@CModelDocClothShapeSDF@@QEBA_NAEBVCTransform@@PEAUFeBuildSDFRigid_t@@PEAVIModelDocErrorHandler@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_2>@?ED@??GenerateMips_SphericalHarmonics@CTextureFrame@@AEAA_NPEBVCImageProcessor@@AEAV?$CUtlVector@PEBVCTextureObject@@HV?$CUtlVectorMemory_Growable@PEBVCTextureObject@@H$0A@@@@@HAEBVCTextureObject@@PEAVIResourceCompilerContext@@_NH@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_3>@?1??FixTJunctionEdgeCracks@CWorldRendererBuilderNode@@QEAAXXZ@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_4>@?1??MergeMeshes@CVisibilityMeshMerger@@QEAAXAEBV?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@AEAV?$CUtlVector@V?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@HV?$CUtlVectorMemory_Growable@V?$CUtlVector@VCMeshListEntry@@HV?$CUtlVectorMemory_Growable@VCMeshListEntry@@H$0A@@@@@H$0A@@@@@PEAV4@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_4>@?KB@??BuildAggregateRTProxies@CWorldRendererBuilderNode@@AEAAXHPEAVIMapBuilderContext@@@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelProcessorAbstract@V?$CParallelProcessor@U?$ParallelMergeJob_t@V<lambda_2>@?1??InitializeChartUVs@NUVChartPacker@@YAXAEAV?$CUtlVector@UChart_t@NUVChartPacker@@HV?$CUtlVectorMemory_Growable@UChart_t@NUVChartPacker@@H$0A@@@@@AEAV?$CUtlVector@PEAUChart_t@NUVChartPacker@@HV?$CUtlVectorMemory_Growable@PEAUChart_t@NUVChartPacker@@H$0A@@@@@PEBV?$Vec2D@M@@PEBIMII@Z@@?$CParallelSort@V?$CUtlVector@PEAUChart_t@NUVChartPacker@@HV?$CUtlVectorMemory_Growable@PEAUChart_t@NUVChartPacker@@H$0A@@@@@@@V?$CMemberFuncJobItemProcessor@U?$ParallelMergeJob_t@V<lambda_2>@?1??InitializeChartUVs@NUVChartPacker@@YAXAEAV?$CUtlVector@UChart_t@NUVChartPacker@@HV?$CUtlVectorMemory_Growable@UChart_t@NUVChartPacker@@H$0A@@@@@AEAV?$CUtlVector@PEAUChart_t@NUVChartPacker@@HV?$CUtlVectorMemory_Growable@PEAUChart_t@NUVChartPacker@@H$0A@@@@@PEBV?$Vec2D@M@@PEBIMII@Z@@?$CParallelSort@V?$CUtlVector@PEAUChart_t@NUVChartPacker@@HV?$CUtlVectorMemory_Growable@PEAUChart_t@NUVChartPacker@@H$0A@@@@@@@V2@V2@@@$00@@@@
+.?AV?$CParallelProcessorAbstract@V?$CParallelProcessor@U?$ParallelSortJob_t@V<lambda_2>@?1??InitializeChartUVs@NUVChartPacker@@YAXAEAV?$CUtlVector@UChart_t@NUVChartPacker@@HV?$CUtlVectorMemory_Growable@UChart_t@NUVChartPacker@@H$0A@@@@@AEAV?$CUtlVector@PEAUChart_t@NUVChartPacker@@HV?$CUtlVectorMemory_Growable@PEAUChart_t@NUVChartPacker@@H$0A@@@@@PEBV?$Vec2D@M@@PEBIMII@Z@@?$CParallelSort@V?$CUtlVector@PEAUChart_t@NUVChartPacker@@HV?$CUtlVectorMemory_Growable@PEAUChart_t@NUVChartPacker@@H$0A@@@@@@@V?$CMemberFuncJobItemProcessor@U?$ParallelSortJob_t@V<lambda_2>@?1??InitializeChartUVs@NUVChartPacker@@YAXAEAV?$CUtlVector@UChart_t@NUVChartPacker@@HV?$CUtlVectorMemory_Growable@UChart_t@NUVChartPacker@@H$0A@@@@@AEAV?$CUtlVector@PEAUChart_t@NUVChartPacker@@HV?$CUtlVectorMemory_Growable@PEAUChart_t@NUVChartPacker@@H$0A@@@@@PEBV?$Vec2D@M@@PEBIMII@Z@@?$CParallelSort@V?$CUtlVector@PEAUChart_t@NUVChartPacker@@HV?$CUtlVectorMemory_Growable@PEAUChart_t@NUVChartPacker@@H$0A@@@@@@@V2@V2@@@$00@@@@
 .?AV?$CParallelProcessorAbstract@V?$CParallelProcessor@UDistanceFieldJob_t@@V?$CFuncJobItemProcessor@UDistanceFieldJob_t@@@@$00@@@@
-.?AV?$CParallelProcessorAbstract@V?$CParallelProcessor@UParallelMergeJob_t@?$CParallelSort@V?$CUtlVector@PEAUChart_t@NUVChartPacker@@HV?$CUtlVectorMemory_Growable@PEAUChart_t@NUVChartPacker@@H$0A@@@@@@@V?$CMemberFuncJobItemProcessor@UParallelMergeJob_t@?$CParallelSort@V?$CUtlVector@PEAUChart_t@NUVChartPacker@@HV?$CUtlVectorMemory_Growable@PEAUChart_t@NUVChartPacker@@H$0A@@@@@@@V2@V2@@@$00@@@@
-.?AV?$CParallelProcessorAbstract@V?$CParallelProcessor@UParallelSortJob_t@?$CParallelSort@V?$CUtlVector@PEAUChart_t@NUVChartPacker@@HV?$CUtlVectorMemory_Growable@PEAUChart_t@NUVChartPacker@@H$0A@@@@@@@V?$CMemberFuncJobItemProcessor@UParallelSortJob_t@?$CParallelSort@V?$CUtlVector@PEAUChart_t@NUVChartPacker@@HV?$CUtlVectorMemory_Growable@PEAUChart_t@NUVChartPacker@@H$0A@@@@@@@V2@V2@@@$00@@@@
 .?AV?$CParamLookupHelper@E@@
 .?AV?$CParamLookupHelper@G@@
 .?AV?$CParamLookupHelper@H@@
@@ -5830,7 +5830,7 @@ $key:FloatBitmap_t
 .?AV?$CParameter@VCVoiceContainerInstanceBase@@M@CVoiceContainerBase@@
 .?AV?$CParameter@VCVoiceContainerInstanceBase@@V?$Vec3D@M@@@CVoiceContainerBase@@
 .?AV?$CPulseExpressionVisitor@UPulseExprWithPrecedence_t@@@@
-.?AV?$CPulseExpressionVisitor@V?$CUtlOrderedSet@PEBVCPulseDocNode@@@@@@
+.?AV?$CPulseExpressionVisitor@V?$CUtlVectorSet@PEBVCPulseDocNode@@@@@@
 .?AV?$CPulseInflow@VCPulseDoc_BaseFlow@@@@
 .?AV?$CPulseInflow@VCPulseDoc_BaseOutflow@@@@
 .?AV?$CPulseInflow@VCPulseDoc_BaseStep@@@@
@@ -6333,7 +6333,7 @@ $key:FloatBitmap_t
 .?AV?$CToolAttrDirectMemberAccess@W4TargetWarpLinearRootMotionMode@@VCAnimGraphDoc_TargetWarpNode@@@@
 .?AV?$CToolAttrDirectMemberAccess@W4TargetWarpTimingMethod@@VCAnimGraphDoc_TargetWarpNode@@@@
 .?AV?$CToolAttrDirectMemberAccess@W4VMixChannelOperation_t@@UVMixUtilityDesc_t@@@@
-.?AV?$CToolAttrDirectMemberAccess@W4VMixCompressorType_t@@UVMixDynamicsCompressorDesc_t@@@@
+.?AV?$CToolAttrDirectMemberAccess@W4VMixCompressorMode_t@@UVMixDynamicsCompressorDesc_t@@@@
 .?AV?$CToolAttrDirectMemberAccess@W4VMixFilterChannelSet_t@@UVMixEQFilterDesc_t@@@@
 .?AV?$CToolAttrDirectMemberAccess@W4VMixFilterChannelSet_t@@VCFilterStage@@@@
 .?AV?$CToolAttrDirectMemberAccess@W4VMixFilterSlope_t@@UVMixFilterDesc_t@@@@
@@ -6480,6 +6480,7 @@ $key:FloatBitmap_t
 .?AV?$CToolAttrGetSetAccess@MVCChoreoEvent_ANIM_CLIP@@@@
 .?AV?$CToolAttrGetSetAccess@MVCChoreoEvent_BaseLocalEvent@@@@
 .?AV?$CToolAttrGetSetAccess@MVCChoreoEvent_CommonBase@@@@
+.?AV?$CToolAttrGetSetAccess@MVCChoreoEvent_FACING_REQUIREMENT@@@@
 .?AV?$CToolAttrGetSetAccess@MVCChoreoEvent_LOCATOR@@@@
 .?AV?$CToolAttrGetSetAccess@MVCChoreoEvent_LOOKAT@@@@
 .?AV?$CToolAttrGetSetAccess@MVCChoreoEvent_LOOP@@@@
@@ -6491,14 +6492,15 @@ $key:FloatBitmap_t
 .?AV?$CToolAttrGetSetAccess@V?$Vec3D@M@@VCChoreoActor@@@@
 .?AV?$CToolAttrGetSetAccess@V?$Vec3D@M@@VCChoreoEvent_LOCATOR@@@@
 .?AV?$CToolAttrGetSetAccess@VCGlobalSymbol@@VCChoreoChannel@@@@
+.?AV?$CToolAttrGetSetAccess@VCGlobalSymbol@@VCChoreoEvent_ANIM_CLIP@@@@
 .?AV?$CToolAttrGetSetAccess@VCUtlString@@UExampleStruct_t@@@@
 .?AV?$CToolAttrGetSetAccess@VCUtlString@@UPulseDynamicOutflowDef_t@@@@
 .?AV?$CToolAttrGetSetAccess@VCUtlString@@UPulseTimelineEventDefinition_t@@@@
 .?AV?$CToolAttrGetSetAccess@VCUtlString@@VCBasePulseOutparamPort@@@@
 .?AV?$CToolAttrGetSetAccess@VCUtlString@@VCChoreoActor@@@@
+.?AV?$CToolAttrGetSetAccess@VCUtlString@@VCChoreoEvent_AG2_EVENT_REQUIREMENT@@@@
 .?AV?$CToolAttrGetSetAccess@VCUtlString@@VCChoreoEvent_ANIMGRAPH_CONTROLLER@@@@
 .?AV?$CToolAttrGetSetAccess@VCUtlString@@VCChoreoEvent_ANIM_CLIP@@@@
-.?AV?$CToolAttrGetSetAccess@VCUtlString@@VCChoreoEvent_BaseMood@@@@
 .?AV?$CToolAttrGetSetAccess@VCUtlString@@VCChoreoEvent_CommonBase@@@@
 .?AV?$CToolAttrGetSetAccess@VCUtlString@@VCChoreoEvent_EXPRESSION@@@@
 .?AV?$CToolAttrGetSetAccess@VCUtlString@@VCChoreoEvent_EXTERNAL_ANIMGRAPH@@@@
@@ -7258,7 +7260,7 @@ $key:FloatBitmap_t
 .?AV?$IToolAttrConcreteDataAccess@W4TargetWarpLinearRootMotionMode@@@@
 .?AV?$IToolAttrConcreteDataAccess@W4TargetWarpTimingMethod@@@@
 .?AV?$IToolAttrConcreteDataAccess@W4VMixChannelOperation_t@@@@
-.?AV?$IToolAttrConcreteDataAccess@W4VMixCompressorType_t@@@@
+.?AV?$IToolAttrConcreteDataAccess@W4VMixCompressorMode_t@@@@
 .?AV?$IToolAttrConcreteDataAccess@W4VMixFilterChannelSet_t@@@@
 .?AV?$IToolAttrConcreteDataAccess@W4VMixFilterSlope_t@@@@
 .?AV?$IToolAttrConcreteDataAccess@W4VMixFilterType_t@@@@
@@ -7338,7 +7340,7 @@ $key:FloatBitmap_t
 .?AV?$IToolAttr_TypedValue@W4TargetWarpLinearRootMotionMode@@@@
 .?AV?$IToolAttr_TypedValue@W4TargetWarpTimingMethod@@@@
 .?AV?$IToolAttr_TypedValue@W4VMixChannelOperation_t@@@@
-.?AV?$IToolAttr_TypedValue@W4VMixCompressorType_t@@@@
+.?AV?$IToolAttr_TypedValue@W4VMixCompressorMode_t@@@@
 .?AV?$IToolAttr_TypedValue@W4VMixFilterChannelSet_t@@@@
 .?AV?$IToolAttr_TypedValue@W4VMixFilterSlope_t@@@@
 .?AV?$IToolAttr_TypedValue@W4VMixFilterType_t@@@@
@@ -7434,7 +7436,6 @@ $key:FloatBitmap_t
 .?AV?$_Func_base@XAEBULightId_t@CComputeBakedShadowAssignment@@_NH@std@@
 .?AV?$_Func_base@XAEBVCBasePulseDomainValueInfo@@@std@@
 .?AV?$_Func_base@XDH@std@@
-.?AV?$_Func_base@XHH@std@@
 .?AV?$_Func_base@XPEAUPulseSequencePointProperties_t@@@std@@
 .?AV?$_Func_base@XPEAVCActionComponent@@AEBVCUtlString@@@std@@
 .?AV?$_Func_base@XPEAVCActionComponent@@PEAVCAnimGraphDoc_Action@@@std@@
@@ -7463,6 +7464,7 @@ $key:FloatBitmap_t
 .?AV?$_Func_base@XPEAVCGranulatorInstance@CVoiceContainerGranulator@@AEBV?$Vec3D@M@@@std@@
 .?AV?$_Func_base@XPEAVCLoopXFadeInstance@@AEBM@std@@
 .?AV?$_Func_base@XPEAVCLoopXFadeInstance@@AEB_N@std@@
+.?AV?$_Func_base@XPEAVCModelMesh@@@std@@
 .?AV?$_Func_base@XPEAVCMovementComponent@@PEAVCAnimGraphDoc_Motor@@@std@@
 .?AV?$_Func_base@XPEAVCParameterBlendInstance@@AEBM@std@@
 .?AV?$_Func_base@XPEAVCPulseDocNode@@PEBD@std@@
@@ -7478,6 +7480,7 @@ $key:FloatBitmap_t
 .?AV?$_Func_base@XPEBD_N@std@@
 .?AV?$_Func_base@XPEBM@std@@
 .?AV?$_Func_base@XPEBUParticleDomainLeafElement_t@@@std@@
+.?AV?$_Func_base@XPEBUResourceBindingBase_t@@PEBVCSfxTable@@@std@@
 .?AV?$_Func_base@XPEBVCAnimGraphDoc_Node@@AEBVCAnimNodePath@@@std@@
 .?AV?$_Func_base@XPEBVCAnimGraphDoc_SubGraph@@@std@@
 .?AV?$_Func_base@XPEBVCPulseDocNode@@PEAVCUtlString@@@std@@
@@ -7485,7 +7488,6 @@ $key:FloatBitmap_t
 .?AV?$_Func_base@XPEBVCPulseDoc_Flow_ObservableSwitchState@@PEBVCBasePulseOutflowPort@@PEAVCUtlString@@@std@@
 .?AV?$_Func_base@XPEBVCPulseSequencePoint@@PEAVCCompiledChunk@@@std@@
 .?AV?$_Func_base@_N$$V@std@@
-.?AV?$_Func_base@_NAEBQEAUChart_t@NUVChartPacker@@AEBQEAU12@@std@@
 .?AV?$_Func_base@_NAEBUPulseFGDDomainInfo_t@@@std@@
 .?AV?$_Func_base@_NAEBV?$Vec3D@M@@@std@@
 .?AV?$_Func_base@_NHH@std@@
@@ -7515,8 +7517,6 @@ $key:FloatBitmap_t
 .?AV?$_Func_impl_no_alloc@P8CPulseDoc_Flow_ObservableSwitchState@@EBAXPEBVCBasePulseOutflowPort@@PEAVCUtlString@@@ZXPEBV1@PEBV2@PEAV3@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_10>@?1???0CPulseDoc_BaseFlow@@QEAA@XZ@XPEBVCPulseSequencePoint@@PEAVCCompiledChunk@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_11>@?1???0CPulseDoc_BaseFlow@@QEAA@XZ@XPEBVCPulseSequencePoint@@PEAVCCompiledChunk@@@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$AddMatrixToMatrix@$00VCVariableMatrix@@V1@@MatrixMath@@YAXAEBVCVariableMatrix@@PEAV3@@Z@XHH@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$AddMatrixToMatrix@$0A@VCVariableMatrix@@V1@@MatrixMath@@YAXAEBVCVariableMatrix@@PEAV3@@Z@XHH@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$ApplyPortsForSignature_Inparams@VCPulseDoc_Outflow_Return@@@CPulsePortRebuildHelper_OwnsPorts@@QEAAXPEAVCPulseDoc_Outflow_Return@@AEBV?$CUtlVector@UParam_t@CSimplePulseLibraryFuncSignature@@HV?$CUtlVectorMemory_Growable@UParam_t@CSimplePulseLibraryFuncSignature@@H$0A@@@@@@Z@PEAVCBasePulseParamPort@@AEBUParam_t@CSimplePulseLibraryFuncSignature@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$ApplyPortsForSignature_Inparams@VCPulseDoc_Step_CallExternalMethod@@@CPulsePortRebuildHelper_OwnsPorts@@QEAAXPEAVCPulseDoc_Step_CallExternalMethod@@AEBV?$CUtlVector@UParam_t@CSimplePulseLibraryFuncSignature@@HV?$CUtlVectorMemory_Growable@UParam_t@CSimplePulseLibraryFuncSignature@@H$0A@@@@@@Z@PEAVCBasePulseParamPort@@AEBUParam_t@CSimplePulseLibraryFuncSignature@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$ApplyPortsForSignature_Inparams@VCPulseDoc_Step_CallMethod@@@CPulsePortRebuildHelper_OwnsPorts@@QEAAXPEAVCPulseDoc_Step_CallMethod@@AEBV?$CUtlVector@UParam_t@CSimplePulseLibraryFuncSignature@@HV?$CUtlVectorMemory_Growable@UParam_t@CSimplePulseLibraryFuncSignature@@H$0A@@@@@@Z@PEAVCBasePulseParamPort@@AEBUParam_t@CSimplePulseLibraryFuncSignature@@@std@@
@@ -7550,10 +7550,6 @@ $key:FloatBitmap_t
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$MakeNetVarCallback@VCSelectorUpdateNode@@E@@YA?AV?$function@$$A6AXAEAVCAnimUpdateContext@@E@Z@std@@PEBVCSelectorUpdateNode@@P84@EBAXAEAVCAnimUpdateContext@@E@Z@Z@XAEAV5@E@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$MakeNetVarCallback@VCStateMachineUpdateNode@@E@@YA?AV?$function@$$A6AXAEAVCAnimUpdateContext@@E@Z@std@@PEBVCStateMachineUpdateNode@@P84@EBAXAEAVCAnimUpdateContext@@E@Z@Z@XAEAV5@E@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$MakeNetVarCallback@VCTargetSelectorUpdateNode@@E@@YA?AV?$function@$$A6AXAEAVCAnimUpdateContext@@E@Z@std@@PEBVCTargetSelectorUpdateNode@@P84@EBAXAEAVCAnimUpdateContext@@E@Z@Z@XAEAV5@E@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$MatrixMultiply@$00VCVariableMatrix@@V1@@MatrixMath@@YAXAEBV?$CSparseMatrixBase@M@@AEBVCVariableMatrix@@PEAV4@@Z@XHH@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$MatrixMultiply@$0A@VCVariableMatrix@@V1@@MatrixMath@@YAXAEBV?$CSparseMatrixBase@M@@AEBVCVariableMatrix@@PEAV4@@Z@XHH@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$ScaleMatrix@$00VCVariableMatrix@@@MatrixMath@@YAXAEAVCVariableMatrix@@M@Z@XHH@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$ScaleMatrix@$0A@VCVariableMatrix@@@MatrixMath@@YAXAEAVCVariableMatrix@@M@Z@XHH@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???0CBasePulseOutflowPort@@QEAA@PEBVCPulseDoc_BaseFlow@@VPulseSymbol_t@@@Z@XPEAUPulseSequencePointProperties_t@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???0CPulseDoc_BaseFlow@@QEAA@XZ@XPEAUPulseSequencePointProperties_t@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???0CPulseDoc_BaseInflow@@QEAA@XZ@XPEAUPulseSequencePointProperties_t@@@std@@
@@ -7625,7 +7621,6 @@ $key:FloatBitmap_t
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??GetUnfilteredDomainValueChoices@CPulseDoc@@QEBAXW4PulseDomainValueType_t@@PEAV?$CUtlVector@U?$ToolAttrChoice_t@VCUtlString@@@@HV?$CUtlVectorMemory_Growable@U?$ToolAttrChoice_t@VCUtlString@@@@H$0A@@@@@@Z@XAEBVCBasePulseDomainValueInfo@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??GetWeightListChoices@CAnimGraphDoc_RagdollNode@@AEBA?AV?$CUtlVector@UChoice_t@UI@Attribute@@HV?$CUtlVectorMemory_Growable@UChoice_t@UI@Attribute@@H$0A@@@@@XZ@XPEBVCAnimGraphDoc_SubGraph@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??HasRequirementChildNodes@CPulseDoc_BaseFlow@@IEBA_NXZ@_NPEBVCPulseDoc_BaseRequirement@@@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??InitDependencyCounters@?$CSweepBlockProcessor@$00@@IEAAXXZ@XHH@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??InitObservable@CBasePulseInparamPort@@QEAAXPEBVCPulseSequencePoint@@@Z@XPEAUPulseSequencePointProperties_t@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??IsSingleOpenPath@?A0x535451b4@unwrap@@YA_NAEBV?$vector@U?$pair@HH@std@@V?$allocator@U?$pair@HH@std@@@2@@std@@@Z@HH@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??KV3TransferLoad@CPulseDoc_Flow_ObservableSwitchState@@UEAAXPEAVCKV3TransferLoadContext@@@Z@PEAVCBasePulseInparamPort@@VPulseSymbol_t@@@std@@
@@ -7643,23 +7638,20 @@ $key:FloatBitmap_t
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??SetNoOpCompilePoint@CPulseSequencePoint@@QEAAXXZ@XPEBV3@PEAVCCompiledChunk@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??SetParamProvider@CAnimGraphDoc_MotionNodeManager@@QEAAXPEBVIAnimGraphDoc_ParameterProvider@@@Z@XPEAVCAnimGraphDoc_Node@@AEBVCAnimNodePath@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??SortTableMembersToMatch@KeyValues3@@QEAAXV?$span@$$CBVCKV3MemberName@@$0?0@std@@@Z@_NHH@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??StartSourceRender@CVoiceContainerDiffuseGranulator@@AEAAXXZ@_N$$V@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??StartSourceRender@CVoiceContainerGranulator@@AEAAXXZ@_N$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??TryGenerateCompiledFloatAudioStream_Mono@CVoiceContainerBase@@QEAA_NAEAV?$CUtlVector@MHV?$CUtlVectorMemory_Growable@MH$0A@@@@@AEBUVoiceContainerParameterTableParams_t@@H@Z@XAEAV?$CUtlVector@VCAudioMixBuffer@@HV?$CUtlVectorMemory_Growable@VCAudioMixBuffer@@H$0A@@@@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??UpdateSpontaneousEntryPoint@CPulseDoc_Flow_Generic@@AEAAXXZ@XPEAUPulseSequencePointProperties_t@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?3??CompilePanoramaReferences@CResourceCompilerCS2EconItem@@AEAA_NPEAVIResourceCompilerContext@@PEAVKeyValues3@@@Z@XPEBD@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?3??FindAndCompilePanoramaReferencesFromKV3@@YA_NPEAVIResourceCompilerContext@@PEAVKeyValues3@@@Z@XPEBD@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?4???$InnerProduct@$00@MatrixMath@@YAMPEBM0H@Z@XHH@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?4???$InnerProduct@$0A@@MatrixMath@@YAMPEBM0H@Z@XHH@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?4???$SAXPY2@$00@MatrixMath@@YAXMV?$span@$$CBM$0?0@std@@V?$span@M$0?0@4@M01@Z@XHH@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?4???$SAXPY2@$0A@@MatrixMath@@YAXMV?$span@$$CBM$0?0@std@@V?$span@M$0?0@4@M01@Z@XHH@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?4??Finalize_Internal@CVoiceContainerGranulator@@UEAA_NPEBD@Z@_N$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?4??Finalize_Internal@CVoiceContainerTapePlayer@@UEAA_NPEBD@Z@_N$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?5???0CBasePulseInflowPort@@QEAA@PEBVCPulseDoc_BaseFlow@@PEBVCPulseSequencePoint@@_NVPulseSymbol_t@@W4PulseCursorInflowBehavior_t@@@Z@XPEAUPulseSequencePointProperties_t@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?5??AddParticleDomainBindings@@YAXAEAVGameData@@@Z@XPEBUParticleDomainLeafElement_t@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?5??RebuildExits@CPulseDocNodeDynamicOutflowsAttr@@QEAAXXZ@XPEBVCPulseDoc_BaseFlow@@PEBVCBasePulseOutflowPort@@PEAVCUtlString@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?5??UnzipVpk@@YAXPEBD00AEAVCVpkOutputFileRegistry@@_N@Z@XPEBX@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?6??FilterInY@CSOAContainer@@QEAAXHVIntAABB_t@@HPEBM_N@Z@X$$V@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?6??FilterInZ@CSOAContainer@@QEAAXHVIntAABB_t@@HPEBM_N@Z@X$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?6??RebuildExits@CPulseDoc_Outflow_Simultaneous@@EEAAXXZ@XPEAUPulseSequencePointProperties_t@@@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?7??Finalize_Internal@CVoiceContainerDiffuseGranulator@@UEAA_NPEBD@Z@XPEBUResourceBindingBase_t@@PEBVCSfxTable@@@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?7??Finalize_Internal@CVoiceContainerGranulator@@UEAA_NPEBD@Z@XPEBUResourceBindingBase_t@@PEBVCSfxTable@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?9??InitGeneric@CPulseDoc_Flow_Generic@@QEAA_NPEBD@Z@XPEAUPulseSequencePointProperties_t@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?BA@???R<lambda_3>@?1??FixTJunctionEdgeCracks@CWorldRendererBuilderNode@@QEAAXXZ@QEBAXH@Z@XPEBM@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?BJ@??LoadInAndOutParamList@@YAXPEAVCKV3TransferLoadContext@@_NAEBV?$CUtlVector@PEAVCBasePulseParamPort@@HV?$CUtlVectorMemory_Growable@PEAVCBasePulseParamPort@@H$0A@@@@@@Z@_NPEBVCPulseDoc_Connection_Inparam@@@std@@
@@ -7703,7 +7695,6 @@ $key:FloatBitmap_t
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@?1??CompileStyleResource@CResourceCompilerPanorama@@AEAA_NPEAVIResourceCompilerContext@@PEBURawContentSource@panorama@@AEBV?$CUtlVectorFixedGrowable@PEBD$07H@@PEA_N@Z@XPEBDAEBV?$function@$$A6AXPEBD@Z@std@@AEBV?$function@$$A6AXPEBD_N@Z@9@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@?1??FindAndCompilePanoramaReferencesFromKV3@@YA_NPEAVIResourceCompilerContext@@PEAVKeyValues3@@@Z@XPEBD@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@?1??InitObservable@CBasePulseInparamPort@@QEAAXPEBVCPulseSequencePoint@@@Z@XPEBV4@PEAVCCompiledChunk@@@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_2>@?1??InitializeChartUVs@NUVChartPacker@@YAXAEAV?$CUtlVector@UChart_t@NUVChartPacker@@HV?$CUtlVectorMemory_Growable@UChart_t@NUVChartPacker@@H$0A@@@@@AEAV?$CUtlVector@PEAUChart_t@NUVChartPacker@@HV?$CUtlVectorMemory_Growable@PEAUChart_t@NUVChartPacker@@H$0A@@@@@PEBV?$Vec2D@M@@PEBIMII@Z@_NAEBQEAUChart_t@3@AEBQEAU73@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@?1??KV3TransferLoad@CPulseDoc_Value_Switch@@UEAAXPEAVCKV3TransferLoadContext@@@Z@PEAVCBasePulseInparamPort@@VPulseSymbol_t@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@?1??PerformIsotropicSurfaceRemeshing@@YA?AUIsotropicSurfaceRemeshingResult_t@@AEBURemeshIsland_t@?A0xe3b3acf7@@AEBUIsotropicSurfaceRemeshingParams_t@@@Z@MAEBURemeshVertexData_t@5@AEBU75@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@?1??UpdateSpontaneousEntryPoint@CPulseDoc_Flow_Generic@@AEAAXXZ@XPEBVCPulseSequencePoint@@PEAVCCompiledChunk@@@std@@
@@ -7716,7 +7707,7 @@ $key:FloatBitmap_t
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@?BH@??Normalized3x3SobelEdgeFilterFrom@CSOAContainer@@QEAAXAEBV3@HHH_N@Z@X$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@?CO@??SmoothSkinClothMeshToBones@CModelMeshUtils@@SAXPEAVCModelMesh@@AEBV?$CUtlVector@V?$Vec3D@M@@HV?$CUtlVectorMemory_Growable@V?$Vec3D@M@@H$0A@@@@@AEBUSmoothSkinToBonesOptions_t@3@@Z@XHH@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@?DG@??BuildAggregateRTProxies@CWorldRendererBuilderNode@@AEAAXHPEAVIMapBuilderContext@@@Z@XHH@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_2>@?GE@??AddDeformableSurfaceDataToModelDoc@@YAXPEAVIMapBuilderContext@@PEAVCModelDoc@@AEBUMapBuilderDeformableSurfaceModelDocCompileParams_t@@PEAVIModelDocErrorHandler@@@Z@_NAEBV?$Vec3D@M@@@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_2>@?FB@??AddDeformableSurfaceDataToModelDoc@@YAXPEAVIMapBuilderContext@@PEAVCModelDoc@@AEBUMapBuilderDeformableSurfaceModelDocCompileParams_t@@PEAVIModelDocErrorHandler@@@Z@XPEAVCModelMesh@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@CAnimGraphDoc_SelectorNode@@_NPEBV2@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@CAnimGraphDoc_StateStatusCondition@@_NPEBV2@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@CFloatAnimValue@@_NPEBV2@@std@@
@@ -7732,17 +7723,19 @@ $key:FloatBitmap_t
 .?AV?$_Func_impl_no_alloc@V<lambda_3>@?1??CompileLayoutResource@CResourceCompilerPanorama@@AEAA_NPEAVIResourceCompilerContext@@PEBURawContentSource@panorama@@AEBV?$CUtlVectorFixedGrowable@PEBD$07H@@PEA_N@Z@XPEBDAEBV?$function@$$A6AXPEBD@Z@std@@AEBV?$function@$$A6AXPEBD_N@Z@9@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_3>@?1??SmoothSkinClothMeshToBones@CModelMeshUtils@@SAXPEAVCModelMesh@@AEBV?$CUtlVector@V?$Vec3D@M@@HV?$CUtlVectorMemory_Growable@V?$Vec3D@M@@H$0A@@@@@AEBUSmoothSkinToBonesOptions_t@3@@Z@XHH@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_3>@?5???0CBasePulseInflowPort@@QEAA@PEBVCPulseDoc_BaseFlow@@PEBVCPulseSequencePoint@@_NVPulseSymbol_t@@W4PulseCursorInflowBehavior_t@@@Z@XPEAUPulseSequencePointProperties_t@@@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_3>@?HC@??AddDeformableSurfaceDataToModelDoc@@YAXPEAVIMapBuilderContext@@PEAVCModelDoc@@AEBUMapBuilderDeformableSurfaceModelDocCompileParams_t@@PEAVIModelDocErrorHandler@@@Z@_NAEBV?$Vec3D@M@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_3>@CAnimGraphDoc_SelectorNode@@_NPEBV2@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_3>@CAnimGraphDoc_StateStatusCondition@@_NPEBV2@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_4>@?1???0CPulseDoc_BaseFlow@@QEAA@XZ@XPEBVCPulseSequencePoint@@PEAVCCompiledChunk@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_4>@?1???0CPulseDoc_Outflow_BaseLoop@@QEAA@XZ@XPEBVCPulseSequencePoint@@PEAVCCompiledChunk@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_4>@?1??BindInstanceParams@CVoiceContainerGranulator@@MEAAXAEBUVoiceParamNamespace_t@@AEAV?$CUtlVector@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@HV?$CUtlVectorMemory_Growable@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@H$0A@@@@@@Z@XPEAVCGranulatorInstance@3@AEBM@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_4>@?1??BindInstanceParams@CVoiceContainerLoopXFade@@UEAAXAEBUVoiceParamNamespace_t@@AEAV?$CUtlVector@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@HV?$CUtlVectorMemory_Growable@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@H$0A@@@@@@Z@XPEAVCLoopXFadeInstance@@AEBM@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_4>@?HJ@??AddDeformableSurfaceDataToModelDoc@@YAXPEAVIMapBuilderContext@@PEAVCModelDoc@@AEBUMapBuilderDeformableSurfaceModelDocCompileParams_t@@PEAVIModelDocErrorHandler@@@Z@XPEAVCModelMesh@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_5>@?1???0CPulseDoc_BaseFlow@@QEAA@XZ@XPEAUPulseSequencePointProperties_t@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_5>@?1???0CPulseDoc_Outflow_BaseLoop@@QEAA@XZ@XPEAUPulseSequencePointProperties_t@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_5>@?1??BindInstanceParams@CVoiceContainerGranulator@@MEAAXAEBUVoiceParamNamespace_t@@AEAV?$CUtlVector@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@HV?$CUtlVectorMemory_Growable@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@H$0A@@@@@@Z@XPEAVCGranulatorInstance@3@AEBM@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_5>@?1??BindInstanceParams@CVoiceContainerLoopXFade@@UEAAXAEBUVoiceParamNamespace_t@@AEAV?$CUtlVector@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@HV?$CUtlVectorMemory_Growable@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@H$0A@@@@@@Z@XPEAVCLoopXFadeInstance@@AEB_N@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_5>@?CF@??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@XHH@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_5>@?HJ@??AddDeformableSurfaceDataToModelDoc@@YAXPEAVIMapBuilderContext@@PEAVCModelDoc@@AEBUMapBuilderDeformableSurfaceModelDocCompileParams_t@@PEAVIModelDocErrorHandler@@@Z@XPEAVCModelMesh@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_6>@?1???0CPulseDoc_BaseFlow@@QEAA@XZ@XPEBVCPulseSequencePoint@@PEAVCCompiledChunk@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_6>@?1???0CPulseDoc_Outflow_BaseLoop@@QEAA@XZ@XPEBVCPulseSequencePoint@@PEAVCCompiledChunk@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_6>@?1??BindInstanceParams@CVoiceContainerGranulator@@MEAAXAEBUVoiceParamNamespace_t@@AEAV?$CUtlVector@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@HV?$CUtlVectorMemory_Growable@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@H$0A@@@@@@Z@XPEAVCGranulatorInstance@3@AEBM@std@@
@@ -7940,6 +7933,7 @@ $key:FloatBitmap_t
 .?AV?$_Ref_count@VCScriptFile@@@std@@
 .?AV?$_Ref_count_obj2@UChartableMeshData_t@@@std@@
 .?AV?$_Ref_count_obj2@ULightShape_t@CComputeBakedShadowAssignment@@@std@@
+.?AV?$_Ref_count_obj2@V?$CUtlVector@MHV?$CUtlVectorMemory_Growable@MH$0A@@@@@@std@@
 .?AV?$_Ref_count_obj2@VCMaterialParam@@@std@@
 .?AV?$_Ref_count_obj2@VCMesh@@@std@@
 .?AVAnimationResultPoseAccessorWrapper@@
@@ -8212,6 +8206,7 @@ $key:FloatBitmap_t
 .?AVCAudioFreeverbNodeDesc@@
 .?AVCAudioMeterNodeDesc@@
 .?AVCAudioMixerNodeDesc@@
+.?AVCAudioMixerSimpleNodeDesc@@
 .?AVCAudioModDelayNodeDesc@@
 .?AVCAudioOscNodeDesc@@
 .?AVCAudioOutputNodeDesc@@
@@ -8223,6 +8218,7 @@ $key:FloatBitmap_t
 .?AVCAudioShaperNodeDesc@@
 .?AVCAudioSplitterBlendDesc@@
 .?AVCAudioSplitterNodeDesc@@
+.?AVCAudioSplitterSimpleNodeDesc@@
 .?AVCAudioSteamAudioPathingNodeDesc@@
 .?AVCAudioSteamAudioSourceNodeDesc@@
 .?AVCAudioSubgraphNodeDesc@@
@@ -8282,18 +8278,19 @@ $key:FloatBitmap_t
 .?AVCChoreoAnimNodeInstance@@
 .?AVCChoreoChannel@@
 .?AVCChoreoEvent@@
+.?AVCChoreoEvent_AG2_EVENT_REQUIREMENT@@
 .?AVCChoreoEvent_ANIMGRAPH_CONTROLLER@@
 .?AVCChoreoEvent_ANIM_CLIP@@
 .?AVCChoreoEvent_BaseGlobalEvent@@
 .?AVCChoreoEvent_BaseLocalEvent@@
 .?AVCChoreoEvent_BaseLocalEventWithRamp@@
-.?AVCChoreoEvent_BaseMood@@
 .?AVCChoreoEvent_CommonBase@@
 .?AVCChoreoEvent_DISABLE_BLINK@@
 .?AVCChoreoEvent_EXPRESSION@@
 .?AVCChoreoEvent_EXTERNAL_ANIMGRAPH@@
 .?AVCChoreoEvent_EXTERNAL_ANIMGRAPH_CONTROL@@
 .?AVCChoreoEvent_FACE@@
+.?AVCChoreoEvent_FACING_REQUIREMENT@@
 .?AVCChoreoEvent_FIRETRIGGER@@
 .?AVCChoreoEvent_FLEXANIMATION@@
 .?AVCChoreoEvent_GESTURE@@
@@ -8303,8 +8300,6 @@ $key:FloatBitmap_t
 .?AVCChoreoEvent_LOCK_FACING@@
 .?AVCChoreoEvent_LOOKAT@@
 .?AVCChoreoEvent_LOOP@@
-.?AVCChoreoEvent_MOOD@@
-.?AVCChoreoEvent_MOOD_BODY@@
 .?AVCChoreoEvent_PERMIT_RESPONSES@@
 .?AVCChoreoEvent_PLAYER_CAMERA_CONTROL@@
 .?AVCChoreoEvent_PLAY_RESPONSE@@
@@ -8385,6 +8380,7 @@ $key:FloatBitmap_t
 .?AVCDemoSettingsComponentUpdater@@
 .?AVCDepthPyramidComputeRenderer@@
 .?AVCDifferenceBlendPoseOperation@@
+.?AVCDiffuseGranulatorInstance@CVoiceContainerDiffuseGranulator@@
 .?AVCDiffusorAudioProcessor@@
 .?AVCDirectPlaybackAnimNodeInstance@@
 .?AVCDirectPlaybackUpdateNode@@
@@ -8429,7 +8425,6 @@ $key:FloatBitmap_t
 .?AVCDynamics3BandAudioProcessor@@
 .?AVCDynamics3BandVMixEdtiorState@@
 .?AVCDynamicsAudioProcessor@@
-.?AVCDynamicsCompressorAudioProcessor@@
 .?AVCDynamicsVMixEditorState@@
 .?AVCEQ8AudioProcessor@@
 .?AVCEditableMotionGraph@@
@@ -8481,6 +8476,7 @@ $key:FloatBitmap_t
 .?AVCFutureFacingMetricEvaluator@@
 .?AVCFutureVelocityMetricEvaluator@@
 .?AVCGeneratorAudioProcessor@@
+.?AVCGrainSampler@@
 .?AVCGranulatorInstance@CVoiceContainerGranulator@@
 .?AVCHandshakeAnimTagBase@@
 .?AVCHitReactPoseOperation@@
@@ -8541,6 +8537,7 @@ $key:FloatBitmap_t
 .?AVCMapCheckIssue_NonPathNodePathClass@@
 .?AVCMapCheckIssue_PlayerStart@@
 .?AVCMapCheckIssue_ProxyCycle@@
+.?AVCMapCheckIssue_ShatterGlass2@@
 .?AVCMapCheckIssue_UnusedKeyValues@@
 .?AVCMapDataProvider@@
 .?AVCMapElementAccess@?$CConcreteToolAttr@V?$CUtlOrderedMap@HVCUtlString@@V?$CDefLess@H@@H@@VCVDataCustomNode_Example@@X@@
@@ -8604,6 +8601,7 @@ $key:FloatBitmap_t
 .?AVCMixShaper@@
 .?AVCMixSplitter@@
 .?AVCMixSplitterBlend@@
+.?AVCMixSplitterSimple@@
 .?AVCMixSteamAudioDirect@@
 .?AVCMixSteamAudioHybridReverb@@
 .?AVCMixSteamAudioPathing@@
@@ -8612,6 +8610,7 @@ $key:FloatBitmap_t
 .?AVCMixSubgraph@@
 .?AVCMixSubgraphSwitch@@
 .?AVCMixSum@@
+.?AVCMixSumSimple@@
 .?AVCMixTrack@@
 .?AVCMixUtility@@
 .?AVCMixVocoder@@
@@ -8643,7 +8642,6 @@ $key:FloatBitmap_t
 .?AVCMoverUpdateNode@@
 .?AVCMultiBlenderContainerInstance@@
 .?AVCMultiInstance@@
-.?AVCMultiLineFormatOutputStream@@
 .?AVCNavGenNonZUpVolume@@
 .?AVCNavGenNonZUpVolumeInfoOrientationShift@@
 .?AVCNavPathCost@@
@@ -9045,6 +9043,7 @@ $key:FloatBitmap_t
 .?AVCVoiceContainerSwitch@@
 .?AVCVoiceContainerVsndRadioButton@@
 .?AVCVoiceContainerVsndTrigger@@
+.?AVCVoiceContainerWithMarkers@@
 .?AVCVoicePlayNodeDesc@@
 .?AVCVoiceSourceNodeDesc@@
 .?AVCVsndInputNodeDesc@@
@@ -9271,12 +9270,11 @@ $key:FloatBitmap_t
 /vpk.privatekey.vdf
 /vpk.publickey.vdf
 0123456789)"
-07:29:47
+09:22:58
 1:1: Tokens : ( PLUS | MINUS | MUL | DIV | COMMA | LPAREN | RPAREN | EQUALS | PERCENT | INT | FLOAT | ID | ML_COMMENT | SL_COMMENT | NL | WS );
 1:1: Tokens : ( T__18 | T__19 | T__20 | T__21 | T__22 | T__23 | T__24 | T__25 | T__26 | T__27 | T__28 | T__29 | T__30 | T__31 | T__32 | T__33 | T__34 | T__35 | T__36 | T__37 | T__38 | T__39 | T__40 | T__41 | BOOLLITERAL | ID | INTEGERLITERAL | HEXINTEGERLITERAL | FLOATLITERAL | COMMENT | WS );
 241:1: FLOAT : ( ( MINUS )? ( DIGIT )+ '.' ( DIGIT )* ( EXP )? ( FLOATSUFFIX )? | ( MINUS )? ( DIGIT )+ ( EXP )? ( FLOATSUFFIX )? | ( MINUS )? '.' ( DIGIT )+ ( EXP )? ( FLOATSUFFIX )? );
 2DARRAY
-5?33
 :NetworkedCycle:CycleZeroTime
 :NetworkedCycle:CyclesPerSecond
 :NetworkedCycle:ResetCount
@@ -9377,9 +9375,14 @@ A sheet with a layout owner cannot specify decal params!\n
 A target body must be specified unless there is also one or more physics shapes without a specified body.
 ADAPTER EDGE STATS: %d edges over %d faces: paired=%d (%d pairs) none=%d ambiguous=%d amb_recovered=%d near_floor=%d\n
 ADPCM format is not supported (format:%d, %d bits) please convert %s to PCM\n
+AE_CHOREO_EXIT_WARP
 AE_CHOREO_LOOP
+AE_CHOREO_PERFORMANCE_COMPLETE
 AE_ENTITY_FACING_MODE_USE_PATH
 AFTERS:\n
+AG2 Event Name
+AG2 Event Requirement [%s]
+AG2EventName
 AI_ResponseSystem:  Unxpected TokenWaiting() with NULL buffer in %s
 ARRAY_OF_MULTIPLE
 ASSERT: %s: ( %s )
@@ -9410,6 +9413,7 @@ Active Motor Index
 Activity Modifiers applied but no primary activity specified
 Activity Modifiers applied to anim "%s" but no primary activity specified
 Actor
+Actor or anchor to warp to. If left empty, warps to the target of the last move-to event
 Actor: %s
 ActorName
 Add %s
@@ -9421,7 +9425,6 @@ Add node is missing a child.  Will use t-pose by default
 Add two numbers together, or concatenate (join) two strings. If one input is a string, will convert the other to a string.<br>Represented in expressions as <tt>VALUE1 + VALUE2</tt>
 AddGravity
 AddManifest: SaveToFile "%s" failed!\n
-AddMatrixToMatrix
 AddMesh: atlas is null.\n
 AddRaytracingProxyMeshForDrawCalls
 AddVCDListToResponseDict: Invalid manifest '%s'\n
@@ -9592,11 +9595,9 @@ Automated Action
 Automatically generated 'dota_minimap_boundary' entities:\n
 Automatically generated 'world_bounds':\n
 Auxiliary Data File [%s] = %s \n
-AxisAlignedDualDepthMap_t::AxisAlignedDualDepthMap_t(), C:\buildworker\source2_dota_rel_2019_win64\build\src\modeldoc_lib\modeldoc_clothshape_sdf.cpp:577
 BAD REF
 BEFORES:\n
 BOOLLITERAL
-BVH::Build( void (*customGetAABB)( .. ), instCount ), instCount == 0.
 Bad FLC data for resource '%s': %s\n
 Bad FloatInput %d
 Bad KV3 data for '%s': %s\n
@@ -9629,6 +9630,7 @@ Baking reverb for %d tasks...\n
 Band Count
 Band Desc
 Bands
+Bang
 Barlow,13,-1,5,75,0,0,0,0,0,Bold
 Base Additive Animation has less frames than required so we are truncating this animation to the same length as the base animation
 Base Bone doesn't have cloth node
@@ -9656,6 +9658,7 @@ Bass Mono
 Be careful with looping animations!
 Begin Sequence
 Begin monitoring the switch value. Continues until externally canceled.
+BinScatteredMeshes
 BinaryBlobArg
 Binding Expression
 Blackboard '%s' does not contain '%s'
@@ -9720,6 +9723,7 @@ BoneMask "%s" on model %s has indices outside the valid range for its skeleton\n
 BoneMask node has Blend Source set to "Parameter" but does not have a valid parameter set\n
 BoneMask node has invalid weight list\n
 BoneMask node is missing a child.  Will use t-pose by default.
+BoneMaskID
 Boolean inverse - true converts to false and false converts to true.<br>Represented in expressions as <tt>!VALUE</tt>
 Bounding Boxes
 Box%d
@@ -9736,10 +9740,6 @@ Build Partitions
 Build physics world
 Build: %s\n
 BuildAggregateRTProxies
-BuildHybridSDF(), C:\buildworker\source2_dota_rel_2019_win64\build\src\modeldoc_lib\modeldoc_clothshape_sdf.cpp:843
-BuildHybridSDF(), C:\buildworker\source2_dota_rel_2019_win64\build\src\modeldoc_lib\modeldoc_clothshape_sdf.cpp:912
-BuildHybridSDF: Computing distances
-BuildHybridSDF: Flood filling
 BuildNode
 BuildSACustom
 BuildSACustomDimensions
@@ -9764,6 +9764,7 @@ C:\buildworker\source2_dota_rel_2019_win64\build\src\mapdoclib\maptilemesh.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\modeldoc_lib\physicsconversion.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\panorama_content\contentcontext.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\panorama_content\stylecontent.cpp
+C:\buildworker\source2_dota_rel_2019_win64\build\src\public\tier0\utlmap.h
 C:\buildworker\source2_dota_rel_2019_win64\build\src\public\tier0\utlqueue.h
 C:\buildworker\source2_dota_rel_2019_win64\build\src\pulsedoc_lib\pulse_doc.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\soundsystem\lowlevel\mix.cpp
@@ -9845,15 +9846,16 @@ CCS2EconNode_StickerKit
 CCS2EconNode_UnusualLootList
 CChoreoActor
 CChoreoChannel
+CChoreoEvent_AG2_EVENT_REQUIREMENT
 CChoreoEvent_ANIMGRAPH_CONTROLLER
 CChoreoEvent_ANIM_CLIP
 CChoreoEvent_BaseLocalEvent
-CChoreoEvent_BaseMood
 CChoreoEvent_CommonBase
 CChoreoEvent_EXPRESSION
 CChoreoEvent_EXTERNAL_ANIMGRAPH
 CChoreoEvent_EXTERNAL_ANIMGRAPH_CONTROL
 CChoreoEvent_FACE
+CChoreoEvent_FACING_REQUIREMENT
 CChoreoEvent_FIRETRIGGER
 CChoreoEvent_GESTURE
 CChoreoEvent_INTERRUPT
@@ -9917,8 +9919,6 @@ CLOSECAPTION
 CMapBuilderContext::InitializeIntermediateOutputDir
 CMixProcessor
 CMixSubmixTrack
-CModelDocClothShapeSDF::FinishCompileRigid took %.3f sec, %d voxels {%d,%d,%d}\n
-CModelDocClothShapeSDF::FinishCompileRigid(), C:\buildworker\source2_dota_rel_2019_win64\build\src\modeldoc_lib\modeldoc_clothshape_sdf.cpp:1168
 CModelDocCompileInstance::CompileAnims
 CModelDocCompileInstance::CompileChildModels
 CModelDocCompileInstance::CompileDistanceField
@@ -9956,9 +9956,9 @@ CParticleVecInput::MEmitKV3TransferPreLoadFn failed\n
 CParticleVecInputDefaultTestFunc
 CPetVariableConfiguration
 CPetVariableNode
-CPrecomputedShadowmapBaker::CreateShadowmapArray(10035): 
-CPrecomputedShadowmapBaker::CreateShadowmapRT(10013): 
-CPrecomputedShadowmapBaker::RenderWorldFromView(10230): 
+CPrecomputedShadowmapBaker::CreateShadowmapArray(9996): 
+CPrecomputedShadowmapBaker::CreateShadowmapRT(9974): 
+CPrecomputedShadowmapBaker::RenderWorldFromView(10189): 
 CPulseAttr_AnimEventOutflows
 CPulseAttr_PulseSelectorOutflowList_t
 CPulseCell_BaseYieldingInflow::%s
@@ -10048,9 +10048,10 @@ CResourceCompilerMaterial::CalculateSpecialDependencyFingerprint(65): Begin\n
 CResourceCompilerMaterial::CalculateSpecialDependencyFingerprint(92): End\n
 CResourceCompilerMaterial::CompileResource(163): Begin\n
 CResourceCompilerMaterial::CompileResource(176): End\n
-CResourceCompilerMaterial::CompileResourceInternal(1612): Feature combo not found\n
-CResourceCompilerMaterial::CompileResourceInternal(1646): Stream-split Depth Feature combo not found\n
-CResourceCompilerMaterial::CompileResourceInternal(2015): Error processing texture %s\n
+CResourceCompilerMaterial::CompileResourceInternal(1628): Feature combo not found\n
+CResourceCompilerMaterial::CompileResourceInternal(1662): Stream-split Depth Feature combo not found\n
+CResourceCompilerMaterial::CompileResourceInternal(2032): Error processing texture %s\n
+CResourceCompilerMaterial::CompileResourceInternal(2043): Material "%s": dynamic texture input %s only feeds virtual textures, which can't take a texture bound by a render attribute, so it won't be bound. Use the shader's non-virtual texture feature (e.g. F_NON_VIRTUAL_COLOR_TEXTURE) if it has one.\n
 CResourceCompilerMesh::AddDrawDescriptors
 CResourceCompilerMesh::CompileMesh: Material is disallowed: "%s"!\n
 CResourceCompilerNmClip::MakeAdditiveRelativeToClip
@@ -10076,40 +10077,41 @@ CResourceCompilerTexture::CompileResource(363): Error reading texture compile se
 CResourceCompilerTexture::CompileResourceInternal(1133): Using fast texture compression for file "%s"!\n
 CResourceCompilerTexture::CompileResourceInternal(1139): Using final texture compression for file "%s"\n
 CResourceCompilerTexture::CompileResourceInternal(1145): Using hue-shift fixup for file "%s"\n
-CResourceCompilerTexture::CompileResourceInternal(1193): Error! Unknown image format "%s" in m_outputFormat in "%s"!\n   Supported strings are listed in src/bitmap/imageformat.cpp\n
-CResourceCompilerTexture::CompileResourceInternal(1247): Error! Failed to find matching input texture "%s" in m_textureOutputChannelArray[%d] for file "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(1254): Error! Failed to find input textures in m_textureOutputChannelArray[%d] for file "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(1271): Cannot create cube array with varying input textures: %s
-CResourceCompilerTexture::CompileResourceInternal(1296): Error! All primary channel input textures must have the same number of frames! m_textureOutputChannelArray[%d] for file "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(1317): Error calling GenerateMips( "%s", nFrame = %d ) for file "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(1323): Error! 0 mips generated after calling GenerateMips( "%s", nFrame = %d ) for file "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(1332): Error! All faces do not contain the same number of mips after calling GenerateMips( "%s", nFrame = %d ) for file "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(1347): Error! Invalid output texture size! Ended up with %dx%dx%d for file "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(1364): Error! This game does not have non-power-of-two texture support enabled! Ended up with %dx%dx%d for file "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(1444): Error! GenerateMips() created %d faces when expecting %d! m_textureOutputChannelArray[%d] for file "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(1495): Error upresing mip for file "%s" %dx%dx%d->%dx%dx%d!\n
-CResourceCompilerTexture::CompileResourceInternal(1637): Error! Invalid m_srcChannels("%s") or m_dstChannels("%s") in "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(1644): Error! m_srcChannels("%s") is different length than m_dstChannels("%s") in "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(1668): Error! Unknown char '%c' in m_srcChannels("%s") in "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(1694): Error! Unknown char '%c' in m_dstChannels("%s") in "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(1887): Internal Error! Reflectivity not calculated for channel %d for "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(1901): Error! Final texture is not %s (%d face(s), %dx%dx%d) for file "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(1983): Ignoring nomip for virtual texture "%s", virtual textures need their mips!\n
-CResourceCompilerTexture::CompileResourceInternal(1994): Error! Unsupported image format (%d)! "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(2015): Error! Unsupported image format (%s) for virtual texture! "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(2021): Error! Virtual texture dimensions %dx%d must be powers of two "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(2027): Error! Virtual textures don't support 3D texture or texture arrays ! "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(2069): Error! We don't yet support arrays of 3D textures! "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(2078): Error! Non-3D textures require depth = 1. Found depth = %d for "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(2176): Error serializing fallback texture data for "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(2265): Cubemap texture frame has face count %d, expected 6\n
-CResourceCompilerTexture::CompileResourceInternal(2277): Cubemap texture frame has non-square face size %dx%d\n
-CResourceCompilerTexture::CompileResourceInternal(2331): Extra data not fully serialized (%d != %d) "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(2348): Error loading pass-through image file "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(2382): Precompressed bits need one compressed image (format "%s", %d mips) in "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(2413): Precompressed bits are %d bytes, the image needs %d in "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(2420): Error calling WriteToBuffer with image format "%s" in "%s"!\n
-CResourceCompilerTexture::CompileResourceInternal(2442): Error calling WriteToBuffer with image format "%s" in "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(1185): Ignoring the sheet's mip count below %dx%d for virtual texture "%s", virtual textures need their mips!\n
+CResourceCompilerTexture::CompileResourceInternal(1204): Error! Unknown image format "%s" in m_outputFormat in "%s"!\n   Supported strings are listed in src/bitmap/imageformat.cpp\n
+CResourceCompilerTexture::CompileResourceInternal(1258): Error! Failed to find matching input texture "%s" in m_textureOutputChannelArray[%d] for file "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(1265): Error! Failed to find input textures in m_textureOutputChannelArray[%d] for file "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(1282): Cannot create cube array with varying input textures: %s
+CResourceCompilerTexture::CompileResourceInternal(1307): Error! All primary channel input textures must have the same number of frames! m_textureOutputChannelArray[%d] for file "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(1328): Error calling GenerateMips( "%s", nFrame = %d ) for file "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(1334): Error! 0 mips generated after calling GenerateMips( "%s", nFrame = %d ) for file "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(1343): Error! All faces do not contain the same number of mips after calling GenerateMips( "%s", nFrame = %d ) for file "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(1358): Error! Invalid output texture size! Ended up with %dx%dx%d for file "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(1375): Error! This game does not have non-power-of-two texture support enabled! Ended up with %dx%dx%d for file "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(1455): Error! GenerateMips() created %d faces when expecting %d! m_textureOutputChannelArray[%d] for file "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(1506): Error upresing mip for file "%s" %dx%dx%d->%dx%dx%d!\n
+CResourceCompilerTexture::CompileResourceInternal(1648): Error! Invalid m_srcChannels("%s") or m_dstChannels("%s") in "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(1655): Error! m_srcChannels("%s") is different length than m_dstChannels("%s") in "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(1679): Error! Unknown char '%c' in m_srcChannels("%s") in "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(1705): Error! Unknown char '%c' in m_dstChannels("%s") in "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(1898): Internal Error! Reflectivity not calculated for channel %d for "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(1912): Error! Final texture is not %s (%d face(s), %dx%dx%d) for file "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(1994): Ignoring nomip for virtual texture "%s", virtual textures need their mips!\n
+CResourceCompilerTexture::CompileResourceInternal(2005): Error! Unsupported image format (%d)! "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(2026): Error! Unsupported image format (%s) for virtual texture! "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(2032): Error! Virtual texture dimensions %dx%d must be powers of two "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(2038): Error! Virtual textures don't support 3D texture or texture arrays ! "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(2080): Error! We don't yet support arrays of 3D textures! "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(2089): Error! Non-3D textures require depth = 1. Found depth = %d for "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(2187): Error serializing fallback texture data for "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(2276): Cubemap texture frame has face count %d, expected 6\n
+CResourceCompilerTexture::CompileResourceInternal(2288): Cubemap texture frame has non-square face size %dx%d\n
+CResourceCompilerTexture::CompileResourceInternal(2342): Extra data not fully serialized (%d != %d) "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(2359): Error loading pass-through image file "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(2393): Precompressed bits need one compressed image (format "%s", %d mips) in "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(2424): Precompressed bits are %d bytes, the image needs %d in "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(2431): Error calling WriteToBuffer with image format "%s" in "%s"!\n
+CResourceCompilerTexture::CompileResourceInternal(2453): Error calling WriteToBuffer with image format "%s" in "%s"!\n
 CResourceCompilerTexture::ReadInputTextures(618): Error reading texture "%s" for "%s" when compiling file "%s"!\n
 CResourceCompilerTexture::ReadInputTextures(637): All textures being combined must share the same sheet! Texture "%s" does not have one, but "%s" does when compiling file "%s"!\n
 CResourceCompilerTexture::ReadInputTextures(646): Error! Texture "%s" has bad dimensions %d frames %dx%dx%d for file "%s"!\n
@@ -10120,8 +10122,6 @@ CResponseRulesLegacyTextImporter::LoadFromBuffer:  Unknown entry type '%s', expe
 CRotation
 CS2 Econ Item Compiler Version
 CS2 Item missing required '%s' key
-CSOAContainer::FilterInX(), C:\buildworker\source2_dota_rel_2019_win64\build\src\mathlib\extended\soacontainer.cpp:2404
-CSOAContainer::IterateSlices
 CSeqCompileContext::AddSequence(142): Sequence was already added: "%s"\n
 CSeqCompileContext::AddSequence(148): Duplicate sequence name "%s"\n
 CSeqCompileContext::FindOrAddSequenceReference(175): NULL sequence specified\n
@@ -10196,24 +10196,24 @@ CTextureFrame::GenerateMips_SphericalHarmonics(823): Single input texture width 
 CTextureFrame::GenerateMips_SphericalHarmonics(828): Single input texture height (%d) is not divisible by 3, expecting a 4x3 grid!\n
 CTextureFrame::GenerateMips_SphericalHarmonics(860): Cannot filter 3D texture %dx%dx%d!\n
 CTextureFrame::LoadMipLevelFromDisk(4661): Error calling LoadFromFile() for texture "%s"!\n
-CTextureObject::CreateFramesFromColor(2771): Error! Cannot parse element %d from color for texture "%s"!\n
-CTextureObject::IsImageType(3656): Error! Unknown ImageType_t %d specified!\n
-CTextureObject::ReadFromFile(2818): Error! ( pVtexInputTexture == NULL )!\n
-CTextureObject::ReadFromFile(2824): Error! pVtexInputTexture has an empty string!\n
-CTextureObject::ReadFromFile(2849): Error! pVtexInputTexture cannot be an absolute path! Found "%s"\n
-CTextureObject::ReadFromFile(2856): Error reading texture options txt file for "%s"\n
-CTextureObject::ReadFromFile(2910): Trying to combine a non-sheet image "%s" with a sheet image. This is illegal!\n
-CTextureObject::ReadFromFile(2967): Trying to combine a non-sheet image "%s" with a sheet image. This is illegal!\n
-CTextureObject::ReadFromFile(2974): Error calling LoadFromFile() for texture "%s"!\n
-CTextureObject::ReadFromFile(3046): Error calling LoadFromFile() for texture "%s" in "%s"!\n
-CTextureObject::ReadFromFile(3053): Error calling LoadFromFile() for texture "%s"!\n
-CTextureObject::ReadFromFile(3077): Error getting image out of the .mks sheet for "%s"!\n
-CTextureObject::ReadFromFile(3115): Mip 0 of face %d in frame %d has dimensions %dx%dx%d instead of %dx%dx%d for "%s"!\n
-CTextureObject::ReadFromFile(3137): Error applying image processor Brightness to input texture "%s" for file "%s"!\n
-CTextureObject::ReadFromFile(3149): Error applying image processor HeightToNormal to input texture "%s" for file "%s"!\n
-CTextureObject::ReadFromFile(3562): Error 3DSliceWidth %d exceeds input texture "%s" width %d for file "%s"!\n
-CTextureObject::ReadFromFile(3573): Error 3DSliceHeight %d exceeds input texture "%s" height %d for file "%s"!\n
-CTextureObject::ReadFromFile(3584): Error 3DSliceCount %d exceeds input texture "%s" maximum %dx%d slice count %d for file "%s"!\n
+CTextureObject::CreateFramesFromColor(2782): Error! Cannot parse element %d from color for texture "%s"!\n
+CTextureObject::IsImageType(3667): Error! Unknown ImageType_t %d specified!\n
+CTextureObject::ReadFromFile(2829): Error! ( pVtexInputTexture == NULL )!\n
+CTextureObject::ReadFromFile(2835): Error! pVtexInputTexture has an empty string!\n
+CTextureObject::ReadFromFile(2860): Error! pVtexInputTexture cannot be an absolute path! Found "%s"\n
+CTextureObject::ReadFromFile(2867): Error reading texture options txt file for "%s"\n
+CTextureObject::ReadFromFile(2921): Trying to combine a non-sheet image "%s" with a sheet image. This is illegal!\n
+CTextureObject::ReadFromFile(2978): Trying to combine a non-sheet image "%s" with a sheet image. This is illegal!\n
+CTextureObject::ReadFromFile(2985): Error calling LoadFromFile() for texture "%s"!\n
+CTextureObject::ReadFromFile(3057): Error calling LoadFromFile() for texture "%s" in "%s"!\n
+CTextureObject::ReadFromFile(3064): Error calling LoadFromFile() for texture "%s"!\n
+CTextureObject::ReadFromFile(3088): Error getting image out of the .mks sheet for "%s"!\n
+CTextureObject::ReadFromFile(3126): Mip 0 of face %d in frame %d has dimensions %dx%dx%d instead of %dx%dx%d for "%s"!\n
+CTextureObject::ReadFromFile(3148): Error applying image processor Brightness to input texture "%s" for file "%s"!\n
+CTextureObject::ReadFromFile(3160): Error applying image processor HeightToNormal to input texture "%s" for file "%s"!\n
+CTextureObject::ReadFromFile(3573): Error 3DSliceWidth %d exceeds input texture "%s" width %d for file "%s"!\n
+CTextureObject::ReadFromFile(3584): Error 3DSliceHeight %d exceeds input texture "%s" height %d for file "%s"!\n
+CTextureObject::ReadFromFile(3595): Error 3DSliceCount %d exceeds input texture "%s" maximum %dx%d slice count %d for file "%s"!\n
 CUBE
 CUBEARRAY
 CUtlBlockVector<class CVfxStaticComboData,int,class CMemAllocAllocator>::GrowCount
@@ -10259,6 +10259,7 @@ CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct CUtlHashMap<struct `void __cd
 CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct CUtlHashMap<unsigned __int64,int,class CDefEquals<unsigned __int64>,struct DefaultHashFunctor<unsigned __int64>,int>::HashBucket_t,int,class CMemAllocAllocator>,struct CUtlHashMap<unsigned __int64,int,class CDefEquals<unsigned __int64>,struct DefaultHashFunctor<unsigned __int64>,int>::HashBucket_t,int>::AddMultipleToTail
 CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct CUtlHashMapLarge<class CUtlString,char const *,struct CaseSensitiveStrEquals,struct MurmurHash3ConstCharPtr>::HashBucket_t,int,class CMemAllocAllocator>,struct CUtlHashMapLarge<class CUtlString,char const *,struct CaseSensitiveStrEquals,struct MurmurHash3ConstCharPtr>::HashBucket_t,int>::AddMultipleToTail
 CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct CUtlMemoryBlockAllocator<class CVfxStaticComboData,class CMemAllocAllocator>::MemPage_t,int,class CMemAllocAllocator>,struct CUtlMemoryBlockAllocator<class CVfxStaticComboData,class CMemAllocAllocator>::MemPage_t,int>::EnsureUnusedCapacity
+CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct CVSoundMarker,int,class CMemAllocAllocator>,struct CVSoundMarker,int>::InsertBeforeGetPtr
 CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct EntityKeyValueData_t,int,class CMemAllocAllocator>,struct EntityKeyValueData_t,int>::InsertBeforeGetPtr
 CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct RnCapsule_t,int,class CMemAllocAllocator>,struct RnCapsule_t,int>::InsertBeforeGetPtr
 CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct RnCompoundTreeNode_t,int,class CMemAllocAllocator>,struct RnCompoundTreeNode_t,int>::InsertBeforeGetPtr
@@ -10295,20 +10296,20 @@ CVClothProxyMeshOptions
 CVDataCustomNode_Example
 CVDataEditorNode
 CVMixEffectPreset
-CVfx::CreateFromVcs(8264): Error opening file %s\n
-CVfx::CreateFromVcs(8297): VCS3 %s Load Failure: %s\n
-CVfx::CreateFromVcs(8310): VCS3 %s Load Failure: %s\n
-CVfx::CreateFromVcs(8339): VCS %s Unserialize hit EOF\n
+CVfx::CreateFromVcs(8376): Error opening file %s\n
+CVfx::CreateFromVcs(8409): VCS3 %s Load Failure: %s\n
+CVfx::CreateFromVcs(8422): VCS3 %s Load Failure: %s\n
+CVfx::CreateFromVcs(8451): VCS %s Unserialize hit EOF\n
 CVfx::ParseResourceFileHeader
-CVisibilityMeshMerger::MergeMeshes(), C:\buildworker\source2_dota_rel_2019_win64\build\src\utils\resourcecompiler\mapbuilder\visdrivenclustering.cpp:639
+CVisibilityMeshMerger::MergeMeshes(), C:\buildworker\source2_dota_rel_2019_win64\build\src\utils\resourcecompiler\mapbuilder\visdrivenclustering.cpp:680
 CVoiceContainerRandomSampler: Loaded %d grains into table Total of %lld samples, %f MB.\n
 CWorldRendererBuilder::Build
 CWorldRendererBuilder::CompileAndSaveNodes
 CWorldRendererBuilder::CreateRayTracingEnvironment
 CWorldRendererBuilderNode::BakeLightMaps
-CWorldRendererBuilderNode::BuildAggregateRTProxies(), C:\buildworker\source2_dota_rel_2019_win64\build\src\utils\resourcecompiler\mapbuilder\worldrendererbuildernode.cpp:4524
-CWorldRendererBuilderNode::FixTJunctionEdgeCracks(), C:\buildworker\source2_dota_rel_2019_win64\build\src\utils\resourcecompiler\mapbuilder\worldrendererbuildernode.cpp:2073
-CWorldRendererBuilderNode::FixTJunctionEdgeCracks(), C:\buildworker\source2_dota_rel_2019_win64\build\src\utils\resourcecompiler\mapbuilder\worldrendererbuildernode.cpp:2160
+CWorldRendererBuilderNode::BuildAggregateRTProxies(), C:\buildworker\source2_dota_rel_2019_win64\build\src\utils\resourcecompiler\mapbuilder\worldrendererbuildernode.cpp:4534
+CWorldRendererBuilderNode::FixTJunctionEdgeCracks(), C:\buildworker\source2_dota_rel_2019_win64\build\src\utils\resourcecompiler\mapbuilder\worldrendererbuildernode.cpp:2074
+CWorldRendererBuilderNode::FixTJunctionEdgeCracks(), C:\buildworker\source2_dota_rel_2019_win64\build\src\utils\resourcecompiler\mapbuilder\worldrendererbuildernode.cpp:2161
 CWorldRendererBuilderNode::LoadMaterialsInMeshList
 CWorldRendererBuilderNode::PostCompileNode
 Call
@@ -10364,7 +10365,6 @@ Cannot connect node to itself
 Cannot connect two static nodes
 Cannot construct hull: %s
 Cannot convert from %s to %s
-Cannot create convex hull from %d verts
 Cannot create input layouts for mesh\n
 Cannot create texture atlas
 Cannot determine end effector bone from :: %s[%s]
@@ -10406,7 +10406,6 @@ Cannot have more than one default material group
 Cannot load %s\n
 Cannot load '%s'\n
 Cannot load farfield atlas slice '%s'\n
-Cannot locate bone named %s.
 Cannot map attribute %s, ignoring\n
 Cannot mix fence groups and flat resource references.
 Cannot open %s for writing\n
@@ -10592,11 +10591,8 @@ ComputeFieldSign
 ComputeMargins
 ComputeVertexColorsForMesh: Cannot load %s\n
 Computing charts\n
-Computing distance field Z slice [%d/%d]\n
-Computing distance field floodfill (pass %d)...\n
 Computing irradiance for lower mip levels\n
 Computing tangents mesh %i, %i v -> %i\n
-Concept
 Concept Name
 Concurrent Definition Count
 Condition that determines which value is picked
@@ -10661,6 +10657,7 @@ Could not determine type of result
 Could not find enumeration '%s'
 Could not find sequence!
 Could not find the nav mesh source mesh '%s' among the deformable children, the nav mesh is generated from the physics source geometry
+Could not find the physics mesh source mesh '%s' among the deformable children, the physics mesh is generated from the default source geometry
 Could not identify additional content file: '%s'\n
 Could not identify additional game file: '%s'\n
 Could not load %s\n
@@ -10683,7 +10680,6 @@ Create Temporary Variable
 CreateCharts
 CreateCharts_Unwrap
 CreateProjectedNavMesh
-CreateSemaphoreW
 Created %i+%i overlay sceneobjects for %i meshes in %i groups, %i materials\n
 Creates a new temporary variable that is scoped to this flow of execution. Any node after this one should be able to access this variable. To use in an expression, prefix with '@'. Each cursor that passes through this node gets its own copy of the value. If a downstream node Sets it, the new value is visible to any child cursors started by this one.
 Creating Bone Masks for Skeleton: Could find secondary skeleton for bone mask: %s\n
@@ -10692,7 +10688,6 @@ Creating Mesh with %i subparts, %i shared base vertex\n
 Creating atlas...\n
 Creating entity lumps...  
 Creating model for deformable: %s\n
-Criteria
 Criteria Key/Value(s)
 Crossover Amount
 Cubemap %i, face %i has Inf/NaN/extremely bright pixel at %i,%i: %f %f %f
@@ -11115,6 +11110,7 @@ Element.CMixRemapVsndToImpulseResponse
 Element.CMixShaper
 Element.CMixSplitter
 Element.CMixSplitterBlend
+Element.CMixSplitterSimple
 Element.CMixSteamAudioDirect
 Element.CMixSteamAudioHybridReverb
 Element.CMixSteamAudioPathing
@@ -11123,6 +11119,7 @@ Element.CMixStereoDelay
 Element.CMixSubgraph
 Element.CMixSubgraphSwitch
 Element.CMixSum
+Element.CMixSumSimple
 Element.CMixTrack
 Element.CMixUtility
 Element.CMixVocoder
@@ -11363,12 +11360,13 @@ External graph '%s' does not match graph '%s' used by '%s' in the parent map
 ExternalDescSet
 Extra non-zero weights found in mesh when constructing cloth (Mesh %d, vert %d/%d, blends:%d). This shouldn't affect anything much, but it's strange. Please give Sergiy a repro.\n
 Extract Source
-ExtractSheetDataFromBuffer(2705): Encountered an error calling CAmalgamatedTexture->LoadFromFile on buffer-arg "%s"!\n
+ExtractSheetDataFromBuffer(2716): Encountered an error calling CAmalgamatedTexture->LoadFromFile on buffer-arg "%s"!\n
 ExtractSheetDataFromFile(900): Encountered an error (see above) loading MKS: %s\n
 FACETED
 FACETED-NORMALS DIAGNOSTIC: %d interior edges w/ normals: matching-dihedral(within 2deg)=%d (%.1f%%) | histogram [0,2)=%d [2,15)=%d [15,45)=%d [45+)=%d | verdict=%s\n
 FAILED (%.2f seconds)\n
 FEATURES
+FGD Error: class '%s' metadata contains a 'create_entity_template_lumps' entry using 'PointTemplate' or 'MultipleTemplate' mode without a specified 'sourceKeysPrefix'.
 FGD Error: class '%s' metadata contains a 'create_entity_template_lumps' entry using 'SingleTemplate' mode without a specified 'sourceKey'.
 FGD Error: class '%s' metadata contains a 'create_entity_template_lumps' entry with an invalid lumpMode: '%s'
 FGD Error: class '%s' metadata contains a 'create_entity_template_lumps' entry without a specified 'targetLumpKey'.
@@ -11385,8 +11383,8 @@ Face position parameter is not valid
 FaceposerSectionPause
 FaceposerSoundEventChooser
 Faceposer_ActorSuggestions
+Faceposer_AnimEventSuggestions
 Faceposer_AnimGraphParametersSuggestions
-Faceposer_BaseMoodSuggestions
 Faceposer_BoneMaskIDSuggestions
 Faceposer_ExpressionGroupSuggestions
 Faceposer_ExpressionNameSuggestions
@@ -11402,6 +11400,7 @@ Facets
 Facial Animation
 Facing
 Facing Mode
+Facing Requirement
 Fade In
 Fade Out
 Fail Behavior
@@ -11576,7 +11575,6 @@ Failure: No compiler '%s' found for file "%s".\n
 Fallback hinge
 Falling back on full proxy scan. It's slow and may be wrong, joint-driven proxy<->render mesh matching will be turned off\n
 Farfield atlas slice '%s' is %ix%i, expected %ux%u\n
-FastSweep Eikonal Solver took %.1f ms / %s voxels\n
 FeAntiTunnel group is too large (%d), clamping to 16 bits\n
 FeEffectCompile: invalid Wind strength\n
 FeEffectCompile: unknown effect type %s\n
@@ -11587,6 +11585,7 @@ Feature
 Feature combo %s referenced in expression doesn't exist.
 FeatureAlias
 FeatureRule
+Features/%s
 Feedback Depth
 Feedback Diffusion1
 Feedback Diffusion2
@@ -11723,6 +11722,7 @@ Free space available %s bytes\n
 Freq Range End
 Freq Range Start
 From
+From the start of the AE_CHOREO_EXIT_WARP event, warps the root motion to the anchor's exit target, or to the last move-to's exit target if no anchor is set
 Function "%s" takes %i parameters, but %i were given
 Function %s() expects %d arguments. Found %d.
 Future Facing
@@ -11747,10 +11747,10 @@ Generate Area Shadow Depths
 Generate Charts
 Generate Movement is enabled but the Movement Velocity parameter is missing
 Generate Overlay Meshes...
-GenerateDistanceFieldFromTrianglesUsingHeatMethod
-GenerateDistanceFieldFromTrianglesWithVoting
 GenerateMips_AnisoNormal
 GenerateRelaxedConesCPU(), C:\buildworker\source2_dota_rel_2019_win64\build\src\utils\resourcecompiler\relaxedconeshelper.cpp:312
+GenerateResourceDigest: Unable to find resource compiler for: %s\n
+GenerateResourceDigest_vsnd
 GenerateResourceFile
 GenerateSHA256Digest
 GenerateSheetData(1040): Error packing "%s" to match previous input texture mks!\n\t%s\n
@@ -11933,6 +11933,7 @@ If the VCD is paused, resumes playback
 If these requirements fail, what does the cursor do? If connected to a selector, we MUST skip downstream nodes.
 If true, the entity will be immediately moved to the destination
 If true, the move-to params for this event will be exposed as ports to pulse
+If true, the warp anchor is exposed externally to the entity that owns this VCD
 If true, then this anchor will be exposed externally to the entity that owns this VCD
 Ignore External Lookats
 Ignore Look At?
@@ -11977,7 +11978,6 @@ Incorrect vpk path delimiter for shader %s\n
 Increment Value by this amount each time through the loop
 Index in the array (first element is 0)
 Index out of range
-Indices: %s\n
 IndirectVoxelDim
 Inefficient Cloth Ropes: %d overlapped node bases\n
 Infinite Joint Weights encountered: Skinning will not work! (At position %.3f %.3f %.3f)\n
@@ -11985,7 +11985,6 @@ InflowPort
 Inflow_EntOutput
 Inflow_ObservableVariableListener
 Inflow_Yield
-InitDependencyCounters
 InitMeshShapeFromVertices
 Initial Attribute %d
 Initial Attribute %d.%s
@@ -11996,7 +11995,6 @@ InitializeChartUVs
 InitializeFaceTextureParameters
 Innate
 Innate Ability
-InnerProduct
 Inparam connection not a child of a node
 Inparam is no longer an array!
 Input '%s' has return values, but nothing in its flow returns to the caller
@@ -12062,6 +12060,7 @@ Invalid %s specified: '%s' - no entry with that name.\n
 Invalid 'languages' attribute "%s"; %s
 Invalid .rts channel label "%s", expecting <prefix>.<suffix>
 Invalid Bone
+Invalid Child Of Solid Entity
 Invalid CloseCaption data - segment length %d is out of bounds\n
 Invalid DNA morph data in file: %s
 Invalid Input
@@ -12106,7 +12105,6 @@ Invalid index count
 Invalid input layout field format %d for joint indices\n
 Invalid keyframe selector; expected 'from', 'to', or '[number]%'
 Invalid material for draw %i in prop %s!\n
-Invalid mixing of CModelAnim & Non-CModelAnim: %s
 Invalid motion frame [%d], frameStart %d >= frameEnd %d
 Invalid motion segment, start %d >= end %d
 Invalid number of blends :: %d
@@ -12166,12 +12164,12 @@ IsTagActive(%s)
 IsTagActiveThisFrame
 IsTagActiveThisFrame(%s)
 IsUnaryExpression
+IsValidIndex( i )
 Item has invalid tag
 ItemDefs
 ItemDefs Compiler Settings Fingerprint
 ItemDefs Compiler Version
 ItemRef: %d
-IterateRows
 JavaScript Compiler Version
 Jiggle Bone node (%s): No items defined; node will do nothing 
 JiggleBone:m_resetCount
@@ -12238,6 +12236,7 @@ Level 25 Talent
 LevelOut
 Levels %d
 Lexer encountered %i errors parsing compile targets expression "%s"\n
+Light cookie textures still not resident after %d frames, baking anyway\n
 Light mapper didn't return valid triangles: failing.\n
 Light mesh %s has no triangles or is missing positions or normals, skipping it.\n
 Light mesh %s is missing lightmap UVs or charts, skipping it.\n
@@ -12245,6 +12244,7 @@ Light mesh target %s (%s) needs no self shadows, full material data or double-si
 Light mesh target %s has no light mesh to project from, it will have no lightmap.\n
 Lightmap Edge Seams
 Lightmap GPU
+Lightmap chart %u has a non-finite extent (%f x %f), its lightmap UVs are bad\n
 Lightmap resultion is %dx%d - must be powers of two!\n
 LightmapperNeedsFullMaterial
 Limit Aim Angle
@@ -12259,8 +12259,8 @@ LoadAndRenderBatch
 LoadCompiledMeshes
 LoadFromEXR %s failed!\n
 LoadMaterialsForBuilder
-LoadVfxAndFeatureCombo(1465): Error opening shader "%s" from mod "%s"\n
-LoadVfxAndFeatureCombo(1497): ERROR! Can't load %s, dynamic shader compile failed loading!\n
+LoadVfxAndFeatureCombo(1481): Error opening shader "%s" from mod "%s"\n
+LoadVfxAndFeatureCombo(1513): ERROR! Can't load %s, dynamic shader compile failed loading!\n
 Loading Map...\n
 Loading and rendering morphs %d-%d...\n
 Loading external data from %s
@@ -12382,7 +12382,6 @@ MatrixColorTint
 MatrixColorTint2
 MatrixColorTint3
 MatrixIdentity
-MatrixMultiply
 MatrixScale
 MatrixTranslate
 Max Eye Weight
@@ -12485,11 +12484,6 @@ Modulator Frequency
 Modulo %
 Monitor Switch: 
 Monitors an observable value and owns a child cursor for whichever case the value currently matches.<br>When the value moves to a different case the previous child cursor is canceled and the matching case fires a new one. Keywords: switch, state, observable, monitor
-Mood
-Mood Body: %s
-Mood: %s
-MoodName
-Moods File
 More than one secondary animation with the same skeleton, this is not allowed!
 Morph compile failed
 MorphChannel
@@ -12535,6 +12529,7 @@ Multiple copies of the same object at the same location.
 Multiple events with the same start time detected on sync track, ignoring those events!
 Multiple flex rules definitions from multiple files, ignoring
 Multiple motion extraction nodes applied, using first
+MultipleTemplate
 Multiply *
 Multiply two numbers.<br>Represented in expressions as <tt>VALUE1 * VALUE2</tt>
 MultiplyBox
@@ -12597,7 +12592,6 @@ Need exactly one (found %d) vertex map assignment to the Baggy node
 Need more than 1 frame of animation to extract motion
 NeedsLightProbe
 Negative -
-Negative distances on border, most negative distance=%f
 NetworkedCycle
 Never
 New Facet
@@ -12664,7 +12658,6 @@ No streams
 No tangent data
 No target variable
 No tracks connected to output, graph "%s" is invalid!\n
-No triangles found, cannot build SDF
 No valid AnimConstraints found
 No valid target nodes
 No valid vcs file found for shader %s\n
@@ -12694,7 +12687,6 @@ Node will execute when ANY requirements are true.
 Node will only execute when ALL requirements are true.
 Nodes
 Nodes '%s' and '%s' are both static (immovable by simulation), cannot connect them with a spring. Spring would be ineffectual
-Nodes: %s\n
 Noise %g - %g
 Non-AnimationClip %s referenced
 Non-Streaming data size too large, %d bytes, maximum %d bytes. Texture will not load without changes to runtime code.
@@ -12721,6 +12713,7 @@ OURS FACE GROUPS: mesh %u: %u groups (%u <=2 faces) over %u faces\n
 OURS RESEG ORACLE FORENSICS: chart=%d tier=%s K=%d defectFrac_before=%.9f defectFrac_after=%.9f gainPerChart=%s tau=%.6f -> %s est_post_merge=%s defectFracC_before=%.9f defectFracD_before=%.9f defectFracC_after=%.9f defectFracD_after=%.9f estLB_compAll=%d estLB_compGateA_UNSOUND=%d\n
 OURS RESEG RESPLIT FORENSICS: chart=%d faces=%d maxProxies=%d maxIterations=%d K=%d splitPasses=%d lloydIterations=%d seconds=%.6f\n
 OUTPUT!%s::%s
+Object belongs to a solid entity, but is not supported as a child of a solid entity. It will not be part of the solid entity in game.
 Object of the appropriate type, if valid.
 Object to cast
 ObservableSwitchCase_t
@@ -12817,6 +12810,7 @@ Owns a child cursor while the switch value matches this case
 PC SM 5.0 (D3D11)
 PC SM 5.0 (VULKAN)
 PC SM 6.0 (VULKAN)
+PCTA_ParseStyleSelectorBody
 PC_SM_5_0
 PC_SM_5_0_VULKAN
 PC_SM_6_0_VULKAN
@@ -12979,6 +12973,7 @@ Pressurize
 PrevActive
 Preview Angles
 Preview Origin
+PreviewModel
 Previous Value
 Previous normal
 Primary Type
@@ -12990,12 +12985,12 @@ Proceed Elegantly
 ProcessReceivedLightingPackets 
 ProcessReceivedLightingPackets failed.\n
 ProcessSelector
-ProcessTexture(525): Error calling CreateAssociateContext( %s ) for %s!\n
-ProcessTexture(530): Error calling CompileImmediately( %s ) for %s!\n
-ProcessTexture(786): Error! %s - "%s"!\n
-ProcessTexture(819): Error: %s\n%s\n
-ProcessTexture(834): Error calling CreateChildContext( %s ) for %s!\n
-ProcessTexture(851): Error calling CompileImmediately( %s ) for %s!\n
+ProcessTexture(541): Error calling CreateAssociateContext( %s ) for %s!\n
+ProcessTexture(546): Error calling CompileImmediately( %s ) for %s!\n
+ProcessTexture(802): Error! %s - "%s"!\n
+ProcessTexture(835): Error: %s\n%s\n
+ProcessTexture(850): Error calling CreateChildContext( %s ) for %s!\n
+ProcessTexture(867): Error calling CompileImmediately( %s ) for %s!\n
 Processor
 Processor %s has no debug identifier\n
 Processor Input
@@ -13223,6 +13218,7 @@ ResourceCompiler/WorldRendererBuilder/AggregateInstancingMeshlets
 ResourceCompiler/WorldRendererBuilder/AggregateRayTraceProxy
 ResourceCompiler/WorldRendererBuilder/AggregateRayTraceProxy/Enabled
 ResourceCompiler/WorldRendererBuilder/AggregateRayTraceProxy/SimplifyError
+ResourceCompiler/WorldRendererBuilder/ApplyTexcoordScaleOrigin
 ResourceCompiler/WorldRendererBuilder/BakePrecomputedDepthPyramids
 ResourceCompiler/WorldRendererBuilder/BakePrecomputedShadows
 ResourceCompiler/WorldRendererBuilder/BakePrecomputedShadowsForDirectionalLights
@@ -13281,7 +13277,6 @@ Rule '%s' and ResponseGroup '%s' notes don't match!\n
 Rule '%s' is %s but ResponseGroup '%s' is %s!\n
 Rule '%s' using inlined criteria, which are no longer supported
 RunVrad3
-SAXPY2
 SH2 LPVs do not implement LPV atlasing\n
 SH2 LPVs only have support for OIDN denoising, forcing LPVAmbientCubeDenoiseOIDN on\n
 SINGLE_STRUCT
@@ -13296,6 +13291,7 @@ S_GPU_DEVICE_ID
 S_GPU_VENDOR_ID
 S_MOLTEN_VK
 S_NEEDS_MESHLET_OVERFLOW_HANDLING
+S_OPACITY_MICROMAPS
 S_REVERSE_DEPTH_BUFFER
 S_SHADER_QUALITY
 S_SUBGROUP_WAVE_OPS
@@ -13308,9 +13304,9 @@ Samples: %i  Dimensions: %i\n
 Saturation/Vibrance %d
 SaveNavMeshToBuffer: %s\n
 Scale: (%g,%g,%g) 
-ScaleMatrix
 ScaleToPowerOfTwo
 Scales the movement speed used to reach this locator
+ScatterMeshes
 Scene (vcd)
 Scene Depth
 SceneDepth
@@ -13393,9 +13389,9 @@ Set encryption keys, will sign %s.\n
 SetAnimClipByName
 SetExternalAnimgraphResource
 SetLightmapScaleBias
-SetTexCoordScaleFromDisplayRect(1342): Unable to load texture %s\n
-SetTexCoordScaleFromDisplayRect(1377): Texture '%s' requires different texcoord scale than other textures in this material. (%f vs %f)\n
-SetTexCoordScaleFromDisplayRect(1390): Texture '%s' requires different texcoord scale than other textures in this material. (%f vs %f)\n
+SetTexCoordScaleFromDisplayRect(1358): Unable to load texture %s\n
+SetTexCoordScaleFromDisplayRect(1393): Texture '%s' requires different texcoord scale than other textures in this material. (%f vs %f)\n
+SetTexCoordScaleFromDisplayRect(1406): Texture '%s' requires different texcoord scale than other textures in this material. (%f vs %f)\n
 SetWorldOffsetReferenceClipByName
 Settling physics objects...\n
 SetupTexels   
@@ -13421,6 +13417,7 @@ Sharpen9
 SharpenMedium
 SharpenSoft
 SharpenStrong
+ShatterGlass2
 Should Teleport
 Signal an output event that this graph publishes to the outside world.
 Signature of %s
@@ -13689,7 +13686,6 @@ Task/Action handshake.
 Teleport to %s
 TempVar
 TempVarRegister
-Template%02d
 TemplateFixup
 Temporary variable '%s'
 Temporary variable '%s' does not have a valid type
@@ -13706,8 +13702,8 @@ TestResource_SpecialInputDependency_
 TexCoord2OffsetByModelU
 TexCoord2OffsetByModelV
 TexCoord2OffsetStepSizeU
-TexCoord2OffsetStepSizeV
 TexCoord2ScaleByModelUOrigin
+TexCoord2ScaleByModelV
 TexCoord2ScaleByModelVOrigin
 TexCoordOffsetByModelU
 TexCoordOffsetByModelV
@@ -13770,6 +13766,7 @@ TextureDimLog2
 TextureGenerator nodes cannot currently run in console application mode.
 TextureSheetData
 TextureSize
+The %s face's UVs aren't a planar projection (error %f)
 The 'languages' attribute requires a 'src' attribute with a 'file://' image source.
 The Target object. In code, this parameter is the API This() object for this Input.
 The approximate number of vertices %i exceeded the maximum per deformable %i for %s mesh. New distance between vertices %.2f
@@ -13783,6 +13780,7 @@ The document already has bone "%s" and it will collide with this node's generate
 The entity contains keyvalues that are not used in its class. You can fix this error with the Fix button.
 The index of the current element
 The keyvalue holds the name of an entity that was not found in the map. Fixing this error will clear out the keyvalue in the selected entity.
+The mesh can't be reduced to a flat convex pane
 The mesh is using a material asset that is missing or invalid. You can fix this error with the Fix button, which will assign the current material to the mesh.
 The model has DNA rigs but no anim skeleton (NmSkeletonList); DNA bones are the DNA rig joints missing from the anim skeleton.
 The name of the main sequence (such as 'reload02') to play.
@@ -13793,6 +13791,8 @@ The node is executed only if this expression evaluates to True.
 The node requires its parent to be a specific node type and the current parent is not of that type.
 The number of weights in list %s does not match the model.  Model has %i, weightlist has %i
 The observable value is compared against this. While it matches, this case's outflow owns a child cursor.
+The pane has no %s face
+The physics mesh source mesh '%s' is ignored in the Bone Per Vertex skeleton mode, the render mesh is used for physics
 The previous value of the variable
 The proxy target is an ancestor of the proxy, forming a cycle.
 The remainder when the first number is divided by the second, also called mod or modulus.<br>Represented in expressions as <tt>VALUE1 % VALUE2</tt>
@@ -13812,6 +13812,7 @@ This call mode applies to all child cursors.
 This domain (%s) and external domain (%s) mismatch
 This entity class requires child nodes and does not have any. Fixing the error deletes the entity.
 This entity is spawned by point_template '%s'. Check that point_template for the spawn timing!
+This func_shatterglass2 must be a flat convex pane, and each face's first UV set must be a simple planar projection.
 This is a single-frame animation so playback rate is not relevant - only the duration of the event
 This mesh does not belong to any LOD groups, it will never be visible. To make it visible across all levels, add it to an LODGroupAll node.
 This node and all its downstream connected nodes will be skipped.
@@ -13844,6 +13845,8 @@ Toggle Component
 Toggle Component Action does not have a valid component
 Toggle Visibility
 Tokens
+Tolerance (degrees)
+ToleranceDegrees
 Tone %d on an additive synth container didn't have any envelope specified! This isn't currently supported.
 Tone Mapping %d
 Tonemapping_DefaultFilmicLinear
@@ -13871,7 +13874,7 @@ Trailing commas for style selectors are not allowed
 TransferAndCompressAnimationData
 Transition from state %s connected to looping animation %s has finished condition; transition will never happen because it will never be finished\n
 Transition from state %s has an almost finished condition, but the duration of the transition's blend is longer than the node's duration. \nSequence: %s  Sequence Duration: %g  Transition Duration: %g \n
-TranslateInputTextureDynamicParams(426): Error compiling material: Multiple input textures are marked dynamic but they compile to the same output texture (%s)\nInput texture names: 
+TranslateInputTextureDynamicParams(442): Error compiling material: Multiple input textures are marked dynamic but they compile to the same output texture (%s)\nInput texture names: 
 Treating Warnings as Errors. (see Gameinfo.gi, path substring: %s)\n
 Tri should not connect all static nodes
 TriangleMembership
@@ -13932,6 +13935,7 @@ Unable to get INSG block from %s\n
 Unable to get input signature for material '%s'\n
 Unable to get texture header from "%s"\n
 Unable to interpolate facevertex stream: %s [%s]\n
+Unable to load '%s'\n
 Unable to load world %s\n
 Unable to load: "%s"\n
 Unable to load: %s. Error: %s\n
@@ -14005,6 +14009,7 @@ Unknown output texture type "%s" in %s!\n
 Unknown parent physics body '%s'
 Unknown physics body '%s'
 Unknown regularization: %i\n
+Unknown resource '%s'\n
 Unknown type for argument
 Unknown type for first argument
 Unknown type for second argument
@@ -14156,7 +14161,8 @@ VertexPaint
 VertexUVPosNormalAndTangent_t
 Vertical Speed
 VfxComboType_t
-VfxDynamicShaderCompile(), C:\buildworker\source2_dota_rel_2019_win64\build\src\vfx\vfx_common.cpp:8921
+VfxCompileTargetIsInPlatformGroup
+VfxDynamicShaderCompile(), C:\buildworker\source2_dota_rel_2019_win64\build\src\vfx\vfx_common.cpp:9033
 VfxLoadShaderSource(16): Cannot use absolute paths for shader includes. Found %s\n
 VfxLoadShaderSource(77): Cannot read file "%s"\n
 VfxLoadShaderSource(85): Cannot find include file %s\n
@@ -14227,7 +14233,10 @@ Warning: You need to restart the sound system or game after addressing the cause
 Warnings encountered in CMesh::CreatePackedVB for %s [check console].\n
 Warp Root Motion
 WarpAlignWithTargetAtLastWarpEvent
+WarpAnchorIsExternal
+WarpAnchorName
 WarpEnabled
+WarpExitEnabled
 WarpUseAlignmentBone
 Warping orientation progress %f
 WaterPass
@@ -14321,13 +14330,13 @@ Zero-area light
 \n*** A feature alias in %s doesn't start with "F_"! Aborting shader compile!\n\n
 \n*** A feature in %s doesn't start with "F_"! Aborting shader compile!\n\n
 \n*** A static combo in %s doesn't start with "S_"! Aborting shader compile!\n\n
-\n*** CVfx::ParseBoolFromFile(6866): Error opening file "%s"!\n\n
-\n*** CVfx::ParseCombosAndRulesFromFileHelper(7063): Error opening file "%s"!\n\n
-\n*** CVfx::ParseDescriptionFromFile(6951): Error opening file "%s"!\n\n
-\n*** CVfx::ParseFeaturesFromFile(6552): Error opening file "%s"!\n\n
-\n*** CVfx::ParseIncludeFiles(6510): Error opening include file in features list"%s"!\n\n
-\n*** CVfx::ParseModesFromFile(6360): Error opening file "%s"!\n\n
-\n*** CVfx::ParseVersionFromFile(6912): Error opening file "%s"!\n\n
+\n*** CVfx::ParseBoolFromFile(6978): Error opening file "%s"!\n\n
+\n*** CVfx::ParseCombosAndRulesFromFileHelper(7175): Error opening file "%s"!\n\n
+\n*** CVfx::ParseDescriptionFromFile(7063): Error opening file "%s"!\n\n
+\n*** CVfx::ParseFeaturesFromFile(6664): Error opening file "%s"!\n\n
+\n*** CVfx::ParseIncludeFiles(6622): Error opening include file in features list"%s"!\n\n
+\n*** CVfx::ParseModesFromFile(6472): Error opening file "%s"!\n\n
+\n*** CVfx::ParseVersionFromFile(7024): Error opening file "%s"!\n\n
 \n*** Combo "%s" in %s doesn't match a known combo source!\n\n
 \n*** Combo "%s" in %s either does not follow the 0..N format, is not a valid dynamic combo name, or doesn't match an existing feature or mode argument!\n\n
 \n*** Combo "%s" in %s has arg %s that doesn't match an existing feature!\n\n
@@ -14382,8 +14391,8 @@ Zero-area light
 \n*** Unable to parse Version in HEADER section of %s!\n\n
 \n*** Unknown rule "%s" in %s!\n\n
 \n*** Unknown text found in FEATURES section in %s: "%s"\n\n
-\n*** VfxGetCompileTargetsFromVfxFile(1496): Error opening file "%s"!\n\n
-\n*** VfxGetUsedShaderProgramsFromVfxFile(1573): Error opening file "%s"!\n\n
+\n*** VfxGetCompileTargetsFromVfxFile(1497): Error opening file "%s"!\n\n
+\n*** VfxGetUsedShaderProgramsFromVfxFile(1574): Error opening file "%s"!\n\n
 \n// HACK! Avoid cleanup\n
 \n//\n// Farfield Probe Volumes\n//\n
 \n//\n// Farfield SDF Volumes\n//\n
@@ -14401,7 +14410,7 @@ Zero-area light
 \nUnique to this file:\n
 \nVCS file format is invalid for %s\n
 \nVCS file version is %d instead of %d for %s\n
-\nVfxDynamicShaderCompile(9002): Dynamic shader compile failed for %s in "%s"!\n
+\nVfxDynamicShaderCompile(9114): Dynamic shader compile failed for %s in "%s"!\n
 \nWrite %s Failed!\n
 \n\n ******   LIGHTMAP PACKER ERROR   ******* \n\n Failed to pack charts - please specify a higher resolution lightmap \n\n ******   LIGHTMAP PACKER ERROR   ******* \n\n
 \n\n... Building '%s'\n
@@ -14579,6 +14588,7 @@ adds_cursor_tag
 affects_bone_density
 affects_navmesh_density
 affects_physics_mesh_density
+ag2_event_requirement
 agg_inst
 agg_merge
 agg_nomerge
@@ -14674,6 +14684,7 @@ audio.Freeverb
 audio.Limiter
 audio.Meter
 audio.Mix
+audio.MixSimple
 audio.ModDelay
 audio.Osc
 audio.Out2
@@ -14688,6 +14699,7 @@ audio.ShoeboxReverb2
 audio.SideChain
 audio.Splitter
 audio.SplitterBlend
+audio.SplitterSimple
 audio.SteamAudioDirect
 audio.SteamAudioHybridReverb
 audio.SteamAudioPathing
@@ -14823,7 +14835,6 @@ cell_size
 cells_x
 cells_y
 cells_z
-cg solver
 changelogs
 chart_repacking.dat
 checksum
@@ -15474,6 +15485,7 @@ deformable_surface_bone_source_mesh
 deformable_surface_nav_mesh
 deformable_surface_nav_source_mesh
 deformable_surface_physics_mesh
+deformable_surface_physics_source_mesh
 deformable_surface_render_mesh
 deformable_surface_topology
 deformables
@@ -15617,6 +15629,7 @@ faceposer_folders
 faceposermodel
 facet_name
 facingDamping
+facing_requirement
 fade
 fade %.2f..%.2f
 fade distance
@@ -15636,7 +15649,6 @@ farfield_sdf
 farfield_sdf_%i_bricks.kv3
 farfield_sh2_dc
 farfield_sh2_l1
-fast sweeping block function
 fbmInput
 fetched: %s : %.3f\n
 ff/farfield_%s_%s_z%02i.exr
@@ -15651,8 +15663,6 @@ filetype
 filterFreq
 filterQ
 filterType
-filterinY
-filterinZ
 final
 final mesh
 finish_scene_on_completion
@@ -15661,7 +15671,6 @@ fiv.exr
 fixedValue
 flAnticipationDistance
 flAnticipationTime
-flBias=%?
 flFixedCycleValue
 flMaxSpringTension
 flMinSpeedScale
@@ -15691,11 +15700,11 @@ force_up_to_date_materials
 forcebc3
 forceshortmovement
 fraction
-frags%d.png
 frame %s{r=0},%s{g=a},%s{b=0},%s{a=a} %s
 frames
 frequencyMax
 frequencyMin
+front
 fruits
 fullToInc[(size_t)nFc] == nIc
 fulltype
@@ -15704,6 +15713,7 @@ func_ladder
 func_lightmesh
 func_lightmesh %s has no usable light mesh, its targets will be lightmapped normally.\n
 func_shatterglass
+func_shatterglass2
 fused_child
 g_pPreviousFullFileSystem == nullptr
 g_pRCFS == &s_StdResourceCompileFileSystem
@@ -15756,8 +15766,9 @@ game:tools/images/pulse_editor/namereference_from_this.png
 game:tools/images/pulse_editor/no_namereference_from_this.png
 game:tools/images/pulse_editor/port_visibility_hidden.png
 game:tools/images/pulse_editor/port_visibility_visible.png
-game:tools/images/vmixtool/dsp_sum.png
 gamedata
+gameinfofeature
+gameinfofeature expects one quoted key, i.e. gameinfofeature( 'FeatureName' )
 gamepath
 gameplay
 gamma
@@ -15772,9 +15783,8 @@ getExecutingFilePath
 glass_fracture
 glview.exe
 gpu_init\n
-gradientx
-gradienty
-gradientz
+grain_ms
+grain_var
 graphCompiler
 graphDoc
 graphResourceName
@@ -15901,6 +15911,7 @@ items
 items_game.txt
 items_master.txt
 items_neutral
+jitter
 jsSource
 kAnimGraphSaveRestoreVersion
 keyValues3Data
@@ -15933,7 +15944,8 @@ lib_6_4
 libmpg123-0.dll
 lightProbeVolumeTextureArg
 light_*
-light_cookie
+light_cookies
+light_cookies.exr
 light_environment has no bounds set for precomputed shadowmap!  Potentially wasting a ton of precision! Using min %f %f %f, max %f %f %f as a default.\n
 light_environment has no bounds set for precomputed shadowmap, and the previous compile didn't record any. Skipping its precomputed depth pyramid in this entity-only build. Run a full compile to restore it.\n
 light_irradvolume
@@ -16160,6 +16172,7 @@ m_attribIdx
 m_attributes
 m_bAddBoneToRenderMesh
 m_bAllowLayerOverride
+m_bAnchorIsExternal
 m_bAnchorPoint
 m_bAnimRotation
 m_bApplyContextToWorld
@@ -16173,6 +16186,7 @@ m_bDepleteBeforeRepeat
 m_bDevShader
 m_bDomainValueBroadcast
 m_bEnableChildModel
+m_bExitEnabled
 m_bExplicitLength
 m_bForceSimulated
 m_bFreeRotation
@@ -16186,7 +16200,6 @@ m_bInterruptThenResume
 m_bInvokedOrScheduled
 m_bIsFarFieldOnly
 m_bIsLayerConstant
-m_bIsTemplate
 m_bIsTwoSided
 m_bLast
 m_bLightInsideFrustum
@@ -16221,7 +16234,6 @@ m_byteCodeData
 m_byteCodeIndex
 m_cachedParamValueType
 m_comboType
-m_concept
 m_constantBufferBindingArray
 m_context
 m_contexts
@@ -16419,6 +16431,7 @@ m_respeakdelay.range
 m_respeakdelay.start
 m_responses
 m_ruleType
+m_sAnchorName
 m_sDynamicVCDFileParam
 m_scriptedSequenceDataMain
 m_selectedResponses
@@ -16523,7 +16536,6 @@ materials/dev/downsample_depth_cs.vmat
 materials/dev/generate_relaxed_cones.vmat
 materials/met_configuration.txt
 materials\default\
-matrix assembly
 maxDistance
 maxStretch
 max_eye_weight
@@ -16534,6 +16546,7 @@ maxmipsize
 memory_limit_mb
 merge_sequence_events
 merged_hammer_mesh_%i
+merged_overlay_mesh_%i
 merged_prop_mesh_%i
 mesh at %.1f %.1f %.1f with %s
 meshSet_%i
@@ -16591,10 +16604,6 @@ models/dev/error.vmdl
 modes
 modifier
 module_name
-mood
-moodbody
-moods_file
-moodsfile
 morph_atlas_pixels
 moveforwarddistance
 moverightdistance
@@ -16633,7 +16642,6 @@ nServerLOD
 nTargetLoop == -1 || nTargetLoop == nLid
 nTargetLoop > 0
 nTwoG >= 0 && ( nTwoG % 2 ) == 0
-nX=%? nY=%?
 name_delta
 namespace
 navProperty_
@@ -16653,7 +16661,6 @@ networkpath
 neutral_creeps
 newLine
 new_facet
-nfrags%d.png
 niceFiltered
 no compiled model
 no longer upgraded with aghanim's scepter
@@ -16724,6 +16731,7 @@ outputMax
 outputMin
 outputPeak
 output_format
+output_gain
 output_mesh_stats
 output_vertex_remap
 overall_compressed_size
@@ -16784,8 +16792,6 @@ patch_version
 path_accompany
 path_events
 path_gravity
-path_npc_freeway
-path_npc_freeway at %g %g %g has nodes with different orientations, only the first node's up is used\n
 path_port
 path_trace_light_flags
 pathing_filter_using_navmesh
@@ -16800,7 +16806,7 @@ pathing_visibility_threshold
 pathingcoeffs
 pathingeq
 pathingmixlevel
-pc64 Nov 18 2026 07:29:51
+pc64 Dec  2 2026 09:22:59
 pending_events
 perchannel
 permissive_panorama_compiles
@@ -16815,11 +16821,13 @@ physics_only_model
 physicsbuilder
 physicslib
 physicsmesh_from_render_geometry
+physicsmesh_mesh
 physicsmesh_target_edge_length
 physicsmesh_use_render_mesh
 pitch.cos
 pitch.sin
 pitchScale
+pitch_spread
 playback_time
 player_camera_control
 playoverscript
@@ -16911,7 +16919,6 @@ raw_size
 readDirectory
 readFile
 reading file '%s' of legacy format '%s' - dmxconvert this file to a newer format!\n
-recurse
 recursive
 ref_ent
 refined_type
@@ -16975,10 +16982,10 @@ resourcecompiler: Failed to load patch manifest file "%s" : %s\n
 resourcecompiler: Failed to load patch notes file "%s"\n
 resourcecompiler: Failed to load referenced novel file "%s"\n
 resourcecompiler: Ignoring '-' on command line\n
+resourcecompiler: Missing "files" array in novel manifest file "%s"\n
 resourcecompiler: No DmeModel for mesh compile "%s"!\n
 resourcecompiler: No files match input "%s"\n
 resourcecompiler: No input files found\n
-resourcecompiler: No novel files listed in novel manifest file "%s"\n
 resourcecompiler: No patch files listed in patch manifest file "%s"\n
 resourcecompiler: Novel name not specified in file "%s"\n
 resourcecompiler: Patch name not specified in file "%s"\n
@@ -17086,6 +17093,8 @@ sareverb_probes_spacing
 sareverb_rays
 sareverb_threads
 scale_wrinkle_map
+scan
+scatter
 scene_info.kv3
 scene_meshes.kv3
 scene_ramp
@@ -17099,10 +17108,8 @@ script-gpu.vrad3
 script_path
 scripts
 scripts/%s
-scripts//moods_default.vdata
 scripts//npc_units.vdata
 scripts/change_log.txt
-scripts/moods_default.vdata
 scripts/npc/heroes
 scripts/npc/npc_heroes.txt
 scripts/npc/npc_units.txt
@@ -17111,8 +17118,6 @@ scrollpos
 sdf_%i
 sdf_band_neg
 sdf_band_pos
-sdf_postweep.png
-sdf_presweep.png
 sdf_resolution
 sdktools/bin/tscompiler.js
 sdktools/bin/win64/typescriptcompiler/typescript.js
@@ -17148,6 +17153,7 @@ sh2_r.exr
 shaders\vfx
 shadow view frusta
 shadowmap
+shape_spread
 shard
 shared with the container
 sharp_angle_threshold
@@ -17196,6 +17202,7 @@ sounds/ir/default.vsnd
 soundstacks/subgraph_default.vmix
 soundsystem_voicecontainers
 sourceKey
+sourceKeysPrefix
 sourceLineColumn
 sourceState
 sourceValue
@@ -17255,7 +17262,6 @@ suppress_required_special_dependency
 suppress_texture_compiles
 suppresslipsync
 surface 
-sweep took %s secs
 synctofollowinggesture
 syntacticErrors
 sys.Group
@@ -17285,6 +17291,7 @@ thensimple
 tileMeshBaseGeometry
 tmFrame
 to_subtype
+tolerance_degrees
 tools.lightmapres
 tools.lightmesh
 tools.steamaudiogeometry
@@ -17388,6 +17395,8 @@ up.z
 url(
 use_basevertex
 use_tint_color
+uv0_back
+uv0_front
 v %.4f %.4f %.4f\n
 v8.dll
 v8system
@@ -17432,6 +17441,7 @@ visibility_hints
 visible_scopes
 vism%i_mt_%s
 vmatrix
+vmdl_c
 vmmd
 vmodulemetadata
 vmtst

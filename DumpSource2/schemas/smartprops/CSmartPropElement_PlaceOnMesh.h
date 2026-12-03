@@ -6,16 +6,24 @@ class CSmartPropElement_PlaceOnMesh : public CSmartPropElement_Deformer
 {
 	// MPropertyStartGroup = ""
 	// MPropertyFriendlyName = "Reference Edge"
-	// MPropertyDescription = "Edge of each face that is the bottom edge of the elements placed on it. Local X runs along it, counter-clockwise around the face, Y points into the face and Z is the face normal. The origin is the corner of the face where the reference edge starts."
-	CSmartPropAttributeOrientationMode m_nPickMode; // = "FIRST_CLOSED_EDGE"
-	// MPropertyFriendlyName = "Axis"
-	// MPropertyDescription = "Direction the reference edge should run along."
-	// MPropertySuppressExpr = "( m_nPickMode != OBJECT_SPACE ) && ( m_nPickMode != WORLD_AXIS )"
-	CSmartPropAttributeVector m_vReferenceAxis; // = [ 1, 0, 0 ]
-	// MPropertyFriendlyName = "Axis Points Into Face"
-	// MPropertyDescription = "When true, the reference edge is the edge whose direction into the face, local Y, points most along the axis, instead of the edge that runs most along it. For example an edge running along +X on a face with normal -Y points into the face along +Z."
-	// MPropertySuppressExpr = "( m_nPickMode != OBJECT_SPACE ) && ( m_nPickMode != WORLD_AXIS )"
-	CSmartPropAttributeBool m_bAxisPointsIntoFace;
+	// MPropertyDescription = "Edge of each face that is the bottom edge of the elements placed on it. Local X runs along it, counter-clockwise around the face, Y points into the face and Z is the face normal. The origin is the corner of the face where the reference edge starts. Edges that are equally good go to the one furthest down the face in world space."
+	CSmartPropAttributeOrientationMode m_nPickMode; // = "TOPOLOGY"
+	// MPropertyFriendlyName = "Open Edge"
+	// MPropertyDescription = "When true, the reference edge is an open edge, otherwise a closed edge. Where several edges qualify, an edge whose start touches another edge of the same kind is preferred, the last of such a run going counter-clockwise. Faces without an edge of that kind use their longest edge."
+	// MPropertySuppressExpr = "m_nPickMode != TOPOLOGY"
+	CSmartPropAttributeBool m_bOpenEdge; // = true
+	// MPropertyFriendlyName = "Longest Edge"
+	// MPropertyDescription = "When true, the reference edge is the longest edge, otherwise the shortest edge."
+	// MPropertySuppressExpr = "m_nPickMode != LENGTH"
+	CSmartPropAttributeBool m_bLongestEdge; // = true
+	// MPropertyFriendlyName = "World Space"
+	// MPropertyDescription = "When true, the reference edge is aligned to world +Z, or world +Y for faces that face up or down. Otherwise it is aligned to the +Z and +Y axes of the mesh."
+	// MPropertySuppressExpr = "m_nPickMode != ALIGNMENT"
+	CSmartPropAttributeBool m_bWorldSpace; // = true
+	// MPropertyFriendlyName = "Second UV Channel"
+	// MPropertyDescription = "When true, the reference edge runs along U of the second UV channel, otherwise the first."
+	// MPropertySuppressExpr = "m_nPickMode != UV"
+	CSmartPropAttributeBool m_bSecondUVChannel;
 	// MPropertyFriendlyName = "Mesh Name"
 	// MPropertyDescription = "Name of the mesh to use. This mesh name will show up in the property editor when selecting a placement of this smart prop in Hammer, allowing selection of a mesh object in the map to use."
 	CUtlString m_MeshName;

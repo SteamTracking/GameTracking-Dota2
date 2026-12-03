@@ -1,0 +1,172 @@
+criterion "Ispugna_automaton" "classname" "npc_dota_pugna_automaton" weight 5 required
+criterion "IsPugnaAutomatonSummonWards" "ability_name" "dark_carnival_pugna_automaton_summon_wards" weight 5 required
+criterion "IsPugnaAutomatonNetherBlast" "ability_name" "dark_carnival_pugna_automaton_nether_blast" weight 5 required
+criterion "IsPugnaAutomatonDecrepify" "ability_name" "dark_carnival_pugna_automaton_decrepify" weight 5 required
+criterion "IsPugnaAutomatonLifeDrain" "ability_name" "dark_carnival_pugna_automaton_life_drain" weight 5 required
+criterion "IsPugnaAutomatonNetherWardSwap" "ability_name" "dark_carnival_pugna_automaton_nether_ward_swap" weight 5 required
+
+Response pugna_automaton_CustomIsBossIntro
+{
+	speak "pugna_auto_pugna_spawn_02"
+	speak "pugna_auto_pugna_spawn_03"
+	speak "pugna_auto_pugna_spawn_04"
+	speak "pugna_auto_pugna_spawn_05"
+	speak "pugna_auto_pugna_battlebegins_01"
+}
+
+Rule pugna_automaton_CustomIsBossIntro_Rule
+{
+	criteria Custom Ispugna_automaton IsBossIntro
+	response pugna_automaton_CustomIsBossIntro
+}
+
+Response pugna_automaton_CustomIsAbilityUseIsPugnaAutomatonSummonWards
+{
+	speak "pugna_pugna_ability_nward_01" respeakdelay 20
+	speak "pugna_pugna_ability_nward_02" respeakdelay 20
+	speak "pugna_pugna_ability_nward_03" respeakdelay 20
+	speak "pugna_pugna_ability_nward_04" respeakdelay 20
+}
+
+Rule pugna_automaton_CustomIsAbilityUseIsPugnaAutomatonSummonWards_Rule
+{
+	criteria Custom Ispugna_automaton IsAbilityUse IsPugnaAutomatonSummonWards
+	response pugna_automaton_CustomIsAbilityUseIsPugnaAutomatonSummonWards
+}
+
+Response pugna_automaton_CustomIsAbilityUseIsPugnaAutomatonNetherBlastChance_50%
+{
+	speak "pugna_pugna_ability_nblast_01" respeakdelay 20
+	speak "pugna_pugna_ability_nblast_02" respeakdelay 20
+	speak "pugna_auto_pugna_ability_nblast_03" respeakdelay 20
+	speak "pugna_pugna_ability_nblast_05" respeakdelay 20
+}
+
+Rule pugna_automaton_CustomIsAbilityUseIsPugnaAutomatonNetherBlastChance_50%_Rule
+{
+	criteria Custom Ispugna_automaton IsAbilityUse IsPugnaAutomatonNetherBlast Chance_50%
+	response pugna_automaton_CustomIsAbilityUseIsPugnaAutomatonNetherBlastChance_50%
+}
+
+Response pugna_automaton_CustomIsAbilityUseIsPugnaAutomatonDecrepify
+{
+	speak "pugna_pugna_ability_decrep_01" respeakdelay 20
+	speak "pugna_pugna_ability_decrep_04" respeakdelay 20
+	speak "pugna_pugna_ability_decrep_06" respeakdelay 20
+	speak "pugna_pugna_ability_decrep_07" respeakdelay 20
+	speak "pugna_pugna_ability_decrep_12" respeakdelay 20
+}
+
+Rule pugna_automaton_CustomIsAbilityUseIsPugnaAutomatonDecrepify_Rule
+{
+	criteria Custom Ispugna_automaton IsAbilityUse IsPugnaAutomatonDecrepify
+	response pugna_automaton_CustomIsAbilityUseIsPugnaAutomatonDecrepify
+}
+
+Response pugna_automaton_CustomIsAbilityUseIsPugnaAutomatonLifeDrain
+{
+	speak "pugna_pugna_ability_life_02" respeakdelay 20
+	speak "pugna_pugna_ability_life_04" respeakdelay 20
+	speak "pugna_auto_pugna_ability_life_05" respeakdelay 20
+	speak "pugna_pugna_ability_life_06" respeakdelay 20
+	speak "pugna_pugna_ability_life_08" respeakdelay 20
+}
+
+Rule pugna_automaton_CustomIsAbilityUseIsPugnaAutomatonLifeDrain_Rule
+{
+	criteria Custom Ispugna_automaton IsAbilityUse IsPugnaAutomatonLifeDrain
+	response pugna_automaton_CustomIsAbilityUseIsPugnaAutomatonLifeDrain
+}
+
+Response pugna_automaton_CustomIsAbilityUseIsPugnaAutomatonNetherWardSwap
+{
+	speak "pugna_auto_pugna_cast_04" respeakdelay 20
+	speak "pugna_auto_pugna_cast_06" respeakdelay 20
+	speak "pugna_auto_pugna_attack_14" respeakdelay 20
+}
+
+Rule pugna_automaton_CustomIsAbilityUseIsPugnaAutomatonNetherWardSwap_Rule
+{
+	criteria Custom Ispugna_automaton IsAbilityUse IsPugnaAutomatonNetherWardSwap
+	response pugna_automaton_CustomIsAbilityUseIsPugnaAutomatonNetherWardSwap
+}
+
+Response pugna_automaton_CustomIsHeroKilled
+{
+	speak "pugna_auto_pugna_kill_01"
+	speak "pugna_auto_pugna_kill_02"
+	speak "pugna_auto_pugna_kill_03"
+	speak "pugna_auto_pugna_kill_04"
+	speak "pugna_auto_pugna_kill_05"
+	speak "pugna_auto_pugna_kill_06"
+	speak "pugna_auto_pugna_kill_07"
+	speak "pugna_auto_pugna_kill_08"
+	speak "pugna_auto_pugna_kill_09"
+	speak "pugna_auto_pugna_kill_10"
+	speak "pugna_auto_pugna_kill_13"
+	speak "pugna_auto_pugna_kill_14"
+	speak "pugna_auto_pugna_kill_15"
+	speak "pugna_auto_pugna_kill_11"
+	speak "pugna_auto_pugna_kill_16"
+}
+
+Rule pugna_automaton_CustomIsHeroKilled_Rule
+{
+	criteria Custom Ispugna_automaton IsHeroKilled
+	response pugna_automaton_CustomIsHeroKilled
+}
+
+Response pugna_automaton_CustomIsHeroKilledIsPugnaAutomatonLifeDrain
+{
+	speak "pugna_pugna_ability_life_01"
+	speak "pugna_auto_pugna_ability_life_03"
+}
+
+Rule pugna_automaton_CustomIsHeroKilledIsPugnaAutomatonLifeDrain_Rule
+{
+	criteria Custom Ispugna_automaton IsHeroKilled IsPugnaAutomatonLifeDrain
+	response pugna_automaton_CustomIsHeroKilledIsPugnaAutomatonLifeDrain
+}
+
+Response pugna_automaton_CustomIsLaugh
+{
+	speak "pugna_auto_pugna_laugh_01" respeakdelay 20
+	speak "pugna_auto_pugna_laugh_02" respeakdelay 20
+	speak "pugna_auto_pugna_laugh_03" respeakdelay 20
+	speak "pugna_auto_pugna_laugh_04" respeakdelay 20
+	speak "pugna_auto_pugna_laugh_05" respeakdelay 20
+	speak "pugna_auto_pugna_laugh_06" respeakdelay 20
+	speak "pugna_auto_pugna_laugh_07" respeakdelay 20
+	speak "pugna_auto_pugna_laugh_08" respeakdelay 20
+	speak "pugna_auto_pugna_laugh_09" respeakdelay 20
+	speak "pugna_auto_pugna_laugh_10" respeakdelay 20
+}
+
+Rule pugna_automaton_CustomIsLaugh_Rule
+{
+	criteria Custom Ispugna_automaton IsLaugh
+	response pugna_automaton_CustomIsLaugh
+}
+
+Response pugna_automaton_Death
+{
+	speak "pugna_auto_pugna_death_02"
+	speak "pugna_auto_pugna_death_03"
+	speak "pugna_auto_pugna_death_04"
+	speak "pugna_auto_pugna_death_05"
+	speak "pugna_auto_pugna_death_06"
+	speak "pugna_auto_pugna_death_07"
+	speak "pugna_auto_pugna_death_08"
+	speak "pugna_auto_pugna_death_09"
+	speak "pugna_auto_pugna_death_10"
+	speak "pugna_pugna_death_11"
+	speak "pugna_pugna_death_12"
+	speak "pugna_pugna_death_13"
+}
+
+Rule pugna_automaton_Death_Rule
+{
+	criteria Ispugna_automaton Death
+	response pugna_automaton_Death
+}
+

@@ -1,0 +1,3 @@
+class C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphSniperShrapnel : public C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_Morph
+{
+};

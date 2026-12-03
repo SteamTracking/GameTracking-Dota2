@@ -1,0 +1,3 @@
+class CDOTA_DarkCarnival_FunhouseEventNPC_FunhouseShopkeeper : public CDOTA_DarkCarnival_FunhouseEventNPC
+{
+};

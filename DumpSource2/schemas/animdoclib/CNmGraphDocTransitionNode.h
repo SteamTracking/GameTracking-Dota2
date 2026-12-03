@@ -9,8 +9,12 @@ class CNmGraphDocTransitionNode : public CNmGraphDocResultNode
 	NmRootMotionBlendMode_t m_rootMotionBlend; // = "Blend"
 	// MPropertyGroupName = "+Transition"
 	NmEasingOperation_t m_blendWeightEasing; // = "Linear"
-	// MPropertyGroupName = "+Transition"
-	float32 m_flBoneMaskBlendInTimePercentage; // = 0.33
+	// MPropertyGroupName = "+Masking"
+	CNmGraphDocTransitionNode::MaskMode_t m_maskMode; // = "None"
+	// MPropertyGroupName = "+Masking"
+	// MPropertyAttrStateCallback
+	// MPropertyAttributeRange = "0.01 0.9"
+	float32 m_flMaskHoldTimePercentage; // = 0.33
 	// MPropertyGroupName = "+Target Time"
 	CNmGraphDocTransitionNode::TimeMatchMode_t m_timeMatchMode; // = "None"
 	// MPropertyGroupName = "+Target Time"

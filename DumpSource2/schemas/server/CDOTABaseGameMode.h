@@ -2,6 +2,8 @@
 class CDOTABaseGameMode : public CBaseEntity
 {
 	CUtlString m_ForcedHUDSkin;
+	item_definition_index_t m_nForcedMusicPackItemDef;
+	item_definition_index_t m_nForcedAnnouncerPackItemDef;
 	HeroID_t m_nCustomGameForceHeroSelectionId;
 	HeroFacetID_t m_nCustomGameForceHeroVariant;
 	bool m_bAlwaysShowPlayerInventory;
@@ -43,6 +45,7 @@ class CDOTABaseGameMode : public CBaseEntity
 	bool m_bIsDaynightCycleDisabled;
 	float32 m_flDaynightCycleAdvanceRate;
 	bool m_bAreWeatherEffectsDisabled;
+	bool m_bIsMinimapFogOfWarDisabled;
 	bool m_bDisableHudFlip;
 	bool m_bEnableFriendlyBuildingMoveTo;
 	bool m_bIsDeathOverlayDisabled;

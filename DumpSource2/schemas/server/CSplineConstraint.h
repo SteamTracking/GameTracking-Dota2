@@ -1,6 +1,7 @@
 class CSplineConstraint : public CPhysConstraint
 {
 	Vector m_vAnchorOffsetRestore;
+	Quaternion m_qRelativeOrientationRestore;
 	CHandle< CBaseEntity > m_hSplineEntity;
 	// MPhysPtr
 	IPhysicsBody* m_pSplineBody;
@@ -17,4 +18,5 @@ class CSplineConstraint : public CPhysConstraint
 	VectorWS m_vPreSolveAnchorPos;
 	GameTime_t m_StartTransitionTime;
 	Vector m_vTangentSpaceAnchorAtTransitionStart;
+	Quaternion m_qRelativeOrientationAtTransitionStart;
 };

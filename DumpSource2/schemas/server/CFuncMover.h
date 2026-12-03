@@ -87,6 +87,7 @@ class CFuncMover : public CBaseModelEntity
 	CEntityIOOutput m_OnStartReverse;
 	CEntityIOOutput m_OnStop;
 	CEntityIOOutput m_OnStopped;
+	CEntityIOOutput m_OnRemove;
 	bool m_bNextNodeReturnsCurrent;
 	bool m_bStartedMoving;
 	CFuncMover::FollowEntityDirection_t m_eFollowEntityDirection;

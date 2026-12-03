@@ -85,7 +85,6 @@ enum EGCItemMsg {
 	k_EMsgGCToGCRefreshSOCache = 2549;
 	k_EMsgGCToGCGrantAccountRolledItems = 2554;
 	k_EMsgGCToGCGrantSelfMadeItemToAccount = 2555;
-	k_EMsgGCToGCUnlockCrate = 2556;
 	k_EMsgGCStatueCraft = 2561;
 	k_EMsgGCRedeemCode = 2562;
 	k_EMsgGCRedeemCodeResponse = 2563;
@@ -371,12 +370,6 @@ message CMsgGCToGCGrantSelfMadeItemToAccount {
 	optional uint32 accountid = 2;
 }
 
-message CMsgGCToGCUnlockCrate {
-	optional uint32 account_id = 1;
-	optional uint64 crate_item_id = 2 [boxed_type = "itemid_t"];
-	optional uint64 key_item_id = 3 [boxed_type = "itemid_t"];
-}
-
 message CMsgUseItem {
 	optional uint64 item_id = 1 [boxed_type = "itemid_t"];
 	optional fixed64 target_steam_id = 2;
@@ -462,6 +455,7 @@ message CMsgDevNewItemRequestResponse {
 		k_eNotAllowed = 5;
 		k_eUnknownItemDef = 6;
 		k_eItemDefNotAllowed = 7;
+		k_eItemDefExpired = 8;
 	}
 
 	optional .CMsgDevNewItemRequestResponse.EResponse result = 1 [default = k_eInternalError];

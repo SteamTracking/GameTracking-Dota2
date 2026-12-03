@@ -228,7 +228,7 @@ CBaseCombatCharacter_API
 	input SetRelationship(PVAL_EHANDLE:base_combat_character _Target "base_combat_character", PVAL_STRING param "param");
 }
 
-// fingerprint = 1354948191
+// fingerprint = 3682365406
 CBaseEntity_API
 {
 	// m_FriendlyName = "Add Attribute"
@@ -492,6 +492,13 @@ CBaseEntity_API
 	// allow_broadcast_array = false
 	// allow_broadcast_domain = false
 	input GetDebugString(PVAL_EHANDLE _Target "Entity Handle") -> (PVAL_STRING retval "Result");
+
+	// m_FriendlyName = "Get Eye Angles Forward"
+	// m_Description = "The entity eye angles."
+	// generic_node_category = 4
+	// allow_broadcast_array = false
+	// allow_broadcast_domain = false
+	input GetEyeAnglesForward(PVAL_EHANDLE _Target "Entity Handle") -> (PVAL_VEC3 retval "Result");
 
 	// m_FriendlyName = "Get Eye Position"
 	// m_Description = "The entity eye position."
@@ -3542,7 +3549,7 @@ CFuncMoveLinear_API
 	output OnFullyOpen -> (PVAL_EHANDLE:func_movelinear _Target "Target");
 }
 
-// fingerprint = 720696301
+// fingerprint = 2281030579
 CFuncMover_API
 {
 	// m_FriendlyName = "Clear Follow Mover Entity"
@@ -3942,6 +3949,9 @@ CFuncMover_API
 
 	// m_FriendlyName = "On Node Passed"
 	output OnNodePassed -> (PVAL_EHANDLE:func_mover _Target "Target", PVAL_STRING param "param");
+
+	// m_FriendlyName = "On Remove"
+	output OnRemove -> (PVAL_EHANDLE:func_mover _Target "Target");
 
 	// m_FriendlyName = "On Start"
 	output OnStart -> (PVAL_EHANDLE:func_mover _Target "Target");
@@ -4815,26 +4825,6 @@ CGunTarget_API
 
 	// m_FriendlyName = "On Death"
 	output OnDeath -> (PVAL_EHANDLE:func_guntarget _Target "Target");
-}
-
-// fingerprint = 2437135710
-CInfoDynamicShadowHint_API
-{
-	// m_FriendlyName = "Disable"
-	// hidden_in_tool
-	// allow_broadcast_array
-	// allow_broadcast_domain
-	// pulse_inflows = default
-	// pulse_outflows = default {"allow_direct_return":true}
-	input Disable(PVAL_EHANDLE:info_dynamic_shadow_hint _Target "info_dynamic_shadow_hint");
-
-	// m_FriendlyName = "Enable"
-	// hidden_in_tool
-	// allow_broadcast_array
-	// allow_broadcast_domain
-	// pulse_inflows = default
-	// pulse_outflows = default {"allow_direct_return":true}
-	input Enable(PVAL_EHANDLE:info_dynamic_shadow_hint _Target "info_dynamic_shadow_hint");
 }
 
 // fingerprint = 2584554170
@@ -6877,7 +6867,7 @@ CPhysBox_API
 	output OnStartTouch -> (PVAL_EHANDLE:func_physbox _Target "Target");
 }
 
-// fingerprint = 621336128
+// fingerprint = 1861204261
 CPhysConstraint_API
 {
 	// m_FriendlyName = "Break"
@@ -6927,6 +6917,13 @@ CPhysConstraint_API
 	// pulse_inflows = default
 	// pulse_outflows = default {"allow_direct_return":true}
 	input EnableLinearConstraint(PVAL_EHANDLE:phys_constraint_base _Target "phys_constraint_base");
+
+	// m_FriendlyName = "Get Break Progress"
+	// m_Description = "How close this constraint is to breaking, from 0 to 1. Reports the value from whichever of its break limits (impulse, torque, break-after-time, gravity grab tension) is closest to breaking."
+	// generic_node_category = 4
+	// allow_broadcast_array = false
+	// allow_broadcast_domain = false
+	input GetBreakProgress(PVAL_EHANDLE:phys_constraint_base _Target "phys_constraint_base") -> (PVAL_FLOAT retval "Result");
 
 	// m_FriendlyName = "Set Motor Target Velocity"
 	// hidden_in_tool
@@ -8749,7 +8746,7 @@ CPulseFuncs_GameParticleManager
 	function SetEffectTextString(PVAL_LEAF:ParticleIndex_t iEffect "Effect", PVAL_STRING pText "Text", PVAL_BOOL bLocalize "Localize" = true);
 }
 
-// fingerprint = 3039381659
+// fingerprint = 1836625852
 CPulseMathlib
 {
 	// m_FriendlyName = "Abs Float"
@@ -9101,6 +9098,14 @@ CPulseMathlib
 	// has_observable_context
 	// is_pure_value
 	function MakeAngleFromForwardVector(PVAL_VEC3 vForward "Forward") -> (PVAL_QANGLE retval "Result");
+
+	// m_FriendlyName = "Make Angle From Forward Vector With Reference Up"
+	// m_Description = "Make an Angle from a Forward Vector, with a reference Up vector to influence final rotation"
+	// expr_alias = "vec2angUp"
+	// expr_alias_info = "vec2angUp( Vector vForward, Vector vUp )"
+	// has_observable_context
+	// is_pure_value
+	function MakeAngleFromForwardVectorWithReferenceUp(PVAL_VEC3 vForward "Forward", PVAL_VEC3 vUp "Up") -> (PVAL_QANGLE retval "Result");
 
 	// m_FriendlyName = "Make Color"
 	// m_Description = "Make a Color from component parts"
@@ -11212,6 +11217,7 @@ GET!CTestPulseIO_API
 @lib:server.dll!CDOTA_BaseNPC_Shop_API = 0
 @lib:server.dll!CDOTA_BaseNPC_Trap_Ward_API = 0
 @lib:server.dll!CDOTA_BaseNPC_Watch_Tower_API = 0
+@lib:server.dll!CDOTA_DarkCarnival_PressurePlate_API = 0
 @lib:server.dll!CDOTA_GameMechanic_AutoRecovery_API = 0
 @lib:server.dll!CDOTA_Item_API = 0
 @lib:server.dll!CDOTA_Item_RuneSpawner_Bounty_API = 0
@@ -11248,7 +11254,6 @@ GET!CTestPulseIO_API
 @lib:server.dll!CFoWRevealerEntity_API = 0
 @lib:server.dll!CFuncNavObstruction_API = 0
 @lib:server.dll!CFuncTrackChange_API = 0
-@lib:server.dll!CInfoDynamicShadowHintBox_API = 0
 @lib:server.dll!CInfoFan_API = 0
 @lib:server.dll!CIngameEvent_SeasonalRewardLine_API = 0
 @lib:server.dll!CInstancedSceneEntity_API = 0
@@ -11310,10 +11315,9 @@ GET!CTestPulseIO_API
 @lib:server.dll!CSoundEventSphereEntity_API = 0
 @lib:server.dll!CSoundOpvarSetAutoRoomEntity_API = 0
 @lib:server.dll!CSoundOpvarSetBoxEntity_API = 0
-@lib:server.dll!CSoundOpvarSetEnclosureEntity_API = 0
+@lib:server.dll!CSoundOpvarSetMeshEntity_API = 0
 @lib:server.dll!CSoundOpvarSetOBBWindEntity_API = 0
 @lib:server.dll!CSoundOpvarSetPathCornerEntity_API = 0
-@lib:server.dll!CSoundOpvarSetPathHelper_API = 0
 @lib:server.dll!CSoundStackSave_API = 0
 @lib:server.dll!CTeam_API = 0
 @lib:server.dll!CTestPulseIOComponent_DerivedAPI = 0

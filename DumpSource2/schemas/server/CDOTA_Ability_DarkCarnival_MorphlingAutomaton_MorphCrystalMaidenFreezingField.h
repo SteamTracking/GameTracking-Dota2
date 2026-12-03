@@ -1,0 +1,3 @@
+class CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphCrystalMaidenFreezingField : public CDOTA_Ability_DarkCarnival_MorphlingAutomaton_Morph
+{
+};

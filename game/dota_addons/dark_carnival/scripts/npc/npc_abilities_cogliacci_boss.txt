@@ -1,0 +1,657 @@
+"DOTAAbilities"
+{
+    //=================================================================================================================
+    // Cogliacci: Whip
+    //=================================================================================================================
+    "dark_carnival_cogliacci_whip"
+    {
+
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_CHANNELLED"
+        "IsOnCastBar"                   "0"
+        "AbilityUnitDamageType"         "DAMAGE_TYPE_MAGICAL"
+        "SpellImmunityType"             "SPELL_IMMUNITY_ENEMIES_NO"
+        "SpellDispellableType"          "SPELL_DISPELLABLE_YES"
+        "FightRecapLevel"               "1"
+        "AbilitySound"                  "Hero_Ringmaster.Whip.Channel"
+        "MaxLevel"                      "6"
+
+        // Casting
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastAnimation"          "ACT_DOTA_CAST_ABILITY_1"
+        "AbilityChannelAnimation"       "ACT_DOTA_CHANNEL_ABILITY_1"
+        "AbilityCastGestureSlot"        "DEFAULT"
+        "AbilityCastRange"              "99999"
+        "AbilityCastPoint"              "0"
+        "AbilityChannelTime"            "1.55 1.5 1.45 1.4 1.35 1.3"
+
+        // Time
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCooldown"               "3.5"
+
+        // Cost
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityManaCost"               "0"
+
+        // Special
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+            "start_width"
+            {
+                "value"                     "450"
+                "affected_by_aoe_increase"  "1"
+            }
+            "end_width"
+            {
+                "value"                     "225"
+                "affected_by_aoe_increase"  "1"
+            }
+            "damage"                        "2100 2300 2500 2700 2900 3100"
+
+            "whips_per_phase"               "3"
+            "whip_fx_hand_height"           "150"
+            "whip_interval"                 "0.5"
+            "crack_duration"                "0.5"
+            "crack_initial_time"            "1.66"
+            "crack_interval"                "0.33"
+            "crack_end_width_step"
+            {
+                "value"                     "60"
+                "affected_by_aoe_increase"  "1"
+            }
+            "crack_count"                   "3"
+            "escalation_small_radius_per_cast"  "2"
+            "escalation_medium_radius_per_cast" "3"
+            "escalation_big_radius_per_cast"    "4"
+            "crack_forward_offset"          "225"
+            "crack_scatter_radius"          "350"
+            "crack_separation"              "25"
+            "max_multiplier"                "4.0"
+            "fear_duration"                 "0.75 0.8 0.85 0.9 1.0 1.1"
+        }
+    }
+
+    //=================================================================================================================
+    // Boss Cogliacci: Unicycle Move
+    //=================================================================================================================
+    "dark_carnival_cogliacci_unicycle_move"
+    {
+
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityTextureName"            "ringmaster_summon_unicycle"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_ROOT_DISABLES"
+        "IsOnCastBar"                   "0"
+        "AbilitySound"                  "Hero_QueenOfPain.Blink_in"
+        "AbilityUnitDamageType"         "DAMAGE_TYPE_PURE"
+
+
+        // Casting
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastAnimation"          "ACT_DOTA_CAST_ABILITY_3"
+        "AbilityCastRange"              "99999"
+        "AbilityCastPoint"              "1.2"
+        "AnimationIgnoresModelScale"    "1"
+        "AnimationPlaybackRate"         "0.4"
+        "MaxLevel"                      "6"
+
+        // Time
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCooldown"               "3.0"
+
+        // Cost
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityManaCost"               "0"
+
+        // Special
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+            "speed"                      "1300 1400 1500 1600 1700 1800"
+            "hit_radius"                 "225"
+            "damage"                      "1400 1600 1800 2000 2200 2400"
+            "knockback_duration"          "0.55 0.6 0.65 0.7 0.75 0.8"
+            "knockback_distance"          "90 100 110 120 130 140"
+            "knockback_height"            "90 100 110 120 130 140"
+            "whoopee_cloud_radius"        "450"
+            "whoopee_cloud_duration"      "6.0"
+            "whoopee_cloud_dps"           "450 500 550 600 650 700"
+            "whoopee_cloud_tick_interval" "0.5"
+            "whoopee_cloud_slow"          "-35"
+            "whoopee_arc_height"          "300"
+            "scuttle_dagger_interval"     "0.15"
+            "scuttle_dagger_range"        "1200"
+            "scuttle_dagger_width"        "90"
+            "scuttle_dagger_speed"        "1100"
+            "scuttle_dagger_vision"       "150"
+            "scuttle_dagger_damage"       "850 900 950 1000 1050 1100"
+            "bleed_duration"              "4"
+            "bleed_health_pct"            "4 4.5 5 5.5 6 6.5"
+            "bleed_creep_dps"             "70 75 80 85 90 95"
+            "tick_interval"               "1.0"
+            "slow_percent"                "100"
+            "slow_duration"               "0.55 0.6 0.65 0.7 0.75 0.8"
+            "escalation_speed_pct_per_cast"   "6"
+            "escalation_damage_pct_per_cast"  "6"
+        }
+    }
+
+    //=================================================================================================================
+    // Boss Cogliacci: Impalement Arts
+    //=================================================================================================================
+    "dark_carnival_cogliacci_impalement_arts"
+    {
+
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityTextureName"            "ringmaster_impalement_arts"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_CHANNELLED"
+        "IsOnCastBar"                   "0"
+        "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_ENEMY"
+        "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+        "AbilityUnitDamageType"         "DAMAGE_TYPE_MAGICAL"
+        "SpellImmunityType"             "SPELL_IMMUNITY_ENEMIES_NO"
+        "SpellDispellableType"          "SPELL_DISPELLABLE_YES"
+        "FightRecapLevel"               "1"
+        "MaxLevel"                      "6"
+
+        // Casting
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastAnimation"          "ACT_DOTA_CAST_ABILITY_4"
+        "AbilityChannelAnimation"       "ACT_DOTA_GENERIC_CHANNEL_1"
+        "AbilityCastGestureSlot"        "DEFAULT"
+        "AbilityCastRange"              "99999"
+        "AnimationIgnoresModelScale"    "1"
+        "AbilityCastPoint"              "2.0"
+
+        // Time
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCooldown"               "10"
+
+        // Cost
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityManaCost"               "0"
+
+        // Values
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+            "channel_end_delay"         "0.5"
+            "wave_count"                "4"
+            "daggers_per_wave"          "8"
+            "dagger_interval"           "0.35"
+            "wave_interval"             "0.0"
+            "dagger_angle_step"         "90"
+            "wave_angle_offset"         "45"
+            "warning_lead_time"         "1.0"
+            "orbit_start_radius"        "100"
+            "orbit_expand_speed"        "250"
+            "orbit_seconds_per_rotation"    "10"
+            "dagger_range"              "2000"
+            "dagger_width"              "90"
+            "dagger_damage"             "1800 2000 2200 2400 2600 2800"
+            "bleed_duration"            "4"
+            "bleed_health_pct"          "3.5 4 4.5 5 5.5 6.0"
+            "bleed_creep_dps"           "65 70 75 80 85 90"
+            "tick_interval"             "1.0"
+            "slow_percent"              "100"
+            "slow_duration"             "0.5 0.55 0.6 0.65 0.7 0.75"
+        }
+    }
+
+    //=================================================================================================================
+    // Boss Cogliacci: The Box Summons
+    //=================================================================================================================
+    "dark_carnival_cogliacci_the_box_summons"
+    {
+
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityTextureName"            "ringmaster_the_box"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_CHANNELLED"
+        "IsOnCastBar"                   "0"
+        "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_ENEMY"
+        "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+        "AbilityUnitDamageType"         "DAMAGE_TYPE_MAGICAL"
+        "SpellImmunityType"             "SPELL_IMMUNITY_ENEMIES_NO"
+        "SpellDispellableType"          "SPELL_DISPELLABLE_YES"
+        "FightRecapLevel"               "1"
+        "MaxLevel"                      "6"
+
+        // Casting
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastAnimation"          "ACT_DOTA_CAST_ABILITY_4"
+        "AbilityChannelAnimation"       "ACT_DOTA_GENERIC_CHANNEL_1"
+        "AbilityCastGestureSlot"        "DEFAULT"
+        "AbilityCastRange"              "99999"
+        "AbilityCastPoint"              "0.5"
+
+        // Time
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCooldown"               "10"
+
+        // Cost
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityManaCost"               "0"
+
+        // Values
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+            "max_box_count"             "8"
+            "box_interval"              "1.45 1.4 1.35 1.3 1.25 1.2"
+            "box_arc_half_width"        "750"
+            "box_arc_forward_min"       "200"
+            "box_arc_forward_bulge"     "200"
+            "box_slot_search_step"      "32"
+            "chase_delay"               "1.0"
+            "chase_box_count"           "4"
+            "clown_box_count"           "4"
+            "box_travel_time"           "1.2 1.15 1.1 1.05 1.0 0.95"
+            "chase_hit_radius"          "100"
+            "chase_knockback_distance"  "600"
+            "chase_knockback_duration"  "1.0"
+            "chase_knockback_swap_slop" "0.25"
+            "chase_max_duration"        "2.5"
+            "throw_duration"            "0.8"
+            "box_duration"              "2.5"
+            "box_end_delay"             "2.0"
+            "stolen_item_count"         "1"
+            "item_return_speed"         "1100"
+            "radius"                    "200"
+            "clown_count"               "1 1 1 2 2 2"
+            "box_model_scale_pct"       "85"
+            "player_revive_enabled"     "1"
+            "respawn_box_health"        "30000"
+            "respawn_box_health_per_ascension"  "2000"
+            "respawn_box_health_bar_offset"     "120"
+            "respawn_box_vision"        "150"
+        }
+    }
+
+    //=================================================================================================================
+    // Boss Cogliacci: Spotlight
+    //=================================================================================================================
+    "dark_carnival_cogliacci_spotlight"
+    {
+
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityTextureName"            "ringmaster_spotlight"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_CHANNELLED"
+        "IsOnCastBar"                   "0"
+        "MaxLevel"                      "6"
+        "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_ENEMY"
+        "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+        "AbilityUnitDamageType"         "DAMAGE_TYPE_MAGICAL"
+        "SpellImmunityType"             "SPELL_IMMUNITY_ENEMIES_NO"
+        "SpellDispellableType"          "SPELL_DISPELLABLE_YES"
+        "FightRecapLevel"               "1"
+
+        // Casting
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastAnimation"          "ACT_DOTA_CAST_ABILITY_4"
+        "AbilityChannelAnimation"       "ACT_DOTA_TELEPORT"
+        "AbilityCastGestureSlot"        "DEFAULT"
+        "AbilityCastRange"              "99999"
+        "AbilityCastPoint"              "2.0"
+        "AbilityChannelTime"            "7.0"
+
+        // Time
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCooldown"               "10"
+
+        // Cost
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityManaCost"               "0"
+
+        // Values
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+            // Shared
+            "radius"                           "305 290 275 260 245 230"
+            "blind_vision"                     "1"
+            "darkness_dps"                     "120 130 140 150 160 170"
+            "darkness_dps_pct"                 "31 33 35 37 39 41"
+            "damage_interval"                  "0.1"
+            "move_away_speed"                  "220 240 255 270 285 300"
+            "spotlight_delay"                  "1.0"
+            "home_leash_radius"                "1800"
+
+            // Escalation
+            "escalation_speed_per_cast"        "6"
+            "escalation_radius_per_cast"       "6"
+
+            "single_spotlight_radius_scale"    "1.5"
+            "pattern_radius"                   "550"
+            "pattern_speed_pct"                "125"
+            "hook_count"                       "3"
+            "hook_speed"                       "800 850 900 950 1000 1050"
+            "hook_return_speed"                "1500 1600 1700 1800 1900 2000"
+            "hook_width"                       "175"
+            "hook_head_offset"                 "280"
+            "hook_damage"                      "1800 1950 2100 2250 2400 2550"
+        }
+    }
+
+    //=================================================================================================================
+    // Boss Cogliacci: Wheel Of Wonder
+    //=================================================================================================================
+    "dark_carnival_cogliacci_wheel_of_wonder"
+    {
+
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityTextureName"            "ringmaster_wheel"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_CHANNELLED"
+        "IsOnCastBar"                   "0"
+        "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_ENEMY"
+        "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+        "AbilityUnitDamageType"         "DAMAGE_TYPE_PURE"
+        "SpellImmunityType"             "SPELL_IMMUNITY_ENEMIES_YES"
+        "SpellDispellableType"          "SPELL_DISPELLABLE_YES"
+        "FightRecapLevel"               "1"
+        "MaxLevel"                      "6"
+
+        // Casting
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastAnimation"          "ACT_DOTA_CAST_ABILITY_5"
+        "AbilityChannelAnimation"       "ACT_DOTA_GENERIC_CHANNEL_1"
+        "AbilityCastGestureSlot"        "DEFAULT"
+        "AbilityCastRange"              "99999"
+        "AbilityCastPoint"              "2.0"
+        "AbilityChannelTime"            "10.0"
+
+        // Time
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCooldown"               "10"
+
+        // Cost
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityManaCost"               "0"
+
+        "AbilityValues"
+        {
+            // Shared
+            "num_wheels"                                    "20"
+            "num_waves"                                     "4"
+            "wheel_radius"                                  "70"
+            "wheel_spacing"                                 "150"
+            "wheel_interval"                                "0.1"
+            "wheel_damage"                                  "1500 1600 1700 1800 1900 2000"
+            "wheel_speed"                                   "650 680 710 740 770 800"
+            "wheel_wave_interval"                           "0.0"
+            "wheel_spawn_delay"                             "0.4"
+            "wheel_release_delay"                           "0.2"
+            "rear_wheel_distance"                           "400"
+
+            // Escalation
+            "wheels_escalation_per_cast_pct"                "10"
+
+            // Transformed
+            "transformed_wheels_pct"                        "100"
+            "transformed_spawn_rate_pct"                    "100"
+        }
+    }
+
+    //=================================================================================================================
+    // Boss Cogliacci: Weak Man Tonic
+    //=================================================================================================================
+    "dark_carnival_cogliacci_weak_man_tonic"
+    {
+
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityTextureName"            "ringmaster_strongman_tonic"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+        "IsOnCastBar"                   "0"
+        "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_ENEMY"
+        "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO"
+        "SpellImmunityType"             "SPELL_IMMUNITY_ENEMIES_NO"
+        "SpellDispellableType"          "SPELL_DISPELLABLE_NO"
+        "FightRecapLevel"               "1"
+        "MaxLevel"                      "6"
+
+        // Casting
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastAnimation"          "ACT_DOTA_OVERRIDE_ABILITY_2"
+        "AbilityCastGestureSlot"        "DEFAULT"
+        "AbilityCastPoint"              "0.5"
+        "AbilityCastRange"              "99999"
+
+        // Time
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCooldown"               "10"
+
+        // Cost
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityManaCost"               "0"
+
+        "AbilityValues"
+        {
+            "projectile_speed"              "1200"
+            "knockback_distance"            "500"
+            "knockback_duration"            "0.4"
+            "knockback_height"              "80"
+            "model_scale_reduction_pct"     "50"
+            "max_health_reduction_pct"      "30 35 40 45 50 55"
+            "damage_reduction_pct"          "30 35 40 45 50 55"
+            "model_scale_animate_time"      "0.3"
+            "vessel_health_factor"          "10"
+        }
+    }
+
+    //=================================================================================================================
+    // Boss Cogliacci: Bounce Attack
+    //=================================================================================================================
+    "dark_carnival_cogliacci_bounce_attack"
+    {
+
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_CHANNELLED"
+        "MaxLevel"                      "6"
+        "IsOnCastBar"                   "0"
+        "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_ENEMY"
+        "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+        "AbilityUnitDamageType"         "DAMAGE_TYPE_MAGICAL"
+        "SpellImmunityType"             "SPELL_IMMUNITY_ENEMIES_NO"
+        "SpellDispellableType"          "SPELL_DISPELLABLE_YES"
+        "FightRecapLevel"               "1"
+
+        // Casting
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastAnimation"          "ACT_DOTA_CAST_ABILITY_7"		
+        "AbilityChannelAnimation"       "ACT_DOTA_CHANNEL_ABILITY_7"
+        "AbilityCastGestureSlot"        "DEFAULT"
+        "AbilityCastRange"              "99999"
+        "AnimationIgnoresModelScale"    "1"
+        "AbilityCastPoint"              "2.0"
+
+        // Time
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCooldown"               "10"
+
+        // Cost
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityManaCost"               "0"
+
+        // Values
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+            // Shared
+            "channel_end_delay"          "0.5"
+            "throw_duration"             "1.0"
+            "throw_visual_speed_pct"     "50"
+            "fall_duration"              "1.35"
+            "seconds_per_rotation"       "1.0"
+            "gravity"                    "3000"
+            "bounce_gravity"             "2572"
+            "bounce_count"               "3"
+            "bounce_height"              "425"
+            "bounce_height_decay_pct"    "35"
+            "bounce_speed"               "583"
+            "impact_radius"              "175 180 185 190 195 200"
+            "impact_damage"              "1500 1700 1900 2100 2300 2500"
+            "impact_stun_duration"       "0.5"
+            "roll_speed"                 "500"
+            "roll_radius"                "175 180 185 190 195 200"
+            "roll_damage"                "1500 1700 1900 2100 2300 2500"
+            "roll_stun_duration"         "1.0"
+            "roll_max_distance"          "4000"
+
+            // Escalation
+            "fall_speed_escalation_per_cast_pct"    "10"
+
+            "new_behavior"               "1"
+            "new_behavior_sweep_ball_count"     "15"
+            "closest_hero_ball_max_distance"    "300"
+            "new_behavior_ball_spacing_radius_pct"    "200"
+            "new_behavior_spiral_pitch_radius_pct"    "200"
+            "wave_count"                 "6"
+            "wave_ball_count"            "5"
+            "wave_ball_interval"         "0.2"
+            "wave_interval"              "0.5"
+            "wave_fan_angle"             "180"
+            "wave_behind_bounce_phase"   "-0.5"
+            "wave_extra_land_distance"   "75"
+            "wave_yaw_jitter"            "15"
+            "wave_land_offset_jitter"    "125"
+            "wave_alternate_forward_offset_radius_pct"    "50"
+            "wave_spiral_front_offset_radius_pct"         "200"
+            "wave_spiral_behind_offset_radius_pct"        "150"
+
+            // Transformed
+            "burn_duration"              "3.5"
+            "burn_radius"                "175 180 185 190 195 200"
+            "burn_dps"                   "700 750 800 850 900 950"
+            "burn_tick_interval"         "0.5"
+        }
+    }
+
+    //=================================================================================================================
+    // Boss Cogliacci: Passive
+    //=================================================================================================================
+    "dark_carnival_cogliacci_passive"
+    {
+
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "MaxLevel"                      "6"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+        "IsOnCastBar"                   "0"
+
+
+        // Special
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+            "status_resist"        "20 30 40 50 60 70"
+            "transformation_min_ascension"      "3"
+            "first_form_extra_health_pct"       "-40"
+            "transformed_extra_health_pct"      "-60"
+            "transformation_wheel_health_pct"   "15"
+        }
+    }
+
+    //=================================================================================================================
+    // Boss Cogliacci: Transformation
+    //=================================================================================================================
+    "dark_carnival_cogliacci_transformation"
+    {
+
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityTextureName"            "ringmaster_the_box"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_UNRESTRICTED"
+        "MaxLevel"                      "6"
+        "IsOnCastBar"                   "0"
+
+        // Casting
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastPoint"              "0.0"
+
+        // Time
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCooldown"               "0"
+
+        // Cost
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityManaCost"               "0"
+
+        // Transformed Wearables
+        //-------------------------------------------------------------------------------------------------------------
+        "TransformedWearables"
+        {
+            "Wearable1"
+            {
+                "ItemDef"               "37188" // Cursed Cogliacci - Armor
+            }
+            "Wearable2"
+            {
+                "ItemDef"               "37189" // Cursed Cogliacci - Belt
+            }
+            "Wearable3"
+            {
+                "ItemDef"               "37192" // Cursed Cogliacci - Weapon
+            }
+            "Wearable4"
+            {
+                "ItemDef"               "37191" // Cursed Cogliacci - Head
+            }
+        }
+
+        // Values
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+            "transform_delay"                                   "3.0"
+            "extra_wait_after_cast"                             "1.2 1.15 1.1 1.05 1.0 0.95"
+            "heal_duration"                                     "5.0"
+            "heal_interval"                                     "0"
+            "home_tolerance"                                    "50"
+            "howling_mass_start_distance"                       "2000"
+            "howling_mass_max_velocity"                         "550"
+            "howling_mass_roll_in_allowance"                    "2.5"
+            "howling_mass_arrive_distance"                      "50"
+            "howling_mass_constant_movement_force"              "500"
+            "howling_mass_tentacle_cooldown"                    "0.3"
+            "howling_mass_tentacle_max_distance"                "800"
+            "howling_mass_tentacle_min_distance"                "500"
+            "howling_mass_wobble_amplitude"                     "55"
+            "howling_mass_wobble_period"                        "1.6"
+            "howling_mass_wobble_jitter"                        "25"
+            "howling_mass_wobble_fade_start"                    "150"
+            "howling_mass_wobble_fade_range"                    "600"
+            "howling_mass_tentacle_duration"                    "3.0"
+            "howling_mass_tentacle_pull_delay"                  "0.2"
+            "howling_mass_tentacle_strength_ramp_time"          "0.4"
+            "howling_mass_tentacle_spring_k"                    "5.0"
+            "howling_mass_tentacle_initial_rest_length_mult"    "0.25"
+            "howling_mass_resistance_coefficient"               "0.01"
+            "howling_mass_resistance_power"                     "2.0"
+            "howling_mass_ball_radius"                          "130"
+            "howling_mass_ball_vertical_offset"                 "-20"
+            "howling_mass_engorge_timeout"                      "2.0"
+            "howling_mass_cinematic_padding"                    "1.0"
+            "death_explosion_radius"                            "400"
+            "death_cinematic_hold"                              "1.5"
+            "camera_blend_duration"                             "2.5"
+            "victory_box_delay"                                 "1.0"
+            "victory_banish_distance"                           "1600"
+            "victory_banish_duration"                           "3.0"
+            "victory_banish_step"                               "32"
+            "victory_banish_spacing"                            "90"
+            "victory_banish_door_depth"                         "400"
+            "victory_end_hold"                                  "1.0"
+            "victory_vo_delay"                                  "2.0"
+            "clearing_wave_radius"                              "500"
+            "clearing_wave_knockback_duration"                  "0.5"
+            "clearing_wave_knockback_height"                    "75"
+        }
+    }
+}

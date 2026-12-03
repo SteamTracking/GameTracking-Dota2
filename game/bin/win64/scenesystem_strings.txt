@@ -70,6 +70,7 @@
   w/ zero threshold: %d,
   w/ zero threshold: (%.1f, %.1f)
  !"#$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+ !"#$%&'()*+,-./
  %s | Flags %lld \n
  (EXTERN)
  (Frozen)
@@ -355,8 +356,8 @@
 #%s/%s/LayerClear
 #%s/%s/Render2DDebugOverlays
 #%s/%s/Render3DDebugOverlays
-#%s/%s/Resolves
 #%s/IssueViewTimestampQuery
+#%s/PreRenderView
 #%s/SemaphoreWait(%s)
 #%s/SemaphoreWaitOnBuiltInCommandList
 #%s/SetupGpuCull
@@ -510,11 +511,7 @@ $%.0f
 %s 0x%04X%s: %d windows (vis: '%s')
 %s 0x%04X%s: %s (vis: '%s')
 %s 0x%08X (%d tabs)%s  {
-%s GetOnDiskTextureDesc failed!\n
 %s at ( %.0f %.0f %.0f ) has RT dynamic materials enabled, but %s. It keeps the baked RT proxy colors.\n
-%s has no mip levels of size %dx%d\n
-%s is not a 2D texture!\n
-%s is wrong format %s - expected %s!\n
 %s###Menu_%02d
 %s###doc%d
 %s##%d
@@ -649,11 +646,12 @@ $%.0f
 .?AV<lambda_1>@?6??Thread_RenderLayerDrawList@CSceneSystem@@AEAAXV?$shared_ptr@VCViewDrawList@@@std@@PEAVCSceneLayer@@PEAVCRenderBatchList@@W4EBatchStartFlags_t@@V?$shared_ptr@V?$CUtlLeanVector@UCMeshDrawPrimitive_t@@HVCMemAllocAllocator@@@@@4@@Z@
 .?AV<lambda_1>@?7???R<lambda_2>@?1??DebugLightProbeVolumeGrid@CLightBinnerGPU@@IEAAXPEAVCSceneView@@@Z@QEBA@PEAVCSceneLightProbeVolumeObject@@@Z@
 .?AV<lambda_1>@?7??GenerateVertexCacheUpdateTasks@CSceneSystem@@QEAAXAEAV?$CUtlVector@V?$CSmartPtr@V?$CThreadFuture@PEAVCDisplayList@@@@VCRefCountAccessor@@@@HV?$CUtlVectorMemory_Growable@V?$CSmartPtr@V?$CThreadFuture@PEAVCDisplayList@@@@VCRefCountAccessor@@@@H$0A@@@@@_N1@Z@
+.?AV<lambda_1>@?8??SrgbLinearToGamma@CSOAContainer@@QEAAXH@Z@
 .?AV<lambda_1>@?BC@??ReleaseProceduralLayerDependents@CSceneSystem@@QEAAXPEAVCSceneLayer@@V?$shared_ptr@VCViewDrawList@@@std@@@Z@
 .?AV<lambda_1>@?CP@??RenderAView@CSceneSystem@@AEAAXPEAVCSceneView@@@Z@
 .?AV<lambda_1>@?L@??ReleaseLayerDependents@CSceneSystem@@AEAAXAEBV?$shared_ptr@VCViewDrawList@@@std@@PEAVCSceneLayer@@@Z@
 .?AV<lambda_1>@?M@??DrawArrayMeshlets@CInstancedMeshSceneObjectDesc@@QEAAXPEAVIRenderContext@@PEAUCMeshDrawPrimitive_t@@HPEBVISceneView@@PEAVISceneLayer@@AEAUSceneSystemPerFrameStats_t@@@Z@
-.?AV<lambda_1>@?O@??Thread_ProcessProceduralLayer@CSceneSystem@@AEAAXPEAVCSceneView@@PEAVCSceneLayer@@V?$shared_ptr@VCViewDrawList@@@std@@@Z@
+.?AV<lambda_1>@?P@??Thread_ProcessProceduralLayer@CSceneSystem@@AEAAXPEAVCSceneView@@PEAVCSceneLayer@@V?$shared_ptr@VCViewDrawList@@@std@@@Z@
 .?AV<lambda_2>@?1??DebugLightProbeVolumeGrid@CLightBinnerGPU@@IEAAXPEAVCSceneView@@@Z@
 .?AV<lambda_2>@?1??DrawCurrentPrimitives@CRenderBatchList@@AEAAXXZ@
 .?AV<lambda_2>@?1??GatherIndirectBounceLights@CLightBinnerGPU@@AEAAXXZ@
@@ -686,9 +684,17 @@ $%.0f
 .?AV?$CConCommandMemberAccessor@VCSceneSystem@@@@
 .?AV?$CConCommandMemberAccessor@VCVirtualTextureManager@@@@
 .?AV?$CFixedSizeCircularBuffer@VCGPUProfHistoryFrame@@$0IA@H@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?1??AssignVectorsToClusters@CKMeansClustering@@AEAAXXZ@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?1??Thread_CullView@CSceneSystem@@AEAAXPEAVCSceneView@@PEAVCViewDrawList@@@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?1??WriteInMemoryEXRFast@FloatBitMap_t@@IEBA_NAEAVCUtlBuffer@@@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?8??WriteToBufferBC7_bc7e@FloatBitMap_t@@IEBA_NPEAX_KW4ImageFormat@@AEBUFloatBitmapEncodeSettings_t@@@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?8??WriteToBufferBC7_ispctexcomp@FloatBitMap_t@@IEBA_NPEAX_KW4ImageFormat@@AEBUFloatBitmapEncodeSettings_t@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?BL@??GpuCullPrimitivesInView@CAggregateSceneObjectDesc@@UEAAXW4EGpuCullPhase@@PEAVIRenderContext@@PEBVISceneView@@PEBVISceneLayer@@PEAUCMeshDrawPrimitive_t@@IPEAUSceneSystemPerFrameStats_t@@@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?1???R<lambda_2>@?1??WriteToBufferBC6H_highest_quality_tweaked@FloatBitMap_t@@IEBA_NPEAX_K@Z@QEBA@XZ@@@YAXHHPEBD$$QEAV1?1???R<lambda_2>@?1??WriteToBufferBC6H_highest_quality_tweaked@FloatBitMap_t@@IEBA_NPEAX_K@Z@QEBA@XZ@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?1??OnBeginRenderingFrame@CAggregateSceneObjectDesc@@UEAAXXZ@@@YAXHHPEBD$$QEAV1?1??OnBeginRenderingFrame@CAggregateSceneObjectDesc@@UEAAXXZ@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?1??UpdateFinalBones@CSceneSystem@@AEAAXXZ@@@YAXHHPEBD$$QEAV1?1??UpdateFinalBones@CSceneSystem@@AEAAXXZ@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?M@??WriteToBufferBC6H_ispctexcomp@FloatBitMap_t@@IEBA_NPEAX_KAEBUFloatBitmapEncodeSettings_t@@@Z@@@YAXHHPEBD$$QEAV1?M@??WriteToBufferBC6H_ispctexcomp@FloatBitMap_t@@IEBA_NPEAX_KAEBUFloatBitmapEncodeSettings_t@@@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_2>@?9??WriteToBufferBC_bcn@FloatBitMap_t@@IEBA_NPEAX_KW4ImageFormat@@AEBUFloatBitmapEncodeSettings_t@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelProcessorAbstract@V?$CParallelProcessor@PEAVCSceneObject@@V?$CFuncJobItemProcessor@PEAVCSceneObject@@@@$00@@@@
 .?AV?$CParallelProcessorAbstract@V?$CParallelProcessor@UGenerateTileWorkUnit_t@@V?$CMemberFuncJobItemProcessor@UGenerateTileWorkUnit_t@@VCBuildSparseShadowTree@@V2@@@$00@@@@
 .?AV?$CRenderingPipelineFactory@VCRenderingPipelineForward@@@@
@@ -746,11 +752,12 @@ $%.0f
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?6??Thread_RenderLayerDrawList@CSceneSystem@@AEAAXV?$shared_ptr@VCViewDrawList@@@std@@PEAVCSceneLayer@@PEAVCRenderBatchList@@W4EBatchStartFlags_t@@V?$shared_ptr@V?$CUtlLeanVector@UCMeshDrawPrimitive_t@@HVCMemAllocAllocator@@@@@5@@Z@X$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?7???R<lambda_2>@?1??DebugLightProbeVolumeGrid@CLightBinnerGPU@@IEAAXPEAVCSceneView@@@Z@QEBA@PEAVCSceneLightProbeVolumeObject@@@Z@X$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?7??GenerateVertexCacheUpdateTasks@CSceneSystem@@QEAAXAEAV?$CUtlVector@V?$CSmartPtr@V?$CThreadFuture@PEAVCDisplayList@@@@VCRefCountAccessor@@@@HV?$CUtlVectorMemory_Growable@V?$CSmartPtr@V?$CThreadFuture@PEAVCDisplayList@@@@VCRefCountAccessor@@@@H$0A@@@@@_N1@Z@PEAVCDisplayList@@$$V@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?8??SrgbLinearToGamma@CSOAContainer@@QEAAXH@Z@X$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?BC@??ReleaseProceduralLayerDependents@CSceneSystem@@QEAAXPEAVCSceneLayer@@V?$shared_ptr@VCViewDrawList@@@std@@@Z@X$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?CP@??RenderAView@CSceneSystem@@AEAAXPEAVCSceneView@@@Z@X$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?L@??ReleaseLayerDependents@CSceneSystem@@AEAAXAEBV?$shared_ptr@VCViewDrawList@@@std@@PEAVCSceneLayer@@@Z@X$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?M@??DrawArrayMeshlets@CInstancedMeshSceneObjectDesc@@QEAAXPEAVIRenderContext@@PEAUCMeshDrawPrimitive_t@@HPEBVISceneView@@PEAVISceneLayer@@AEAUSceneSystemPerFrameStats_t@@@Z@V?$CUtlVector@U?$pair@VCUtlString@@V?$variant@_NMH_KVCUtlString@@V?$Vec4D@M@@PEAURenderResourceHandle_t__@@Umonostate@std@@@std@@@std@@HV?$CUtlVectorMemory_Growable@U?$pair@VCUtlString@@V?$variant@_NMH_KVCUtlString@@V?$Vec4D@M@@PEAURenderResourceHandle_t__@@Umonostate@std@@@std@@@std@@H$0A@@@@@$$V@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?O@??Thread_ProcessProceduralLayer@CSceneSystem@@AEAAXPEAVCSceneView@@PEAVCSceneLayer@@V?$shared_ptr@VCViewDrawList@@@std@@@Z@XAEBUVisibleSceneObject_t@@PEBVCPVSBits@@@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?P@??Thread_ProcessProceduralLayer@CSceneSystem@@AEAAXPEAVCSceneView@@PEAVCSceneLayer@@V?$shared_ptr@VCViewDrawList@@@std@@@Z@XAEBUVisibleSceneObject_t@@PEBVCPVSBits@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@?1??DebugLightProbeVolumeGrid@CLightBinnerGPU@@IEAAXPEAVCSceneView@@@Z@XPEAVCSceneLightProbeVolumeObject@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@?1??DrawCurrentPrimitives@CRenderBatchList@@AEAAXXZ@V?$CUtlVector@U?$pair@VCUtlString@@V?$variant@_NMH_KVCUtlString@@V?$Vec4D@M@@PEAURenderResourceHandle_t__@@Umonostate@std@@@std@@@std@@HV?$CUtlVectorMemory_Growable@U?$pair@VCUtlString@@V?$variant@_NMH_KVCUtlString@@V?$Vec4D@M@@PEAURenderResourceHandle_t__@@Umonostate@std@@@std@@@std@@H$0A@@@@@$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@?1??GatherIndirectBounceLights@CLightBinnerGPU@@AEAAXXZ@XPEAVCSceneBarnLightObject@@@std@@
@@ -807,6 +814,7 @@ $%.0f
 .?AVCBarnLightObjectDescNull@@
 .?AVCBaseRenderingPipelineFactory@@
 .?AVCBaseSceneObjectDesc@@
+.?AVCBlitLightCookieRenderer@@
 .?AVCBlitTextureToRenderTargetLayer@@
 .?AVCCharacterDecalRenderer@@
 .?AVCCharacterDecalRendererDesc@CCharacterDecalRenderer@@
@@ -845,6 +853,9 @@ $%.0f
 .?AVCLightBinnerGPUFactory@@
 .?AVCLightBinnerNull@@
 .?AVCLightBinnerNullFactory@@
+.?AVCLightCookieGenerator@CLightCookieTextureCache@@
+.?AVCLightCookieTextureCache@@
+.?AVCLightCookies@@
 .?AVCLightObjectDesc@@
 .?AVCLightProbeVolumeObjectDesc@@
 .?AVCLightProbeVolumeObjectDescGPU@@
@@ -904,6 +915,7 @@ $%.0f
 .?AVCSparseShadowTreeComputeRenderer@@
 .?AVCSpotLightObjectDescGPU@@
 .?AVCTextureBarrierLayerRenderer@@
+.?AVCTextureCookie@CLightCookieTextureCache@@
 .?AVCTextureDisplayLayerRenderer@@
 .?AVCTimestampManager@@
 .?AVCTonemapSystem@@
@@ -932,6 +944,10 @@ $%.0f
 .?AVIImPlot@@
 .?AVILightBinner@@
 .?AVILightBinnerFactory@@
+.?AVILightCookieRenderer@@
+.?AVILightCookieTexture@ILightCookieTextureCache@@
+.?AVILightCookieTextureCache@@
+.?AVILightCookies@@
 .?AVIMaxSwapChainDimensionsChangedListener@@
 .?AVIModelRenderHelper@@
 .?AVIPathTraceSceneWorld@@
@@ -958,7 +974,6 @@ $%.0f
 .?AVISparseShadowTree@@
 .?AVITimestampFrameGraphListener@@
 .?AVITonemapSystem@@
-.?AVIVDataResourceListener@@
 .?AVIVirtualDestuctor@CMeshInstanceGroomData@@
 .?AVIVolumetricFog@@
 .?AVIWindController@@
@@ -1050,7 +1065,6 @@ $%.0f
 <UNKNOWN ID: %d>
 <Unknown>
 <b>Viewport X</b>=%d <b>Y</b>=%d <b>Width</b>=%d <b>Height</b>=%d  <b>MinZ</b>=%.3f <b>MaxZ</b>=%.3f
-<font color="red">Display lists discarded</font>
 <hashed>
 <i>Label Layer</i>
 <password>
@@ -1060,6 +1074,7 @@ $%.0f
 <td><font color="red">Clear() was suppressed</font></td>
 <td>CLEAR_DEPTH</td>
 <td>CLEAR_STENCIL</td>
+<td>LAYERFLAGS_ALLOW_FRAMEBUFFER_COPY_TEXTURE</td>
 <td>LAYERFLAGS_DEBUGDRAW</td>
 <td>LAYERFLAGS_DEBUGDRAW_2D</td>
 <td>LAYERFLAGS_DEBUGDRAW_UI</td>
@@ -1087,8 +1102,7 @@ $%.0f
 <tr><td><b>Excluded obj flags</b></td><td>0x%llx</td>
 <tr><td><b>Frustum Override Count</b></td><td>%d</td></tr>
 <tr><td><b>Required obj flags</b><td>0x%llx</td>
-<tr><td><b>m_bDisableReflectionsAndRefractions</b></td><td>true</td></tr>
-<tr><td><b>m_flTonemapScaleOveride</b></td><td>%.3f</td></tr>
+<tr><td><b>m_flTonemapScaleOverride</b></td><td>%.3f</td></tr>
 <tr><td><b>m_nClearFlags</b></td><td>0x%x</td>
 <tr><td><b>m_nLayerFlags</b></td><td>0x%llx</td>
 <tr><td><b>m_nObjectMatchID</b></b></td><td>0x%x</td></tr>
@@ -1112,6 +1126,7 @@ $%.0f
 <unknown enum value>
 <unnamed>
 =333?
+=C33[C
 >333?
 >fff?fff?fff?
 ?333?
@@ -1319,6 +1334,7 @@ B0 Row 0
 B0 Row 1
 B1 Row 0
 B1 Row 1
+B33 B
 B5G5R5A1_UNORM
 B5G6R5_UNORM
 B8G8R8A8_UNORM
@@ -1497,6 +1513,8 @@ By submission order (begin stack)
 C++ lambdas can be passed as function pointers as well!
 C6FaceSkyboxObjectDesc
 C:\buildworker\source2_dota_rel_2019_win64\build\_build_\scenesystem\_vpc_scenesystem\default\win64\_msvc_\Retail\scenesystem.pdb
+C:\buildworker\source2_dota_rel_2019_win64\build\src\bitmap\floatbitmap.cpp
+C:\buildworker\source2_dota_rel_2019_win64\build\src\bitmap\tinyexr_impl.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\scenesystem\aggregatedesc.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\scenesystem\aggregatertproxydesc.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\scenesystem\ambientocclusionproxy.cpp
@@ -1512,6 +1530,7 @@ C:\buildworker\source2_dota_rel_2019_win64\build\src\scenesystem\sceneobject_met
 C:\buildworker\source2_dota_rel_2019_win64\build\src\scenesystem\sceneobjectdescs.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\scenesystem\scenesystem.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\scenesystem\sceneviewdebugoverlays.cpp
+C:\buildworker\source2_dota_rel_2019_win64\build\src\scenesystem\sceneworld.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\scenesystem\scratchrendertargetsystem.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\scenesystem\sparseshadowtree.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\scenesystem\utils\characterdecalrenderer.cpp
@@ -1527,10 +1546,9 @@ CAP_HEIGHT
 CAST_SHADOWS_ENABLED 
 CAggregateSceneObject
 CAggregateSceneObjectDesc
-CAggregateSceneObjectDesc::GpuCullPrimitivesInView(), C:\buildworker\source2_dota_rel_2019_win64\build\src\scenesystem\aggregatedesc.cpp:2064
+CAggregateSceneObjectDesc::GpuCullPrimitivesInView(), C:\buildworker\source2_dota_rel_2019_win64\build\src\scenesystem\aggregatedesc.cpp:1994
 CAmbientOcclusionProxySceneObjectDesc
 CAnimatableSceneObjectDesc
-CAnimatableSceneObjectDesc::SetupGroomRenderDataForObject
 CAnimationDecodeContext::AddAnimationDecodeDesc ran out of allocator memory (1)\n
 CAnimationDecodeContext::AddAnimationDecodeDesc ran out of allocator memory (2)\n
 CAnimationDecodeContext::AddAnimationDecodeDesc ran out of allocator memory (3)\n
@@ -1567,8 +1585,8 @@ CIDFontVersion
 CIDMapOffset
 CImGuiRenderer::UpdateTexture
 CInstancedMeshSceneObjectDesc
-CInstancedMeshSceneObjectDesc::OnBeginRenderingFrame
 CJK text will only appear if the font was loaded with the appropriate CJK character ranges. Call io.Fonts->AddFontFromFileTTF() manually to load extra character ranges. Read docs/FONTS.md for details.
+CKMeansClustering::AssignVectorsToClusters(), C:\buildworker\source2_dota_rel_2019_win64\build\src\mathlib\kmeansclustering.cpp:159
 CLASSIFY
 CLEAR
 CLightObjectDesc
@@ -1609,14 +1627,14 @@ CSceneLPVSampleGridObjectDescriptor::Create(166):
 CSceneObjectDesc
 CSceneSystem::AcquireImGuiLock
 CSceneSystem::ComputeScratchTargetActualSize
-CSceneSystem::CreateStaticShape(322): 
+CSceneSystem::CreateStaticShape(288): 
 CSceneSystem::DeleteObjectForReal
 CSceneSystem::DeleteSceneObject
 CSceneSystem::FrameUpdate
-CSceneSystem::GenerateCompositeMorphTextureAtlas(5148): Expecting 1 renderable pass for material "%s" but found %d!\n
+CSceneSystem::GenerateCompositeMorphTextureAtlas(5105): Expecting 1 renderable pass for material "%s" but found %d!\n
 CSceneSystem::InitGfxObjects
-CSceneSystem::InitGfxObjects(969): 
-CSceneSystem::Thread_CullView(), C:\buildworker\source2_dota_rel_2019_win64\build\src\scenesystem\scenesystem.cpp:2832
+CSceneSystem::InitGfxObjects(878): 
+CSceneSystem::Thread_CullView(), C:\buildworker\source2_dota_rel_2019_win64\build\src\scenesystem\scenesystem.cpp:2838
 CSceneViewDebugOverlays: Cannot call AddToViewAndRetireStaleOverlays and pass in no abs time unless the overlay was created with the SCENE_VIEW_DEBUG_OVERLAY_TYPE_RELATIVE_TIMING flag!\n
 CSceneViewDebugOverlays::AddToView
 CSceneViewDebugOverlays::AgeList
@@ -1626,6 +1644,7 @@ CSceneViewDebugOverlays::Render3DLineOverlay GetMode("Default") == NULL? Can't R
 CSceneViewDebugOverlays::Render3DTriangleOverlay GetMode("Default") == NULL? Can't Render with material %s\n
 CSceneViewDebugOverlays::Render3DVectorTextOverlays GetMode("Default") == NULL? Can't Render with material %s!\n
 CSceneViewDebugOverlays::RenderTextureOverlays GetMode("Default") == NULL? Can't Render with material %s!\n
+CSceneWorld::CSceneWorld
 CScratchRenderTargetSystem::AllocateRenderTarget: Encountered two different specs for the same render target "%s"!\n
 CScratchRenderTargetSystem::AllocateRenderTarget: Scratch RT for "%s" already allocated in this view. Move this allocation earlier!\n
 CScratchRenderTargetSystem::AllocateRenderTarget: Tried to specify RENDER_MULTISAMPLE_INVALID! "%s"\n
@@ -1825,6 +1844,7 @@ Collapsed=%d
 Collapsed=%d\n
 Collapsing Headers
 CollapsingHeader
+Color Consistency Partition %d MinBright %f
 Color button only:
 Color button with Custom Picker Popup:
 Color button with Picker:
@@ -1888,7 +1908,10 @@ Commands:
 Compact
 Completion
 Completion, History, Edit Callbacks
-Compressed texture bits for mip %i are corrupt, decompression error!
+CompressBlocksBC1
+CompressBlocksBC3
+CompressBlocksBC6H
+CompressBlocksBC7
 Compute Skinning Stats
 Compute Smooth Normals Pass 1
 Compute Smooth Normals Pass 2
@@ -1942,8 +1965,8 @@ Create a docking node and tab-bar on single floating windows.
 CreateBLASForDrawCall
 CreateBLASForRigidPart
 CreateFileMappingW
-CreateManyQuadsIndexBuffer(540): 
-CreateNxNTesselatedIndexBuffer(518): 
+CreateManyQuadsIndexBuffer(506): 
+CreateNxNTesselatedIndexBuffer(484): 
 CreateWindowExW
 Creating VB/IB/BLAS for %d meshes... 
 Creating ray trace scene world with %d instances... 
@@ -2073,8 +2096,6 @@ DecalRenderTarget_Staging.vtex
 DecalRenderingLayer
 DecalRenderingView
 Declared shortcut routes automatically set key owner when mods matches.
-DecompressTextureBits: %u bytes of texture data, but %d mips of %dx%d %s need %u; it comes out black\n
-DecompressTextureBits: virtual texture %s; it comes out black\n
 Decoration
 Decorations:
 Deep
@@ -2285,6 +2306,7 @@ Enable scrolling page by page when clicking outside the scrollbar grab.\nWhen di
 Enable turning DragXXX widgets into text input with a simple mouse click-release (without moving).
 Enable various tools calling IM_DEBUG_BREAK().\n\nRequires a debugger being attached, otherwise IM_DEBUG_BREAK() options will appear to crash your application.
 Enable wrapping around from max to min and from min to max (only supported by DragXXX() functions)
+EncodeBC6Blocks
 EncodeRGBM
 Encoding
 EncodingScheme
@@ -2463,6 +2485,24 @@ Flags: 0x%08X (%s%s%s%s%s%s%s%s%s..)
 Flamegraph
 Flash given color to identify places where it is used.
 Float3
+FloatBitMap_t::ConvertGammaToLinear(515): Conversion not supported yet!\n
+FloatBitMap_t::ConvertLinearToGamma(604): Conversion not supported yet!\n
+FloatBitMap_t::InitializeDummyRow
+FloatBitMap_t::LoadFromBuffer: Received improper buffer size, skipping!\n
+FloatBitMap_t::LoadFromBuffer: Unsupported color format, skipping!\n
+FloatBitMap_t::LoadFromFloatBitmap: Received improper bitmap size, skipping!\n
+FloatBitMap_t::WriteInMemoryEXRFast
+FloatBitMap_t::WriteInMemoryEXRFast(), C:\buildworker\source2_dota_rel_2019_win64\build\src\bitmap\tinyexr_impl.cpp:171
+FloatBitMap_t::WriteToBuffer(1207): Unsupported color format "%s", skipping!\n
+FloatBitMap_t::WriteToBuffer: Received improper buffer size %s (expecting %s), skipping!\n
+FloatBitMap_t::WriteToBufferBC7_bc7e(), C:\buildworker\source2_dota_rel_2019_win64\build\src\bitmap\floatbitmap.cpp:2323
+FloatBitMap_t::WriteToBufferBC7_ispctexcomp(), C:\buildworker\source2_dota_rel_2019_win64\build\src\bitmap\floatbitmap.cpp:2435
+FloatBitMap_t::WriteToBufferBC_bcn(), C:\buildworker\source2_dota_rel_2019_win64\build\src\bitmap\floatbitmap.cpp:2264
+FloatBitMap_t::WriteToBufferBC_bcn(2135): Error! Allocated %llu bytes when %llu are required!\n
+FloatBitMap_t::WriteToBufferDXT_atitc(1265): Error! Temp texture is %d bytes when ATI's lib requires %d bytes!\n
+FloatBitMap_t::WriteToBufferDXT_atitc(1350): Unsupported output color format "%s"!\n
+FloatBitMap_t::WriteToBufferDXT_atitc(1359): Error! Allocated %llu bytes when ATI's lib requires %d bytes!\n
+FloatBitMap_t::WriteToBufferDXT_atitc(1367): Error %d returned from ATI_TC_ConvertTexture()!\n
 Focus
 Focus from code
 Focus on 1
@@ -2610,6 +2650,21 @@ GetPlotMousePos() needs to be called between BeginPlot() and EndPlot()!
 GetPlotPos() needs to be called between BeginPlot() and EndPlot()!
 GetPlotSelection() needs to be called between BeginPlot() and EndPlot()!
 GetPlotSize() needs to be called between BeginPlot() and EndPlot()!
+GetProfile_alpha_basic
+GetProfile_alpha_fast
+GetProfile_alpha_slow
+GetProfile_alpha_ultrafast
+GetProfile_alpha_veryfast
+GetProfile_basic
+GetProfile_bc6h_basic
+GetProfile_bc6h_fast
+GetProfile_bc6h_slow
+GetProfile_bc6h_veryfast
+GetProfile_bc6h_veryslow
+GetProfile_fast
+GetProfile_slow
+GetProfile_ultrafast
+GetProfile_veryfast
 GetPropA
 GetWindowLongW
 GetWindowTextA
@@ -2653,6 +2708,7 @@ HAMMER_PREFAB_STENCIL_LAYER
 HAMMER_SELECTION_STENCIL_LAYER 
 HAS_AO_PROXIES 
 HAS_OVERLAY 
+HAtFKA
 HELP
 HHHH
 HISTORY
@@ -3087,10 +3143,12 @@ Instruct Dear ImGui to render a mouse cursor itself. Note that a mouse cursor re
 Instruct backend to not alter mouse cursor shape and visibility.
 Instruct dear imgui to disable keyboard inputs and interactions.
 Instruct dear imgui to disable mouse inputs and interactions.
+Integer overflow writing large exr: %ix%i %ibpp\n
 Interactive Data
 Internal inconsistency between the layout format and attribute is detected.\nTry changing the number of bones per vertex or the skin weighting, and send Sergiy a repro mesh with this error description.\n
 Internal state
 Interpolate sim guide hair verts
+Invalid argument for SaveEXRImageToMemory
 Invalid colormap index!
 Invalid flags for IsItemHovered()!
 Invalid flags for IsWindowHovered()!
@@ -3258,8 +3316,16 @@ Liars
 Light
 Light %p: failed to allocate %ix%i shadow %s from atlas (%i failed this frame, freed %i lru rects)\n
 Light Bounds Debugger
-Light Cookies
+Light cookie %d hasn't been drawn yet for %s\n
+Light cookie generator %s still has %d references at shutdown\n
+Light cookie texture %s still has %d references at shutdown\n
+Light cookies are %dx%d, which isn't a stack of square slices\n
 LightBinner
+LightCookie
+LightCookieBlit
+LightCookieGenerator
+LightCookieSource
+LightCookies
 LightHinting
 LightProbeVolume
 LightProbeVolumeDebugColors
@@ -3304,7 +3370,6 @@ Load a nice font for better results!
 Load all
 LoadColor
 LoadKV3ObjectInPlace error: %s\n
-LoadTextureBits failed to read file %s\n
 Loaded
 Loader
 Loader: '%s'
@@ -3683,6 +3748,7 @@ Nsmall
 Ntilde
 Ntildesmall
 Num Dummy Items (Demo Scrolling)
+NumCols() <= V_ARRAYSIZE( s_DummyRow )
 NumLock
 Number of lines
 Number of targets (%d) exceeds maximum (%d).  List of targets:\n
@@ -3729,6 +3795,7 @@ OneSweep Index
 OneSweep Indirect Dispatch Args
 OneSweet Pass Histogram
 One\nTwo\nThree
+Only DXT1/DXT5 online texture compression supported.\n
 Only Modified Colors
 Only available if ScrollX is disabled.
 Only makes a difference if the popup is larger than the combo
@@ -3768,6 +3835,7 @@ OuterRect: Pos: (%.1f,%.1f) Size: (%.1f,%.1f) Sizing: '%s'
 OuterRectClipped
 Output
 Output flags:
+Output memory size is zero
 OutputToTTY
 OutputToTestEngine
 Outputdepth
@@ -3820,6 +3888,7 @@ Passing ImGuiHoveredFlags_ForTooltip to IsItemHovered() is the preferred way to 
 Password Input
 Paste
 Pastel
+PathTraceLightCookies
 PathTracingShaderBindingTable
 Pauciloquent
 Pause Streaming Activity Graph
@@ -3932,6 +4001,7 @@ Primitives
 PrintScreen
 Printing unusually long amount of text.
 ProceduralRTProxy Layout
+ProcessBC6HResults
 Processed
 ProggyClean.ttf
 Programmer error: %d visible items with conflicting ID!
@@ -3953,6 +4023,7 @@ Quad-shaped light
 Qualitative
 Qualitative: %s
 Quantity
+Quantize to %d Values
 Querying
 Querying Item Status (Edited/Active/Hovered etc.)
 Querying Window Status (Focused/Hovered etc.)
@@ -4096,7 +4167,6 @@ Registry
 ReleaseCapture
 Release\n  [%s:%s]\n->\n  all later work
 Releases
-Reloaded %s into textureset\n
 Remaining
 Remaining contents
 Remap w/ Ctrl+Shift: click anywhere to select new mouse button.
@@ -4319,7 +4389,6 @@ SceneSystem/TransformTextureRowCount
 SceneSystem/TransformTextureRowCountToolsMode
 SceneSystem/VirtualTextures
 SceneSystem/VolumetricFog
-SceneSystem/WellKnownLightCookies
 SceneSystem/WindController
 SceneSystemInit
 SceneTLAS
@@ -4954,6 +5023,7 @@ Trees
 Tris
 TrueType
 Trump
+Trying to find ISceneObjectDesc for '%s' before it was registered
 Tsmall
 Tube light with end caps
 Tube light without end caps
@@ -4994,12 +5064,10 @@ Udieresis
 Udieresissmall
 Ugrave
 Ugravesmall
-Unable to AddTextureToSet( %s ): %s\n
-Unable to AddTextureToSet( %s ): Loading Texture failed\n
+Unable to AcquireTextureCookie( %s ): not a texture from disk, use a CBlitLightCookieRenderer\n
 Unable to cycle forground window, '%s' isn't in window list\n
 Unable to open '%s' for writing.\n
-Unable to reload texture %s into textureset: %s\n
-Unable to reload texture %s into textureset: couldn't load from disk\n
+Unable to read back light cookie %d for %s\n
 Unable to write '%s'.\n
 Uncertain Data
 UnderlinePosition
@@ -5012,9 +5080,9 @@ Unexpected end of string.
 UniqueID
 Unknown FrameBufferCopyFormat: %s, using 8888
 Unknown command: '%s'\n
-Unknown compressed mip format
 Unknown image format in gameinfo.gi WorldRenderer/EnvironmentMapFormat. Defaulting to DXT5.\n
 Unknown object class type %s\n
+Unmodified
 Unnamed
 Unnormalized joint weights encountered (%f): Skinning may not work! (At position %.3f %.3f %.3f)\n
 Unrecognized command %d in scene system debugger command\n
@@ -5027,8 +5095,8 @@ Update VT Texture Info Array
 UpdateAOProxySceneObject
 UpdateBuffers
 UpdateDirtyObjects
+UpdateFinalBones
 UpdateGroomDensityAndAo
-UpdateTextureSetSlice
 UploadLightProbeVolumeConstants
 Use 24 Hour Clock
 Use Ctrl+Wheel to zoom
@@ -5406,6 +5474,7 @@ You can't pop more modifiers than have been pushed!
 Your application can render a different mouse cursor based on what ImGui::GetMouseCursor() returns. If software cursor rendering (io.MouseDrawCursor) is set ImGui will draw the right cursor for you, otherwise your backend needs to handle it.
 Your current configuration is:
 Ysmall
+ZFP compression is not supported in this build
 Zcaron
 Zcaronsmall
 Zero-area light
@@ -5529,10 +5598,11 @@ Zsmall
 \t\tRender Attributes:\n
 \t\tRender Target Desc:\n
 \t\t\t"%s": msaa = %s\n
-\t\t\tColor Target %d: HRT = %llX, MSAA = %s, Resolve = %llX, Width = %d, Height = %d\n
-\t\t\tDepth Target: HRT = %llX, MSAA = %s, Resolve = %llX, Width = %d, Height = %d\n
+\t\t\tColor Target %d: HRT = %llX, MSAA = %s, Width = %d, Height = %d\n
+\t\t\tDepth Target: HRT = %llX, MSAA = %s, Width = %d, Height = %d\n
 \t\t\tHRT = %llX, MSAA = %s\n
-\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tUnknown
+\t\t\t\t\n\n\n\n\n\n\n\n\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r
+\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\talpha
 \t\tviewport TopLeftX: %d TopLeftY: %d Width: %d Height: %d\n
 \x%02x
 _AngledHeader
@@ -5589,7 +5659,6 @@ adapter,
 adieresis
 adobe
 after
-aggregate
 aggregate cullrequests
 aggregate meshlet overflow handling
 aggregate.fragmentCount
@@ -5669,6 +5738,10 @@ batchlist.view_gpu_cull_id
 bbb1.c
 bbb2.cpp
 bbbb
+bc7e.dll
+bc7e_compress
+bc7e_init
+bc7e_init_params
 benb_32028_2897001788_0_expectfail
 bentnormal
 binary
@@ -5683,6 +5756,7 @@ bmys
 bodygroup
 bonename
 bootstrap
+box2i
 braceleft
 braceright
 bracketleft
@@ -5721,6 +5795,7 @@ cfog
 changes
 char*
 checkbox
+chlist
 cinu
 circumflex
 clamping cascade count
@@ -5755,6 +5830,7 @@ compacted draw count
 compacted drawindirectargs
 compaction requests
 compressedtangentframe
+compression
 computes
 concave
 context
@@ -5775,6 +5851,7 @@ dagger
 daggerdbl
 darkening-parameters
 data%d
+dataWindow
 dcroat
 dddd
 dear imgui says hello! (%s) (%d)
@@ -5804,6 +5881,7 @@ digital_0
 digital_1
 dimensions
 display very important message here!
+displayWindow
 dist
 divide
 docs/BACKENDS.md
@@ -5962,6 +6040,8 @@ frustum
 full sets
 fullscreenquad
 func
+g2[4] b2[4] b3[4] r0[9:0] g0[9:0] b0[9:0] r1[4:0] g3[4] g2[3:0] g1[4:0] b3[0] g3[3:0] b1[4:0] b3[1] b2[3:0] r2[4:0] b3[2] r3[4:0] b3[3]
+g2[5] g3[4] g3[5] r0[6:0] b3[0] b3[1] b2[4] g0[6:0] b2[5] b3[2] g2[4] b0[6:0] b3[3] b3[5] b3[4] r1[5:0] g2[3:0] g1[5:0] g3[3:0] b1[5:0] b2[3:0] r2[5:0] r3[5:0]
 g_binLightsSet
 g_groomResourcesDescSet
 g_lightBinnerGpuSet
@@ -5995,11 +6075,6 @@ hairshadingatlas
 hairsimvelocityvolume
 hairtangentaccumvolume
 half
-has a bad tile offset table ( %d tiles )
-has compressed tiles but no offsets
-has no tile layout block, it needs recompiling
-has no tiles for mip %d
-has tiles in unknown compression %d
 has_preferred_x: %d (%.2f)
 heat
 heat1
@@ -6094,6 +6169,8 @@ instance cull stats shadow
 instanced
 instanced mesh cull requests
 instanced mesh data
+instanced mesh prev transforms
+instanced mesh visible in first pass
 instanced meshlet overflow handling
 instancedmesh.material_name
 instancedmesh.max_instances
@@ -6107,6 +6184,7 @@ instances
 instmesh
 integral
 interpreter-version
+invalid vector subscript
 io.BackendFlags: 0x%08X
 io.BackendFlags: HasGamepad
 io.BackendFlags: HasMouseCursors
@@ -6179,6 +6257,7 @@ io.WantCaptureMouseUnlessPopupClose: %d
 io.WantSetMousePos: %d
 io.WantTextInput: %d
 isFixedPitch
+ispc_texcomp.dll
 issued after the last pass
 issued in front of %s
 isuperior
@@ -6201,13 +6280,14 @@ light AABB: %i clusters
 light frustum & illum bounds: %i clusters
 light frustum: %i clusters
 light illum bounds: %i clusters
-light_cookie
 lightbinner
 lighting_array_fog_RT1.vtex
 lighting_array_fog_RT2.vtex
 lightmapuv
 lights
 line
+lineOrder
+lineartogamma
 listbox
 listbox 1
 logicalnot
@@ -6340,8 +6420,8 @@ mycolumns
 mycolumns3
 mypicker
 n r x z o e s c
+nDataSize > 0
 nIndex < m_RenderTargets.Count()
-nPrevTransformBufferIndex < V_ARRAYSIZE( m_transformBufferSlotsForIndex )
 nan_expectfail
 near_blue
 near_green
@@ -6398,6 +6478,7 @@ outer_child
 outer_size
 overlaps
 p q g j y
+pDesc != nullptr
 paragraph
 parallel
 parenleft
@@ -6408,6 +6489,7 @@ parenrightinferior
 parenrightsuperior
 partialdiff
 particle data buffer
+particle_system
 passes
 password (clear)
 password (w/ hint)
@@ -6424,6 +6506,7 @@ perthousand
 pervertexlighting
 pfr-metrics
 picker
+pixelAspectRatio
 plots
 plus
 plusminus
@@ -6452,6 +6535,18 @@ quoteleft
 quoteright
 quotesinglbase
 quotesingle
+r0[5:0] g3[4] b3[0] b3[1] b2[4] g0[5:0] g2[5] b2[5] b3[2] g2[4] b0[5:0] g3[5] b3[3] b3[5] b3[4] r1[5:0] g2[3:0] g1[5:0] g3[3:0] b1[5:0] b2[3:0] r2[5:0] r3[5:0]
+r0[7:0] b3[0] b2[4] g0[7:0] g2[5] g2[4] b0[7:0] g3[5] b3[4] r1[4:0] g3[4] g2[3:0] g1[5:0] g3[3:0] b1[4:0] b3[1] b2[3:0] r2[4:0] b3[2] r3[4:0] b3[3]
+r0[7:0] b3[1] b2[4] g0[7:0] b2[5] g2[4] b0[7:0] b3[5] b3[4] r1[4:0] g3[4] g2[3:0] g1[4:0] b3[0] g3[3:0] b1[5:0] b2[3:0] r2[4:0] b3[2] r3[4:0] b3[3]
+r0[7:0] g3[4] b2[4] g0[7:0] b3[2] g2[4] b0[7:0] b3[3] b3[4] r1[5:0] g2[3:0] g1[4:0] b3[0] g3[3:0] b1[4:0] b3[1] b2[3:0] r2[5:0] r3[5:0]
+r0[8:0] b2[4] g0[8:0] g2[4] b0[8:0] b3[4] r1[4:0] g3[4] g2[3:0] g1[4:0] b3[0] g3[3:0] b1[4:0] b3[1] b2[3:0] r2[4:0] b3[2] r3[4:0] b3[3]
+r0[9:0] g0[9:0] b0[9:0] r1[3:0] r0[10:15] g1[3:0] g0[10:15] b1[3:0] b0[10:15]
+r0[9:0] g0[9:0] b0[9:0] r1[3:0] r0[10] b2[4] g2[3:0] g1[3:0] g0[10] b3[0] g3[3:0] b1[4:0] b0[10] b2[3:0] r2[3:0] b3[1] b3[2] r3[3:0] b3[4] b3[3]
+r0[9:0] g0[9:0] b0[9:0] r1[3:0] r0[10] g3[4] g2[3:0] g1[4:0] g0[10] g3[3:0] b1[3:0] b0[10] b3[1] b2[3:0] r2[3:0] b3[0] b3[2] r3[3:0] g2[4] b3[3]
+r0[9:0] g0[9:0] b0[9:0] r1[4:0] r0[10] g2[3:0] g1[3:0] g0[10] b3[0] g3[3:0] b1[3:0] b0[10] b3[1] b2[3:0] r2[4:0] b3[2] r3[4:0] b3[3]
+r0[9:0] g0[9:0] b0[9:0] r1[7:0] r0[10:11] g1[7:0] g0[10:11] b1[7:0] b0[10:11]
+r0[9:0] g0[9:0] b0[9:0] r1[8:0] r0[10] g1[8:0] g0[10] b1[8:0] b0[10]
+r0[9:0] g0[9:0] b0[9:0] r1[9:0] g1[9:0] b1[9:0]
 radical
 radio a
 radio b
@@ -6496,6 +6591,7 @@ scedilla
 scene_quadindexbuffer
 scenegfxresources
 sceneinfo_gpu - Load Materials
+scenelightcookies
 sceneobject cull stats
 sceneobject dummy meshlet indirect dispatch debug
 sceneobject_h
@@ -6508,11 +6604,11 @@ scenesysPyramid
 scenesystem.dll
 scenesystemdebug
 scenesystemperframedata
-scenetextureset_%d
 scottd_e24c1c6d
 scratch_rt_result_%d_%d
 scratchrendertarget_%d_%dx%d_%d_%d.vtex
-screenquad
+screenWindowCenter
+screenWindowWidth
 script_b94a0343
 scroll
 scrolling
@@ -6678,7 +6774,6 @@ threequartersemdash
 threesuperior
 tied
 tilde
-tile %d ( %u bytes at %u ) is not in the %u bytes read or does not decompress
 tile cull items
 tom-hi
 tom-low

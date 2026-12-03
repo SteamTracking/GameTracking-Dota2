@@ -91,9 +91,9 @@
 (Value inherited from layer reference)
 (Value set via reference)
 (Value set)
-*** CVfx::GenerateUiFeatureHiddenRuleErrorIndices(8746): Programmer Error! NULL pointer passed into function!\n
-*** CVfx::GenerateUiFeatureHiddenRuleErrorIndices(8772): Programmer Error! Non feature rule found in feature rule array!\n
-*** CVfx::StartupSanityCheck(7556): Programmer Error! The order of VfxVariableSourceType_t does not match s_shaderVariableSource!\n
+*** CVfx::GenerateUiFeatureHiddenRuleErrorIndices(8858): Programmer Error! NULL pointer passed into function!\n
+*** CVfx::GenerateUiFeatureHiddenRuleErrorIndices(8884): Programmer Error! Non feature rule found in feature rule array!\n
+*** CVfx::StartupSanityCheck(7668): Programmer Error! The order of VfxVariableSourceType_t does not match s_shaderVariableSource!\n
 *** Error adding variable to array!\n
 *** Error masking unused parts! Equal sign not found after token "%s"! (line %d)\n
 *** Error! Multiple dynamic combos are putting the same constant (%s) in different descriptor sets. This won't work correctly.\n
@@ -101,10 +101,10 @@
 *** Error! Multiple dynamic combos are putting the same sampler state (%s) in different bindless sampler indices. This won't work correctly.\n
 *** Error! Multiple dynamic combos are putting the same texure (%s) in different descriptor set slots. This won't work correctly.\n
 *** Problem remapping texture reference!\n
-*** VfxPopulateSourceCache(1221): Error opening file "%s"!\n\n
-*** VfxPopulateSourceCache(1229): Error opening file "%s"!\n\n
-*** VfxReadAndPrepForCrc(1381): Source cache incomplete, file "%s" missing!\n\n
-*** VfxReadAndPrepForCrc(1393): Error masking unused parts for "%s"!\n\n
+*** VfxPopulateSourceCache(1222): Error opening file "%s"!\n\n
+*** VfxPopulateSourceCache(1230): Error opening file "%s"!\n\n
+*** VfxReadAndPrepForCrc(1382): Source cache incomplete, file "%s" missing!\n\n
+*** VfxReadAndPrepForCrc(1394): Error masking unused parts for "%s"!\n\n
 *.vfx
 *.vmat
 *_%1.%2
@@ -243,7 +243,7 @@
 // THIS FILE IS AUTO-GENERATED\n
 //-------------------------------------------------\n
 0123456789)"
-07:18:16
+09:18:15
 0=Wrap,1=Mirror,2=Clamp,3=Border,4=MirrorOnce
 1 texel = %1px
 1/%1x
@@ -598,6 +598,7 @@
 ?fillRect@QPainter@@QEAAXAEBVQRect@@W4GlobalColor@Qt@@@Z
 ?fillRect@QPainter@@QEAAXHHHHAEBVQColor@@@Z
 ?findItems@QTableWidget@@QEBA?AV?$QList@PEAVQTableWidgetItem@@@@AEBVQString@@V?$QFlags@W4MatchFlag@Qt@@@@@Z
+?fromBase64@QByteArray@@SA?AV1@AEBV1@@Z
 ?fromImage@QPixmap@@SA?AV1@$$QEAVQImage@@V?$QFlags@W4ImageConversionFlag@Qt@@@@@Z
 ?fromRgb@QColor@@SA?AV1@HHHH@Z
 ?fromRgb@QColor@@SA?AV1@I@Z
@@ -778,6 +779,7 @@
 ?textCursor@QPlainTextEdit@@QEBA?AVQTextCursor@@XZ
 ?tickInterval@QSlider@@QEBAHXZ
 ?toAlignedRect@QRectF@@QEBA?AVQRect@@XZ
+?toBase64@QByteArray@@QEBA?AV1@XZ
 ?toLatin1@QString@@QEHAA?AVQByteArray@@XZ
 ?toLower@QString@@QEGBA?AV1@XZ
 ?toPlainText@QPlainTextEdit@@QEBA?AVQString@@XZ
@@ -933,10 +935,10 @@ CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct CUtlMemoryBlockAllocator<clas
 CUtlLeanVectorImpl<class CUtlLeanVectorFixedGrowableBase<struct VfxVariableIndexData_t,2,int,class CMemAllocAllocator>,struct VfxVariableIndexData_t,int>::AddMultipleToTail
 CUtlLeanVectorImpl<class CUtlLeanVectorFixedGrowableBase<unsigned char,12,short,class CMemAllocAllocator>,unsigned char,short>::AddMultipleToTail
 CUtlMemoryBlockAllocator<class CVfxStaticComboData,class CMemAllocAllocator>::AddPage
-CVfx::CreateFromVcs(8264): Error opening file %s\n
-CVfx::CreateFromVcs(8297): VCS3 %s Load Failure: %s\n
-CVfx::CreateFromVcs(8310): VCS3 %s Load Failure: %s\n
-CVfx::CreateFromVcs(8339): VCS %s Unserialize hit EOF\n
+CVfx::CreateFromVcs(8376): Error opening file %s\n
+CVfx::CreateFromVcs(8409): VCS3 %s Load Failure: %s\n
+CVfx::CreateFromVcs(8422): VCS3 %s Load Failure: %s\n
+CVfx::CreateFromVcs(8451): VCS %s Unserialize hit EOF\n
 CVfx::ParseResourceFileHeader
 Cache Status Changed
 Capture Favorite
@@ -1114,6 +1116,7 @@ Feature combo %s referenced in expression doesn't exist.
 Feature {\n
 FeatureAlias
 FeatureRule
+Features/%s
 FeaturesVariablesSplitFactor
 File Not Found!
 Filtered Magnification
@@ -1239,7 +1242,6 @@ MatrixColorTint
 MatrixColorTint2
 MatrixColorTint3
 MatrixIdentity
-MatrixMultiply
 MatrixScale
 MatrixTranslate
 Max Wobble Angle: 
@@ -1546,6 +1548,7 @@ S_GPU_DEVICE_ID
 S_GPU_VENDOR_ID
 S_MOLTEN_VK
 S_NEEDS_MESHLET_OVERFLOW_HANDLING
+S_OPACITY_MICROMAPS
 S_REVERSE_DEPTH_BUFFER
 S_SHADER_QUALITY
 S_SUBGROUP_WAVE_OPS
@@ -1766,7 +1769,8 @@ Vehicles
 Verbose resource compiles. Used to monitor compilation activity.
 VerboseCompilation
 VfxComboType_t
-VfxDynamicShaderCompile(), C:\buildworker\source2_dota_rel_2019_win64\build\src\vfx\vfx_common.cpp:8921
+VfxCompileTargetIsInPlatformGroup
+VfxDynamicShaderCompile(), C:\buildworker\source2_dota_rel_2019_win64\build\src\vfx\vfx_common.cpp:9033
 VfxLoadShaderSource(16): Cannot use absolute paths for shader includes. Found %s\n
 VfxLoadShaderSource(77): Cannot read file "%s"\n
 VfxLoadShaderSource(85): Cannot find include file %s\n
@@ -1823,13 +1827,13 @@ Zoom
 \n*** A feature in %s doesn't start with "F_"! Aborting shader compile!\n\n
 \n*** A static combo in %s doesn't start with "S_"! Aborting shader compile!\n\n
 \n*** CMaterialEditorTool::InitDynamicShaderCompileDLL(472): ERROR! Can't load %s, dynamic shader compile unavailable\n
-\n*** CVfx::ParseBoolFromFile(6866): Error opening file "%s"!\n\n
-\n*** CVfx::ParseCombosAndRulesFromFileHelper(7063): Error opening file "%s"!\n\n
-\n*** CVfx::ParseDescriptionFromFile(6951): Error opening file "%s"!\n\n
-\n*** CVfx::ParseFeaturesFromFile(6552): Error opening file "%s"!\n\n
-\n*** CVfx::ParseIncludeFiles(6510): Error opening include file in features list"%s"!\n\n
-\n*** CVfx::ParseModesFromFile(6360): Error opening file "%s"!\n\n
-\n*** CVfx::ParseVersionFromFile(6912): Error opening file "%s"!\n\n
+\n*** CVfx::ParseBoolFromFile(6978): Error opening file "%s"!\n\n
+\n*** CVfx::ParseCombosAndRulesFromFileHelper(7175): Error opening file "%s"!\n\n
+\n*** CVfx::ParseDescriptionFromFile(7063): Error opening file "%s"!\n\n
+\n*** CVfx::ParseFeaturesFromFile(6664): Error opening file "%s"!\n\n
+\n*** CVfx::ParseIncludeFiles(6622): Error opening include file in features list"%s"!\n\n
+\n*** CVfx::ParseModesFromFile(6472): Error opening file "%s"!\n\n
+\n*** CVfx::ParseVersionFromFile(7024): Error opening file "%s"!\n\n
 \n*** Combo "%s" in %s doesn't match a known combo source!\n\n
 \n*** Combo "%s" in %s either does not follow the 0..N format, is not a valid dynamic combo name, or doesn't match an existing feature or mode argument!\n\n
 \n*** Combo "%s" in %s has arg %s that doesn't match an existing feature!\n\n
@@ -1885,8 +1889,8 @@ Zoom
 \n*** Unable to parse Version in HEADER section of %s!\n\n
 \n*** Unknown rule "%s" in %s!\n\n
 \n*** Unknown text found in FEATURES section in %s: "%s"\n\n
-\n*** VfxGetCompileTargetsFromVfxFile(1496): Error opening file "%s"!\n\n
-\n*** VfxGetUsedShaderProgramsFromVfxFile(1573): Error opening file "%s"!\n\n
+\n*** VfxGetCompileTargetsFromVfxFile(1497): Error opening file "%s"!\n\n
+\n*** VfxGetUsedShaderProgramsFromVfxFile(1574): Error opening file "%s"!\n\n
 \nCannot overwrite %1.\n
 \nCannot read file %1.\n
 \nCannot read material %1.\n
@@ -1932,7 +1936,7 @@ Zoom
 \nSuccess! All %1 materials processed.\n
 \nVCS file format is invalid for %s\n
 \nVCS file version is %d instead of %d for %s\n
-\nVfxDynamicShaderCompile(9002): Dynamic shader compile failed for %s in "%s"!\n
+\nVfxDynamicShaderCompile(9114): Dynamic shader compile failed for %s in "%s"!\n
 \nYou have existing hosted materials.\nYou need to close ALL hosted materials before sanitization can proceed.\n
 \n\tVariableState\n
 \src\shaders\
@@ -2103,6 +2107,8 @@ game:tools/images/met/texture_resolution_minor_info.png
 game:tools/images/met/texture_resolution_warning.png
 game:tools/images/vconsole/appicon.ico
 game:tools/images/vconsole/appicon_dev.ico
+gameinfofeature
+gameinfofeature expects one quoted key, i.e. gameinfofeature( 'FeatureName' )
 gamematerial
 geometry
 group_expand_button

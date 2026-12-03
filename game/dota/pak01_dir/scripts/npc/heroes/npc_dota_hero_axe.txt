@@ -196,6 +196,7 @@
 				"SlotIndex"		"7"
 				"SlotName"		"costume"
 				"SlotText"		"#LoadoutSlot_Costume"
+				"DisplayInLoadout"		"0"
 			}
 			"8"
 			{
@@ -240,7 +241,34 @@
 				"TextureHeight"		"256"
 				"MaxPolygonsLOD0"		"2500"
 				"MaxPolygonsLOD1"		"1000"
-				"DisplayInLoadout"		"0"
+				"CanEquipFromSlotType"
+				{
+					"0" 
+					{
+						"SlotTypeName"	"weapon"
+						"ItemDefExclusions"	"4004, 12964"
+					}
+				}
+				"DisplayInLoadout"		"1"
+			}
+			"14"
+			{
+				"SlotIndex"		"14"
+				"SlotName"		"head_persona_1"
+				"SlotText"		"#LoadoutSlot_Head_Accessory"
+				"TextureWidth"		"512"
+				"TextureHeight"		"512"
+				"MaxPolygonsLOD0"		"3000"
+				"MaxPolygonsLOD1"		"1200"
+				"CanEquipFromSlotType"
+				{
+					"1" 
+					{
+						"SlotTypeName"	"head"
+						"ItemDefExclusions"	"00000"
+					}
+				}
+				"DisplayInLoadout"		"1" 	
 			}
 			"17"
 			{
@@ -674,7 +702,7 @@
 				// General
 				//-------------------------------------------------------------------------------------------------------------
 
-				"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN"
+				"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI"
 				"SpellDispellableType"			"SPELL_DISPELLABLE_NO"
 				"MaxLevel"						"1"
 				"IsBreakable"					"1"

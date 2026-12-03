@@ -9,4 +9,5 @@ class PulseGraphExecutionHistoryCursorDesc_t
 	float32 flLastReferenced;
 	bool bWasAnObservableComputation;
 	bool bOverflowedInstructionHistoryLimit;
+	bool bCausedHighLoadNode;
 };

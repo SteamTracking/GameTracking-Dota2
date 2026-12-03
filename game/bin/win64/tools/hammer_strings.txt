@@ -27,10 +27,10 @@
   split %6u  len %7.2f  %s  A <%.1f %.1f %.1f>  B <%.1f %.1f %.1f>  verts %d  queue %d\n
  %.0f
  %.2f %.2f %.2f %.2f %.2f %.2f ;
+ %127s %f %f %f
  %dw %dl %dh @(%.0f %.0f %.0f)
  %i Screens:\n
  %i/%i/%i
- %s %f %f %f
  %s%s%s -> 
  ( default ) 
  ( scale down by 
@@ -98,7 +98,6 @@
  Length: 
  Local Workplane
  Mapping Mode [%s]
- Nav
  Object attached to view: %s Press %s to detach\n
  Reset Both
  Reset Camera
@@ -171,7 +170,6 @@ $worldspacetype
 %1: %2 references%3
 %1\n\nWarning - This file is currently opened by:\n\n%2
 %4i   [%4i]:    %6i
-%d "%[^"]" %d
 %d cubemap(s) rendered Inf/NaN pixels and were not baked. They have been selected.\n\nTo capture the bad face in RenderDoc, run with -renderdoc, enter the command below in the console and bake again.\n
 %d duplicate objects
 %d dynamic objects in the probes shown.\n
@@ -206,6 +204,7 @@ $worldspacetype
 %s %d: failed to write some of the textures.
 %s %d: parallax shows %.1f of the %.1f units of depth, the height map scale is limited to %.1f.
 %s %d: the emissive is brighter than an emissive brightness of %.0f, it is clamped.
+%s %s:\n%s\n
 %s ( no Name )
 %s (%d areas)
 %s (%i)
@@ -218,6 +217,7 @@ $worldspacetype
 %s failed because there is no DEFAULT_WRITE_PATH in filesystem search paths!\n
 %s finished in %d hours %d minutes %d seconds.\n
 %s is not a IBSP file
+%s is not a valid child of %s
 %s is version %i, not %i
 %s missing asset %s
 %s requires GPU ray tracing.\n\n%s
@@ -318,7 +318,6 @@ $worldspacetype
 '%1' is not a valid variable name. %2
 '%1' is not the name of an existing variable.
 '%1' property:
-'33s?33s?33s?33s?
 'Use Local Transform' not enabled - push abandoned.
 (%0.f : %.0f)
 (%1 total flattened instances, %2 references in parent)
@@ -490,10 +489,7 @@ $worldspacetype
 .?AV<lambda_10>@?1??BakeMaterialDataOnNode@@YA?AW4BakedLightingResult_t@@PEAVCMapNode@@AEBUBakeMaterialDataSettings_t@@PEBDAEBVCUtlString@@3AEBUBakeProgress_t@@PEAVCVersionControlHelper@@PEAV5@PEAV?$CUtlVector@VCUtlString@@HV?$CUtlVectorMemory_Growable@VCUtlString@@H$0A@@@@@@Z@
 .?AV<lambda_11>@?DC@??BakeMaterialDataOnNode@@YA?AW4BakedLightingResult_t@@PEAVCMapNode@@AEBUBakeMaterialDataSettings_t@@PEBDAEBVCUtlString@@3AEBUBakeProgress_t@@PEAVCVersionControlHelper@@PEAV5@PEAV?$CUtlVector@VCUtlString@@HV?$CUtlVectorMemory_Growable@VCUtlString@@H$0A@@@@@@Z@
 .?AV<lambda_13>@?DO@??BakeMaterialDataOnNode@@YA?AW4BakedLightingResult_t@@PEAVCMapNode@@AEBUBakeMaterialDataSettings_t@@PEBDAEBVCUtlString@@3AEBUBakeProgress_t@@PEAVCVersionControlHelper@@PEAV5@PEAV?$CUtlVector@VCUtlString@@HV?$CUtlVectorMemory_Growable@VCUtlString@@H$0A@@@@@@Z@
-.?AV<lambda_1>@?1???$AddMatrixToMatrix@$00VCVariableMatrix@@V1@@MatrixMath@@YAXAEBVCVariableMatrix@@PEAV2@@Z@
-.?AV<lambda_1>@?1???$MatrixMultiply@$00VCVariableMatrix@@V1@@MatrixMath@@YAXAEBV?$CSparseMatrixBase@M@@AEBVCVariableMatrix@@PEAV3@@Z@
 .?AV<lambda_1>@?1???$MatrixMultiply@$00VCVariableMatrix@@V?$CSparseMatrixBase@M@@@MatrixMath@@YAXAEBV?$CSparseMatrixBase@M@@AEBVCVariableMatrix@@PEAV2@@Z@
-.?AV<lambda_1>@?1???$ScaleMatrix@$00VCVariableMatrix@@@MatrixMath@@YAXAEAVCVariableMatrix@@M@Z@
 .?AV<lambda_1>@?1???$SetFunction@P8C2DCanvasCamera@@EAAXXZ$$V@CBindableCommand@?$CBindTargetDescriptor@VC2DCanvasCamera@@@@QEAAAEAV12@W4BindableCommandStage_t@@P8C2DCanvasCamera@@EAAXXZ@Z@
 .?AV<lambda_1>@?1???$SetFunction@P8C2DCanvasCamera@@EAAX_N@Z_N@CBindableCommand@?$CBindTargetDescriptor@VC2DCanvasCamera@@@@QEAAAEAV12@W4BindableCommandStage_t@@P8C2DCanvasCamera@@EAAX_N@Z1@Z@
 .?AV<lambda_1>@?1???$SetFunction@P8CAxisRotatorManipulator@@EAAXXZ$$V@CBindableCommand@?$CBindTargetDescriptor@VCAxisRotatorManipulator@@@@QEAAAEAV12@W4BindableCommandStage_t@@P8CAxisRotatorManipulator@@EAAXXZ@Z@
@@ -683,9 +679,7 @@ $worldspacetype
 .?AV<lambda_1>@?2???0CQHammerActiveMaterialDockWidget@@QEAA@PEAVQWidget@@@Z@
 .?AV<lambda_1>@?2??ConstructLayout@CQTextureReplaceWidget@@AEAAXXZ@
 .?AV<lambda_1>@?3??ApplyToMeshes@CQRemapVertexDataDialog@@AEAAXAEBV?$CUtlVector@PEAVCMeshInstanceToRemap@@HV?$CUtlVectorMemory_Growable@PEAVCMeshInstanceToRemap@@H$0A@@@@@AEBV?$function@$$A6AXPEAVCMeshInstanceToRemap@@AEBV?$function@$$A6AXM@Z@std@@@Z@std@@@Z@
-.?AV<lambda_1>@?4???$InnerProduct@$00@MatrixMath@@YAMPEBM0H@Z@
 .?AV<lambda_1>@?4???$MatrixMultiply@$00VCVariableMatrix@@V1@V1@@MatrixMath@@YAXAEBVCVariableMatrix@@0PEAV2@@Z@
-.?AV<lambda_1>@?4???$SAXPY2@$00@MatrixMath@@YAXMV?$span@$$CBM$0?0@std@@V?$span@M$0?0@3@M01@Z@
 .?AV<lambda_1>@?4??DoScaleDialog@CQTextureParametersWidget@@AEAAXXZ@
 .?AV<lambda_1>@?4??EnumerateBoundingBoxChangeRegions@CMapViewMgr@@EEAAXPEAV?$CUtlVector@UBoundingBoxChangeRegion_t@@HV?$CUtlVectorMemory_Growable@UBoundingBoxChangeRegion_t@@H$0A@@@@@@Z@
 .?AV<lambda_1>@?8??Render@CLightOverlapRenderable@@UEAAXPEAVCToolRenderContext@@@Z@
@@ -926,6 +920,7 @@ $worldspacetype
 .?AV?$CGizmoBasedTool@VCBaseTool3D@@@@
 .?AV?$CGizmoBasedTool@VCBaseTool@@@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?L@??IncrementalUpdate@CComputeBakedShadowAssignment@@QEAA_NXZ@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?1??ComputeExposedToSky@@YAXAEBVRayTracingEnvironment@@PEBV?$Vec3D@M@@1HAEBUToolFillExposedToSkySettings_t@@AEBV?$CUtlVector@UAABB_t@@HV?$CUtlVectorMemory_Growable@UAABB_t@@H$0A@@@@@MPEA_N@Z@@@YAXHHPEBD$$QEAV1?1??ComputeExposedToSky@@YAXAEBVRayTracingEnvironment@@PEBV?$Vec3D@M@@2HAEBUToolFillExposedToSkySettings_t@@AEBV?$CUtlVector@UAABB_t@@HV?$CUtlVectorMemory_Growable@UAABB_t@@H$0A@@@@@MPEA_N@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?1??PerformIsotropicSurfaceRemeshing@@YA?AUIsotropicSurfaceRemeshingResult_t@@PEBV?$Vec3D@M@@HPEBHHAEBUIsotropicSurfaceRemeshingParams_t@@@Z@@@YAXHHPEBD$$QEAV1?1??PerformIsotropicSurfaceRemeshing@@YA?AUIsotropicSurfaceRemeshingResult_t@@PEBV?$Vec3D@M@@HPEBHHAEBUIsotropicSurfaceRemeshingParams_t@@@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?1??ProjectVerticesToReference@?A0xe3b3acf7@@YAXAEAV?$CHalfEdgeMesh@URemeshVertexData_t@?A0xe3b3acf7@@URemeshEdgeData_t@2@URemeshFaceData_t@2@@@AEBURemeshReferenceMesh_t@3@AEBV?$CUtlVector@UComponentHandleWithListPointer_t@?$CHalfEdgeComponentList@UVertex_t@?$CHalfEdgeMesh@URemeshVertexData_t@?A0xe3b3acf7@@URemeshEdgeData_t@2@URemeshFaceData_t@2@@@$0BG@@@HV?$CUtlVectorMemory_Growable@UComponentHandleWithListPointer_t@?$CHalfEdgeComponentList@UVertex_t@?$CHalfEdgeMesh@URemeshVertexData_t@?A0xe3b3acf7@@URemeshEdgeData_t@2@URemeshFaceData_t@2@@@$0BG@@@H$0A@@@@@AEBUIsotropicSurfaceRemeshingParams_t@@@Z@@@YAXHHPEBD$$QEAV1?1??ProjectVerticesToReference@?A0xe3b3acf7@@YAXAEAV?$CHalfEdgeMesh@URemeshVertexData_t@?A0xe3b3acf7@@URemeshEdgeData_t@2@URemeshFaceData_t@2@@@AEBURemeshReferenceMesh_t@3@AEBV?$CUtlVector@UComponentHandleWithListPointer_t@?$CHalfEdgeComponentList@UVertex_t@?$CHalfEdgeMesh@URemeshVertexData_t@?A0xe3b3acf7@@URemeshEdgeData_t@2@URemeshFaceData_t@2@@@$0BG@@@HV?$CUtlVectorMemory_Growable@UComponentHandleWithListPointer_t@?$CHalfEdgeComponentList@UVertex_t@?$CHalfEdgeMesh@URemeshVertexData_t@?A0xe3b3acf7@@URemeshEdgeData_t@2@URemeshFaceData_t@2@@@$0BG@@@H$0A@@@@@AEBUIsotropicSurfaceRemeshingParams_t@@@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?1??QueryBakedVertexLighting@@YA?AW4BakedLightingResult_t@@AEBVCVertexKDTree@@AEAV?$CUtlVector@V?$Vec4D@M@@HV?$CUtlVectorMemory_Growable@V?$Vec4D@M@@H$0A@@@@@AEBV?$CUtlVector@V?$Vec3D@M@@HV?$CUtlVectorMemory_Growable@V?$Vec3D@M@@H$0A@@@@@2PEAVIMapDocProgressListner@@MMPEBD@Z@@@YAXHHPEBD$$QEAV1?1??QueryBakedVertexLighting@@YA?AW4BakedLightingResult_t@@AEBVCVertexKDTree@@AEAV?$CUtlVector@V?$Vec4D@M@@HV?$CUtlVectorMemory_Growable@V?$Vec4D@M@@H$0A@@@@@AEBV?$CUtlVector@V?$Vec3D@M@@HV?$CUtlVectorMemory_Growable@V?$Vec3D@M@@H$0A@@@@@3PEAVIMapDocProgressListner@@MM0@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
@@ -1134,7 +1129,6 @@ $worldspacetype
 .?AV?$_Func_base@XAEAVCFaceTexture@@@std@@
 .?AV?$_Func_base@XAEBULightId_t@CComputeBakedShadowAssignment@@AEBUAABB_t@@@std@@
 .?AV?$_Func_base@XAEBULightId_t@CComputeBakedShadowAssignment@@_NH@std@@
-.?AV?$_Func_base@XHH@std@@
 .?AV?$_Func_base@XHPEAPEBD@std@@
 .?AV?$_Func_base@XM@std@@
 .?AV?$_Func_base@XPEAVC2DCanvasCamera@@@std@@
@@ -1209,10 +1203,7 @@ $worldspacetype
 .?AV?$_Func_impl_no_alloc@V<lambda_10>@?1??BakeMaterialDataOnNode@@YA?AW4BakedLightingResult_t@@PEAVCMapNode@@AEBUBakeMaterialDataSettings_t@@PEBDAEBVCUtlString@@3AEBUBakeProgress_t@@PEAVCVersionControlHelper@@PEAV6@PEAV?$CUtlVector@VCUtlString@@HV?$CUtlVectorMemory_Growable@VCUtlString@@H$0A@@@@@@Z@V?$Vec3D@M@@AEBUBakeTexel_t@@AEBUMaterialSampleResult_t@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_11>@?DC@??BakeMaterialDataOnNode@@YA?AW4BakedLightingResult_t@@PEAVCMapNode@@AEBUBakeMaterialDataSettings_t@@PEBDAEBVCUtlString@@3AEBUBakeProgress_t@@PEAVCVersionControlHelper@@PEAV6@PEAV?$CUtlVector@VCUtlString@@HV?$CUtlVectorMemory_Growable@VCUtlString@@H$0A@@@@@@Z@V?$Vec3D@M@@AEBUBakeTexel_t@@AEBUMaterialSampleResult_t@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_13>@?DO@??BakeMaterialDataOnNode@@YA?AW4BakedLightingResult_t@@PEAVCMapNode@@AEBUBakeMaterialDataSettings_t@@PEBDAEBVCUtlString@@3AEBUBakeProgress_t@@PEAVCVersionControlHelper@@PEAV6@PEAV?$CUtlVector@VCUtlString@@HV?$CUtlVectorMemory_Growable@VCUtlString@@H$0A@@@@@@Z@X$$V@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$AddMatrixToMatrix@$00VCVariableMatrix@@V1@@MatrixMath@@YAXAEBVCVariableMatrix@@PEAV3@@Z@XHH@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$MatrixMultiply@$00VCVariableMatrix@@V1@@MatrixMath@@YAXAEBV?$CSparseMatrixBase@M@@AEBVCVariableMatrix@@PEAV4@@Z@XHH@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$MatrixMultiply@$00VCVariableMatrix@@V?$CSparseMatrixBase@M@@@MatrixMath@@YAXAEBV?$CSparseMatrixBase@M@@AEBVCVariableMatrix@@PEAV3@@Z@XHH@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$ScaleMatrix@$00VCVariableMatrix@@@MatrixMath@@YAXAEAVCVariableMatrix@@M@Z@XHH@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$SetFunction@P8C2DCanvasCamera@@EAAXXZ$$V@CBindableCommand@?$CBindTargetDescriptor@VC2DCanvasCamera@@@@QEAAAEAV23@W4BindableCommandStage_t@@P8C2DCanvasCamera@@EAAXXZ@Z@XPEAV5@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$SetFunction@P8C2DCanvasCamera@@EAAX_N@Z_N@CBindableCommand@?$CBindTargetDescriptor@VC2DCanvasCamera@@@@QEAAAEAV23@W4BindableCommandStage_t@@P8C2DCanvasCamera@@EAAX_N@Z1@Z@XPEAV5@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$SetFunction@P8CAxisRotatorManipulator@@EAAXXZ$$V@CBindableCommand@?$CBindTargetDescriptor@VCAxisRotatorManipulator@@@@QEAAAEAV23@W4BindableCommandStage_t@@P8CAxisRotatorManipulator@@EAAXXZ@Z@XPEAV5@@std@@
@@ -1402,9 +1393,7 @@ $worldspacetype
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?2???0CQHammerActiveMaterialDockWidget@@QEAA@PEAVQWidget@@@Z@XAEBUAssetSelectionInfo_t@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?2??ConstructLayout@CQTextureReplaceWidget@@AEAAXXZ@XAEBUAssetSelectionInfo_t@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?3??ApplyToMeshes@CQRemapVertexDataDialog@@AEAAXAEBV?$CUtlVector@PEAVCMeshInstanceToRemap@@HV?$CUtlVectorMemory_Growable@PEAVCMeshInstanceToRemap@@H$0A@@@@@AEBV?$function@$$A6AXPEAVCMeshInstanceToRemap@@AEBV?$function@$$A6AXM@Z@std@@@Z@std@@@Z@XM@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?4???$InnerProduct@$00@MatrixMath@@YAMPEBM0H@Z@XHH@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?4???$MatrixMultiply@$00VCVariableMatrix@@V1@V1@@MatrixMath@@YAXAEBVCVariableMatrix@@0PEAV3@@Z@XHH@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?4???$SAXPY2@$00@MatrixMath@@YAXMV?$span@$$CBM$0?0@std@@V?$span@M$0?0@4@M01@Z@XHH@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?4??DoScaleDialog@CQTextureParametersWidget@@AEAAXXZ@XAEAVCFaceTexture@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?4??EnumerateBoundingBoxChangeRegions@CMapViewMgr@@EEAAXPEAV?$CUtlVector@UBoundingBoxChangeRegion_t@@HV?$CUtlVectorMemory_Growable@UBoundingBoxChangeRegion_t@@H$0A@@@@@@Z@XAEBULightId_t@CComputeBakedShadowAssignment@@AEBUAABB_t@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?8??Render@CLightOverlapRenderable@@UEAAXPEAVCToolRenderContext@@@Z@XAEBULightId_t@CComputeBakedShadowAssignment@@_NH@std@@
@@ -1704,6 +1693,7 @@ $worldspacetype
 .?AVCMapCheckIssue_NonPathNodePathClass@@
 .?AVCMapCheckIssue_PlayerStart@@
 .?AVCMapCheckIssue_ProxyCycle@@
+.?AVCMapCheckIssue_ShatterGlass2@@
 .?AVCMapCheckIssue_UnusedKeyValues@@
 .?AVCMapCheckProgresDialog@@
 .?AVCMapDataProvider@@
@@ -1909,7 +1899,6 @@ $worldspacetype
 .?AVCQLinkableSplitter@@
 .?AVCQLinkableSplitterHandle@@
 .?AVCQLodBuilderWidget@@
-.?AVCQMainWindow@@
 .?AVCQMapBuildPresetWidget@@
 .?AVCQMapBuilderCmdLineWidget@@
 .?AVCQMapBuilderConsoleCommandsWidget@@
@@ -3089,6 +3078,7 @@ $worldspacetype
 >>NAVGEN MOVABLE: func_mover entity does not have any children. Skipping.\n
 >>NAVGEN MOVABLE: point_nav_movable_mesh must point to exactly one reference entity. %d reference entities found. Skipping.\n
 >>NAVGEN MOVABLE: point_nav_movable_mesh's reference entity does not have any children and 'generate on reference entity' is disabled, so no movable nav will be generated. Skipping.\n
+?33s?33s?33s?33s?
 ?433?433
 ??0FbxAMatrix@fbxsdk@@QEAA@XZ
 ??0FbxAxisSystem@fbxsdk@@QEAA@W4EPreDefinedAxisSystem@01@@Z
@@ -3493,6 +3483,7 @@ $worldspacetype
 ?font@QAction@@QEBA?AVQFont@@XZ
 ?font@QStandardItem@@QEBA?AVQFont@@XZ
 ?foreground@QTableWidgetItem@@QEBA?AVQBrush@@XZ
+?fromBase64@QByteArray@@SA?AV1@AEBV1@@Z
 ?fromImage@QPixmap@@SA?AV1@$$QEAVQImage@@V?$QFlags@W4ImageConversionFlag@Qt@@@@@Z
 ?fromRgb@QColor@@SA?AV1@HHHH@Z
 ?geometry@QGraphicsLayoutItem@@QEBA?AVQRectF@@XZ
@@ -3789,6 +3780,7 @@ $worldspacetype
 ?resizeSection@QHeaderView@@QEAAXHH@Z
 ?restoreGeometry@QWidget@@QEAA_NAEBVQByteArray@@@Z
 ?restoreState@QMainWindow@@QEAA_NAEBVQByteArray@@H@Z
+?restoreState@QSplitter@@QEAA_NAEBVQByteArray@@@Z
 ?row@QListWidget@@QEBAHPEBVQListWidgetItem@@@Z
 ?row@QStandardItem@@QEBAHXZ
 ?row@QTableWidget@@QEBAHPEBVQTableWidgetItem@@@Z
@@ -3800,6 +3792,7 @@ $worldspacetype
 ?save@QPixmap@@QEBA_NPEAVQIODevice@@PEBDH@Z
 ?saveGeometry@QWidget@@QEBA?AVQByteArray@@XZ
 ?saveState@QMainWindow@@QEBA?AVQByteArray@@H@Z
+?saveState@QSplitter@@QEBA?AVQByteArray@@XZ
 ?scale@QGraphicsView@@QEAAXNN@Z
 ?scale@QTransform@@QEAAAEAV1@NN@Z
 ?scaled@QPixmap@@QEBA?AV1@HHW4AspectRatioMode@Qt@@W4TransformationMode@3@@Z
@@ -4079,6 +4072,7 @@ $worldspacetype
 ?timerEvent@QMdiArea@@MEAAXPEAVQTimerEvent@@@Z
 ?timerEvent@QMdiSubWindow@@MEAAXPEAVQTimerEvent@@@Z
 ?tip@QStatusTipEvent@@QEBA?AVQString@@XZ
+?toBase64@QByteArray@@QEBA?AV1@XZ
 ?toByteArray@QVariant@@QEBA?AVQByteArray@@XZ
 ?toDouble@QString@@QEBANPEA_N@Z
 ?toDouble@QVariant@@QEBANPEA_N@Z
@@ -4241,7 +4235,6 @@ AddFileToVersionControl - OpenFileForAdd failed: %s\n
 AddGrassParameters
 AddMaterial
 AddMaterialSet
-AddMatrixToMatrix
 AddMeshProperty
 AddNewAssetElement
 AddNewKey
@@ -4552,7 +4545,6 @@ BakeMaterialData
 BakeMaterialDataOnSelection
 BakeMaterialDataWriteTexture
 BakeMeshDeformers
-BakeResourceCache at %lldk; removing dir %s\n
 BakeSelectedInstances
 BakeSelectedSmartProps
 BakeSelectedTileGrids
@@ -5264,6 +5256,7 @@ Can't bake lighting: this mod has no modtools to supply LightmapGameSettings\n
 Can't copy to target path with files already open
 Can't fix
 Can't load map in engine because the server is not available.
+Can't open %s, since the file doesn't exist.\n
 Cancel Clip
 Cancel and close tool
 Cancel and keep my changes
@@ -5415,11 +5408,14 @@ Clear Recent File List
 Clear Rotation and Scale
 Clear Selected Cubemaps
 Clear Selection
+Clear Sheltered Areas is checked.\n\nEvery vertex of the paint targets that is not exposed to the sky will have its painted value in the current channel cleared.\n\nContinue?
+Clear Sheltered Areas:
 Clear Vis Data
 Clear Workplane
 Clear Workplane and Close
 Clear pivot
 Clear selection
+Clear the vertices that are not exposed to the sky instead of leaving them as painted.\nYou are asked to confirm before anything is cleared.
 Clear this element
 Clear tree pitch
 ClearAllCommands
@@ -6335,11 +6331,13 @@ Failed to load _vrad3/scene_info.kv3: %s\n
 Failed to map from %s to game-path. Note this is ok for the dota localization import.\n
 Failed to map from %s to game-path\n
 Failed to merge one or more of the meshes containing the selected faces
+Failed to open
 Failed to open document
 Failed to open file handle to process chunk file \n
 Failed to parse cubemap fog curve (%s).\n
 Failed to pull hierarchy keys from Hammer transform: %s
 Failed to push hierarchy to transform: %s
+Failed to read light_cookies: "%s"\n
 Failed to remove %s from %s\n
 Failed to render to TGA
 Failed to render to the TGA. If you have the folder open in Windows Explorer, try closing it.
@@ -6357,6 +6355,7 @@ Fast Texturing Tool
 Fast\nCompile
 Fbx2Material :: Color Texture Replacement :: %s :: %s\n
 Fbx2Material::FbxProperty::Invalid :: "%s"\n
+Features/%s
 Field of view. Edit on the path nodes. This previews the current FOV as computed from the path nodes and the current preview parameter.
 File '%1' is missing!
 File Opened by Other User
@@ -6375,8 +6374,12 @@ Filename
 Filename %i
 Filename '%s' is invalid to be contained in a VPK
 Files to Checkin:
+Fill Exposed To Sky
+Fill Exposed To Sky is limited to rain volumes but the map has no %s.
+Fill Exposed To Sky...
 Fill Hole
 Filling texture gutters
+Fills the current paint channel of the paint targets wherever nothing solid is overhead
 Filter Part
 Filter by issue type
 FilterBar
@@ -6455,6 +6458,7 @@ Flood Fill
 Flood Fill Select
 FloodDefault
 FloodFill
+Flushing async shader compile cache: %i compiled\n
 Fly [Toggle: %s]
 FocusIn
 FocusOut
@@ -6731,6 +6735,7 @@ Hotkey slot. %s..%s jump to the camera(s) on that slot. Pressing a hotkey when c
 Hotkey slot. Each slot has its own jump hotkey. Pressing a hotkey when cameras share a slot cycle through them.
 Hotspot texturing
 HoverStatusChanged
+How far off the surface the upward trace starts
 Hue/Saturation %d
 IAsset*
 IAssetSelectionListener
@@ -6810,7 +6815,6 @@ InitRandom
 InitializeFaceTextureParameters
 InitializeFromPolygonGroup
 InitializeTextureUVs
-InnerProduct
 Input Geometry
 Input:
 Insert New Image Plane
@@ -6824,6 +6828,7 @@ Integer Attribute
 Intensity:
 InteractionCreateAndLinkAsset
 Interpolated Bridge
+Invalid Child Of Solid Entity
 Invalid File
 Invalid Material
 Invalid Material "%s"
@@ -6979,6 +6984,7 @@ Loading baked Steam Audio data...
 Loading clusters
 Loading lines of sight
 Loading map
+Loading referenced assets
 Loading vis data
 LocString
 Local Contrast %d
@@ -7054,6 +7060,7 @@ Map not loaded
 MapBuilderSettingsChanged
 MapCheckSeverity_t
 MapChoiceGroupEditor
+MapGameDataNodeAttributeType_t
 MapGridHigher
 MapGridLower
 MapInformation
@@ -7111,7 +7118,6 @@ MaterialEditorPreviewYSwingAmount
 MaterialEditorPreviewYSwingPeriod
 MaterialTraceLift
 Math
-MatrixMultiply
 Max Autosave Directory Size (mb)
 Max Autosave Space 2
 Max Autosaves Per File
@@ -7122,6 +7128,7 @@ Max Edge Error
 Max Edge Length
 Max Sample Error
 Max Saves Per Map
+Max Slope (degrees):
 Max distance from the mesh surface to the surface the rays hit, in world units. The viewports show it\nas the mesh pushed out by this distance, orange under the mesh and blue above it.
 Max distance of the ambient occlusion rays, in world units. Surfaces further away do not occlude.
 Max: %1
@@ -7462,6 +7469,7 @@ Normal mode
 NormalMode
 North
 Not all of the selected meshes could be merged
+Not opening %s, since it's outside the mod's content folder.\n
 Not signing; keys not set.\n
 Note: The soundevent you've selected is not in this games mod. You'll need to copy it into this mod at some point.
 Note: This is the list of currently-resident sound events, and may differ set of events available during a running game.
@@ -7518,12 +7526,13 @@ Object Placement
 Object Properties
 Object Properties: %1
 Object Properties: Multiple Objects
-Object Property Popup
-Object Propery Dock Widget
 Object Space Down
 Object Type
-Object property pane
+Object belongs to a solid entity, but is not supported as a child of a solid entity. It will not be part of the solid entity in game.
 ObjectProperties
+ObjectPropertyDock
+ObjectPropertyPane
+ObjectPropertyPopup
 Objects To Include
 Objs Rendered
 Objs fading
@@ -7856,9 +7865,11 @@ OnYearEdited
 One or both selected edges are invalid.
 One or both selected edges do not belong to a valid mesh.
 Only 3D views can be attached to an object.
+Only In func_precipitation Volumes:
 Only Once
 Only allow edge cuts on selected faces
 Only base tile mesh geometry
+Only fill what sits under a func_precipitation
 Only tiling
 Only\nEntities
 Open Containing Folder
@@ -7877,6 +7888,7 @@ OpenContextMenu
 OpenMapViewPaneDockWidget
 OpenPrefabs
 OpenSSL error (%s): %s\n
+Opened with errors
 Operations
 OptionallyCompressedTangentFram
 Orient to the 2D view plane direction.
@@ -8080,6 +8092,7 @@ Play Preview
 PlayOrStopSound
 Please enter 3 coordinates, space-delimited or use\nsetpos x y z;setang u v w format.
 Please move your current gameinfo.gi agent settings to a %s file and create a %s file with a 'default' entry containing all the nav nulls. Then add "NavHullsPreset" "default" to your gameinfo.gi file. For now we'll continue to load the agent settings but this path is deprecated ( antonioc@ ).
+PlugClicked
 Point entities:
 PointManipulator
 PointOnLineManipulator
@@ -8218,6 +8231,7 @@ Quick Hide &Unselected Objects
 Quick hide %d selected
 Quick hide un-selected
 QuickHideSelection
+QuickHideUnhideSelected
 QuickHideUnselected
 RAND_Win32CryptoGenRandom_bytes
 RSASignSHA256
@@ -8575,7 +8589,6 @@ Run map
 RunWithoutBuild
 S1 Detail Grass Data
 SAVE\animgraph
-SAXPY2
 SHARC: allocated %u entries (%.1fmb)\n
 SIG_ContentsExpanded
 SIG_ContentsExpandedByUser
@@ -8640,7 +8653,6 @@ Scale...
 Scale:
 ScaleBrush
 ScaleFaceTextureParmeters
-ScaleMatrix
 ScaleMode
 Scales down the locators drawn for this variable.
 SceneCameraChanged
@@ -9085,6 +9097,7 @@ Shape:
 SharedToolCommands
 Sharp
 Sharpen blend transition
+ShatterGlass2
 Shift Down
 Shift Left
 Shift Right
@@ -9131,6 +9144,7 @@ Show Points
 Show Projectile Preview
 Show Rectangles
 Show Resolution Gate
+Show Selected Quick-Hide Objects
 Show Shadow Atlas
 Show Skybox
 Show SpinButtons
@@ -9379,6 +9393,7 @@ SunSpreadAngle
 SupportsActivities
 Surface Offset: 
 SurfacePropPicker
+Surfaces tilted further away from straight up than this many degrees are never filled.\n0 is flat ground only, 90 includes vertical walls, 180 includes ceilings.
 Switch current tile set
 Switch material set
 Switched screen:\n
@@ -9447,6 +9462,7 @@ TextureColor
 TextureNormal
 TexturePreivewMaterials
 TextureTranslucency
+The %s face's UVs aren't a planar projection (error %f)
 The active material does not support vertex painting.
 The ambient occlusion distance (%.2f) must be above 0.
 The amount of time to simulate the blobs for the preview.
@@ -9478,12 +9494,14 @@ The keyvalue holds the name of an entity that was not found in the map. Fixing t
 The length of the path in game units.  This is computed automatically as the path is edited.
 The map must be saved in a content folder before baking material data.
 The material name %s must only use lowercase letters, numbers and _.
+The mesh can't be reduced to a flat convex pane
 The mesh is using a material asset that is missing or invalid. You can fix this error with the Fix button, which will assign the current material to the mesh.
 The min distance (%.2f) must be at least 0 and below the max distance (%.2f).
 The mover must be named before a path can be created.
 The node requires its parent to be a specific node type and the current parent is not of that type.
 The operation was aborted.
 The output folder %s must be a relative path inside the content folder, without "..".
+The pane has no %s face
 The position in the file could not be changed.
 The profile edge loop(s) must only contain open edges.
 The proxy target is an ancestor of the proxy, forming a cycle.
@@ -9524,6 +9542,7 @@ This camera lives in another edit scope. Enter that scope to change its hotkey.
 This camera lives in another edit scope; enter that scope to delete it
 This entity class requires child nodes and does not have any. Fixing the error deletes the entity.
 This file does not exist in P4
+This func_shatterglass2 must be a flat convex pane, and each face's first UV set must be a simple planar projection.
 This is a class name and will resolve to all entities of this class
 This is a proxy entity name that will be resolved to an actual entity at runtime
 This map contains objects that were previously hidden by one or more auto selection sets. This may represent a map bug. The hidden objects have been added to the "Old Auto Hidden" selection set.
@@ -9899,6 +9918,7 @@ UngroupSelection
 UngroupSelectionRecursive
 Unhandled DMX type %s for attr %s
 Unhide quick-hidden
+Unhide selected
 Uniform Offset [%s]
 Unique Pane Layout
 Unique materials:
@@ -10054,6 +10074,7 @@ ValidateLump: odd size for lump %d
 ValidateLump: old version for lump %d in map!
 Value %s under key %s contains the wrong number of numbers\n
 Value Override:
+Value written to every vertex that is exposed to the sky
 Value-%s-%s
 Value:
 ValueSetSizeChanged
@@ -10152,6 +10173,7 @@ Warning: Add import support? WriteFileAndEditAddToPerforce of file not in leafie
 Warning: Cordoning was enabled with no cordons. Cordoning will happen when cordons are present.
 Warning: Didn't rename entity key '%s' to '%s' because the new key was already present (class '%s')\n
 Warning: Don't know what to do with light_directional\n
+Warning: Dropping damage type bit %d from '%s' = %u, it has no Source 2 equivalent (class '%s', targetname '%s')\n
 Water Flow Map
 Weld Edge UVs
 Weld UVs
@@ -10183,6 +10205,7 @@ World Y
 World Z
 WorldHeight
 WorldModel
+WorldPropertyPopup
 WorldRenderer/EnvironmentMapColorSpace
 WorldRenderer/EnvironmentMapFaceSize
 WorldRenderer/EnvironmentMapFormat
@@ -10690,6 +10713,7 @@ fow_color_r_night
 fow_darkess_day
 fow_darkess_night
 fromGlobalRelay
+front
 full_luminositycolorvalue
 fullscreenLayout
 func_areaportal
@@ -10699,7 +10723,9 @@ func_door
 func_instance
 func_ladder
 func_occluder
+func_precipitation
 func_respawnroomvisualizer
+func_shatterglass2
 func_smokevolume
 func_smokevolume %s has no brush, left without an origin\n
 func_water
@@ -11098,6 +11124,8 @@ game:tools/images/vconsole/appicon_dev.ico
 gameItemModel
 gameUnitModel
 gamedata
+gameinfofeature
+gameinfofeature expects one quoted key, i.e. gameinfofeature( 'FeatureName' )
 gangindex
 gangtotal
 genericFilterCompleter_AutoPopupMode
@@ -11139,6 +11167,7 @@ hammer_commands
 hammer_fake_io_test
 hammer_goto_setpos: could not parse '%s'\n
 hammer_goto_setpos: no active hammer session\n
+hammermesh-%9s
 hammermesh-%s
 handle_to_door
 hardware_key
@@ -11278,7 +11307,7 @@ level_key
 light has _fifty_percent_distance of %f but _zero_percent_distance of %f\n
 light_
 light_*
-light_cookie
+light_cookies
 light_direction_day
 light_direction_night
 light_scale_day
@@ -11554,8 +11583,6 @@ path_accompany
 path_events
 path_gravity
 path_node_count
-path_npc_freeway
-path_npc_freeway at %g %g %g has nodes with different orientations, only the first node's up is used\n
 path_trace_light_flags
 path_trace_triangles_gpu %s %s %d %d %d %f %f
 path_trace_triangles_gpu_init %d
@@ -11571,11 +11598,13 @@ plane_indices
 plane_verts
 platform
 playPreview
+plugId
 plugId0
 plugId1
 point entities 
 pointManipulator
 pointOnLineManipulator
+point_hurt
 point_nav_movable_mesh
 polyline
 port
@@ -11606,6 +11635,7 @@ prop_physics_clientside
 prop_physics_multiplayer
 prop_static_missing_model
 property:
+property_editor_layouts
 props_swamp/boardwalk_chunk
 public.vsnd_files
 pulse/maps
@@ -11960,6 +11990,7 @@ visual_tint
 visual_width
 visualizeMover
 visualizeWobbler
+vmdl_c
 vmf displacements
 vmf_to_vmap
 vmix

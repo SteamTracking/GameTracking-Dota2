@@ -26,6 +26,7 @@
   Output: 
   R%d: %15s %25s %s\n
   V%d: '%s' (%s)\n
+ !"#$%&'()*+,-./
  %s : Animations loaded but no animation data found\n
  %s : animtable hash too small: %d elements / %d buckets\n
  %s : seqtable hash too small: %d elements / %d buckets\n
@@ -70,6 +71,7 @@
 #data
 %.2f
 %0*d
+%127s %f %f
 %d CallInfos:\n
 %d Cells:\n
 %d Chunks:\n
@@ -109,7 +111,6 @@
 %d.Worldspace( %s, %d, %.2f )\n
 %s %.2f
 %s %.3f
-%s %f %f
 %s %s: %s - %s - %s\n
 %s '%s' (%s)
 %s (%.2f)
@@ -128,6 +129,7 @@
 %s\n%2.f - Pos: %.2f, Orient: %.2f
 %s_color
 %s_matgrp
+%s{ %s = %s }
 '%s' (%s) -> Chunk%d I%d 
 'Play reversed' has no effect when used with time synchronization!
 (%f, %f, %f)
@@ -1730,6 +1732,7 @@
 .?AVCNmControlParameterVectorNode@@
 .?AVCNmCurrentSyncEventIDNode@@
 .?AVCNmCurrentSyncEventNode@@
+.?AVCNmDestructiblePartDestroyEvent@@
 .?AVCNmDurationScaleNode@@
 .?AVCNmEntityAttributeEventBase@@
 .?AVCNmEntityAttributeFloatEvent@@
@@ -1792,6 +1795,7 @@
 .?AVCNmParameterizedSelectorNode@@
 .?AVCNmParticleEvent@@
 .?AVCNmPassthroughNode@@
+.?AVCNmPlayResponseEvent@@
 .?AVCNmPoseNode@@
 .?AVCNmPoseTask@@
 .?AVCNmReferencePoseNode@@
@@ -2338,6 +2342,7 @@ C:\buildworker\source2_dota_rel_2019_win64\build\src\animlib\tasksystem\tasks\an
 C:\buildworker\source2_dota_rel_2019_win64\build\src\mathlib\extended\generic_expr.g
 C:\buildworker\source2_dota_rel_2019_win64\build\src\public\animlib\graph\nodes\animgraphnode_state.h
 C:\buildworker\source2_dota_rel_2019_win64\build\src\public\mathlib\range.h
+C:\buildworker\source2_dota_rel_2019_win64\build\src\thirdparty\tinybvh\inc_tiny_bvh.h
 CAnimNetVar
 CAnimValue
 CAnimVariant
@@ -2346,6 +2351,7 @@ CAnimationDecodeContext::AddAnimationDecodeDesc ran out of allocator memory (2)\
 CAnimationDecodeContext::AddAnimationDecodeDesc ran out of allocator memory (3)\n
 CAnimationSystem: %s, definition invalid. It's loaded but dependencies may have failed to load.\n
 CAnimationSystem: %s, definition is not loaded or has bad data.\n
+CAnimationSystem::AG2_CreateGraphInstance
 CAnimationSystem::FrameUpdate
 CAttachmentNameSymbolWithStorage
 CBodyGroupChoiceSymbolWithStorage
@@ -2409,7 +2415,8 @@ CNmPoseBufferPool::CreateCachedPoseBufferInternal
 CNmPoseBufferPool::GenerateNewCachedPoseID
 CNmPoseBufferPool::RecordState
 CNmSkeleton::DrawDebug
-CNmStateMachineNode::CDefinition::PostInstantiateNode
+CNmStateMachineNode::CDefinition::OnGraphInitialize
+CNmStateMachineNode::CDefinition::OnGraphShutdown
 CNmStateNode::TransitionFlag_t::TransitionFlag_t
 COMMA
 CPPScript Component
@@ -2516,6 +2523,7 @@ CPulseMathlib::Log10
 CPulseMathlib::Log2
 CPulseMathlib::MakeAngle
 CPulseMathlib::MakeAngleFromForwardVector
+CPulseMathlib::MakeAngleFromForwardVectorWithReferenceUp
 CPulseMathlib::MakeColor
 CPulseMathlib::MakeTransform
 CPulseMathlib::MakeVector
@@ -2584,7 +2592,6 @@ CPulseType
 CPulseVariant
 CRelativeArray
 CResourceName
-CResourceNameTyped
 CRotation
 CSmartPtr
 CStrongHandle
@@ -2650,7 +2657,6 @@ CUtlLeanVectorImpl<class CUtlLeanVectorFixedGrowableBase<unsigned char,8,int,cla
 CUtlMemoryBlockAllocator<class std::function<void __cdecl(void)>,class CMemAllocAllocator>::AddPage
 CUtlStringToken
 CUtlVectorFixedGrowable
-CWeakHandle
 Call C%d:I%d (%s)
 Cannot allocate abstract class
 Cannot construct abstract class
@@ -2748,6 +2754,7 @@ Data_Branch2yz
 Deg2 Rad
 Demo Settings Component
 Desired Kill Priority
+DestructiblePartDestroy: HitGroup = %s, Part = %d, Force = %.2f, Radius = %.2f
 Detach R%d
 Different skeleton for referenced graph detected, this is not allowed. Trying to use '%s' within '%s'\n
 DirBlend:m_flCycleZeroTime
@@ -3052,7 +3059,6 @@ MKV3TransferName
 ML_COMMENT
 MModelGameData
 MORPH
-MPropertyArrayElementNameKey
 MPropertyAttrStateCallback
 MPropertyAutoExpandSelf
 MPropertyCustomEditor
@@ -3068,6 +3074,7 @@ MVDataAssociatedFile
 MVDataRoot
 Make Angle
 Make Angle From Forward Vector
+Make Angle From Forward Vector With Reference Up
 Make Color
 Make Transform
 Make Vector
@@ -3083,6 +3090,7 @@ Make a Vector from component parts.
 Make a Vector2D from component parts.
 Make a World Vector from component parts.
 Make an Angle from a Forward Vector
+Make an Angle from a Forward Vector, with a reference Up vector to influence final rotation
 Make an Angle from component parts
 Managers
 Manual
@@ -3226,6 +3234,7 @@ PerTickSettings
 PerVertexLighting
 PivotPaint
 Plane normal
+PlayResponse: Concept = %s, Criteria = %s
 Playback:m_SequenceCycleZeroTime
 Playback:m_currentSequence
 Playback:m_flForcedCycle
@@ -3413,6 +3422,8 @@ Tilt delta from up offset
 Time Remaining
 Time controlled nodes ignore synchronization!
 Time since the start of the timer
+TinyBVH: %s
+TinyBVHFatalError
 ToPivot
 Transform Inverse
 Transform Vector
@@ -3429,6 +3440,7 @@ Tried to load resource reference '%s' from a value without a resource reference 
 Trying to XY warp a section with no displacement, falling back to LERP!
 Trying to XY warp backwards, falling back to LERP!
 Trying to XY warp to under the distance threshold, falling back to LERP!
+Trying to create an external graph instance from a definition('%s') that is not allowed to be used for an external graph.\n
 Trying to set an offset on an unset node!
 Turn a time in seconds into a display string. NOT localized.
 TurnHelperNode
@@ -4008,7 +4020,6 @@ m_HelpContextName
 m_Helpers
 m_HingeAxis
 m_Inputs
-m_Items
 m_KV3Metadata
 m_LegacyDefaultStr
 m_LongName
@@ -4044,7 +4055,10 @@ m_flMinRadians
 m_flSlopeIncoming
 m_flSlopeOutgoing
 m_hCursorOnOtherGraph
+m_hGraphDefinition->IsAllowedToBeUsedAsAnExternalGraph()
+m_hGraphDefinition->IsValid()
 m_hGraphDefinition->m_instanceRequiredMemory > 0
+m_hGraphDefinition.IsLoadedAndHasNonErrorData()
 m_hitboxsets
 m_iValue
 m_influenceFlags
@@ -4245,6 +4259,7 @@ vdata_choice
 vdataderived
 vec2
 vec2ang
+vec2angUp
 vec2wvec
 vec4
 vecValue

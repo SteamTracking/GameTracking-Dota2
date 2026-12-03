@@ -49,4 +49,20 @@ class C_INIT_StatusEffectTf : public CParticleFunctionInitializer
 	float32 m_flSFXSUseModelUVs;
 	// MPropertyFriendlyName = "$SFXEnvMapAmount"
 	float32 m_flSFXEnvMapAmount;
+	// MPropertyFriendlyName = "$SFXDetailFresnelAmount"
+	// MPropertyAttributeRange = "-1 1"
+	// MPropertyDescription = "0 = off, > 0 = detail on silhouette edges, < 0 = inverted (detail on surfaces facing the camera)"
+	float32 m_flSFXDetailFresnelAmount;
+	// MPropertyFriendlyName = "$SFXDetailFresnelExponent"
+	float32 m_flSFXDetailFresnelExponent; // = 2
+	// MPropertyFriendlyName = "$SFXDetailFresnelBias"
+	float32 m_flSFXDetailFresnelBias;
+	// MPropertyFriendlyName = "$SFXDetailFresnelScale"
+	float32 m_flSFXDetailFresnelScale; // = 1
+	// MPropertyFriendlyName = "$SFXDetailFadeStart"
+	// MPropertyDescription = "Height where detail fade starts (object space units above origin, a TF character is ~80 tall). Unsigned - direction comes from $SFXDetailFadeDistance. Can be -ve to start fade below feet. Ignored when fade distance is 0"
+	float32 m_flSFXDetailFadeStart;
+	// MPropertyFriendlyName = "$SFXDetailFadeDistance"
+	// MPropertyDescription = "Length of detail fade (object space units) above $SFXDetailFadeStart. 0 = off, > 0 = no detail below start, fading to full detail at start + distance, < 0 = opposite (full detail below start, fading out by start + |distance|)"
+	float32 m_flSFXDetailFadeDistance;
 };

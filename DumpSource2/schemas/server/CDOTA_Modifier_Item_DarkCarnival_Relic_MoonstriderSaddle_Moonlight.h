@@ -1,0 +1,4 @@
+class CDOTA_Modifier_Item_DarkCarnival_Relic_MoonstriderSaddle_Moonlight : public CDOTA_Modifier_PersistentInvisibility
+{
+	float32 magic_resistance;
+};

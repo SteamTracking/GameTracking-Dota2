@@ -1,0 +1,3 @@
+class CDOTA_Modifier_Item_DarkCarnival_Relic_StormcraftersArmor_Knockback : public CDOTA_Modifier_Knockback
+{
+};

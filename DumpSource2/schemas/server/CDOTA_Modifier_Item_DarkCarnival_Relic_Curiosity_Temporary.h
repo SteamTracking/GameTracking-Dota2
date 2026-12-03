@@ -1,0 +1,3 @@
+class CDOTA_Modifier_Item_DarkCarnival_Relic_Curiosity_Temporary : public CDOTA_Modifier_Item_DarkCarnival_Relic_Curiosity_Counter
+{
+};

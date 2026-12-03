@@ -99,8 +99,9 @@ $prefix_element$
 %02d:%02d:%02d %2s
 %04d/%02d/%02d
 %08x
+%127s %f %f
 %511s
-%d "%512[^"]" %d
+%d "%511[^"]" %d
 %d %f %f %f %f %f %f
 %d %f %f %f %f %f %f %f %f
 %d CallInfos:\n
@@ -121,7 +122,6 @@ $prefix_element$
 %f,%f,%f,%f
 %i %i %i
 %llx
-%s %f %f
 %s '%s' (%s)
 %s (%s -> %s)
 %s (%s) = remove( pos %i, count %i )
@@ -1479,6 +1479,7 @@ BlendShape
 BlendShapeChannel
 BlendWeights
 Blob
+Body
 Bone "%s" parent bone %d doesn't exist.  Only %d bones currently defined.\n
 Bone "%s" specified as bone %d but should be bone %d\n
 BoneFlag list missing worldspace info for bone '%s'
@@ -1699,6 +1700,7 @@ CPulseMathlib::Log10
 CPulseMathlib::Log2
 CPulseMathlib::MakeAngle
 CPulseMathlib::MakeAngleFromForwardVector
+CPulseMathlib::MakeAngleFromForwardVectorWithReferenceUp
 CPulseMathlib::MakeColor
 CPulseMathlib::MakeTransform
 CPulseMathlib::MakeVector
@@ -3030,6 +3032,7 @@ MVDataUsesComponentEditor
 MVDataVirtualNodeFactoryFn
 Make Angle
 Make Angle From Forward Vector
+Make Angle From Forward Vector With Reference Up
 Make Color
 Make Transform
 Make Vector
@@ -3045,6 +3048,7 @@ Make a Vector from component parts.
 Make a Vector2D from component parts.
 Make a World Vector from component parts.
 Make an Angle from a Forward Vector
+Make an Angle from a Forward Vector, with a reference Up vector to influence final rotation
 Make an Angle from component parts
 Make sheet file
 Malformed fieldName in mesh: %s, bad semantic index %i\n
@@ -4082,7 +4086,6 @@ Zero vertex size
 \sound\
 \t%8d
 \tNAN encountered in element '%s' guid %s attribute '%s'!\n
-\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t
 ^(.+)_[0-9A-Fa-f]{8}$
 __CursorQueue__
 __FireCursorsParent__
@@ -4232,7 +4235,6 @@ blendindices$0Indices
 blendlayer
 blendweights$0
 blendweights$0Indices
-bloodsplat
 bloomScale
 bodygroup
 bonemask
@@ -4377,7 +4379,6 @@ criteria
 cube_width
 cull_control_point
 cull_cost
-cull_radius
 cull_replacement_definition
 currentState
 curve info
@@ -4492,7 +4493,7 @@ emit_instantaneously
 emitters
 emitting
 enablemotionongravitygrab
-encoding %s %d format %s %d\n
+encoding %63s %d format %63s %d\n
 endJoint
 endTime
 endUp
@@ -4646,7 +4647,7 @@ functionName
 fuzz_color
 fuzz_roughness
 fuzz_weight
-g %4096s
+g %4095s
 gameSoundName
 gamepreview
 gentle_pulse
@@ -4836,7 +4837,6 @@ m_bAlwaysDynamicOnClient
 m_bAutoMass
 m_bBackSolveJoints
 m_bBestFitAtlas
-m_bBloodSplat
 m_bBundleSpeed
 m_bBundleWrinkle
 m_bCanCollideWithGroundPlane
@@ -5114,7 +5114,6 @@ m_vMaterialRemapList
 m_vPsfList
 m_vRotationOffset
 m_vTranslationOffset
-m_worldInteractions
 main_view
 maintain count scale control point
 maintain count scale control point field
@@ -5749,7 +5748,7 @@ use_
 usecurvetypes
 usedefaultvalue
 useedgeinfo
-usemtl %4096s
+usemtl %4095s
 usesLaggedValues
 uses_lagged_values
 v %f %f %f
@@ -5767,7 +5766,6 @@ valuePivot
 valuePosition
 valueTransform
 valuechannel
-values
 vanim
 variableOverrideKeys
 variableOverrideNames
@@ -5785,6 +5783,7 @@ vdata_outliner_label_expr
 vdata_outliner_name_expr
 vec2
 vec2ang
+vec2angUp
 vec2wvec
 vec4
 vecOffset

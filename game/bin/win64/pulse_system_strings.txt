@@ -11,6 +11,7 @@
   Output%d: '%s' (%s)\n
   R%d: %15s %25s %s\n
   V%d: '%s' (%s)\n
+ !"#$%&'()*+,-./
  (Start: 
  ** Entrypoint For Method '%s'
  *** COMPILE ERROR ***
@@ -526,6 +527,7 @@ CPulseMathlib::Log10
 CPulseMathlib::Log2
 CPulseMathlib::MakeAngle
 CPulseMathlib::MakeAngleFromForwardVector
+CPulseMathlib::MakeAngleFromForwardVectorWithReferenceUp
 CPulseMathlib::MakeColor
 CPulseMathlib::MakeTransform
 CPulseMathlib::MakeVector
@@ -658,7 +660,6 @@ CURVE_TANGENT_SPLINE
 CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct CPulse_InstructionDebug,int,class CMemAllocAllocator>,struct CPulse_InstructionDebug,int>::InsertBeforeGetPtr
 CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct CPulse_RegisterInfo,int,class CMemAllocAllocator>,struct CPulse_RegisterInfo,int>::InsertBeforeGetPtr
 CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct PGDInstruction_t,int,class CMemAllocAllocator>,struct PGDInstruction_t,int>::InsertBeforeGetPtr
-CUtlOrderedMap<class PulseCursorID_t,struct PulseGraphExecutionHistoryCursorDesc_t *,class CDefLess<class PulseCursorID_t>,int>::FindElement
 CUtlOrderedMap<class PulseSymbol_t,class IPulseBlackboardView *,class CDefLess<class PulseSymbol_t>,int>::FindElement
 CUtlVectorFixedGrowable
 Call C%d:I%d (%s)
@@ -965,6 +966,7 @@ MPulseFunctionAddsCursorTag
 MPulseFunctionDisableRequirements
 Make Angle
 Make Angle From Forward Vector
+Make Angle From Forward Vector With Reference Up
 Make Color
 Make Transform
 Make Vector
@@ -980,6 +982,7 @@ Make a Vector from component parts.
 Make a Vector2D from component parts.
 Make a World Vector from component parts.
 Make an Angle from a Forward Vector
+Make an Angle from a Forward Vector, with a reference Up vector to influence final rotation
 Make an Angle from component parts
 Max Float
 Max Int
@@ -1531,7 +1534,6 @@ m_HelpContextName
 m_Helpers
 m_Inargs
 m_Inputs
-m_Items
 m_KV3Metadata
 m_LambdaSubscriptions
 m_LatestValue
@@ -1749,7 +1751,6 @@ valueType.DoesInstanceRequireConstructDestruct()
 valueType.GetInstanceStorage().m_nSize == sizeof( PulseTestInlineValue_t )
 value_a
 value_b
-values
 variantA.EqualTo( variantA2 )
 variantA.GetType() == CPulseType( PVAL_LEAF, PULSE_FAKE_ENTITY_SUBTYPE )
 variantA.GetType() == valueType
@@ -1766,6 +1767,7 @@ vdata_choice
 vdataderived
 vec2
 vec2ang
+vec2angUp
 vec2wvec
 vec4
 vecValue

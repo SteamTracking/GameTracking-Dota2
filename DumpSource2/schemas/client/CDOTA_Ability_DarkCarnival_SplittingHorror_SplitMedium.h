@@ -1,0 +1,3 @@
+class CDOTA_Ability_DarkCarnival_SplittingHorror_SplitMedium : public CDOTA_Ability_DarkCarnival_SplittingHorror_Split
+{
+};

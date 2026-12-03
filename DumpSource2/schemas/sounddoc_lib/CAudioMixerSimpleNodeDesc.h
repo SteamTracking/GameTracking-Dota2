@@ -1,0 +1,3 @@
+class CAudioMixerSimpleNodeDesc : public CAudioMixerNodeDesc
+{
+};

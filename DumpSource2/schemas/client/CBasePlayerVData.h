@@ -3,8 +3,6 @@ class CBasePlayerVData : public CEntitySubclassVDataBase
 {
 	// MPropertyProvidesEditContextString = "ToolEditContext_ID_VMDL"
 	CResourceNameTyped< CWeakHandle< InfoForResourceTypeCModel > > m_sModelName;
-	// MPropertyProvidesEditContextString = "ToolEditContext_ID_VMDL"
-	CResourceNameTyped< CWeakHandle< InfoForResourceTypeCModel > > m_sModelNameAg2Override;
 	CSkillFloat m_flHeadDamageMultiplier; // = 3
 	CSkillFloat m_flChestDamageMultiplier; // = 1
 	CSkillFloat m_flStomachDamageMultiplier; // = 1

@@ -7,4 +7,5 @@ class CDOTA_DarkCarnival_MurderOfCrows : public C_BaseEntity
 	int32 m_nCountingCrows;
 	float32 m_flCrowSpeed;
 	float32 m_flCrowScale;
+	int32 m_nSwarmingCrows;
 };

@@ -1,6 +1,20 @@
 import "steammessages.proto";
 import "google/protobuf/descriptor.proto";
 
+enum EGCIPReputationLabel {
+	k_EGCIPReputationLabel_BadActor = 1;
+	k_EGCIPReputationLabel_Bot = 2;
+	k_EGCIPReputationLabel_Cheater = 3;
+	k_EGCIPReputationLabel_Fraud = 4;
+	k_EGCIPReputationLabel_BadGameserver = 5;
+}
+
+enum EGCIPRepSuspicionSensitivity {
+	k_EGCIPRepSuspicionSensitivity_Low = 1;
+	k_EGCIPRepSuspicionSensitivity_Medium = 2;
+	k_EGCIPRepSuspicionSensitivity_High = 3;
+}
+
 message CMsgWebAPIKey {
 	optional uint32 status = 1 [default = 255];
 	optional uint32 account_id = 2 [default = 0];
@@ -532,4 +546,24 @@ message CMsgGCReportMetrics {
 message CMsgGCReportMetrics_Response {
 	optional int32 eresult = 1 [default = 2];
 	optional uint32 failed_entry_count = 2;
+}
+
+message CMsgGCGetIPReputation {
+	repeated fixed32 ips = 1;
+	repeated int32 labels = 2;
+	optional int32 sensitivity = 3;
+}
+
+message CMsgGCGetIPReputation_Response {
+	message IPReputation {
+		optional fixed32 ip = 1;
+		optional bool success = 2;
+		optional float ip_suspicion_score = 3;
+		optional bool is_ip_suspicious = 4;
+		optional uint32 asn = 5;
+		optional float asn_suspicion_score = 6;
+		optional bool is_asn_suspicious = 7;
+	}
+
+	repeated .CMsgGCGetIPReputation_Response.IPReputation reputations = 1;
 }

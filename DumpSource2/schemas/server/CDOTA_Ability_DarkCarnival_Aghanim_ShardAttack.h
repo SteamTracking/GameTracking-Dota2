@@ -1,0 +1,31 @@
+class CDOTA_Ability_DarkCarnival_Aghanim_ShardAttack : public CDOTABaseAbility
+{
+	int32 m_nPattern;
+	int32 m_nCastCount;
+	int32 m_nSpiralCastCount;
+	int32 m_nRingCastCount;
+	int32 m_nSpinnerCastCount;
+	ParticleIndex_t m_nChannelFXIndex;
+	int32 m_nSpiralProjectiles;
+	int32 m_nSpiralProjectileWaves;
+	int32 m_nSpiralProjectileSpeed;
+	float32 m_flSpiralProjectileRotationSpeed;
+	float32 m_flSpiralProjectileWidth;
+	int32 m_nSpiralProjectileDamage;
+	float32 m_flSpiralSpeedChangeInterval;
+	float32 m_flSpiralYaw;
+	float32 m_flSpiralYawStep;
+	float32 m_flSpiralWaveInterval;
+	GameTime_t m_flSpiralNextWaveTime;
+	GameTime_t m_flSpiralSpeedToggleTime;
+	bool m_bSpiralSpeedingUp;
+	bool m_bReverse;
+	float32 m_flCurSpeed;
+	int32 m_nToggleCount;
+	int32 m_nShardVariant;
+	int32 m_nRingProjectiles;
+	int32 m_nRingGaps;
+	float32 m_flRingProjectileSpeed;
+	VectorWS m_vSpinnerCenter;
+	float32 m_flSpinnerRotationSpeed;
+};

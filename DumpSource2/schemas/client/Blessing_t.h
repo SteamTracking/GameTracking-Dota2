@@ -14,6 +14,9 @@ class Blessing_t
 	float32 flValue;
 	// MPropertyDescription = "can you unlock this node without owning any connected nodes?"
 	bool bStartNode;
+	// MPropertyDescription = "path title loc token"
+	// MPropertySuppressExpr = "!bStartNode"
+	CUtlString strLocPathTitle;
 	Vector2D vecPos;
 	// MPropertyAttributeRange = "0 10"
 	float32 flSize; // = 1

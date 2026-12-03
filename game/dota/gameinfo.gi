@@ -83,7 +83,6 @@
 		"HasModAppSystems" "1"
 		"Capable64Bit" "1"
 		"PanoramaUIClientFromClient" "1" // IPanoramaUIClient is implemented by client.dll
-		"HasLegacyGameUI" "1" // dota uses some legacy gameui systems
 		"URLName" "dota2"
 		"MsaaOverrideType" "0"
         "MaxNetworkableEntities" "10000"
@@ -246,6 +245,22 @@
 	{
 		"GameSupportsLegacyShaders"			"1"
 		"features"							"no_gpu_blobs"
+		CustomShaders
+		{
+			"spritecard_basic_point_sampled.vfx"	"Point Sampled"
+			"spritecard_chromatic_aberration.vfx"	"Chromatic Aberration"
+			"tower_range.vfx"			"Tower Range"
+			"tower_range_halo.vfx"			"Tower Range Halo"
+		}
+	}
+
+	Features
+	{
+		"ParticleSaturateColorPreAlphaBlend" "1"
+		"ParticleFogOfWarTint" "1"
+		"ParticleGlobalLightTint" "1"
+		"ParticleProjectedSurfaceFilter" "1"
+		"ParticleModelActivityNames" "1"
 	}
 
 	RenderSystem

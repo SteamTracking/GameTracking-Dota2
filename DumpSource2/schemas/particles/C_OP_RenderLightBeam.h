@@ -23,7 +23,7 @@ class C_OP_RenderLightBeam : public CParticleFunctionRenderer
 	// MPropertySuppressExpr = "mod == csgo"
 	bool m_bCastShadows;
 	// MPropertyFriendlyName = "Dynamic Bounce (RTGI)"
-	// MPropertySuppressExpr = "!m_bCastShadows || mod == csgo"
+	// MPropertySuppressExpr = "!m_bCastShadows || !gameinfofeature( 'RTGI' )"
 	bool m_bDynamicBounce;
 	// MPropertyFriendlyName = "Bounce Scale"
 	// MPropertySuppressExpr = "!m_bDynamicBounce"

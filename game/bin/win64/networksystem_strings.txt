@@ -288,6 +288,7 @@ Average Number of Field Paths     :  %8.3f\n
 AvgSz
 BUG! Failed to read from buffer after checking size?
 BetaUniverse
+Bogus unreliable sequence number %d, last was %d
 BufType
 Buffer overflow
 BuildDelta
@@ -316,6 +317,9 @@ CDeltaCalculator::FieldCalcDelta fromBits
 CDeltaCalculator::FieldCalcDelta toBits
 CEntitySystem::BuildEntityNetworking (%s build of %s) took %.3f msecs for %d out of %d classes\n
 CEntitySystem::BuildEntityNetworking:  starting %s build %d / %d (%.2f%%)\n
+CEvent_Dispatch<class CEventIDManager_NetChan,class CNetMessage,3>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_NetChan,class NetMessageConnectionClosed_t,3>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_NetChan,class NetMessageSplitscreenUserChanged_t,3>::DispatchEvent
 CFieldPath tracing ended\n
 CFieldPath tracing started\n
 CFlattenedSerializer::ApplyOverrides_R
@@ -355,6 +359,7 @@ CNetChan::BUF_RELIABLE
 CNetChan::BUF_UNRELIABLE
 CNetChan::BUF_VOICE
 CNetChan::ProcessMessages
+CNetChan::RegisterNetMessageHandlerAbstract
 CNetChan::SendNetMessage: Failed to serialize %s\n
 CNetChan::SendNetMessage: Trying to send message %s, which is an invalid category for this channel!\n
 CNetChan::SendNetMessage: Unable to send message %s, buffer is full!\n
@@ -367,7 +372,7 @@ CNetworkFieldChangedEventQueue::QueueReplayCompatFieldChange
 CNetworkMessages::ConfirmAllMessageHandlersInstalled
 CNetworkMessages::FindOrCreateGroupId
 CNetworkMessages::FindOrCreateGroupId: Too many network groups!\n
-CNetworkMessages::FindOrCreateNetMessage: It is illegal to register new net messages after serialization!\n
+CNetworkMessages::FindOrCreateNetMessage: Registering net message %s after registration closed; it will not be networkable\n
 CNetworkMessages::Serialize attempted to serialize a non-serializeable message [%s]!\n
 CNetworkSerializer: Unable to find network encoder named %s!\n
 CNetworkSerializer::AssignSharedChangeCallbackIndex
@@ -842,6 +847,7 @@ Writing %d bits for path %s of serializer %s entity %d, this will fail to parse\
 [ent %d] Decode path %s names field %d of %s, which has %d fields.  Rejecting the rest of the entity.\n
 [ent %d] Decode path %s repeats array of structs %s::%s [%d].  Rejecting the rest of the entity.\n
 [ent %d] Field %s::%s [%d] is a pointer to a primitive, which is not a supported combination of features.  Rejecting the rest of the entity.\n
+[ent %d] Networked CUtlVector %s::%s has count %d, valid range is 0..%d.  Rejecting.\n
 [opaque]
 [removed]
 \nNon-networkables\n\n

@@ -27,6 +27,10 @@ class C_OP_RenderModels : public CParticleFunctionRenderer
 	// MPropertyAttributeChoiceName = "particlefield_scalar"
 	ParticleAttributeIndex_t m_nSubModelField; // = 18
 	// MPropertyStartGroup = "Orientation"
+	// MPropertyFriendlyName = "normal field"
+	// MPropertyAttributeChoiceName = "particlefield_vector"
+	// MPropertySortPriority = 750
+	ParticleAttributeIndex_t m_nNormalField; // = 21
 	// MPropertyFriendlyName = "ignore normal"
 	// MPropertySortPriority = 750
 	bool m_bIgnoreNormal;

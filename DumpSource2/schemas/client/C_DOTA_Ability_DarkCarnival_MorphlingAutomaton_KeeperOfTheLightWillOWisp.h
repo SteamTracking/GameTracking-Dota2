@@ -1,0 +1,3 @@
+class C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_KeeperOfTheLightWillOWisp : public C_DOTABaseAbility
+{
+};

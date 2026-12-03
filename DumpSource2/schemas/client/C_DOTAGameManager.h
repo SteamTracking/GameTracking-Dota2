@@ -9,6 +9,9 @@ class C_DOTAGameManager
 	bool m_bGameModeFilteredAbilities;
 	char[128] m_szAddOnGame;
 	char[128] m_szAddOnMap;
+	bool m_bDarkCarnivalSchemaLoaded;
+	bool m_bUseDarkCarnivalSchema;
+	CUtlString m_strDarkCarnivalSchemaDirectory;
 	KeyValues* m_pTutorialLessonKeyValues;
 	KeyValues* m_pDivisionKeyValues;
 	KeyValues* m_pMatchGroupsKeyValues;

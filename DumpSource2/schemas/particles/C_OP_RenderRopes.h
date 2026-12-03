@@ -27,6 +27,12 @@ class C_OP_RenderRopes : public CBaseRendererSource2
 	// MPropertySuppressExpr = "mod != hlx"
 	// MPropertySortPriority = 1000
 	CParticleCollectionRendererFloatInput m_flSubPixelAAScale; // = { "m_flLiteralValue": 0.75 }
+	// MPropertyFriendlyName = "camera vertical offset field"
+	// MPropertyAttributeChoiceName = "particlefield_scalar"
+	ParticleAttributeIndex_t m_nCameraUpOffsetField; // = 19
+	// MPropertyFriendlyName = "camera horizontal offset field"
+	// MPropertyAttributeChoiceName = "particlefield_scalar"
+	ParticleAttributeIndex_t m_nCameraRightOffsetField; // = 19
 	// MPropertyStartGroup = "Rope Tesselation"
 	// MPropertyFriendlyName = "amount to taper the width of the trail end by"
 	float32 m_flRadiusTaper; // = 1

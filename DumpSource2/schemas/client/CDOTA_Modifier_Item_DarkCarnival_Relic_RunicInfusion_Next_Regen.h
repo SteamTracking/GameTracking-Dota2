@@ -1,0 +1,3 @@
+class CDOTA_Modifier_Item_DarkCarnival_Relic_RunicInfusion_Next_Regen : public CDOTA_Modifier_Item_DarkCarnival_Relic_RunicInfusion_Next
+{
+};

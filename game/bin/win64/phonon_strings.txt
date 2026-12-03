@@ -3192,6 +3192,7 @@ OpenCL compile failed:\n\n%s
 OpenCL version for device %s: %s
 OpenCL.dll
 OpenGLDriverName
+OptiX reflections: %d simulations, %.2f s on the GPU. Reflection rays = %.2f s (%.1f%%), shadow rays = %.2f s (%.1f%%), energy gather = %.2f s (%.1f%%).
 OptiX: [%s] %s
 Otherwise, set the 1st and the 2nd character of parameter 'BCTYPE' equal to {P} during initialization
 Otherwise, set the 3rd and the 4th character of parameter 'BCTYPE' equal to {P} during initialization
@@ -4548,6 +4549,16 @@ cuDeviceGetName
 cuDeviceGetName(deviceName, ARRAYSIZE(deviceName), m_device)
 cuDriverGetVersion
 cuDriverGetVersion(&version)
+cuEventCreate
+cuEventCreate(&event, CU_EVENT_DEFAULT)
+cuEventDestroy_v2
+cuEventElapsedTime
+cuEventElapsedTime(&milliseconds, m_phaseEvents[3 * i + phase], m_phaseEvents[3 * i + phase + 1])
+cuEventRecord
+cuEventRecord(m_phaseEvents[0], stream)
+cuEventRecord(m_phaseEvents[3 * i + 1], stream)
+cuEventRecord(m_phaseEvents[3 * i + 2], stream)
+cuEventRecord(m_phaseEvents[3 * i + 3], stream)
 cuGetErrorName
 cuInit
 cuInit(0)
@@ -4629,6 +4640,7 @@ emd>&
 enable_dc_correction_for_phase_interpolation
 enable_hybrid_eq_from_ir
 enable_iir_order_8
+enable_optix_phase_benchmarking
 enable_optix_verbose_logging
 enable_paths_from_all_source_probes
 enable_reverb_probe_caching_for_missing_probes
@@ -5186,6 +5198,7 @@ ipl::ImageSourceBaker::bake
 ipl::OptiXDevice::OptiXDevice
 ipl::OptiXReflectionSimulator::OptiXReflectionSimulator
 ipl::OptiXReflectionSimulator::launchRays
+ipl::OptiXReflectionSimulator::simulate
 ipl::OptiXReflectionSimulator::updateState
 ipl::OptiXScene::rebuildIAS
 ipl::OptiXStaticMesh::initialize

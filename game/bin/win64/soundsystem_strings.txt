@@ -1,6 +1,8 @@
     %s (%s %s x%d)\n
   %d: %s (%08lx :: %08lx) %s [%.1fs]\n
+  %s %s (%s stage)\n
   Wall: surface = %s (%.2f), thickness = %.2f\n
+  [%d] "%s"  sample %d  time %.4fs  normalized %.4f\n
   [%d] %s (%s)\n
  (Start: 
  : %s : vol: %4.2f, sndlvl: %4.2f \n
@@ -49,6 +51,7 @@
 %s Operator Fields: %i\n
 %s not recording! \n
 %s references : 
+%s#%d
 %s%s 
 %s%s%f
 %s%s%i
@@ -56,6 +59,7 @@
 %s%s%u
 %s, UNKNOWN %i
 %s.%s.%s
+%s: %d marker(s), %u sample frames at %d Hz, duration %.4fs\n
 %s: %f\n
 %s: %s
 %s: %s %s
@@ -63,10 +67,16 @@
 %s: Has a failed library stack message.\n
 %s: Has a failed sound event message.\n
 %s: Sound event executionlist has too many active voices (%d). Index %i : %s\n
+%s: no markers, not a CVoiceContainerWithMarkers\n
 %s: params.pSfx is NULL.\n
 %s::Execute: Can't find operator stack %s in %s\n
 %s\n%s
 %s\nOperator Count: %i\nField Count: %i\n
+%svsnd:%s%s
+'%s' is not a loaded sound event (added anyway)\n
+'%s' is not a sound event instance (#<guid>)\n
+'%s' is not a sound event name\n
+'%s': nothing to match\n
 (%2db) %6lli : %s\n
 (%s) %d
 (Expecting %s)
@@ -96,6 +106,7 @@
 .?AUCAttr_m_bEnable@?1??GetAttributeTable_Impl@VMixDynamicsBand_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bEnableFilter@?1??GetAttributeTable_Impl@VMixDelayDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bEnabled@?1??GetAttributeTable_Impl@VMixFilterDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_bLogDomain@?1??GetAttributeTable_Impl@VMixDynamicsCompressorDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bOnlyTailsOnFadeOut@?1??GetAttributeTable_Impl@VMixSubgraphSwitchDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bParallel@?1??GetAttributeTable_Impl@VMixBoxverbDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bPeakMode@?1??GetAttributeTable_Impl@VMixDualCompressorDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -105,6 +116,7 @@
 .?AUCAttr_m_bPeakMode@?1??GetAttributeTable_Impl@VMixVocoderDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bPhaseInvert@?1??GetAttributeTable_Impl@VMixFlangerDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bPhaseInvert@?1??GetAttributeTable_Impl@VMixModDelayDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_bSoftMaxMakeup@?1??GetAttributeTable_Impl@VMixDynamicsCompressorDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bSolo@?1??GetAttributeTable_Impl@VMixDynamicsBand_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bandDesc@?1??GetAttributeTable_Impl@VMixDualCompressorDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bandDesc@?1??GetAttributeTable_Impl@VMixDynamics3BandDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -115,6 +127,7 @@
 .?AUCAttr_m_feedbackFilter@?1??GetAttributeTable_Impl@VMixModDelayDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_filter@?1??GetAttributeTable_Impl@VMixAutoFilterDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_filterType@?1??GetAttributeTable_Impl@VMixBoxverbDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_flAttackTime2Scale@?1??GetAttributeTable_Impl@VMixDynamicsCompressorDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flAttackTimeMS@?1??GetAttributeTable_Impl@VMixAutoFilterDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flAttackTimeMS@?1??GetAttributeTable_Impl@VMixDynamicsBand_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flAttackTimeMS@?1??GetAttributeTable_Impl@VMixDynamicsCompressorDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -192,6 +205,7 @@
 .?AUCAttr_m_flRatio@?1??GetAttributeTable_Impl@VMixDynamicsDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flRatioAbove@?1??GetAttributeTable_Impl@VMixDynamicsBand_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flRatioBelow@?1??GetAttributeTable_Impl@VMixDynamicsBand_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_flReleaseTime2Scale@?1??GetAttributeTable_Impl@VMixDynamicsCompressorDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flReleaseTimeMS@?1??GetAttributeTable_Impl@VMixAutoFilterDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flReleaseTimeMS@?1??GetAttributeTable_Impl@VMixDynamicsBand_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flReleaseTimeMS@?1??GetAttributeTable_Impl@VMixDynamicsCompressorDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -238,13 +252,14 @@
 .?AUCAttr_m_fldbOutputGain@?1??GetAttributeTable_Impl@VMixDynamicsCompressorDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_fldbOutputGain@?1??GetAttributeTable_Impl@VMixShaperDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_fldbOutputGain@?1??GetAttributeTable_Impl@VMixUtilityDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_fldbRange@?1??GetAttributeTable_Impl@VMixDynamicsCompressorDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_fldbThresholdAbove@?1??GetAttributeTable_Impl@VMixDynamicsBand_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_fldbThresholdBelow@?1??GetAttributeTable_Impl@VMixDynamicsBand_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_freq@?1??GetAttributeTable_Impl@VMixOscDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_interpolationMode@?1??GetAttributeTable_Impl@VMixSubgraphSwitchDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_nBandCount@?1??GetAttributeTable_Impl@VMixVocoderDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_nChannelSet@?1??GetAttributeTable_Impl@VMixEQFilterDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
-.?AUCAttr_m_nCompressorType@?1??GetAttributeTable_Impl@VMixDynamicsCompressorDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_nCompressorMode@?1??GetAttributeTable_Impl@VMixDynamicsCompressorDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_nDebugBand@?1??GetAttributeTable_Impl@VMixVocoderDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_nFilterSlope@?1??GetAttributeTable_Impl@VMixFilterDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_nFilterType@?1??GetAttributeTable_Impl@VMixFilterDesc_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -264,6 +279,7 @@
 .?AUCVoiceContainerAmpedDecayingSineWave@@
 .?AUCVoiceContainerAnalysisBase@@
 .?AUCVoiceContainerDecayingSineWave@@
+.?AUCVoiceContainerDiffuseGranulator@@
 .?AUCVoiceContainerEnvelopeAnalyzer@@
 .?AUCVoiceContainerGranulator@@
 .?AUCVoiceContainerRandomSampler@@
@@ -302,10 +318,13 @@
 .?AV<lambda_1>@?1??SetSoundEventField@CSoundEventFieldsQueue@@QEAAXVSoundEventGuid_t@@VCUtlStringToken@@AEBVCSosFieldData@@H@Z@
 .?AV<lambda_1>@?1??SetSoundEventFields@CSoundEventFieldsQueue@@QEAAXVSoundEventGuid_t@@PEBXH@Z@
 .?AV<lambda_1>@?1??StartAsyncLoading@CAsyncWaveData@@QEAAXAEBUasyncwaveparams_t@@@Z@
+.?AV<lambda_1>@?1??StartSourceRender@CVoiceContainerDiffuseGranulator@@AEAAXXZ@
+.?AV<lambda_1>@?1??StartSourceRender@CVoiceContainerGranulator@@AEAAXXZ@
 .?AV<lambda_1>@?1??TryGenerateCompiledFloatAudioStream_Mono@CVoiceContainerBase@@QEAA_NAEAV?$CUtlVector@MHV?$CUtlVectorMemory_Growable@MH$0A@@@@@AEBUVoiceContainerParameterTableParams_t@@H@Z@
-.?AV<lambda_1>@?4??Finalize_Internal@CVoiceContainerGranulator@@UEAA_NPEBD@Z@
 .?AV<lambda_1>@?4??Finalize_Internal@CVoiceContainerTapePlayer@@UEAA_NPEBD@Z@
 .?AV<lambda_1>@?6??GenerateCompiledFloatAudioStream@CVoiceContainerBase@@QEAAHAEAV?$CUtlVector@MHV?$CUtlVectorMemory_Growable@MH$0A@@@@@0@Z@
+.?AV<lambda_1>@?7??Finalize_Internal@CVoiceContainerDiffuseGranulator@@UEAA_NPEBD@Z@
+.?AV<lambda_1>@?7??Finalize_Internal@CVoiceContainerGranulator@@UEAA_NPEBD@Z@
 .?AV<lambda_1>@?BJ@??Update@CSoundSystem@@UEAAXPEBVCAudioState@@_N@Z@
 .?AV<lambda_2>@?1??BindInstanceParams@CVoiceContainerGranulator@@MEAAXAEBUVoiceParamNamespace_t@@AEAV?$CUtlVector@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@HV?$CUtlVectorMemory_Growable@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@H$0A@@@@@@Z@
 .?AV<lambda_2>@?1??BindInstanceParams@CVoiceContainerLoopXFade@@UEAAXAEBUVoiceParamNamespace_t@@AEAV?$CUtlVector@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@HV?$CUtlVectorMemory_Growable@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@H$0A@@@@@@Z@
@@ -368,7 +387,7 @@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@UVMixPresetDSPDesc_t@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@UVMixSubgraphSwitchDesc_t@@@@
 .?AV?$CBaseConcreteToolAttr@W4VMixChannelOperation_t@@UVMixUtilityDesc_t@@@@
-.?AV?$CBaseConcreteToolAttr@W4VMixCompressorType_t@@UVMixDynamicsCompressorDesc_t@@@@
+.?AV?$CBaseConcreteToolAttr@W4VMixCompressorMode_t@@UVMixDynamicsCompressorDesc_t@@@@
 .?AV?$CBaseConcreteToolAttr@W4VMixFilterChannelSet_t@@UVMixEQFilterDesc_t@@@@
 .?AV?$CBaseConcreteToolAttr@W4VMixFilterSlope_t@@UVMixFilterDesc_t@@@@
 .?AV?$CBaseConcreteToolAttr@W4VMixFilterType_t@@UVMixFilterDesc_t@@@@
@@ -420,7 +439,7 @@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@UVMixPresetDSPDesc_t@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@UVMixSubgraphSwitchDesc_t@@@@
 .?AV?$CBaseConcreteToolAttrValue@W4VMixChannelOperation_t@@UVMixUtilityDesc_t@@@@
-.?AV?$CBaseConcreteToolAttrValue@W4VMixCompressorType_t@@UVMixDynamicsCompressorDesc_t@@@@
+.?AV?$CBaseConcreteToolAttrValue@W4VMixCompressorMode_t@@UVMixDynamicsCompressorDesc_t@@@@
 .?AV?$CBaseConcreteToolAttrValue@W4VMixFilterChannelSet_t@@UVMixEQFilterDesc_t@@@@
 .?AV?$CBaseConcreteToolAttrValue@W4VMixFilterSlope_t@@UVMixFilterDesc_t@@@@
 .?AV?$CBaseConcreteToolAttrValue@W4VMixFilterType_t@@UVMixFilterDesc_t@@@@
@@ -485,7 +504,7 @@
 .?AV?$CConcreteToolAttr@VCUtlString@@UVMixPresetDSPDesc_t@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@UVMixSubgraphSwitchDesc_t@@X@@
 .?AV?$CConcreteToolAttr@W4VMixChannelOperation_t@@UVMixUtilityDesc_t@@X@@
-.?AV?$CConcreteToolAttr@W4VMixCompressorType_t@@UVMixDynamicsCompressorDesc_t@@X@@
+.?AV?$CConcreteToolAttr@W4VMixCompressorMode_t@@UVMixDynamicsCompressorDesc_t@@X@@
 .?AV?$CConcreteToolAttr@W4VMixFilterChannelSet_t@@UVMixEQFilterDesc_t@@X@@
 .?AV?$CConcreteToolAttr@W4VMixFilterSlope_t@@UVMixFilterDesc_t@@X@@
 .?AV?$CConcreteToolAttr@W4VMixFilterType_t@@UVMixFilterDesc_t@@X@@
@@ -545,7 +564,7 @@
 .?AV?$CConcreteToolAttrDirectMember@VCUtlString@@UVMixPresetDSPDesc_t@@@@
 .?AV?$CConcreteToolAttrDirectMember@VCUtlString@@UVMixSubgraphSwitchDesc_t@@@@
 .?AV?$CConcreteToolAttrDirectMember@W4VMixChannelOperation_t@@UVMixUtilityDesc_t@@@@
-.?AV?$CConcreteToolAttrDirectMember@W4VMixCompressorType_t@@UVMixDynamicsCompressorDesc_t@@@@
+.?AV?$CConcreteToolAttrDirectMember@W4VMixCompressorMode_t@@UVMixDynamicsCompressorDesc_t@@@@
 .?AV?$CConcreteToolAttrDirectMember@W4VMixFilterChannelSet_t@@UVMixEQFilterDesc_t@@@@
 .?AV?$CConcreteToolAttrDirectMember@W4VMixFilterSlope_t@@UVMixFilterDesc_t@@@@
 .?AV?$CConcreteToolAttrDirectMember@W4VMixFilterType_t@@UVMixFilterDesc_t@@@@
@@ -657,7 +676,7 @@
 .?AV?$CToolAttrDirectMemberAccess@VCUtlString@@UVMixPresetDSPDesc_t@@@@
 .?AV?$CToolAttrDirectMemberAccess@VCUtlString@@UVMixSubgraphSwitchDesc_t@@@@
 .?AV?$CToolAttrDirectMemberAccess@W4VMixChannelOperation_t@@UVMixUtilityDesc_t@@@@
-.?AV?$CToolAttrDirectMemberAccess@W4VMixCompressorType_t@@UVMixDynamicsCompressorDesc_t@@@@
+.?AV?$CToolAttrDirectMemberAccess@W4VMixCompressorMode_t@@UVMixDynamicsCompressorDesc_t@@@@
 .?AV?$CToolAttrDirectMemberAccess@W4VMixFilterChannelSet_t@@UVMixEQFilterDesc_t@@@@
 .?AV?$CToolAttrDirectMemberAccess@W4VMixFilterSlope_t@@UVMixFilterDesc_t@@@@
 .?AV?$CToolAttrDirectMemberAccess@W4VMixFilterType_t@@UVMixFilterDesc_t@@@@
@@ -690,7 +709,7 @@
 .?AV?$IToolAttrConcreteDataAccess@V?$CUtlVector@VCUtlString@@HV?$CUtlVectorMemory_Growable@VCUtlString@@H$0A@@@@@@@
 .?AV?$IToolAttrConcreteDataAccess@VCUtlString@@@@
 .?AV?$IToolAttrConcreteDataAccess@W4VMixChannelOperation_t@@@@
-.?AV?$IToolAttrConcreteDataAccess@W4VMixCompressorType_t@@@@
+.?AV?$IToolAttrConcreteDataAccess@W4VMixCompressorMode_t@@@@
 .?AV?$IToolAttrConcreteDataAccess@W4VMixFilterChannelSet_t@@@@
 .?AV?$IToolAttrConcreteDataAccess@W4VMixFilterSlope_t@@@@
 .?AV?$IToolAttrConcreteDataAccess@W4VMixFilterType_t@@@@
@@ -703,7 +722,7 @@
 .?AV?$IToolAttr_TypedValue@M@@
 .?AV?$IToolAttr_TypedValue@VCUtlString@@@@
 .?AV?$IToolAttr_TypedValue@W4VMixChannelOperation_t@@@@
-.?AV?$IToolAttr_TypedValue@W4VMixCompressorType_t@@@@
+.?AV?$IToolAttr_TypedValue@W4VMixCompressorMode_t@@@@
 .?AV?$IToolAttr_TypedValue@W4VMixFilterChannelSet_t@@@@
 .?AV?$IToolAttr_TypedValue@W4VMixFilterSlope_t@@@@
 .?AV?$IToolAttr_TypedValue@W4VMixFilterType_t@@@@
@@ -724,6 +743,7 @@
 .?AV?$_Func_base@XPEAVCLoopXFadeInstance@@AEB_N@std@@
 .?AV?$_Func_base@XPEAVCParameterBlendInstance@@AEBM@std@@
 .?AV?$_Func_base@XPEAVCRandomSamplerInstanceView@CVoiceContainerRandomSampler@@AEBH@std@@
+.?AV?$_Func_base@XPEBUResourceBindingBase_t@@PEBVCSfxTable@@@std@@
 .?AV?$_Func_base@_N$$V@std@@
 .?AV?$_Func_base@_N_N_N@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$BindSourceParam@H@CVoiceContainerGranulator@@AEAAXAEAV?$CUtlVector@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@HV?$CUtlVectorMemory_Growable@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@H$0A@@@@@AEBUVoiceParamNamespace_t@@PEBD@Z@XPEAVCGranulatorInstance@2@AEBH@std@@
@@ -752,10 +772,13 @@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??SetSoundEventField@CSoundEventFieldsQueue@@QEAAXVSoundEventGuid_t@@VCUtlStringToken@@AEBVCSosFieldData@@H@Z@PEAVCSosEventInfo_t@@$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??SetSoundEventFields@CSoundEventFieldsQueue@@QEAAXVSoundEventGuid_t@@PEBXH@Z@PEAVCSosEventInfo_t@@$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??StartAsyncLoading@CAsyncWaveData@@QEAAXAEBUasyncwaveparams_t@@@Z@XPEAVIAsyncReadRequest2@@W4AsyncRequestStatus_t@@@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??StartSourceRender@CVoiceContainerDiffuseGranulator@@AEAAXXZ@_N$$V@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??StartSourceRender@CVoiceContainerGranulator@@AEAAXXZ@_N$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??TryGenerateCompiledFloatAudioStream_Mono@CVoiceContainerBase@@QEAA_NAEAV?$CUtlVector@MHV?$CUtlVectorMemory_Growable@MH$0A@@@@@AEBUVoiceContainerParameterTableParams_t@@H@Z@XAEAV?$CUtlVector@VCAudioMixBuffer@@HV?$CUtlVectorMemory_Growable@VCAudioMixBuffer@@H$0A@@@@@@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?4??Finalize_Internal@CVoiceContainerGranulator@@UEAA_NPEBD@Z@_N$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?4??Finalize_Internal@CVoiceContainerTapePlayer@@UEAA_NPEBD@Z@_N$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?6??GenerateCompiledFloatAudioStream@CVoiceContainerBase@@QEAAHAEAV?$CUtlVector@MHV?$CUtlVectorMemory_Growable@MH$0A@@@@@0@Z@XAEAV?$CUtlVector@VCAudioMixBuffer@@HV?$CUtlVectorMemory_Growable@VCAudioMixBuffer@@H$0A@@@@@@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?7??Finalize_Internal@CVoiceContainerDiffuseGranulator@@UEAA_NPEBD@Z@XPEBUResourceBindingBase_t@@PEBVCSfxTable@@@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?7??Finalize_Internal@CVoiceContainerGranulator@@UEAA_NPEBD@Z@XPEBUResourceBindingBase_t@@PEBVCSfxTable@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?BJ@??Update@CSoundSystem@@UEAAXPEBVCAudioState@@_N@Z@X$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@?1??BindInstanceParams@CVoiceContainerGranulator@@MEAAXAEBUVoiceParamNamespace_t@@AEAV?$CUtlVector@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@HV?$CUtlVectorMemory_Growable@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@H$0A@@@@@@Z@XPEAVCGranulatorInstance@3@AEBH@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@?1??BindInstanceParams@CVoiceContainerLoopXFade@@UEAAXAEBUVoiceParamNamespace_t@@AEAV?$CUtlVector@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@HV?$CUtlVectorMemory_Growable@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@H$0A@@@@@@Z@XPEAVCLoopXFadeInstance@@AEBM@std@@
@@ -775,6 +798,7 @@
 .?AV?$_Func_impl_no_alloc@V<lambda_6>@?1??BindInstanceParams@CVoiceContainerLoopXFade@@UEAAXAEBUVoiceParamNamespace_t@@AEAV?$CUtlVector@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@HV?$CUtlVectorMemory_Growable@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@H$0A@@@@@@Z@XPEAVCLoopXFadeInstance@@AEB_N@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_7>@?1??BindInstanceParams@CVoiceContainerGranulator@@MEAAXAEBUVoiceParamNamespace_t@@AEAV?$CUtlVector@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@HV?$CUtlVectorMemory_Growable@V?$unique_ptr@VCParameterBase@CVoiceContainerBase@@U?$default_delete@VCParameterBase@CVoiceContainerBase@@@std@@@std@@H$0A@@@@@@Z@XPEAVCGranulatorInstance@3@AEBM@std@@
 .?AV?$_Ref_count_obj2@V?$CUtlOrderedMap@VCUtlStringToken@@UVoiceContainerParamMem_t@@V?$CDefLess@VCUtlStringToken@@@@H@@@std@@
+.?AV?$_Ref_count_obj2@V?$CUtlVector@MHV?$CUtlVectorMemory_Growable@MH$0A@@@@@@std@@
 .?AVCAdditiveSynthInstanceView@CVoiceContainerStaticAdditiveSynth@@
 .?AVCAddonWatcher@@
 .?AVCAmpedDecaySineInstance@CVoiceContainerAmpedDecayingSineWave@@
@@ -802,7 +826,6 @@
 .?AVCAudioSourceWave@@
 .?AVCAutoFilterAudioProcessor@@
 .?AVCBaseToolAttr@@
-.?AVCBaseVDataFileManager@@
 .?AVCBlendInstance@@
 .?AVCConvolutionAudioProcessor@@
 .?AVCDSPEditor@@
@@ -810,11 +833,11 @@
 .?AVCDSPTableManager@@
 .?AVCDecoderInstance@CVoiceContainerBase@@
 .?AVCDelayAudioProcessor@@
+.?AVCDiffuseGranulatorInstance@CVoiceContainerDiffuseGranulator@@
 .?AVCDiffusorAudioProcessor@@
 .?AVCDualCompressorAudioProcessor@@
 .?AVCDynamics3BandAudioProcessor@@
 .?AVCDynamicsAudioProcessor@@
-.?AVCDynamicsCompressorAudioProcessor@@
 .?AVCEQ8AudioProcessor@@
 .?AVCEffectChainAudioProcessor@@
 .?AVCEmptySequence@@
@@ -837,6 +860,7 @@
 .?AVCGenericExpr_TernaryConditional@@
 .?AVCGenericExpr_Unary@@
 .?AVCGenericExpr_VariableReference@@
+.?AVCGrainSampler@@
 .?AVCGranulatorInstance@CVoiceContainerGranulator@@
 .?AVCHRTFAudioProcessor@@
 .?AVCInstance@CVoiceContainerSet@@
@@ -988,6 +1012,7 @@
 .?AVCSosOperatorGetOpVarVsnd@@
 .?AVCSosOperatorGetPointSurfaceProperties@@
 .?AVCSosOperatorGetSurfacePropertyString@@
+.?AVCSosOperatorGetVsndMarkerPos@@
 .?AVCSosOperatorGlobals@@
 .?AVCSosOperatorGoTo@@
 .?AVCSosOperatorGroupGetFloat@@
@@ -1142,10 +1167,10 @@
 .?AVCSoundMixGroupSystem@@
 .?AVCSoundOpSystem@@
 .?AVCSoundSystem@@
-.?AVCSoundViewerState@@
 .?AVCSoundsystemProcessorFactory@@
 .?AVCSteamAudioDirectProcessor@@
 .?AVCSteamAudioHybridReverbProcessor@@
+.?AVCSteamAudioProbeDisplayVisualizer@@
 .?AVCStereoDelayAudioProcessor@@
 .?AVCSubgraphSwitchAudioProcessor@@
 .?AVCSyncVSndResourceUtils@@
@@ -1218,6 +1243,7 @@
 .?AVCVoiceContainerVOIP@@
 .?AVCVoiceContainerVsndRadioButton@@
 .?AVCVoiceContainerVsndTrigger@@
+.?AVCVoiceContainerWithMarkers@@
 .?AVCVoiceTraceKV3@@
 .?AVCVsndRadioButtonInstance@@
 .?AVCVsndTriggerInstance@@
@@ -1240,7 +1266,6 @@
 .?AVIBaseToolAttr@@
 .?AVIGranulatorDebugTarget@@
 .?AVIKV3TransferInterface_ResourceLoad@@
-.?AVIMixFilter@@
 .?AVIRD_RegisterResourceDataUtils@@
 .?AVIRD_ResourceExtrefUtils@@
 .?AVIResourceTypeManager@@
@@ -1256,7 +1281,6 @@
 .?AVIToolAttr_Array@@
 .?AVIToolAttr_Table@@
 .?AVIToolAttr_Value@@
-.?AVIVDataResourceListener@@
 .?AVIVMixAPI@@
 .?AVIVMixToolServices@@
 .?AVIVSndParameterTable@@
@@ -1271,7 +1295,6 @@
 1:1: Tokens : ( T__40 | T__41 | T__42 | T__43 | T__44 | T__45 | T__46 | T__47 | T__48 | T__49 | T__50 | T__51 | T__52 | TOK_COLON | OPEN_BRACE | CLOSE_BRACE | OPEN_PAREN | CLOSE_PAREN | OPEN_BRACKET | CLOSE_BRACKET | SEMICOLON | OP_EQUAL | COMMA | DOUBLE_AND | NEGATIVE_TOK | DOUBLE_OR | LITERAL_TRUE | LITERAL_FALSE | POS_INTLITERAL | POS_FLOATLITERAL | SCOPE_QUALIFIER | ID | DOUBLE_QUOTED_STRING | SINGLE_QUOTED_STRING | SINGLE_LINE_COMMENT | ML_COMMENT | WS | UNRECOGNIZED );
 33s?
 488:1: POS_FLOATLITERAL : ( ( DIGIT )+ '.' ( DIGIT )* ( EXPONENT )? | '.' ( DIGIT )+ ( EXPONENT )? | ( DIGIT )+ EXPONENT );
-8fff?fff?fff?fff?
 : lexer error %d :\n\t%s at offset %d, 
 <DOWN>
 <EMPTY>
@@ -1286,6 +1309,7 @@
 <no text for the token>
 <non-RTTI type>
 <unnamed>
+?fff?fff?fff?fff?
 ANTLR3_EXCEPTION number %d (%08X).\n
 ANTLR3_EXCEPTION: %s\n
 Abort processing sound event %s (scheduled recursively will not process this frame)\n
@@ -1306,7 +1330,9 @@ AllPass
 AllocateResource failed for %s\n
 Application is not loaded.
 Args: record_mic [path to record to in sounds/] \n
-Asset was compiled with a later version of the engine than you're running! Please update to latest. %s
+Arial
+Asset %s is too small to be a compiled vsnd\n
+Asset was compiled with a later version of the engine than you're running! Please update to latest. %s\n
 AssetBrowse( %s )
 AssetBrowse()
 Async read of %s failed: ERROR_FILEOPEN
@@ -1397,6 +1423,7 @@ C:\buildworker\source2_dota_rel_2019_win64\build\src\soundsystem\vmix.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\soundsystem\vmix_mixer.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\soundsystem\vmix_voicelist.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\soundsystem\vsound_manager.cpp
+C:\buildworker\source2_dota_rel_2019_win64\build\src\thirdparty\tinybvh\inc_tiny_bvh.h
 CAssociateResourceBlockLoader::BlockingLoadResourceFileData: Trying to load an illegal resource name %s!\n
 CAsyncWavDataCache:  %i sounds total %s, %.2f %% of capacity\n
 CAudioDecoderWave::OnCachedDataAvailable
@@ -1476,6 +1503,7 @@ CSoundOpSystem::LoadManifestStacksForParsing - Failed to load kv3 manifest: %s
 CSoundOpSystem::LoadManifestStacksForParsing - Failed to load stack %s: %s
 CSoundOpSystem::LoadManifestStacksForParsing - Missing operator stack manifest %s\n
 CSoundOpSystem::LoadManifestStacksForParsing - stack with empty name
+CSteamAudioProbeDisplayVisualizer
 CStrongHandle
 CTSQueue<class CAsyncWaveData *,0>::Push
 CTSQueue<class CSfxTable *,0>::Push
@@ -1509,8 +1537,8 @@ CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct CAudioSentence,int,class CMem
 CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct CPendingInstanceInitialParamValues,int,class CMemAllocAllocator>,struct CPendingInstanceInitialParamValues,int>::AddMultipleToTail
 CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct CPendingInstanceParam,int,class CMemAllocAllocator>,struct CPendingInstanceParam,int>::AddMultipleToTail
 CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct CUtlHashMap<class CUtlStringTokenNoRegistration,class CUtlVector<unsigned int,int,class CUtlVectorMemory_Growable<unsigned int,int,0> >,class CDefEquals<class CUtlStringTokenNoRegistration>,struct DefaultHashFunctor<class CUtlStringTokenNoRegistration>,int>::HashBucket_t,int,class CMemAllocAllocator>,struct CUtlHashMap<class CUtlStringTokenNoRegistration,class CUtlVector<unsigned int,int,class CUtlVectorMemory_Growable<unsigned int,int,0> >,class CDefEquals<class CUtlStringTokenNoRegistration>,struct DefaultHashFunctor<class CUtlStringTokenNoRegistration>,int>::HashBucket_t,int>::AddMultipleToTail
-CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct CUtlHashMap<int,struct SteamAudioOcclusionVizData_t,class CDefEquals<int>,struct DefaultHashFunctor<int>,int>::HashBucket_t,int,class CMemAllocAllocator>,struct CUtlHashMap<int,struct SteamAudioOcclusionVizData_t,class CDefEquals<int>,struct DefaultHashFunctor<int>,int>::HashBucket_t,int>::AddMultipleToTail
 CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct CUtlHashMap<unsigned __int64,struct vcon_SoundCacheMinorUpdateDatum_t,class CDefEquals<unsigned __int64>,struct DefaultHashFunctor<unsigned __int64>,int>::HashBucket_t,int,class CMemAllocAllocator>,struct CUtlHashMap<unsigned __int64,struct vcon_SoundCacheMinorUpdateDatum_t,class CDefEquals<unsigned __int64>,struct DefaultHashFunctor<unsigned __int64>,int>::HashBucket_t,int>::AddMultipleToTail
+CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct CVSoundMarker,int,class CMemAllocAllocator>,struct CVSoundMarker,int>::InsertBeforeGetPtr
 CUtlLeanVectorImpl<class CUtlLeanVectorBase<unsigned __int64,int,class CMemAllocAllocator>,unsigned __int64,int>::InsertBeforeGetPtr
 CUtlLeanVectorImpl<class CUtlLeanVectorBase<unsigned int,int,class CMemAllocAllocator>,unsigned int,int>::AddMultipleToTail
 CUtlLeanVectorImpl<class CUtlLeanVectorBase<unsigned int,int,class CMemAllocAllocator>,unsigned int,int>::InsertBeforeGetPtr
@@ -1526,6 +1554,7 @@ CVoiceContainerRandomSampler: Loaded %d grains into table Total of %lld samples,
 Can't find mix layer %s\n
 Can't find mixgroup name %s for submix\n
 Can't find sound event to remove for %s!\n
+Can't load ADPCM audio data for asset %s\n
 Can't parse mp3 encoding %u\n
 Can't read from type %d for field %s\n
 Can't write to type %d for field %s\n
@@ -1739,6 +1768,7 @@ Failed to allocate an instance of a class of type '%s'
 Failed to allocate an instance of class '%s' (type '%s')
 Failed to apply FLC data to resource '%s': %s\n
 Failed to decode %s\n
+Failed to decode MP3 data for asset %s\n
 Failed to get p4 file info for %s\n
 Failed to load sounds/graphs/mixgraphs.vrman
 Failed to load voice container: %s\n
@@ -1852,6 +1882,7 @@ LITERAL_TRUE
 LOG Fade in
 LOG fade out
 LayerTriggers
+Legacy vsnd data block is too small (%u bytes, expected at least %u)\n
 Length:\t%f\n
 Lexer encountered %d error(s)
 LightmapUV
@@ -1891,6 +1922,7 @@ Match Event Name: %s\n
 Match Event Type: %i\n
 Match SubString ?: %s\n
 Max Index
+MbP?expr
 MidiSampler: Key Groups: %i\n
 MidiSampler: Max: %i\n
 MidiSampler: Min: %i\n
@@ -1945,6 +1977,7 @@ No DATA block for resource\n
 No MP3 support, can't compile!\n
 No data
 No input data for '%s'. (Empty buffer.)
+No sound filter (mute / solo) rules\n
 Non-Finite position received by Steam Audio
 Not safe to 'new' this class due to alignment requirements
 Note: Array declaration using table syntax on field %s in stack %s. Please convert.\n
@@ -1965,7 +1998,7 @@ OP_EQUAL
 OUTSIDE ALLEY Detected \n
 OUTSIDE COURTYARD Detected \n
 OUTSIDE STREET Detected \n
-Occlusion: %.2f
+Occlusion %.2f
 Octaves shifted
 Only Tails On Fade Out
 OpenMutexA
@@ -1977,6 +2010,7 @@ Operator Index: %i\n
 Operator Stack: %s\nDependencies: %i\n
 Operator calc_falloff_curve has invalid distance params - could cause NaN: Sound Event: %s, Operator Stack: %s.\n.
 Operator container_sample_curve: Warning: vsnd %s is not yet loaded, queueing for load.\n
+Operator get_vsnd_marker_pos: Warning: vsnd %s is not yet loaded, queueing for load.\n
 Operators: %s -> %s\n
 Output %s: %.3f\n
 Output Gain
@@ -2021,6 +2055,7 @@ PlayTime
 Playback Jitter
 Playback Type: FWD\n
 Pre-Roll
+PrettyFont:%s:%d:%d
 Prewview VMIX voice on the game graph, preview will be different!\n
 Priority volume scalar: %f
 Proc Type
@@ -2151,6 +2186,7 @@ Sound Disabled.\n
 Sound Event '%s' is of invalid type '%s'
 Sound Initialization: Finish, Device Sampling Rate: %i\n
 Sound disabled\n
+Sound filter rules, from %s:\n
 Sound memory used %3.1f%%, %s bytes used, %s bytes total\n
 Sound operator generating a vsnd: source %s cannot be loaded.\n
 Sound operator generating a vsnd: source %s failed to load.\n
@@ -2209,10 +2245,12 @@ Started to record into %s...\n
 Starts VSND: %s\nStarts Event(s): %s\n
 Status: \t%lld, %d (mix channels:%d)\n
 Steam Audio is not enabled.
+SteamAudioProbeDisplay
 Stop sound event: %s\n
 StopTime: %f\n
 Stopping All Sounds...\n
 Stopping mix voice: %s(%u) because it cannot continue after resource unload\n
+Streaming data for asset %s lies outside the file, asset is truncated or corrupt\n
 String Count: %i\n
 String( %s )
 Subgraphs
@@ -2243,6 +2281,8 @@ Threshold dB
 Time Scale
 Time: %f pattern: %f glob: %f\n
 Timed ?: %s\n
+TinyBVH: %s
+TinyBVHFatalError
 Tokenset: %p\n
 Tone %d on an additive synth container didn't have any envelope specified! This isn't currently supported.
 Too few args. Syntax is: generate_trash_synth [name].vsnd [directory_of_sounds].vsnd.\n
@@ -2326,8 +2366,10 @@ Usage: snd_sos_compare_operator_stacks <stackname> <stackname>\n
 Usage: snd_sos_pause_first_soundevent <soundevent index>\n
 Usage: snd_sos_unpause_soundevent <soundevent index>\n
 Usage: snd_steamaudio_display_probes <reverb|pathing|occlusion|dimensions|materials|off> <display_radius> <optional:always|once|off>\n
+Usage: vsnd_list_markers <vsnd path>\n
 Used stack: %s\n
 VALUE BEFORE: %s\nVALUE AFTER: %s\n\n
+VConsole Filter Audio ignored: cheats aren't allowed here\n
 VData:%s
 VDataChoice( %s )
 VDataChoice()
@@ -2619,7 +2661,6 @@ event_type
 exclude_group_name
 execute_once
 exit_if_blocked
-expr
 facing
 fade
 fade_type
@@ -2665,6 +2706,9 @@ game_get_source_info
 game_get_source_player_info
 game_get_surface_property_string
 get_system_globals
+get_vsnd_marker_pos
+grain_ms
+grain_var
 graphName
 greater_than
 greater_than_or_equal
@@ -3136,6 +3180,7 @@ is also the end of the line, so you must check your lexer rules\n
 is_ducked
 is_local_player_slot
 is_untimed
+jitter
 key_groups
 keys
 last_calc_time
@@ -3464,7 +3509,9 @@ output_events_matching
 output_excitation
 output_final_delay
 output_float
+output_found
 output_frame_time
+output_gain
 output_goto_count
 output_guid
 output_has_envelope
@@ -3520,6 +3567,7 @@ output_name
 output_next_awake
 output_next_gap
 output_normalized
+output_normalized_position
 output_not_selected
 output_occlusion
 output_occlusion_value
@@ -3574,6 +3622,7 @@ output_success
 output_tail_volume
 output_team
 output_threshold_result
+output_time_position
 output_time_to_event
 output_time_to_next_syncpoint
 output_time_to_start
@@ -3625,6 +3674,7 @@ perlin
 phrase
 pitch.cos
 pitch.sin
+pitch_spread
 play_event_type
 playback
 position.x
@@ -3676,6 +3726,7 @@ resourceManifest
 resourcesystem
 retrigger_current_event
 reverb
+reverse
 right_down
 right_front
 right_front1
@@ -3694,6 +3745,8 @@ round_to_int
 sampler_event
 saw_down
 saw_up
+scan
+scatter
 scheduled
 scripts/soundmixers.txt
 seeding
@@ -3709,6 +3762,8 @@ sequence_track_name
 sequencer_LFO unable to find sequence track %s\n
 sequencer_mod_LFO
 sequencer_mod_curve_2d_4knot
+shape
+shape_spread
 shared with the container
 sideChain
 sideChainPeak
@@ -3796,6 +3851,10 @@ source_column
 source_file_searchpath
 source_soundscape
 spawn_orphans
+speaker.C_LFE
+speaker.front
+speaker.surround
+speaker.surroundBack
 spiral
 spiral_bounce
 spiral_even
@@ -3889,7 +3948,7 @@ util_print_vsnd
 util_timer
 util_timer_ramp
 util_usable_float_range
-values
+vconsole
 vector_facing_point
 velocity_zones
 very_fast
@@ -3922,8 +3981,10 @@ voice_layer
 void S_Init( start )
 vol: %3.2f 
 volume%02d
+vsnd:
 vsnd_duration
 vsnd_files
+vsnd_list_markers: failed to load %s\n
 vsnd_pause_with_game
 vsndgen_DecayingSineWave_%d
 vsndgen_Granulator_%d
@@ -3938,5 +3999,5 @@ wave_type
 weights_field_name
 yaw.cos
 yaw.sin
-zG(knN
+zG(knN~|wmW)
 ~CSosOperatorSystem: Deleting orphaned CSosOperatorStack pointer for %s via shutdown\n

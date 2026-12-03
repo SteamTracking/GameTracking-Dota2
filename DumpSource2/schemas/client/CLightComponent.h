@@ -68,8 +68,6 @@ class CLightComponent : public CEntityComponent
 	float32 m_flSkyIntensity;
 	Color m_SkyAmbientBounce;
 	bool m_bUseSecondaryColor;
-	// MNotSaved
-	bool m_bMixedShadows;
 	GameTime_t m_flLightStyleStartTime;
 	float32 m_flCapsuleLength;
 	float32 m_flMinRoughness;

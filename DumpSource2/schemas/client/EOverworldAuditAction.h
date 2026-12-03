@@ -25,4 +25,5 @@ enum EOverworldAuditAction : uint32_t
 	k_eOverworldAuditAction_ClaimFortuneTellerStoryNodeReward = 23,
 	k_eOverworldAuditAction_MatchRewardsAbilityDraft = 24,
 	k_eOverworldAuditAction_MatchRewardsCoopBotMatch = 25,
+	k_eOverworldAuditAction_MatchRewardsPVE = 26,
 };

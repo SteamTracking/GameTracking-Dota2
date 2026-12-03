@@ -2,6 +2,7 @@
   !!""##$$%%&&''(())**+,-./0123456789:;<>@BDFHJLNP
   !!""##$$%%&''(())**++,-./0123456789:;<=>?@
  !!"#$$%&''()**+,-../012234567789:;<<=>?@ABCCDEFGHIJKKLMNOPQRSTUVVWXYZ[\]^_`abcd
+ !"#$%&'()*+,-./
 !5Z C
 !bP`0Y5D
 "oi>Zg
@@ -34,7 +35,7 @@ $*059=@@"%(+.1468:<=@@@@!#$&()+,-/02345789:;<<=>@@@@@@@@!"##$%&'(()*+,,,-.//0123
 .?AV<lambda_1>@?4??AppendVideoFrame@CAV1EncoderInstance_Nvidia@@UEAA_NAEBUFrameData_t@IVideoEncoderInstance@@_KW4KeyFrameCandidate_t@4@PEAVCThreadEvent@@@Z@
 .?AV<lambda_1>@?4??AppendVideoFrame@CVPXEncoderInstance@@UEAA_NAEBUFrameData_t@IVideoEncoderInstance@@_KW4KeyFrameCandidate_t@4@PEAVCThreadEvent@@@Z@
 .?AV<lambda_1>@?CI@??EncodeFrame@CAV1EncoderInstance_Nvidia@@QEAA_NPEAUInputBufferListItem_t@2@PEAVCEventListNode@@II_K2W4KeyFrameCandidate_t@IVideoEncoderInstance@@W4_NV_ENC_BUFFER_FORMAT@@I@Z@
-.?AV<lambda_1>@?FD@??ConvertAndEncodeFrame@CAV1EncoderInstance_Nvidia@@QEAA_NAEBUFrameData_t@IVideoEncoderInstance@@PEAVCThreadEvent@@_K2W4KeyFrameCandidate_t@4@PEAVCEventListNode@@@Z@
+.?AV<lambda_1>@?FL@??ConvertAndEncodeFrame@CAV1EncoderInstance_Nvidia@@QEAA_NAEBUFrameData_t@IVideoEncoderInstance@@PEAVCThreadEvent@@_K2W4KeyFrameCandidate_t@4@PEAVCEventListNode@@@Z@
 .?AV?$CBaseAppSystem@VIWebmSystem@@@@
 .?AV?$CRefCounted1@VIAV1EncoderInstance@@V?$CRefCountServiceBase@VCRefMT@@@@@@
 .?AV?$CRefCounted1@VIVPXEncoderInstance@@V?$CRefCountServiceBase@VCRefMT@@@@@@
@@ -53,7 +54,7 @@ $*059=@@"%(+.1468:<=@@@@!#$&()+,-/02345789:;<<=>@@@@@@@@!"##$%&'(()*+,,,-.//0123
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?4??AppendVideoFrame@CAV1EncoderInstance_Nvidia@@UEAA_NAEBUFrameData_t@IVideoEncoderInstance@@_KW4KeyFrameCandidate_t@5@PEAVCThreadEvent@@@Z@X$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?4??AppendVideoFrame@CVPXEncoderInstance@@UEAA_NAEBUFrameData_t@IVideoEncoderInstance@@_KW4KeyFrameCandidate_t@5@PEAVCThreadEvent@@@Z@X$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?CI@??EncodeFrame@CAV1EncoderInstance_Nvidia@@QEAA_NPEAUInputBufferListItem_t@3@PEAVCEventListNode@@II_K2W4KeyFrameCandidate_t@IVideoEncoderInstance@@W4_NV_ENC_BUFFER_FORMAT@@I@Z@X$$V@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?FD@??ConvertAndEncodeFrame@CAV1EncoderInstance_Nvidia@@QEAA_NAEBUFrameData_t@IVideoEncoderInstance@@PEAVCThreadEvent@@_K2W4KeyFrameCandidate_t@5@PEAVCEventListNode@@@Z@X$$V@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?FL@??ConvertAndEncodeFrame@CAV1EncoderInstance_Nvidia@@QEAA_NAEBUFrameData_t@IVideoEncoderInstance@@PEAVCThreadEvent@@_K2W4KeyFrameCandidate_t@5@PEAVCEventListNode@@@Z@X$$V@std@@
 .?AVAudioTrack@mkvmuxer@@
 .?AVCAV1EncoderInstance_AOM@@
 .?AVCAV1EncoderInstance_Nvidia@@
@@ -150,18 +151,25 @@ Buffer does not contain a decoded frame
 Buffer does not contain a reconstructed frame
 Buffer does not contain a showable frame
 C:\buildworker\source2_dota_rel_2019_win64\build\_build_\valve_webm\_vpc_valve_webm\default\win64\_msvc_\Retail\valve_webm.pdb
+C:\buildworker\source2_dota_rel_2019_win64\build\src\valve_webm\av1_encoding.cpp
+C:\buildworker\source2_dota_rel_2019_win64\build\src\valve_webm\hwaccel_nvidia.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\valve_webm\vpx_encoding.cpp
+CAV1EncoderInstance_AOM::Begin
 CAV1EncoderInstance_AOM::Begin() A configuration error has occurred
 CAV1EncoderInstance_AOM::Begin() Instance is already encoding
 CAV1EncoderInstance_AOM::Begin() Must supply a receiver
 CAV1EncoderInstance_AOM::Begin() SetDimensions() has not been called
 CAV1EncoderInstance_AOM::Begin() SetFramerate() has not been called
 CAV1EncoderInstance_AOM::Begin() aom_codec_enc_init() failed with error %d: "%s"\n
+CAV1EncoderInstance_AOM::OnPacket
+CAV1EncoderInstance_AOM::SetQualitySimple
 CAV1EncoderInstance_Nvidia::AbortSubmit()
+CAV1EncoderInstance_Nvidia::Begin
 CAV1EncoderInstance_Nvidia::Begin() Must set a reciever
 CAV1EncoderInstance_Nvidia::Begin() nvEncGetEncodePresetConfigEx fail %d\n
 CAV1EncoderInstance_Nvidia::Begin() nvEncInitializeEncoder fail %d\n
 CAV1EncoderInstance_Nvidia::Begin() receiver OnVideoBeginEncoding() failure\n
+CAV1EncoderInstance_Nvidia::ConvertAndEncodeFrame
 CAV1EncoderInstance_Nvidia::ProcessReadyFrames()
 CBR/VBR bias (0=CBR, 100=VBR)
 CCUDAWrapper::BLoad() NvEncodeAPICreateInstance() failed with status %d\n
@@ -193,6 +201,9 @@ CHWAccel_Nvidia::CreateAV1Encoder() CUDA cuCtxPopCurrent() failed on device %d w
 CHWAccel_Nvidia::CreateAV1Encoder() NVENC device %d does not support AV1 encoding\n
 CHWAccel_Nvidia::CreateAV1Encoder() NVENC nvEncOpenEncodeSessionEx() failed on device %d with result %d\n
 CHWAccel_Nvidia::CreateAV1Encoder() device %d does not support AV1 encoding\n
+CVPXEncoderInstance::Begin
+CVPXEncoderInstance::OnPacket
+CVPXEncoderInstance::SetQualitySimple
 CVorbisEncoderInstance::OnAudioDataAvailable()
 Can't find at least one reference frame with valid size
 Cannot change lag_in_frames if LAP is enabled

@@ -151,13 +151,13 @@
 .?AV?$_Ref_count@UResourceAssetTypeDependenciesContext_t@@@std@@
 .?AV?$_Ref_count_obj2@VCAsyncLoadResourceHeaderPromise@@@std@@
 .?AV?$_Ref_count_obj2@VCInMemoryLoadResourceHeaderPromise@@@std@@
-.?AVCAllAssetsWorkingSet@@
 .?AVCAsset@@
 .?AVCAssetContentExtensionFilter@@
 .?AVCAssetDir@@
 .?AVCAssetEditinfoFilter@@
 .?AVCAssetFileSystemChangeHandlerVisitor@?1??ProcessFileChanges@CAssetSystem@@QEAAXXZ@
 .?AVCAssetFileSystemDirectoryVisitor@@
+.?AVCAssetInWorkingSetFilterDef@@
 .?AVCAssetLocationFilter@@
 .?AVCAssetModFilter@@
 .?AVCAssetNameFilterDef@@
@@ -174,6 +174,7 @@
 .?AVCAssetTypeFilter@@
 .?AVCAsyncLoadResourceHeaderPromise@@
 .?AVCBackgroundFileCRCThread@@
+.?AVCBaseProceduralWorkingSet@@
 .?AVCBitmapAsset@@
 .?AVCBitmapAssetType@@
 .?AVCBitmapAssetTypeInfo@@
@@ -183,23 +184,24 @@
 .?AVCInMemoryCompileResultsListener@CResourceAsset@@
 .?AVCInMemoryFilesystem@@
 .?AVCInMemoryLoadResourceHeaderPromise@@
-.?AVCLoadedResourcesWorkingSet@@
-.?AVCMRUAssetsWorkingSet@@
 .?AVCMapAsset@@
 .?AVCMapAssetType@@
 .?AVCMapAssetTypeInfo@@
-.?AVCProceduralWorkingSet@@
+.?AVCProceduralWorkingSet_AllAssets@@
+.?AVCProceduralWorkingSet_LoadedResources@@
+.?AVCProceduralWorkingSet_MostRecentlyUsed@@
+.?AVCProceduralWorkingSet_P4Opened@@
 .?AVCResourceAsset@@
 .?AVCResourceAssetType@@
 .?AVCResourceAssetTypeInfo@@
 .?AVCSchemaRegistration_assetconfiglib@@
 .?AVCSimpleAssetTypeInfo@@
-.?AVCSimpleWorkingSet@@
 .?AVCStdAssetFileSystem@@
 .?AVCSubasset@@
 .?AVCSubassetFilter@@
 .?AVCSubassetType@@
 .?AVCTestAssetFileSystem@@
+.?AVCUserAuthoredWorkingSet@@
 .?AVCVDataAutoTagger@@
 .?AVCVMMDAssetType@@
 .?AVCVMMDAssetTypeInfo@@
@@ -255,6 +257,7 @@ Asset System - %s\n
 Asset System - Updating CRCs: %d%% (%s/%s assets, %s files, %s bytes) in %ds\n
 Asset System - Updating dependency information...\n
 Asset System Reload Manifest
+Asset System Reload Manifest (final)
 Asset Tags
 Asset Tags file change notification without any changes. %d files checked in %.2fs.\n
 Asset Type: %s
@@ -309,6 +312,7 @@ At least one out-of-date dependency: test_tga.vtestcontent (file CRC changed
 At least one out-of-date dependency: test_txt.vtestcontent (file CRC changed
 At least one out-of-date dependency: test_vmat.vtest (file CRC changed
 Auto-tags MUST have an asset type restriction specified
+Automatic and user-authored asset sets
 Automatic and user-provided tags
 Bad test root path ID '%s'
 BlockingReloadCompileReplacementBufferAndChildren
@@ -338,7 +342,7 @@ CAssetSystem::NotifyResourceStatusChange( %s ) - %s\n
 CAssetSystem::ProcessFileChanges unable to acquire the file change suspension cross-process mutex.
 CAssetSystem::Test_PostRecompileResourceAsset
 CAssetSystem::Test_PreRecompileResourceAsset
-CAssetSystem::UpdateAllAssetFileCRCs(), C:\buildworker\source2_dota_rel_2019_win64\build\src\assetsystem\assetsystem.cpp:4640
+CAssetSystem::UpdateAllAssetFileCRCs(), C:\buildworker\source2_dota_rel_2019_win64\build\src\assetsystem\assetsystem.cpp:4646
 CAssetSystemTest::RunTests
 CAssetSystemTestSetup::DiscardInMemoryReplacement
 CAssetSystemTestSetup::EnsureAssetIsUpToDate
@@ -466,6 +470,7 @@ Ignoring file change for non-asset file ( %s )\n
 Ignoring file change from unknown path ( %s )\n
 ImplicitDependencies
 ImplicitDependingOnMe
+In Working Set '%s'
 Initial test payload: %s\n
 Invalid AdditionalInputDependencies '%s' in '%s'\n
 Invalid AdditionalRelatedFile '%s' in '%s'\n
@@ -503,6 +508,7 @@ Not loaded.
 ORPHAN
 OldDBLoaded
 On-demand recompile of asset %s\n
+P4 Opened
 PERMANENTLY_IGNORE_RECOMPILE_REASON
 Parent with missing children. (eg. '%s')
 Parented by out-of-date but not directly loaded '%s':\n -> reason: %s
@@ -529,6 +535,7 @@ RefbyTypes
 Referenced by type
 Referenced by type: %s
 Registering in-memory compile result for resource: '%s' (root = '%s')\n
+Reload pass %d\n
 Reloading Resource [%d/%d]: %s\n
 Reloading cached bitmap: %s [%s]\n
 Resource Compile Failed
@@ -641,7 +648,9 @@ WARNING: drive-relative paths like '%s' are not allowed\n
 Waited %dms for quiet inputs of %s before recompiling.\n
 Waited too long (%dms) for quiet inputs of %s - abandoning recompile!\n
 Waiting
+Working Sets
 WorkingSetName
+WorkingSets
 Writing KV3 Segment (%s)\n%s\n
 [Not a resource]
 [cached: %d][%d req]%s
@@ -1030,6 +1039,7 @@ tga_payload
 third_value
 tools/assettags
 tools/images/assetbrowser/filter_tags_empty.png
+tools/images/assetbrowser/workingset.png
 tools/images/common/document_sm.png
 tools/images/common/favorite_sm.png
 tools_asset_info.bin

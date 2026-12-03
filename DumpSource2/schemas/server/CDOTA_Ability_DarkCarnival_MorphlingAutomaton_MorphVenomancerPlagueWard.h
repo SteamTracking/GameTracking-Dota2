@@ -1,0 +1,3 @@
+class CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphVenomancerPlagueWard : public CDOTA_Ability_DarkCarnival_MorphlingAutomaton_Morph
+{
+};

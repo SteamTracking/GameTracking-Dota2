@@ -10,4 +10,5 @@ enum CNmTransitionNode::TransitionOptions_t : uint8_t
 	PreferClosestSyncEventID = 7,
 	MatchTimeInSeconds = 8,
 	OffsetTimeInSeconds = 9,
+	MaskModeIsSnapToTargetPose = 10,
 };

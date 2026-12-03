@@ -140,12 +140,16 @@ message CMsgSource2FramePerfSample {
 
 		oneof value {
 			uint32 value_uint16 = 2;
+			string value_string = 3;
 		}
 	}
 
 	optional float frame_time_ms = 1;
 	optional float gpu_time_ms = 2;
 	repeated .CMsgSource2FramePerfSample.Tag tags = 6;
+	optional float wait_for_rendering_ms = 7;
+	optional float wait_for_present_ms = 8;
+	optional float low_latency_sleep_ms = 9;
 }
 
 message CSource2Metrics_MatchPerfSummary_Notification {
@@ -203,6 +207,7 @@ message CMsgSource2PlayStatsPackedRecordList {
 message CSource2Metrics_RecordPlayStats_Notification {
 	repeated .CMsgSource2PlayStatsPackedRecordList record_types = 1;
 	optional uint32 appid = 2;
+	optional string sender_name_internal_only = 3;
 }
 
 message CSource2Metrics_FetchMapData_Request {

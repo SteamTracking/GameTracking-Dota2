@@ -4,5 +4,5 @@
 // MHasKV3TransferPolymorphicClassname
 class CSmartPropVariable_OrientationMode : public CSmartPropVariable
 {
-	SmartPropPlaceMeshOrientationMode_t m_DefaultValue; // = "FIRST_CLOSED_EDGE"
+	SmartPropPlaceMeshOrientationMode_t m_DefaultValue; // = "TOPOLOGY"
 };

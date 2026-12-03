@@ -53,9 +53,10 @@ $modelname$_occlusion
 $modelname$_pos
 $modelname$_surface
 %.100s: Can not read TIFF directory
-%.2f < X < %.2f
-%.2f <= X <= %.2f
 %.3f
+%.4f
+%.4f < X < %.4f
+%.4f <= X <= %.4f
 %01d
 %03d
 %04d
@@ -66,13 +67,14 @@ $modelname$_surface
 %d. %s\n%s
 %lu: Row out of range, max %lu
 %lu: Sample out of range, max %lu
-%s %.2f
+%s %.4f
 %s %s -> %s
 %s %s decoding is not implemented
 %s %s encoding is not implemented
 %s %s: %s - %s - %s\n
 %s (%.2f)
 %s (%.2f, %.2f)
+%s (%.4f)
 %s (CS: %3d, TU: %3d, HU: %3d, HD: %3d, TD: %3d)
 %s (Color)
 %s (Material)
@@ -102,6 +104,7 @@ $modelname$_surface
 %s on physics bodies (exists on hitboxes though). Destroying this part will still leave collision active.
 %s references the wrong skeleton in variation: %s
 %s references unknown mesh: '%s'
+%s took %8.6f seconds. %g iterations/sec
 %s$%i
 %s%s: FGD Parse error: %s %s\n
 %s%sselectNodes
@@ -181,9 +184,11 @@ $modelname$_surface
 %s_right
 %s_spline_delta
 %suncompressed data
+%s{ %s = %s }
 %u (0x%x)\n
 '%s' follows '%s'
 '%s' is not a valid variable type
+'Angles From Bone 0' is set but bone '%s' was not found
 'OverrideClass' was specified but class '%s' has not been previously defined.\n
 'Play reversed' has no effect when used with time synchronization!
 ( min( max( %s, %.2g ), %.2g ) - %.2g ) / %.2g
@@ -198,6 +203,7 @@ $modelname$_surface
 (no-compile)
 ** Invalid ID **
 ** No Event Class Set **
+** No Hit Group Set **
 *No ID Set*
 *No ID*
 +Advanced Options
@@ -488,6 +494,7 @@ $modelname$_surface
 .?AUCAttr_m_bAlwaysActive@?1??GetStaticAttributes@CModelDocClothParams@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bAmbientOcclusion@?1??GetStaticAttributes@CModelDocMeshModifier_ComputeBentNormals@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bAngleStreamsAreRadians@?1??GetStaticAttributes@CModelDocVSNAPFile@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_bAnglesFromBone@?1??GetStaticAttributes@CModelDocVSNAPParticle@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bAnimGraphAdditive@?1??GetStaticAttributes@CModelDocAnimBaseParams@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bAnimMarkupOrdered@?1??GetStaticAttributes@CModelDocAnimBaseParams@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bAnimSource@?1??GetStaticAttributes@CModelDocClothAntitunnelProbe@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -668,6 +675,7 @@ $modelname$_surface
 .?AUCAttr_m_bIncludeSpeed@?1??GetStaticAttributes@CModelDocMorphParams@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bIncludeWrinkle@?1??GetStaticAttributes@CModelDocMorphParams@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bIncludedDetailLayersAreExclusive@?1??GetStaticAttributes@CModelDocPhysicsDetailLayer_Override@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_bInheritParentHierarchy@?1??GetStaticAttributes@CModelDocBaseBreakPiece@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bInverse@?1??GetStaticAttributes@CModelDocAnimConstraintTwist@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bInverseModelDocScale@?1??GetStaticAttributes@CModelDocModelContentDataExportReferenceFBX@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bInvertAxes@?1??GetStaticAttributes@CModelDocJiggleBone@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -715,6 +723,7 @@ $modelname$_surface
 .?AUCAttr_m_bLimitSearchToSourceState@?1??GetAttributeTable_Impl@CNmGraphDocIDEventNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bLimitSearchToSourceState@?1??GetAttributeTable_Impl@CNmGraphDocIDEventPercentageThroughNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bLimitSearchToSourceState@?1??GetAttributeTable_Impl@CNmGraphDocTransitionEventConditionNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_bLimitToDNALODJoints@?1??GetAttributeTable_CModelDocLODMeshReference@CModelDocLODMeshReference@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bLimitsEnabled@?1??GetStaticAttributes@CModelDocClothChainHinge@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bLinear@?1??GetStaticAttributes@CModelDocExtractMotion@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bListenForRootMotionEvents@?1??GetAttributeTable_Impl@CNmGraphDocRootMotionOverrideNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -887,8 +896,10 @@ $modelname$_surface
 .?AUCAttr_m_comparison@?1??GetAttributeTable_Impl@CNmGraphDocIDComparisonNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_comparison@?1??GetAttributeTable_Impl@CNmGraphDocVariationIDComparisonNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_comparisonOperator@?1??GetAttributeTable_Impl@TimedStateEvent_t@CNmGraphDocStateNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_concept@?1??GetAttributeTable_Impl@CNmClipDocEvent_PlayResponse@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_conditions@?1??GetAttributeTable_Impl@CNmGraphDocGraphEventConditionNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_config@?1??GetAttributeTable_Impl@CNmClipDocEvent_Particle@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_criteria@?1??GetAttributeTable_Impl@ResponseCriteria_t@CNmClipDocEvent_PlayResponse@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_curve@?1??GetAttributeTable_Impl@CNmClipDocEvent_CameraDOF@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_curve@?1??GetAttributeTable_Impl@CNmClipDocEvent_CameraFOV@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_curve@?1??GetAttributeTable_Impl@CNmClipDocEvent_FloatCurve@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -996,7 +1007,7 @@ $modelname$_surface
 .?AUCAttr_m_flBlendTimeSeconds@?1??GetAttributeTable_Impl@CNmClipDocEvent_RootMotion@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flBlendTimeSeconds@?1??GetAttributeTable_Impl@CNmGraphDocBoneMaskSelectorNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flBlendTimeSeconds@?1??GetAttributeTable_Impl@CNmGraphDocBoneMaskSwitchNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
-.?AUCAttr_m_flBoneMaskBlendInTimePercentage@?1??GetAttributeTable_Impl@CNmGraphDocTransitionNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_flBlendTimeSeconds@?1??GetAttributeTable_Impl@CnmGraphDocFollowBoneNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flBoneOverlayAmount@?1??GetStaticAttributes@CModelDocClothEffectStiffen@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flBoneWeight0@?1??GetStaticAttributes@CModelDocVSNAPParticle@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flBoneWeight1@?1??GetStaticAttributes@CModelDocVSNAPParticle@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -1069,6 +1080,8 @@ $modelname$_surface
 .?AUCAttr_m_flFalseValue@?1??GetAttributeTable_Impl@CNmGraphDocFloatSwitchNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flFilterBoneInfluenceThreshold@?1??GetStaticAttributes@CModelDocDistanceField@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flFixedBlendVal@?1??GetStaticAttributes@CModelDoc1DBlend@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_flForce@?1??GetAttributeTable_Impl@CNmClipDocEvent_DestructiblePartDestroy@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_flForceRadius@?1??GetAttributeTable_Impl@CNmClipDocEvent_DestructiblePartDestroy@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flFov@?1??GetStaticAttributes@CModelDocEditorCamera@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flFrameRate@?1??GetStaticAttributes@CModelDocAnimFile@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flFriction@?1??GetStaticAttributes@CModelDocBasePhysicsJoint@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -1118,6 +1131,7 @@ $modelname$_surface
 .?AUCAttr_m_flLocalSpace@?1??GetStaticAttributes@CModelDocClothEffectWind@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flLoop@?1??GetStaticAttributes@CModelDocPoseParam@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flMargin@?1??GetStaticAttributes@CModelDocClothShapeSDF@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_flMaskHoldTimePercentage@?1??GetAttributeTable_Impl@CNmGraphDocTransitionNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flMass@?1??GetStaticAttributes@CModelDocClothNode@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flMassOverride@?1??GetStaticAttributes@CModelDocBaseBreakPiece@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flMassOverride@?1??GetStaticAttributes@CModelDocPhysicsBodyMarkup@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -1303,6 +1317,7 @@ $modelname$_surface
 .?AUCAttr_m_groupName@?1??GetAttributeTable_Impl@CData@CNmGraphDocBodyGroupNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_groupName@?1??GetAttributeTable_Impl@Parameter_t@CNmGraphDocDataDictionary@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_hingeAxis@?1??GetStaticAttributes@CModelDocFingerBone@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_hitGroup@?1??GetAttributeTable_Impl@CNmClipDocEvent_DestructiblePartDestroy@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_ignoreEvents@?1??GetAttributeTable_Impl@CNmGraphDocLayerBaseNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_incrementalShapes@?1??GetStaticAttributes@CModelDocMorphIncrementalControl@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_infoType@?1??GetAttributeTable_Impl@CNmGraphDocCurrentSyncEventNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -1317,6 +1332,7 @@ $modelname$_surface
 .?AUCAttr_m_mappings@?1??GetAttributeTable_Impl@CNmGraphDocIDToFloatNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_markerIDToMatch@?1??GetAttributeTable_Impl@CNmGraphDocTransitionEventConditionNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_maskID@?1??GetAttributeTable_Impl@CNmGraphDocBoneMaskNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_maskMode@?1??GetAttributeTable_Impl@CNmGraphDocTransitionNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_matchID@?1??GetAttributeTable_Impl@CNmGraphDocFloatCurveEventNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_materialSearchPath@?1??GetStaticAttributes@CModelDocRenderMeshMarkup@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_metacarpalBoneName@?1??GetStaticAttributes@CModelDocFingerChain@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -1372,6 +1388,7 @@ $modelname$_surface
 .?AUCAttr_m_nCycleStartFrame@?1??GetStaticAttributes@CModelDocInsertFootCycle@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_nDamageDirectionCP@?1??GetStaticAttributes@CModelDocBreakPieceContents@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_nDamageDirectionCP@?1??GetStaticAttributes@CModelDocBreakPieceSimpleParticles@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_nDamageLevel@?1??GetAttributeTable_Impl@CNmClipDocEvent_DestructiblePartDestroy@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_nDamagePositionCP@?1??GetStaticAttributes@CModelDocBreakPieceContents@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_nDamagePositionCP@?1??GetStaticAttributes@CModelDocBreakPieceSimpleParticles@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_nDilation@?1??GetStaticAttributes@CModelDocTextureGenerator_CavityMap@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -1690,7 +1707,6 @@ $modelname$_surface
 .?AUCAttr_m_sVerticalParameter@?1??GetStaticAttributes@CModelDoc2DBlendFromAnimation@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_sWeightListName@?1??GetStaticAttributes@CModelDoc2DBlendFromAnimation@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_sWeightListName@?1??GetStaticAttributes@CModelDocAnimBaseParams@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
-.?AUCAttr_m_samplingMode@?1??GetAttributeTable_Impl@CNmGraphDocOrientationWarpNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_samplingMode@?1??GetAttributeTable_Impl@CNmGraphDocTargetWarpNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_searchRule@?1??GetAttributeTable_Impl@CNmGraphDocIDEventConditionNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_secondaryAnimationSkeletonNames@?1??GetAttributeTable_Impl@CNmClipDocument@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -1759,9 +1775,11 @@ $modelname$_surface
 .?AUCAttr_m_tags@?1??GetAttributeTable_Impl@CNmClipDocEvent_Particle@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_tags@?1??GetAttributeTable_Impl@CNmClipDocEvent_Sound@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_target@?1??GetAttributeTable_Impl@CNmClipDocEvent_BodyGroup@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_target@?1??GetAttributeTable_Impl@CNmClipDocEvent_DestructiblePartDestroy@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_target@?1??GetAttributeTable_Impl@CNmClipDocEvent_EntityAttribute@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_target@?1??GetAttributeTable_Impl@CNmClipDocEvent_MaterialAttribute@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_target@?1??GetAttributeTable_Impl@CNmClipDocEvent_Particle@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_target@?1??GetAttributeTable_Impl@CNmClipDocEvent_PlayResponse@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_target@?1??GetStaticAttributes@CModelDocMorphRule@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_targetOrientation@?1??GetAttributeTable_Impl@CNmGraphDocTargetControlParameterNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_targetPosition@?1??GetAttributeTable_Impl@CNmGraphDocTargetControlParameterNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -1862,6 +1880,7 @@ $modelname$_surface
 .?AUCAttr_m_value@?1??GetAttributeTable_Impl@CnmGraphDocConstIDNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_value@?1??GetAttributeTable_Impl@CnmGraphDocConstVectorNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_value@?1??GetAttributeTable_Impl@Mapping_t@CNmGraphDocIDToFloatNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_value@?1??GetAttributeTable_Impl@ResponseCriteria_t@CNmClipDocEvent_PlayResponse@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_valueType@?1??GetAttributeTable_Impl@Parameter_t@CNmGraphDocDataDictionary@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_values@?1??GetAttributeTable_Impl@CData@CNmGraphDocVariationIDComparisonNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_values@?1??GetAttributeTable_Impl@CNmGraphDocIDComparisonNode@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -1878,6 +1897,7 @@ $modelname$_surface
 .?AUCAttr_m_vecBoxDimensions@?1??GetStaticAttributes@CModelDocMeshModifier_MeshOpUVMapBox@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_vecBoxDimensions@?1??GetStaticAttributes@CModelDocMeshModifier_MeshOpUVMapPlanarCustom@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_vecBoxDimensions@?1??GetStaticAttributes@CModelDocMeshModifier_MeshOpVertexTransform@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_vecCriteria@?1??GetAttributeTable_Impl@CNmClipDocEvent_PlayResponse@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_vecMeshIDs@?1??GetStaticAttributes@CModelDocMeshModifier_MeshOpSelectByMeshID@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_vecOffset@?1??GetStaticAttributes@CModelDocMeshModifier_MeshOpOffsetFaceUVs@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_vecOffset@?1??GetStaticAttributes@CModelDocMeshModifier_MeshOpVertexSineWave@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -1899,6 +1919,7 @@ $modelname$_surface
 .?AUCAttr_m_z@?1??GetAttributeTable_Impl@CNmClipDocEvent_MaterialAttribute@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetAttributeTable_CModelDocTestStruct@CModelDocTestStruct@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetStaticAttributes@CModelDocAnimBaseParams@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_no_member@?2??GetStaticAttributes@CModelDocAnimBoneOffset@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetStaticAttributes@CModelDocAnimConstraintDotToMorph@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetStaticAttributes@CModelDocAnimConstraintPoseSpaceBone@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetStaticAttributes@CModelDocAnimConstraintPoseSpaceMorph@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -2044,8 +2065,18 @@ $modelname$_surface
 .?AUCDefinition@CNmZeroPoseNode@@
 .?AUCMorphSetData@@
 .?AUCScaleBiasFilter@CModelDocClothProxyMeshFile@@
+.?AUExplicitProducer@?$ConcurrentQueue@HUConcurrentQueueDefaultTraits@moodycamel@@@moodycamel@@
+.?AUImplicitProducer@?$ConcurrentQueue@HUConcurrentQueueDefaultTraits@moodycamel@@@moodycamel@@
+.?AUProducerBase@?$ConcurrentQueue@HUConcurrentQueueDefaultTraits@moodycamel@@@moodycamel@@
+.?AV<lambda_1>@?1???$AddMatrixToMatrix@$00VCVariableMatrix@@V1@@MatrixMath@@YAXAEBVCVariableMatrix@@PEAV2@@Z@
+.?AV<lambda_1>@?1???$AddMatrixToMatrix@$0A@VCVariableMatrix@@V1@@MatrixMath@@YAXAEBVCVariableMatrix@@PEAV2@@Z@
+.?AV<lambda_1>@?1???$MatrixMultiply@$00VCVariableMatrix@@V1@@MatrixMath@@YAXAEBV?$CSparseMatrixBase@M@@AEBVCVariableMatrix@@PEAV3@@Z@
+.?AV<lambda_1>@?1???$MatrixMultiply@$0A@VCVariableMatrix@@V1@@MatrixMath@@YAXAEBV?$CSparseMatrixBase@M@@AEBVCVariableMatrix@@PEAV3@@Z@
+.?AV<lambda_1>@?1???$ScaleMatrix@$00VCVariableMatrix@@@MatrixMath@@YAXAEAVCVariableMatrix@@M@Z@
+.?AV<lambda_1>@?1???$ScaleMatrix@$0A@VCVariableMatrix@@@MatrixMath@@YAXAEAVCVariableMatrix@@M@Z@
 .?AV<lambda_1>@?1??EnsureCorrectWeights@CnmGraphDocChainLookatNode@@AEAAXXZ@
 .?AV<lambda_1>@?1??GetLogicAndEventIDs@CNmGraphDocVariationIDComparisonNode@@UEBAXAEAV?$CUtlVector@VCGlobalSymbol@@HV?$CUtlVectorMemory_Growable@VCGlobalSymbol@@H$0A@@@@@@Z@
+.?AV<lambda_1>@?1??InitDependencyCounters@?$CSweepBlockProcessor@$00@@IEAAXXZ@
 .?AV<lambda_1>@?1??OnDynamicPinCreation@CNmGraphDocParameterizedClipSelectorNode@@UEAAXUV_uuid_t@@@Z@
 .?AV<lambda_1>@?1??OnDynamicPinCreation@CNmGraphDocParameterizedSelectorNode@@EEAAXUV_uuid_t@@@Z@
 .?AV<lambda_1>@?1??PreDynamicPinDestruction@CNmGraphDocParameterizedClipSelectorNode@@UEAAXUV_uuid_t@@@Z@
@@ -2053,13 +2084,17 @@ $modelname$_surface
 .?AV<lambda_1>@?1??RenameLogicAndEventIDs@CNmGraphDocVariationIDComparisonNode@@UEAAXVCGlobalSymbol@@0@Z@
 .?AV<lambda_1>@?1??ReplaceResourceReference@CNmGraphDocVariationDataNode@@UEAA_NAEBVCResourceName@@0@Z@
 .?AV<lambda_1>@?1??UpdateAllClonedStates@CNmGraphDocStateNode@@SAXPEAVCNmGraphDocGraph@@_N@Z@
+.?AV<lambda_1>@?4???$InnerProduct@$00@MatrixMath@@YAMPEBM0H@Z@
+.?AV<lambda_1>@?4???$InnerProduct@$0A@@MatrixMath@@YAMPEBM0H@Z@
+.?AV<lambda_1>@?4???$SAXPY2@$00@MatrixMath@@YAXMV?$span@$$CBM$0?0@std@@V?$span@M$0?0@3@M01@Z@
+.?AV<lambda_1>@?4???$SAXPY2@$0A@@MatrixMath@@YAXMV?$span@$$CBM$0?0@std@@V?$span@M$0?0@3@M01@Z@
 .?AV<lambda_1>@?4??Upgrade@CNmGraphDocParameterizedClipSelectorNode@@EEAAXH@Z@
 .?AV<lambda_1>@?4??Upgrade@CNmGraphDocParameterizedSelectorNode@@EEAAXH@Z@
-.?AV<lambda_1>@?CB@??SetupAccelerationStructure@RayTracingEnvironment@@QEAAXXZ@
-.?AV<lambda_1>@?M@??RefineNode@RayTracingEnvironment@@AEAAXHPEBHHPEBUTriangleBounds_t@@V?$Vec3D@M@@2HPEAVCUtlMultiJobProcessor@@@Z@
+.?AV<lambda_1>@?6??FilterInY@CSOAContainer@@QEAAXHVIntAABB_t@@HPEBM_N@Z@
+.?AV<lambda_1>@?6??FilterInZ@CSOAContainer@@QEAAXHVIntAABB_t@@HPEBM_N@Z@
 .?AV<lambda_2>@?7??Upgrade@CNmGraphDocParameterizedClipSelectorNode@@EEAAXH@Z@
 .?AV<lambda_2>@?7??Upgrade@CNmGraphDocParameterizedSelectorNode@@EEAAXH@Z@
-.?AV<lambda_2>@?BJ@??RefineNode@RayTracingEnvironment@@AEAAXHPEBHHPEBUTriangleBounds_t@@V?$Vec3D@M@@2HPEAVCUtlMultiJobProcessor@@@Z@
+.?AV<lambda_5>@?CF@??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@
 .?AV?$CBaseAppSystem@VISource2ModTools@@@@
 .?AV?$CBaseConcreteToolAttr@EVCData@CNmGraphDocParameterizedClipSelectorNode@@@@
 .?AV?$CBaseConcreteToolAttr@EVCData@CNmGraphDocParameterizedSelectorNode@@@@
@@ -2152,6 +2187,7 @@ $modelname$_surface
 .?AV?$CBaseConcreteToolAttr@HVCModelDocTextureGenerator_PointOcclusionMap@@@@
 .?AV?$CBaseConcreteToolAttr@HVCModelDocTextureGenerator_PositionMap@@@@
 .?AV?$CBaseConcreteToolAttr@HVCModelDocVSNAPBase@@@@
+.?AV?$CBaseConcreteToolAttr@HVCNmClipDocEvent_DestructiblePartDestroy@@@@
 .?AV?$CBaseConcreteToolAttr@HVCNmClipDocEvent_EntityAttribute@@@@
 .?AV?$CBaseConcreteToolAttr@HVCNmClipDocument@@@@
 .?AV?$CBaseConcreteToolAttr@HVCNmGraphDocSyncEventIndexConditionNode@@@@
@@ -2174,6 +2210,7 @@ $modelname$_surface
 .?AV?$CBaseConcreteToolAttr@MVCModelDocAclParameters@@@@
 .?AV?$CBaseConcreteToolAttr@MVCModelDocAnimBaseParams@@@@
 .?AV?$CBaseConcreteToolAttr@MVCModelDocAnimBlendLayerPoseParam@@@@
+.?AV?$CBaseConcreteToolAttr@MVCModelDocAnimBoneOffset@@@@
 .?AV?$CBaseConcreteToolAttr@MVCModelDocAnimConstraintAttachmentInput@@@@
 .?AV?$CBaseConcreteToolAttr@MVCModelDocAnimConstraintBoneInput@@@@
 .?AV?$CBaseConcreteToolAttr@MVCModelDocAnimConstraintDotToMorph@@@@
@@ -2283,6 +2320,7 @@ $modelname$_surface
 .?AV?$CBaseConcreteToolAttr@MVCModelDocVSNAPParticle@@@@
 .?AV?$CBaseConcreteToolAttr@MVCNmClipDocEvent@@@@
 .?AV?$CBaseConcreteToolAttr@MVCNmClipDocEvent_Cloth@@@@
+.?AV?$CBaseConcreteToolAttr@MVCNmClipDocEvent_DestructiblePartDestroy@@@@
 .?AV?$CBaseConcreteToolAttr@MVCNmClipDocEvent_RootMotion@@@@
 .?AV?$CBaseConcreteToolAttr@MVCNmClipDocEvent_SoundBase@@@@
 .?AV?$CBaseConcreteToolAttr@MVCNmClipDocument@@@@
@@ -2308,6 +2346,7 @@ $modelname$_surface
 .?AV?$CBaseConcreteToolAttr@MVCRenderMeshSimplifyParams@@@@
 .?AV?$CBaseConcreteToolAttr@MVCnmGraphDocConstFloatNode@@@@
 .?AV?$CBaseConcreteToolAttr@MVCnmGraphDocDurationScaleNode@@@@
+.?AV?$CBaseConcreteToolAttr@MVCnmGraphDocFollowBoneNode@@@@
 .?AV?$CBaseConcreteToolAttr@MVCnmGraphDocSpeedScaleNode@@@@
 .?AV?$CBaseConcreteToolAttr@MVCnmGraphDocTwoBoneIKNode@@@@
 .?AV?$CBaseConcreteToolAttr@MVCnmGraphDocVelocityBasedSpeedScaleNode@@@@
@@ -2324,6 +2363,7 @@ $modelname$_surface
 .?AV?$CBaseConcreteToolAttr@URange_t@@VCNmGraphDocFloatClampNode@@@@
 .?AV?$CBaseConcreteToolAttr@URange_t@@VCNmGraphDocFloatRangeComparisonNode@@@@
 .?AV?$CBaseConcreteToolAttr@URemapRange_t@CNmGraphDocFloatRemapNode@@V2@@@
+.?AV?$CBaseConcreteToolAttr@UResponseCriteria_t@CNmClipDocEvent_PlayResponse@@V2@@@
 .?AV?$CBaseConcreteToolAttr@USecondarySkeleton_t@CNmSkeletonDocument@@V2@@@
 .?AV?$CBaseConcreteToolAttr@UStateEvent_t@CNmGraphDocStateNode@@V2@@@
 .?AV?$CBaseConcreteToolAttr@UTimedStateEvent_t@CNmGraphDocStateNode@@V2@@@
@@ -2340,6 +2380,7 @@ $modelname$_surface
 .?AV?$CBaseConcreteToolAttr@V?$CUtlVector@UParameterSet_t@CNmGraphDocDataDictionary@@HV?$CUtlVectorMemory_Growable@UParameterSet_t@CNmGraphDocDataDictionary@@H$0A@@@@@VCNmGraphDocDataDictionary@@@@
 .?AV?$CBaseConcreteToolAttr@V?$CUtlVector@UParameter_t@CNmGraphDocDataDictionary@@HV?$CUtlVectorMemory_Growable@UParameter_t@CNmGraphDocDataDictionary@@H$0A@@@@@UParameterSet_t@CNmGraphDocDataDictionary@@@@
 .?AV?$CBaseConcreteToolAttr@V?$CUtlVector@UPoint_t@CNmBlendSpace1D@@HV?$CUtlVectorMemory_Growable@UPoint_t@CNmBlendSpace1D@@H$0A@@@@@VCNmBlendSpace1D@@@@
+.?AV?$CBaseConcreteToolAttr@V?$CUtlVector@UResponseCriteria_t@CNmClipDocEvent_PlayResponse@@HV?$CUtlVectorMemory_Growable@UResponseCriteria_t@CNmClipDocEvent_PlayResponse@@H$0A@@@@@VCNmClipDocEvent_PlayResponse@@@@
 .?AV?$CBaseConcreteToolAttr@V?$CUtlVector@USecondarySkeleton_t@CNmSkeletonDocument@@HV?$CUtlVectorMemory_Growable@USecondarySkeleton_t@CNmSkeletonDocument@@H$0A@@@@@VCNmSkeletonDocument@@@@
 .?AV?$CBaseConcreteToolAttr@V?$CUtlVector@UStateEvent_t@CNmGraphDocStateNode@@HV?$CUtlVectorMemory_Growable@UStateEvent_t@CNmGraphDocStateNode@@H$0A@@@@@VCNmGraphDocStateNode@@@@
 .?AV?$CBaseConcreteToolAttr@V?$CUtlVector@UTimedStateEvent_t@CNmGraphDocStateNode@@HV?$CUtlVectorMemory_Growable@UTimedStateEvent_t@CNmGraphDocStateNode@@H$0A@@@@@VCNmGraphDocStateNode@@@@
@@ -2522,6 +2563,7 @@ $modelname$_surface
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@UParameterSet_t@CNmGraphDocDataDictionary@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@UParameter_t@CNmGraphDocDataDictionary@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@UPoint_t@CNmBlendSpace1D@@@@
+.?AV?$CBaseConcreteToolAttr@VCUtlString@@UResponseCriteria_t@CNmClipDocEvent_PlayResponse@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@USecondarySkeleton_t@CNmSkeletonDocument@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCData@CNmGraphDocAnimationPoseNode@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCData@CNmGraphDocBodyGroupNode@@@@
@@ -2728,11 +2770,13 @@ $modelname$_surface
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCNmBlendSpace2D@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCNmClipDocEvent_BodyGroup@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCNmClipDocEvent_Cloth@@@@
+.?AV?$CBaseConcreteToolAttr@VCUtlString@@VCNmClipDocEvent_DestructiblePartDestroy@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCNmClipDocEvent_EntityAttribute@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCNmClipDocEvent_FloatCurve@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCNmClipDocEvent_Legacy@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCNmClipDocEvent_MaterialAttribute@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCNmClipDocEvent_Particle@@@@
+.?AV?$CBaseConcreteToolAttr@VCUtlString@@VCNmClipDocEvent_PlayResponse@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCNmClipDocEvent_Sound@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCNmClipDocEvent_SoundBase@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCNmClipDocEvent_TaggedSound@@@@
@@ -2803,9 +2847,11 @@ $modelname$_surface
 .?AV?$CBaseConcreteToolAttr@W4CNmEventRelevance_t@@VCNmClipDocEvent_Particle@@@@
 .?AV?$CBaseConcreteToolAttr@W4CNmEventRelevance_t@@VCNmClipDocEvent_SoundBase@@@@
 .?AV?$CBaseConcreteToolAttr@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_BodyGroup@@@@
+.?AV?$CBaseConcreteToolAttr@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_DestructiblePartDestroy@@@@
 .?AV?$CBaseConcreteToolAttr@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_EntityAttribute@@@@
 .?AV?$CBaseConcreteToolAttr@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_MaterialAttribute@@@@
 .?AV?$CBaseConcreteToolAttr@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_Particle@@@@
+.?AV?$CBaseConcreteToolAttr@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_PlayResponse@@@@
 .?AV?$CBaseConcreteToolAttr@W4CaptureRegion_t@CModelDocLODGroupImpostor@@V2@@@
 .?AV?$CBaseConcreteToolAttr@W4CollisionGroup_t@CModelDocBaseBreakPiece@@V2@@@
 .?AV?$CBaseConcreteToolAttr@W4ComparisonType_t@CNmTimeConditionNode@@VCNmGraphDocTimeConditionNode@@@@
@@ -2829,6 +2875,7 @@ $modelname$_surface
 .?AV?$CBaseConcreteToolAttr@W4InfoType_t@CNmCurrentSyncEventNode@@VCNmGraphDocCurrentSyncEventNode@@@@
 .?AV?$CBaseConcreteToolAttr@W4Info_t@CNmTargetInfoNode@@VCNmGraphDocTargetInfoNode@@@@
 .?AV?$CBaseConcreteToolAttr@W4Info_t@CNmVectorInfoNode@@VCNmGraphDocVectorInfoNode@@@@
+.?AV?$CBaseConcreteToolAttr@W4MaskMode_t@CNmGraphDocTransitionNode@@V2@@@
 .?AV?$CBaseConcreteToolAttr@W4MaterialGroupMode_t@CModelDocBaseBreakPiece@@V2@@@
 .?AV?$CBaseConcreteToolAttr@W4MergeSkeletonOverwriteExisting_t@@VCModelDocSkeletonFile@@@@
 .?AV?$CBaseConcreteToolAttr@W4MeshGenerationMode_t@CModelDocLODGroupImpostor@@V2@@@
@@ -2906,7 +2953,6 @@ $modelname$_surface
 .?AV?$CBaseConcreteToolAttr@W4RenderColorMode_t@CModelDocBaseBreakPiece@@V2@@@
 .?AV?$CBaseConcreteToolAttr@W4RenderMode_t@CModelDocRenderMeshMarkup@@V2@@@
 .?AV?$CBaseConcreteToolAttr@W4RenderResolution_t@CModelDocLODGroupImpostor@@V2@@@
-.?AV?$CBaseConcreteToolAttr@W4SamplingMode_t@CNmRootMotionData@@VCNmGraphDocOrientationWarpNode@@@@
 .?AV?$CBaseConcreteToolAttr@W4SamplingMode_t@CNmRootMotionData@@VCNmGraphDocTargetWarpNode@@@@
 .?AV?$CBaseConcreteToolAttr@W4SearchRule_t@CNmGraphDocIDEventConditionNode@@V2@@@
 .?AV?$CBaseConcreteToolAttr@W4SpawnEntity_t@CModelDocBaseBreakPiece@@V2@@@
@@ -3043,6 +3089,7 @@ $modelname$_surface
 .?AV?$CBaseConcreteToolAttr@_NVCModelDocStickerMarkupLocator@@@@
 .?AV?$CBaseConcreteToolAttr@_NVCModelDocVSNAPBase@@@@
 .?AV?$CBaseConcreteToolAttr@_NVCModelDocVSNAPFile@@@@
+.?AV?$CBaseConcreteToolAttr@_NVCModelDocVSNAPParticle@@@@
 .?AV?$CBaseConcreteToolAttr@_NVCNmClipDocEvent_Particle@@@@
 .?AV?$CBaseConcreteToolAttr@_NVCNmClipDocEvent_SoundBase@@@@
 .?AV?$CBaseConcreteToolAttr@_NVCNmClipDocument@@@@
@@ -3183,6 +3230,7 @@ $modelname$_surface
 .?AV?$CBaseConcreteToolAttrValue@HVCModelDocTextureGenerator_PointOcclusionMap@@@@
 .?AV?$CBaseConcreteToolAttrValue@HVCModelDocTextureGenerator_PositionMap@@@@
 .?AV?$CBaseConcreteToolAttrValue@HVCModelDocVSNAPBase@@@@
+.?AV?$CBaseConcreteToolAttrValue@HVCNmClipDocEvent_DestructiblePartDestroy@@@@
 .?AV?$CBaseConcreteToolAttrValue@HVCNmClipDocEvent_EntityAttribute@@@@
 .?AV?$CBaseConcreteToolAttrValue@HVCNmClipDocument@@@@
 .?AV?$CBaseConcreteToolAttrValue@HVCNmGraphDocSyncEventIndexConditionNode@@@@
@@ -3205,6 +3253,7 @@ $modelname$_surface
 .?AV?$CBaseConcreteToolAttrValue@MVCModelDocAclParameters@@@@
 .?AV?$CBaseConcreteToolAttrValue@MVCModelDocAnimBaseParams@@@@
 .?AV?$CBaseConcreteToolAttrValue@MVCModelDocAnimBlendLayerPoseParam@@@@
+.?AV?$CBaseConcreteToolAttrValue@MVCModelDocAnimBoneOffset@@@@
 .?AV?$CBaseConcreteToolAttrValue@MVCModelDocAnimConstraintAttachmentInput@@@@
 .?AV?$CBaseConcreteToolAttrValue@MVCModelDocAnimConstraintBoneInput@@@@
 .?AV?$CBaseConcreteToolAttrValue@MVCModelDocAnimConstraintDotToMorph@@@@
@@ -3314,6 +3363,7 @@ $modelname$_surface
 .?AV?$CBaseConcreteToolAttrValue@MVCModelDocVSNAPParticle@@@@
 .?AV?$CBaseConcreteToolAttrValue@MVCNmClipDocEvent@@@@
 .?AV?$CBaseConcreteToolAttrValue@MVCNmClipDocEvent_Cloth@@@@
+.?AV?$CBaseConcreteToolAttrValue@MVCNmClipDocEvent_DestructiblePartDestroy@@@@
 .?AV?$CBaseConcreteToolAttrValue@MVCNmClipDocEvent_RootMotion@@@@
 .?AV?$CBaseConcreteToolAttrValue@MVCNmClipDocEvent_SoundBase@@@@
 .?AV?$CBaseConcreteToolAttrValue@MVCNmClipDocument@@@@
@@ -3339,6 +3389,7 @@ $modelname$_surface
 .?AV?$CBaseConcreteToolAttrValue@MVCRenderMeshSimplifyParams@@@@
 .?AV?$CBaseConcreteToolAttrValue@MVCnmGraphDocConstFloatNode@@@@
 .?AV?$CBaseConcreteToolAttrValue@MVCnmGraphDocDurationScaleNode@@@@
+.?AV?$CBaseConcreteToolAttrValue@MVCnmGraphDocFollowBoneNode@@@@
 .?AV?$CBaseConcreteToolAttrValue@MVCnmGraphDocSpeedScaleNode@@@@
 .?AV?$CBaseConcreteToolAttrValue@MVCnmGraphDocTwoBoneIKNode@@@@
 .?AV?$CBaseConcreteToolAttrValue@MVCnmGraphDocVelocityBasedSpeedScaleNode@@@@
@@ -3467,6 +3518,7 @@ $modelname$_surface
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@UParameterSet_t@CNmGraphDocDataDictionary@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@UParameter_t@CNmGraphDocDataDictionary@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@UPoint_t@CNmBlendSpace1D@@@@
+.?AV?$CBaseConcreteToolAttrValue@VCUtlString@@UResponseCriteria_t@CNmClipDocEvent_PlayResponse@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@USecondarySkeleton_t@CNmSkeletonDocument@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCData@CNmGraphDocAnimationPoseNode@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCData@CNmGraphDocBodyGroupNode@@@@
@@ -3673,11 +3725,13 @@ $modelname$_surface
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCNmBlendSpace2D@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCNmClipDocEvent_BodyGroup@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCNmClipDocEvent_Cloth@@@@
+.?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCNmClipDocEvent_DestructiblePartDestroy@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCNmClipDocEvent_EntityAttribute@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCNmClipDocEvent_FloatCurve@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCNmClipDocEvent_Legacy@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCNmClipDocEvent_MaterialAttribute@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCNmClipDocEvent_Particle@@@@
+.?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCNmClipDocEvent_PlayResponse@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCNmClipDocEvent_Sound@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCNmClipDocEvent_SoundBase@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCNmClipDocEvent_TaggedSound@@@@
@@ -3748,9 +3802,11 @@ $modelname$_surface
 .?AV?$CBaseConcreteToolAttrValue@W4CNmEventRelevance_t@@VCNmClipDocEvent_Particle@@@@
 .?AV?$CBaseConcreteToolAttrValue@W4CNmEventRelevance_t@@VCNmClipDocEvent_SoundBase@@@@
 .?AV?$CBaseConcreteToolAttrValue@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_BodyGroup@@@@
+.?AV?$CBaseConcreteToolAttrValue@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_DestructiblePartDestroy@@@@
 .?AV?$CBaseConcreteToolAttrValue@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_EntityAttribute@@@@
 .?AV?$CBaseConcreteToolAttrValue@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_MaterialAttribute@@@@
 .?AV?$CBaseConcreteToolAttrValue@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_Particle@@@@
+.?AV?$CBaseConcreteToolAttrValue@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_PlayResponse@@@@
 .?AV?$CBaseConcreteToolAttrValue@W4CaptureRegion_t@CModelDocLODGroupImpostor@@V2@@@
 .?AV?$CBaseConcreteToolAttrValue@W4CollisionGroup_t@CModelDocBaseBreakPiece@@V2@@@
 .?AV?$CBaseConcreteToolAttrValue@W4ComparisonType_t@CNmTimeConditionNode@@VCNmGraphDocTimeConditionNode@@@@
@@ -3774,6 +3830,7 @@ $modelname$_surface
 .?AV?$CBaseConcreteToolAttrValue@W4InfoType_t@CNmCurrentSyncEventNode@@VCNmGraphDocCurrentSyncEventNode@@@@
 .?AV?$CBaseConcreteToolAttrValue@W4Info_t@CNmTargetInfoNode@@VCNmGraphDocTargetInfoNode@@@@
 .?AV?$CBaseConcreteToolAttrValue@W4Info_t@CNmVectorInfoNode@@VCNmGraphDocVectorInfoNode@@@@
+.?AV?$CBaseConcreteToolAttrValue@W4MaskMode_t@CNmGraphDocTransitionNode@@V2@@@
 .?AV?$CBaseConcreteToolAttrValue@W4MaterialGroupMode_t@CModelDocBaseBreakPiece@@V2@@@
 .?AV?$CBaseConcreteToolAttrValue@W4MergeSkeletonOverwriteExisting_t@@VCModelDocSkeletonFile@@@@
 .?AV?$CBaseConcreteToolAttrValue@W4MeshGenerationMode_t@CModelDocLODGroupImpostor@@V2@@@
@@ -3851,7 +3908,6 @@ $modelname$_surface
 .?AV?$CBaseConcreteToolAttrValue@W4RenderColorMode_t@CModelDocBaseBreakPiece@@V2@@@
 .?AV?$CBaseConcreteToolAttrValue@W4RenderMode_t@CModelDocRenderMeshMarkup@@V2@@@
 .?AV?$CBaseConcreteToolAttrValue@W4RenderResolution_t@CModelDocLODGroupImpostor@@V2@@@
-.?AV?$CBaseConcreteToolAttrValue@W4SamplingMode_t@CNmRootMotionData@@VCNmGraphDocOrientationWarpNode@@@@
 .?AV?$CBaseConcreteToolAttrValue@W4SamplingMode_t@CNmRootMotionData@@VCNmGraphDocTargetWarpNode@@@@
 .?AV?$CBaseConcreteToolAttrValue@W4SearchRule_t@CNmGraphDocIDEventConditionNode@@V2@@@
 .?AV?$CBaseConcreteToolAttrValue@W4SpawnEntity_t@CModelDocBaseBreakPiece@@V2@@@
@@ -3988,6 +4044,7 @@ $modelname$_surface
 .?AV?$CBaseConcreteToolAttrValue@_NVCModelDocStickerMarkupLocator@@@@
 .?AV?$CBaseConcreteToolAttrValue@_NVCModelDocVSNAPBase@@@@
 .?AV?$CBaseConcreteToolAttrValue@_NVCModelDocVSNAPFile@@@@
+.?AV?$CBaseConcreteToolAttrValue@_NVCModelDocVSNAPParticle@@@@
 .?AV?$CBaseConcreteToolAttrValue@_NVCNmClipDocEvent_Particle@@@@
 .?AV?$CBaseConcreteToolAttrValue@_NVCNmClipDocEvent_SoundBase@@@@
 .?AV?$CBaseConcreteToolAttrValue@_NVCNmClipDocument@@@@
@@ -4128,6 +4185,7 @@ $modelname$_surface
 .?AV?$CConcreteToolAttr@HVCModelDocTextureGenerator_PointOcclusionMap@@X@@
 .?AV?$CConcreteToolAttr@HVCModelDocTextureGenerator_PositionMap@@X@@
 .?AV?$CConcreteToolAttr@HVCModelDocVSNAPBase@@X@@
+.?AV?$CConcreteToolAttr@HVCNmClipDocEvent_DestructiblePartDestroy@@X@@
 .?AV?$CConcreteToolAttr@HVCNmClipDocEvent_EntityAttribute@@X@@
 .?AV?$CConcreteToolAttr@HVCNmClipDocument@@X@@
 .?AV?$CConcreteToolAttr@HVCNmGraphDocSyncEventIndexConditionNode@@X@@
@@ -4150,6 +4208,7 @@ $modelname$_surface
 .?AV?$CConcreteToolAttr@MVCModelDocAclParameters@@X@@
 .?AV?$CConcreteToolAttr@MVCModelDocAnimBaseParams@@X@@
 .?AV?$CConcreteToolAttr@MVCModelDocAnimBlendLayerPoseParam@@X@@
+.?AV?$CConcreteToolAttr@MVCModelDocAnimBoneOffset@@X@@
 .?AV?$CConcreteToolAttr@MVCModelDocAnimConstraintAttachmentInput@@X@@
 .?AV?$CConcreteToolAttr@MVCModelDocAnimConstraintBoneInput@@X@@
 .?AV?$CConcreteToolAttr@MVCModelDocAnimConstraintDotToMorph@@X@@
@@ -4259,6 +4318,7 @@ $modelname$_surface
 .?AV?$CConcreteToolAttr@MVCModelDocVSNAPParticle@@X@@
 .?AV?$CConcreteToolAttr@MVCNmClipDocEvent@@X@@
 .?AV?$CConcreteToolAttr@MVCNmClipDocEvent_Cloth@@X@@
+.?AV?$CConcreteToolAttr@MVCNmClipDocEvent_DestructiblePartDestroy@@X@@
 .?AV?$CConcreteToolAttr@MVCNmClipDocEvent_RootMotion@@X@@
 .?AV?$CConcreteToolAttr@MVCNmClipDocEvent_SoundBase@@X@@
 .?AV?$CConcreteToolAttr@MVCNmClipDocument@@X@@
@@ -4284,6 +4344,7 @@ $modelname$_surface
 .?AV?$CConcreteToolAttr@MVCRenderMeshSimplifyParams@@X@@
 .?AV?$CConcreteToolAttr@MVCnmGraphDocConstFloatNode@@X@@
 .?AV?$CConcreteToolAttr@MVCnmGraphDocDurationScaleNode@@X@@
+.?AV?$CConcreteToolAttr@MVCnmGraphDocFollowBoneNode@@X@@
 .?AV?$CConcreteToolAttr@MVCnmGraphDocSpeedScaleNode@@X@@
 .?AV?$CConcreteToolAttr@MVCnmGraphDocTwoBoneIKNode@@X@@
 .?AV?$CConcreteToolAttr@MVCnmGraphDocVelocityBasedSpeedScaleNode@@X@@
@@ -4300,6 +4361,7 @@ $modelname$_surface
 .?AV?$CConcreteToolAttr@URange_t@@VCNmGraphDocFloatClampNode@@X@@
 .?AV?$CConcreteToolAttr@URange_t@@VCNmGraphDocFloatRangeComparisonNode@@X@@
 .?AV?$CConcreteToolAttr@URemapRange_t@CNmGraphDocFloatRemapNode@@V2@X@@
+.?AV?$CConcreteToolAttr@UResponseCriteria_t@CNmClipDocEvent_PlayResponse@@V2@X@@
 .?AV?$CConcreteToolAttr@USecondarySkeleton_t@CNmSkeletonDocument@@V2@X@@
 .?AV?$CConcreteToolAttr@UStateEvent_t@CNmGraphDocStateNode@@V2@X@@
 .?AV?$CConcreteToolAttr@UTimedStateEvent_t@CNmGraphDocStateNode@@V2@X@@
@@ -4316,6 +4378,7 @@ $modelname$_surface
 .?AV?$CConcreteToolAttr@V?$CUtlVector@UParameterSet_t@CNmGraphDocDataDictionary@@HV?$CUtlVectorMemory_Growable@UParameterSet_t@CNmGraphDocDataDictionary@@H$0A@@@@@VCNmGraphDocDataDictionary@@X@@
 .?AV?$CConcreteToolAttr@V?$CUtlVector@UParameter_t@CNmGraphDocDataDictionary@@HV?$CUtlVectorMemory_Growable@UParameter_t@CNmGraphDocDataDictionary@@H$0A@@@@@UParameterSet_t@CNmGraphDocDataDictionary@@X@@
 .?AV?$CConcreteToolAttr@V?$CUtlVector@UPoint_t@CNmBlendSpace1D@@HV?$CUtlVectorMemory_Growable@UPoint_t@CNmBlendSpace1D@@H$0A@@@@@VCNmBlendSpace1D@@X@@
+.?AV?$CConcreteToolAttr@V?$CUtlVector@UResponseCriteria_t@CNmClipDocEvent_PlayResponse@@HV?$CUtlVectorMemory_Growable@UResponseCriteria_t@CNmClipDocEvent_PlayResponse@@H$0A@@@@@VCNmClipDocEvent_PlayResponse@@X@@
 .?AV?$CConcreteToolAttr@V?$CUtlVector@USecondarySkeleton_t@CNmSkeletonDocument@@HV?$CUtlVectorMemory_Growable@USecondarySkeleton_t@CNmSkeletonDocument@@H$0A@@@@@VCNmSkeletonDocument@@X@@
 .?AV?$CConcreteToolAttr@V?$CUtlVector@UStateEvent_t@CNmGraphDocStateNode@@HV?$CUtlVectorMemory_Growable@UStateEvent_t@CNmGraphDocStateNode@@H$0A@@@@@VCNmGraphDocStateNode@@X@@
 .?AV?$CConcreteToolAttr@V?$CUtlVector@UTimedStateEvent_t@CNmGraphDocStateNode@@HV?$CUtlVectorMemory_Growable@UTimedStateEvent_t@CNmGraphDocStateNode@@H$0A@@@@@VCNmGraphDocStateNode@@X@@
@@ -4498,6 +4561,7 @@ $modelname$_surface
 .?AV?$CConcreteToolAttr@VCUtlString@@UParameterSet_t@CNmGraphDocDataDictionary@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@UParameter_t@CNmGraphDocDataDictionary@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@UPoint_t@CNmBlendSpace1D@@X@@
+.?AV?$CConcreteToolAttr@VCUtlString@@UResponseCriteria_t@CNmClipDocEvent_PlayResponse@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@USecondarySkeleton_t@CNmSkeletonDocument@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCData@CNmGraphDocAnimationPoseNode@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCData@CNmGraphDocBodyGroupNode@@X@@
@@ -4704,11 +4768,13 @@ $modelname$_surface
 .?AV?$CConcreteToolAttr@VCUtlString@@VCNmBlendSpace2D@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCNmClipDocEvent_BodyGroup@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCNmClipDocEvent_Cloth@@X@@
+.?AV?$CConcreteToolAttr@VCUtlString@@VCNmClipDocEvent_DestructiblePartDestroy@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCNmClipDocEvent_EntityAttribute@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCNmClipDocEvent_FloatCurve@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCNmClipDocEvent_Legacy@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCNmClipDocEvent_MaterialAttribute@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCNmClipDocEvent_Particle@@X@@
+.?AV?$CConcreteToolAttr@VCUtlString@@VCNmClipDocEvent_PlayResponse@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCNmClipDocEvent_Sound@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCNmClipDocEvent_SoundBase@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCNmClipDocEvent_TaggedSound@@X@@
@@ -4779,9 +4845,11 @@ $modelname$_surface
 .?AV?$CConcreteToolAttr@W4CNmEventRelevance_t@@VCNmClipDocEvent_Particle@@X@@
 .?AV?$CConcreteToolAttr@W4CNmEventRelevance_t@@VCNmClipDocEvent_SoundBase@@X@@
 .?AV?$CConcreteToolAttr@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_BodyGroup@@X@@
+.?AV?$CConcreteToolAttr@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_DestructiblePartDestroy@@X@@
 .?AV?$CConcreteToolAttr@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_EntityAttribute@@X@@
 .?AV?$CConcreteToolAttr@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_MaterialAttribute@@X@@
 .?AV?$CConcreteToolAttr@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_Particle@@X@@
+.?AV?$CConcreteToolAttr@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_PlayResponse@@X@@
 .?AV?$CConcreteToolAttr@W4CaptureRegion_t@CModelDocLODGroupImpostor@@V2@X@@
 .?AV?$CConcreteToolAttr@W4CollisionGroup_t@CModelDocBaseBreakPiece@@V2@X@@
 .?AV?$CConcreteToolAttr@W4ComparisonType_t@CNmTimeConditionNode@@VCNmGraphDocTimeConditionNode@@X@@
@@ -4805,6 +4873,7 @@ $modelname$_surface
 .?AV?$CConcreteToolAttr@W4InfoType_t@CNmCurrentSyncEventNode@@VCNmGraphDocCurrentSyncEventNode@@X@@
 .?AV?$CConcreteToolAttr@W4Info_t@CNmTargetInfoNode@@VCNmGraphDocTargetInfoNode@@X@@
 .?AV?$CConcreteToolAttr@W4Info_t@CNmVectorInfoNode@@VCNmGraphDocVectorInfoNode@@X@@
+.?AV?$CConcreteToolAttr@W4MaskMode_t@CNmGraphDocTransitionNode@@V2@X@@
 .?AV?$CConcreteToolAttr@W4MaterialGroupMode_t@CModelDocBaseBreakPiece@@V2@X@@
 .?AV?$CConcreteToolAttr@W4MergeSkeletonOverwriteExisting_t@@VCModelDocSkeletonFile@@X@@
 .?AV?$CConcreteToolAttr@W4MeshGenerationMode_t@CModelDocLODGroupImpostor@@V2@X@@
@@ -4882,7 +4951,6 @@ $modelname$_surface
 .?AV?$CConcreteToolAttr@W4RenderColorMode_t@CModelDocBaseBreakPiece@@V2@X@@
 .?AV?$CConcreteToolAttr@W4RenderMode_t@CModelDocRenderMeshMarkup@@V2@X@@
 .?AV?$CConcreteToolAttr@W4RenderResolution_t@CModelDocLODGroupImpostor@@V2@X@@
-.?AV?$CConcreteToolAttr@W4SamplingMode_t@CNmRootMotionData@@VCNmGraphDocOrientationWarpNode@@X@@
 .?AV?$CConcreteToolAttr@W4SamplingMode_t@CNmRootMotionData@@VCNmGraphDocTargetWarpNode@@X@@
 .?AV?$CConcreteToolAttr@W4SearchRule_t@CNmGraphDocIDEventConditionNode@@V2@X@@
 .?AV?$CConcreteToolAttr@W4SpawnEntity_t@CModelDocBaseBreakPiece@@V2@X@@
@@ -5019,6 +5087,7 @@ $modelname$_surface
 .?AV?$CConcreteToolAttr@_NVCModelDocStickerMarkupLocator@@X@@
 .?AV?$CConcreteToolAttr@_NVCModelDocVSNAPBase@@X@@
 .?AV?$CConcreteToolAttr@_NVCModelDocVSNAPFile@@X@@
+.?AV?$CConcreteToolAttr@_NVCModelDocVSNAPParticle@@X@@
 .?AV?$CConcreteToolAttr@_NVCNmClipDocEvent_Particle@@X@@
 .?AV?$CConcreteToolAttr@_NVCNmClipDocEvent_SoundBase@@X@@
 .?AV?$CConcreteToolAttr@_NVCNmClipDocument@@X@@
@@ -5070,6 +5139,7 @@ $modelname$_surface
 .?AV?$CConcreteToolAttr@_NVCnmGraphDocTwoBoneIKNode@@X@@
 .?AV?$CConcreteToolAttrDirectMember@EVCData@CnmGraphDocChainLookatNode@@@@
 .?AV?$CConcreteToolAttrDirectMember@HVCData@CNmGraphDocClipNode@@@@
+.?AV?$CConcreteToolAttrDirectMember@HVCNmClipDocEvent_DestructiblePartDestroy@@@@
 .?AV?$CConcreteToolAttrDirectMember@HVCNmClipDocEvent_EntityAttribute@@@@
 .?AV?$CConcreteToolAttrDirectMember@HVCNmClipDocument@@@@
 .?AV?$CConcreteToolAttrDirectMember@HVCNmGraphDocSyncEventIndexConditionNode@@@@
@@ -5086,6 +5156,7 @@ $modelname$_surface
 .?AV?$CConcreteToolAttrDirectMember@MVCData@CnmGraphDocVariationConstFloatNode@@@@
 .?AV?$CConcreteToolAttrDirectMember@MVCNmClipDocEvent@@@@
 .?AV?$CConcreteToolAttrDirectMember@MVCNmClipDocEvent_Cloth@@@@
+.?AV?$CConcreteToolAttrDirectMember@MVCNmClipDocEvent_DestructiblePartDestroy@@@@
 .?AV?$CConcreteToolAttrDirectMember@MVCNmClipDocEvent_RootMotion@@@@
 .?AV?$CConcreteToolAttrDirectMember@MVCNmClipDocEvent_SoundBase@@@@
 .?AV?$CConcreteToolAttrDirectMember@MVCNmClipDocument@@@@
@@ -5110,6 +5181,7 @@ $modelname$_surface
 .?AV?$CConcreteToolAttrDirectMember@MVCNmSkeletonDocument@@@@
 .?AV?$CConcreteToolAttrDirectMember@MVCnmGraphDocConstFloatNode@@@@
 .?AV?$CConcreteToolAttrDirectMember@MVCnmGraphDocDurationScaleNode@@@@
+.?AV?$CConcreteToolAttrDirectMember@MVCnmGraphDocFollowBoneNode@@@@
 .?AV?$CConcreteToolAttrDirectMember@MVCnmGraphDocSpeedScaleNode@@@@
 .?AV?$CConcreteToolAttrDirectMember@MVCnmGraphDocTwoBoneIKNode@@@@
 .?AV?$CConcreteToolAttrDirectMember@MVCnmGraphDocVelocityBasedSpeedScaleNode@@@@
@@ -5128,6 +5200,7 @@ $modelname$_surface
 .?AV?$CConcreteToolAttrDirectMember@V?$CUtlVector@UParameterSet_t@CNmGraphDocDataDictionary@@HV?$CUtlVectorMemory_Growable@UParameterSet_t@CNmGraphDocDataDictionary@@H$0A@@@@@VCNmGraphDocDataDictionary@@@@
 .?AV?$CConcreteToolAttrDirectMember@V?$CUtlVector@UParameter_t@CNmGraphDocDataDictionary@@HV?$CUtlVectorMemory_Growable@UParameter_t@CNmGraphDocDataDictionary@@H$0A@@@@@UParameterSet_t@CNmGraphDocDataDictionary@@@@
 .?AV?$CConcreteToolAttrDirectMember@V?$CUtlVector@UPoint_t@CNmBlendSpace1D@@HV?$CUtlVectorMemory_Growable@UPoint_t@CNmBlendSpace1D@@H$0A@@@@@VCNmBlendSpace1D@@@@
+.?AV?$CConcreteToolAttrDirectMember@V?$CUtlVector@UResponseCriteria_t@CNmClipDocEvent_PlayResponse@@HV?$CUtlVectorMemory_Growable@UResponseCriteria_t@CNmClipDocEvent_PlayResponse@@H$0A@@@@@VCNmClipDocEvent_PlayResponse@@@@
 .?AV?$CConcreteToolAttrDirectMember@V?$CUtlVector@USecondarySkeleton_t@CNmSkeletonDocument@@HV?$CUtlVectorMemory_Growable@USecondarySkeleton_t@CNmSkeletonDocument@@H$0A@@@@@VCNmSkeletonDocument@@@@
 .?AV?$CConcreteToolAttrDirectMember@V?$CUtlVector@UStateEvent_t@CNmGraphDocStateNode@@HV?$CUtlVectorMemory_Growable@UStateEvent_t@CNmGraphDocStateNode@@H$0A@@@@@VCNmGraphDocStateNode@@@@
 .?AV?$CConcreteToolAttrDirectMember@V?$CUtlVector@UTimedStateEvent_t@CNmGraphDocStateNode@@HV?$CUtlVectorMemory_Growable@UTimedStateEvent_t@CNmGraphDocStateNode@@H$0A@@@@@VCNmGraphDocStateNode@@@@
@@ -5194,6 +5267,7 @@ $modelname$_surface
 .?AV?$CConcreteToolAttrDirectMember@VCUtlString@@UParameterSet_t@CNmGraphDocDataDictionary@@@@
 .?AV?$CConcreteToolAttrDirectMember@VCUtlString@@UParameter_t@CNmGraphDocDataDictionary@@@@
 .?AV?$CConcreteToolAttrDirectMember@VCUtlString@@UPoint_t@CNmBlendSpace1D@@@@
+.?AV?$CConcreteToolAttrDirectMember@VCUtlString@@UResponseCriteria_t@CNmClipDocEvent_PlayResponse@@@@
 .?AV?$CConcreteToolAttrDirectMember@VCUtlString@@USecondarySkeleton_t@CNmSkeletonDocument@@@@
 .?AV?$CConcreteToolAttrDirectMember@VCUtlString@@VCData@CNmGraphDocAnimationPoseNode@@@@
 .?AV?$CConcreteToolAttrDirectMember@VCUtlString@@VCData@CNmGraphDocBodyGroupNode@@@@
@@ -5206,11 +5280,13 @@ $modelname$_surface
 .?AV?$CConcreteToolAttrDirectMember@VCUtlString@@VCData@CnmGraphDocTwoBoneIKNode@@@@
 .?AV?$CConcreteToolAttrDirectMember@VCUtlString@@VCNmClipDocEvent_BodyGroup@@@@
 .?AV?$CConcreteToolAttrDirectMember@VCUtlString@@VCNmClipDocEvent_Cloth@@@@
+.?AV?$CConcreteToolAttrDirectMember@VCUtlString@@VCNmClipDocEvent_DestructiblePartDestroy@@@@
 .?AV?$CConcreteToolAttrDirectMember@VCUtlString@@VCNmClipDocEvent_EntityAttribute@@@@
 .?AV?$CConcreteToolAttrDirectMember@VCUtlString@@VCNmClipDocEvent_FloatCurve@@@@
 .?AV?$CConcreteToolAttrDirectMember@VCUtlString@@VCNmClipDocEvent_Legacy@@@@
 .?AV?$CConcreteToolAttrDirectMember@VCUtlString@@VCNmClipDocEvent_MaterialAttribute@@@@
 .?AV?$CConcreteToolAttrDirectMember@VCUtlString@@VCNmClipDocEvent_Particle@@@@
+.?AV?$CConcreteToolAttrDirectMember@VCUtlString@@VCNmClipDocEvent_PlayResponse@@@@
 .?AV?$CConcreteToolAttrDirectMember@VCUtlString@@VCNmClipDocEvent_Sound@@@@
 .?AV?$CConcreteToolAttrDirectMember@VCUtlString@@VCNmClipDocEvent_SoundBase@@@@
 .?AV?$CConcreteToolAttrDirectMember@VCUtlString@@VCNmClipDocEvent_TaggedSound@@@@
@@ -5228,9 +5304,11 @@ $modelname$_surface
 .?AV?$CConcreteToolAttrDirectMember@W4CNmEventRelevance_t@@VCNmClipDocEvent_Particle@@@@
 .?AV?$CConcreteToolAttrDirectMember@W4CNmEventRelevance_t@@VCNmClipDocEvent_SoundBase@@@@
 .?AV?$CConcreteToolAttrDirectMember@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_BodyGroup@@@@
+.?AV?$CConcreteToolAttrDirectMember@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_DestructiblePartDestroy@@@@
 .?AV?$CConcreteToolAttrDirectMember@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_EntityAttribute@@@@
 .?AV?$CConcreteToolAttrDirectMember@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_MaterialAttribute@@@@
 .?AV?$CConcreteToolAttrDirectMember@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_Particle@@@@
+.?AV?$CConcreteToolAttrDirectMember@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_PlayResponse@@@@
 .?AV?$CConcreteToolAttrDirectMember@W4ComparisonType_t@CNmTimeConditionNode@@VCNmGraphDocTimeConditionNode@@@@
 .?AV?$CConcreteToolAttrDirectMember@W4Comparison_t@CNmFloatComparisonNode@@VCNmGraphDocFloatComparisonNode@@@@
 .?AV?$CConcreteToolAttrDirectMember@W4Comparison_t@CNmIDComparisonNode@@VCNmGraphDocIDComparisonNode@@@@
@@ -5239,6 +5317,7 @@ $modelname$_surface
 .?AV?$CConcreteToolAttrDirectMember@W4InfoType_t@CNmCurrentSyncEventNode@@VCNmGraphDocCurrentSyncEventNode@@@@
 .?AV?$CConcreteToolAttrDirectMember@W4Info_t@CNmTargetInfoNode@@VCNmGraphDocTargetInfoNode@@@@
 .?AV?$CConcreteToolAttrDirectMember@W4Info_t@CNmVectorInfoNode@@VCNmGraphDocVectorInfoNode@@@@
+.?AV?$CConcreteToolAttrDirectMember@W4MaskMode_t@CNmGraphDocTransitionNode@@V2@@@
 .?AV?$CConcreteToolAttrDirectMember@W4NmCachedValueMode_t@@VCNmGraphDocCachedBoolNode@@@@
 .?AV?$CConcreteToolAttrDirectMember@W4NmCachedValueMode_t@@VCNmGraphDocCachedFloatNode@@@@
 .?AV?$CConcreteToolAttrDirectMember@W4NmCachedValueMode_t@@VCNmGraphDocCachedIDNode@@@@
@@ -5275,7 +5354,6 @@ $modelname$_surface
 .?AV?$CConcreteToolAttrDirectMember@W4Operator_t@CNmTimeConditionNode@@VCNmGraphDocTimeConditionNode@@@@
 .?AV?$CConcreteToolAttrDirectMember@W4ParticleAttachment_t@@VCNmClipDocEvent_Particle@@@@
 .?AV?$CConcreteToolAttrDirectMember@W4Position_t@CNmSoundEventBase@@VCNmClipDocEvent_SoundBase@@@@
-.?AV?$CConcreteToolAttrDirectMember@W4SamplingMode_t@CNmRootMotionData@@VCNmGraphDocOrientationWarpNode@@@@
 .?AV?$CConcreteToolAttrDirectMember@W4SamplingMode_t@CNmRootMotionData@@VCNmGraphDocTargetWarpNode@@@@
 .?AV?$CConcreteToolAttrDirectMember@W4SearchRule_t@CNmGraphDocIDEventConditionNode@@V2@@@
 .?AV?$CConcreteToolAttrDirectMember@W4SpeedScale_t@CNmClipDocument@@V2@@@
@@ -5462,6 +5540,7 @@ $modelname$_surface
 .?AV?$CConcreteToolAttrGetSet@MVCModelDocAclParameters@@@@
 .?AV?$CConcreteToolAttrGetSet@MVCModelDocAnimBaseParams@@@@
 .?AV?$CConcreteToolAttrGetSet@MVCModelDocAnimBlendLayerPoseParam@@@@
+.?AV?$CConcreteToolAttrGetSet@MVCModelDocAnimBoneOffset@@@@
 .?AV?$CConcreteToolAttrGetSet@MVCModelDocAnimConstraintAttachmentInput@@@@
 .?AV?$CConcreteToolAttrGetSet@MVCModelDocAnimConstraintBoneInput@@@@
 .?AV?$CConcreteToolAttrGetSet@MVCModelDocAnimConstraintDotToMorph@@@@
@@ -6048,6 +6127,7 @@ $modelname$_surface
 .?AV?$CConcreteToolAttrGetSet@_NVCModelDocStickerMarkupLocator@@@@
 .?AV?$CConcreteToolAttrGetSet@_NVCModelDocVSNAPBase@@@@
 .?AV?$CConcreteToolAttrGetSet@_NVCModelDocVSNAPFile@@@@
+.?AV?$CConcreteToolAttrGetSet@_NVCModelDocVSNAPParticle@@@@
 .?AV?$CConcreteToolAttrGetSet@_NVCRenderMeshSimplifyParams@@@@
 .?AV?$CConcreteToolAttrSaveLoadHelper@V?$CBaseConcreteToolAttr@HVCModelDocActivityModifier@@@@@@
 .?AV?$CConcreteToolAttrSaveLoadHelper@V?$CBaseConcreteToolAttr@HVCModelDocAnimAlign@@@@@@
@@ -6140,6 +6220,7 @@ $modelname$_surface
 .?AV?$CConcreteToolAttrSaveLoadHelper@V?$CBaseConcreteToolAttr@MVCModelDocAclParameters@@@@@@
 .?AV?$CConcreteToolAttrSaveLoadHelper@V?$CBaseConcreteToolAttr@MVCModelDocAnimBaseParams@@@@@@
 .?AV?$CConcreteToolAttrSaveLoadHelper@V?$CBaseConcreteToolAttr@MVCModelDocAnimBlendLayerPoseParam@@@@@@
+.?AV?$CConcreteToolAttrSaveLoadHelper@V?$CBaseConcreteToolAttr@MVCModelDocAnimBoneOffset@@@@@@
 .?AV?$CConcreteToolAttrSaveLoadHelper@V?$CBaseConcreteToolAttr@MVCModelDocAnimConstraintAttachmentInput@@@@@@
 .?AV?$CConcreteToolAttrSaveLoadHelper@V?$CBaseConcreteToolAttr@MVCModelDocAnimConstraintBoneInput@@@@@@
 .?AV?$CConcreteToolAttrSaveLoadHelper@V?$CBaseConcreteToolAttr@MVCModelDocAnimConstraintDotToMorph@@@@@@
@@ -6758,6 +6839,7 @@ $modelname$_surface
 .?AV?$CConcreteToolAttrSaveLoadHelper@V?$CBaseConcreteToolAttr@_NVCModelDocStickerMarkupLocator@@@@@@
 .?AV?$CConcreteToolAttrSaveLoadHelper@V?$CBaseConcreteToolAttr@_NVCModelDocVSNAPBase@@@@@@
 .?AV?$CConcreteToolAttrSaveLoadHelper@V?$CBaseConcreteToolAttr@_NVCModelDocVSNAPFile@@@@@@
+.?AV?$CConcreteToolAttrSaveLoadHelper@V?$CBaseConcreteToolAttr@_NVCModelDocVSNAPParticle@@@@@@
 .?AV?$CDefaultToolAttrTableForStruct@UCModelDocRbfBoneStruct@@@@
 .?AV?$CDefaultToolAttrTableForStruct@UCondition_t@CNmGraphDocGraphEventConditionNode@@@@
 .?AV?$CDefaultToolAttrTableForStruct@UIDSet_t@CNmGraphDocDataDictionary@@@@
@@ -6768,6 +6850,7 @@ $modelname$_surface
 .?AV?$CDefaultToolAttrTableForStruct@UParameter_t@CNmGraphDocDataDictionary@@@@
 .?AV?$CDefaultToolAttrTableForStruct@UPoint_t@CNmBlendSpace1D@@@@
 .?AV?$CDefaultToolAttrTableForStruct@URemapRange_t@CNmGraphDocFloatRemapNode@@@@
+.?AV?$CDefaultToolAttrTableForStruct@UResponseCriteria_t@CNmClipDocEvent_PlayResponse@@@@
 .?AV?$CDefaultToolAttrTableForStruct@USecondarySkeleton_t@CNmSkeletonDocument@@@@
 .?AV?$CDefaultToolAttrTableForStruct@UStateEvent_t@CNmGraphDocStateNode@@@@
 .?AV?$CDefaultToolAttrTableForStruct@UTimedStateEvent_t@CNmGraphDocStateNode@@@@
@@ -6806,6 +6889,7 @@ $modelname$_surface
 .?AV?$CDefaultToolAttrTableForStruct@VCNmClipDocEvent_CameraFOV@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCNmClipDocEvent_Cloth@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCNmClipDocEvent_Contact@@@@
+.?AV?$CDefaultToolAttrTableForStruct@VCNmClipDocEvent_DestructiblePartDestroy@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCNmClipDocEvent_EntityAttribute@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCNmClipDocEvent_FloatCurve@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCNmClipDocEvent_Foot@@@@
@@ -6815,6 +6899,7 @@ $modelname$_surface
 .?AV?$CDefaultToolAttrTableForStruct@VCNmClipDocEvent_MaterialAttribute@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCNmClipDocEvent_OrientationWarp@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCNmClipDocEvent_Particle@@@@
+.?AV?$CDefaultToolAttrTableForStruct@VCNmClipDocEvent_PlayResponse@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCNmClipDocEvent_RootMotion@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCNmClipDocEvent_Sound@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCNmClipDocEvent_TaggedSound@@@@
@@ -6938,14 +7023,30 @@ $modelname$_surface
 .?AV?$CGameAppSystem@VISource2ModTools@@$0A@@@
 .?AV?$CMutableRefCountBase@VCRefMT@@@@
 .?AV?$CMutableRefCounted@V?$CMutableRefCountBase@VCRefMT@@@@@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?1???0AxisAlignedDualDepthMap_t@@QEAA@PEAVRayTracingEnvironment@@AEBUAABB_t@@W4AxisAlignedDualDepthMapAxis_t@@MHHH@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?1??AssignVectorsToClusters@CKMeansClustering@@AEAAXXZ@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?1??FilterInX@CSOAContainer@@QEAAXHVIntAABB_t@@HPEBM_N@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?1??OperatorSmoothByDistance@CModelDocModelModifier_FoliageVertexNormals@@QEBAXPEAVCModelMesh@@UVertexStreamIndex_t@4@UFaceVertexStreamIndex_t@4@AEBV?$CUtlVector@UComponentHandleWithListPointer_t@?$CHalfEdgeComponentList@UVertex_t@CModelMesh@@$0BL@@@HV?$CUtlVectorMemory_Growable@UComponentHandleWithListPointer_t@?$CHalfEdgeComponentList@UVertex_t@CModelMesh@@$0BL@@@H$0A@@@@@@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?4??BuildHybridSDF@@YAXPEAUFeBuildSDFRigid_t@@AEBV?$CUtlVector@V?$Vec3D@M@@HV?$CUtlVectorMemory_Growable@V?$Vec3D@M@@H$0A@@@@@M@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?8??WriteToBufferBC7_bc7e@FloatBitMap_t@@IEBA_NPEAX_KW4ImageFormat@@AEBUFloatBitmapEncodeSettings_t@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?8??WriteToBufferBC7_ispctexcomp@FloatBitMap_t@@IEBA_NPEAX_KW4ImageFormat@@AEBUFloatBitmapEncodeSettings_t@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?1???R<lambda_2>@?1??WriteToBufferBC6H_highest_quality_tweaked@FloatBitMap_t@@IEBA_NPEAX_K@Z@QEBA@XZ@@@YAXHHPEBD$$QEAV1?1???R<lambda_2>@?1??WriteToBufferBC6H_highest_quality_tweaked@FloatBitMap_t@@IEBA_NPEAX_K@Z@QEBA@XZ@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?1??GenerateDistanceFieldFromTrianglesWithVoting@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@@YAXHHPEBD$$QEAV1?1??GenerateDistanceFieldFromTrianglesWithVoting@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?1??ParallelForHook@CTinyBVHJobGroup@@CAXIP6AXIPEAX@Z00@Z@@@YAXHHPEBD$$QEAV1?1??ParallelForHook@CTinyBVHJobGroup@@CAXIP6AXIPEAX@Z11@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?1??Run@?$CSweepBlockProcessor@$00@@QEAAXXZ@@@YAXHHPEBD$$QEAV1?1??Run@?$CSweepBlockProcessor@$00@@QEAAXXZ@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?8???$IterateRows@V<lambda_1>@?1???$TransformRGB@V<lambda_2>@?BA@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@FloatBitMap_t@@QEAAX$$QEAV<lambda_2>@?BA@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@Z@@CSOAContainer@@QEAAX$$QEAV1?1???$TransformRGB@V<lambda_2>@?BA@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@FloatBitMap_t@@QEAAX$$QEAV<lambda_2>@?BA@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@Z@_N@Z@@@YAXHHPEBD$$QEAV1?8???$IterateRows@V<lambda_1>@?1???$TransformRGB@V<lambda_2>@?BA@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@FloatBitMap_t@@QEAAX$$QEAV<lambda_2>@?BA@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@Z@@CSOAContainer@@QEAAX$$QEAV1?1???$TransformRGB@V<lambda_2>@?BA@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@FloatBitMap_t@@QEAAX$$QEAV<lambda_2>@?BA@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@Z@_N@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?8???$IterateRows@V<lambda_1>@?1???$TransformRGB@V<lambda_3>@?BJ@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@FloatBitMap_t@@QEAAX$$QEAV<lambda_3>@?BJ@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@Z@@CSOAContainer@@QEAAX$$QEAV1?1???$TransformRGB@V<lambda_3>@?BJ@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@FloatBitMap_t@@QEAAX$$QEAV<lambda_3>@?BJ@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@Z@_N@Z@@@YAXHHPEBD$$QEAV1?8???$IterateRows@V<lambda_1>@?1???$TransformRGB@V<lambda_3>@?BJ@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@FloatBitMap_t@@QEAAX$$QEAV<lambda_3>@?BJ@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@Z@@CSOAContainer@@QEAAX$$QEAV1?1???$TransformRGB@V<lambda_3>@?BJ@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@FloatBitMap_t@@QEAAX$$QEAV<lambda_3>@?BJ@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@Z@_N@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?8???$IterateRows@V<lambda_1>@?1??RemoveInteriorISOSurfaceSamples@CSOAContainer@@QEAAXHMH@Z@@CSOAContainer@@QEAAX$$QEAV1?1??RemoveInteriorISOSurfaceSamples@2@QEAAXHMH@Z@_N@Z@@@YAXHHPEBD$$QEAV1?8???$IterateRows@V<lambda_1>@?1??RemoveInteriorISOSurfaceSamples@CSOAContainer@@QEAAXHMH@Z@@CSOAContainer@@QEAAX$$QEAV1?1??RemoveInteriorISOSurfaceSamples@2@QEAAXHMH@Z@_N@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?8???$IterateRows@V<lambda_6>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@CSOAContainer@@QEAAX$$QEAV<lambda_6>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@_N@Z@@@YAXHHPEBD$$QEAV1?8???$IterateRows@V<lambda_6>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@CSOAContainer@@QEAAX$$QEAV<lambda_6>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@_N@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?8???$IterateSlices@V<lambda_3>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@CSOAContainer@@QEAAX$$QEAV<lambda_3>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@_N@Z@@@YAXHHPEBD$$QEAV1?8???$IterateSlices@V<lambda_3>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@CSOAContainer@@QEAAX$$QEAV<lambda_3>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@_N@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?8???$IterateSlices@V<lambda_3>@?1??GenerateDistanceFieldFromTrianglesWithVoting@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@CSOAContainer@@QEAAX$$QEAV<lambda_3>@?1??GenerateDistanceFieldFromTrianglesWithVoting@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@_N@Z@@@YAXHHPEBD$$QEAV1?8???$IterateSlices@V<lambda_3>@?1??GenerateDistanceFieldFromTrianglesWithVoting@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@CSOAContainer@@QEAAX$$QEAV<lambda_3>@?1??GenerateDistanceFieldFromTrianglesWithVoting@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@_N@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?M@??WriteToBufferBC6H_ispctexcomp@FloatBitMap_t@@IEBA_NPEAX_KAEBUFloatBitmapEncodeSettings_t@@@Z@@@YAXHHPEBD$$QEAV1?M@??WriteToBufferBC6H_ispctexcomp@FloatBitMap_t@@IEBA_NPEAX_KAEBUFloatBitmapEncodeSettings_t@@@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_2>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@@YAXHHPEBD$$QEAV<lambda_2>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_2>@?CI@??GenerateDistanceFieldFromTrianglesWithVoting@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@@YAXHHPEBD$$QEAV<lambda_2>@?CI@??GenerateDistanceFieldFromTrianglesWithVoting@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_2>@?1??OperatorComputeBentNormals@CModelDocModelModifier_FoliageVertexNormals@@QEBAXPEAVCModelMesh@@UVertexStreamIndex_t@4@UFaceVertexStreamIndex_t@4@AEBV?$CUtlVector@UComponentHandleWithListPointer_t@?$CHalfEdgeComponentList@UVertex_t@CModelMesh@@$0BL@@@HV?$CUtlVectorMemory_Growable@UComponentHandleWithListPointer_t@?$CHalfEdgeComponentList@UVertex_t@CModelMesh@@$0BL@@@H$0A@@@@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_2>@?9??WriteToBufferBC_bcn@FloatBitMap_t@@IEBA_NPEAX_KW4ImageFormat@@AEBUFloatBitmapEncodeSettings_t@@@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_2>@?BA@??BuildHybridSDF@@YAXPEAUFeBuildSDFRigid_t@@AEBV?$CUtlVector@V?$Vec3D@M@@HV?$CUtlVectorMemory_Growable@V?$Vec3D@M@@H$0A@@@@@M@Z@@CParallelProcessLauncher@@
+.?AV?$CParallelLambdaJob@V<lambda_2>@?CC@??FinishCompileRigid@CModelDocClothShapeSDF@@QEBA_NAEBVCTransform@@PEAUFeBuildSDFRigid_t@@PEAVIModelDocErrorHandler@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelProcessorAbstract@V?$CParallelProcessor@UBentNormalComputationJob_t@@V?$CFuncJobItemProcessor@UBentNormalComputationJob_t@@@@$00@@@@
 .?AV?$CParallelProcessorAbstract@V?$CParallelProcessor@UCavityMapComputationJob_t@@V?$CFuncJobItemProcessor@UCavityMapComputationJob_t@@@@$00@@@@
 .?AV?$CParallelProcessorAbstract@V?$CParallelProcessor@UPointOcclusionMapComputationJob_t@@V?$CFuncJobItemProcessor@UPointOcclusionMapComputationJob_t@@@@$00@@@@
@@ -6955,6 +7056,7 @@ $modelname$_surface
 .?AV?$CTier3AppSystem@VISource2ModTools@@$0A@@@
 .?AV?$CToolAttrDirectMemberAccess@EVCData@CnmGraphDocChainLookatNode@@@@
 .?AV?$CToolAttrDirectMemberAccess@HVCData@CNmGraphDocClipNode@@@@
+.?AV?$CToolAttrDirectMemberAccess@HVCNmClipDocEvent_DestructiblePartDestroy@@@@
 .?AV?$CToolAttrDirectMemberAccess@HVCNmClipDocEvent_EntityAttribute@@@@
 .?AV?$CToolAttrDirectMemberAccess@HVCNmClipDocument@@@@
 .?AV?$CToolAttrDirectMemberAccess@HVCNmGraphDocSyncEventIndexConditionNode@@@@
@@ -6971,6 +7073,7 @@ $modelname$_surface
 .?AV?$CToolAttrDirectMemberAccess@MVCData@CnmGraphDocVariationConstFloatNode@@@@
 .?AV?$CToolAttrDirectMemberAccess@MVCNmClipDocEvent@@@@
 .?AV?$CToolAttrDirectMemberAccess@MVCNmClipDocEvent_Cloth@@@@
+.?AV?$CToolAttrDirectMemberAccess@MVCNmClipDocEvent_DestructiblePartDestroy@@@@
 .?AV?$CToolAttrDirectMemberAccess@MVCNmClipDocEvent_RootMotion@@@@
 .?AV?$CToolAttrDirectMemberAccess@MVCNmClipDocEvent_SoundBase@@@@
 .?AV?$CToolAttrDirectMemberAccess@MVCNmClipDocument@@@@
@@ -6995,6 +7098,7 @@ $modelname$_surface
 .?AV?$CToolAttrDirectMemberAccess@MVCNmSkeletonDocument@@@@
 .?AV?$CToolAttrDirectMemberAccess@MVCnmGraphDocConstFloatNode@@@@
 .?AV?$CToolAttrDirectMemberAccess@MVCnmGraphDocDurationScaleNode@@@@
+.?AV?$CToolAttrDirectMemberAccess@MVCnmGraphDocFollowBoneNode@@@@
 .?AV?$CToolAttrDirectMemberAccess@MVCnmGraphDocSpeedScaleNode@@@@
 .?AV?$CToolAttrDirectMemberAccess@MVCnmGraphDocTwoBoneIKNode@@@@
 .?AV?$CToolAttrDirectMemberAccess@MVCnmGraphDocVelocityBasedSpeedScaleNode@@@@
@@ -7013,6 +7117,7 @@ $modelname$_surface
 .?AV?$CToolAttrDirectMemberAccess@V?$CUtlVector@UParameterSet_t@CNmGraphDocDataDictionary@@HV?$CUtlVectorMemory_Growable@UParameterSet_t@CNmGraphDocDataDictionary@@H$0A@@@@@VCNmGraphDocDataDictionary@@@@
 .?AV?$CToolAttrDirectMemberAccess@V?$CUtlVector@UParameter_t@CNmGraphDocDataDictionary@@HV?$CUtlVectorMemory_Growable@UParameter_t@CNmGraphDocDataDictionary@@H$0A@@@@@UParameterSet_t@CNmGraphDocDataDictionary@@@@
 .?AV?$CToolAttrDirectMemberAccess@V?$CUtlVector@UPoint_t@CNmBlendSpace1D@@HV?$CUtlVectorMemory_Growable@UPoint_t@CNmBlendSpace1D@@H$0A@@@@@VCNmBlendSpace1D@@@@
+.?AV?$CToolAttrDirectMemberAccess@V?$CUtlVector@UResponseCriteria_t@CNmClipDocEvent_PlayResponse@@HV?$CUtlVectorMemory_Growable@UResponseCriteria_t@CNmClipDocEvent_PlayResponse@@H$0A@@@@@VCNmClipDocEvent_PlayResponse@@@@
 .?AV?$CToolAttrDirectMemberAccess@V?$CUtlVector@USecondarySkeleton_t@CNmSkeletonDocument@@HV?$CUtlVectorMemory_Growable@USecondarySkeleton_t@CNmSkeletonDocument@@H$0A@@@@@VCNmSkeletonDocument@@@@
 .?AV?$CToolAttrDirectMemberAccess@V?$CUtlVector@UStateEvent_t@CNmGraphDocStateNode@@HV?$CUtlVectorMemory_Growable@UStateEvent_t@CNmGraphDocStateNode@@H$0A@@@@@VCNmGraphDocStateNode@@@@
 .?AV?$CToolAttrDirectMemberAccess@V?$CUtlVector@UTimedStateEvent_t@CNmGraphDocStateNode@@HV?$CUtlVectorMemory_Growable@UTimedStateEvent_t@CNmGraphDocStateNode@@H$0A@@@@@VCNmGraphDocStateNode@@@@
@@ -7079,6 +7184,7 @@ $modelname$_surface
 .?AV?$CToolAttrDirectMemberAccess@VCUtlString@@UParameterSet_t@CNmGraphDocDataDictionary@@@@
 .?AV?$CToolAttrDirectMemberAccess@VCUtlString@@UParameter_t@CNmGraphDocDataDictionary@@@@
 .?AV?$CToolAttrDirectMemberAccess@VCUtlString@@UPoint_t@CNmBlendSpace1D@@@@
+.?AV?$CToolAttrDirectMemberAccess@VCUtlString@@UResponseCriteria_t@CNmClipDocEvent_PlayResponse@@@@
 .?AV?$CToolAttrDirectMemberAccess@VCUtlString@@USecondarySkeleton_t@CNmSkeletonDocument@@@@
 .?AV?$CToolAttrDirectMemberAccess@VCUtlString@@VCData@CNmGraphDocAnimationPoseNode@@@@
 .?AV?$CToolAttrDirectMemberAccess@VCUtlString@@VCData@CNmGraphDocBodyGroupNode@@@@
@@ -7091,11 +7197,13 @@ $modelname$_surface
 .?AV?$CToolAttrDirectMemberAccess@VCUtlString@@VCData@CnmGraphDocTwoBoneIKNode@@@@
 .?AV?$CToolAttrDirectMemberAccess@VCUtlString@@VCNmClipDocEvent_BodyGroup@@@@
 .?AV?$CToolAttrDirectMemberAccess@VCUtlString@@VCNmClipDocEvent_Cloth@@@@
+.?AV?$CToolAttrDirectMemberAccess@VCUtlString@@VCNmClipDocEvent_DestructiblePartDestroy@@@@
 .?AV?$CToolAttrDirectMemberAccess@VCUtlString@@VCNmClipDocEvent_EntityAttribute@@@@
 .?AV?$CToolAttrDirectMemberAccess@VCUtlString@@VCNmClipDocEvent_FloatCurve@@@@
 .?AV?$CToolAttrDirectMemberAccess@VCUtlString@@VCNmClipDocEvent_Legacy@@@@
 .?AV?$CToolAttrDirectMemberAccess@VCUtlString@@VCNmClipDocEvent_MaterialAttribute@@@@
 .?AV?$CToolAttrDirectMemberAccess@VCUtlString@@VCNmClipDocEvent_Particle@@@@
+.?AV?$CToolAttrDirectMemberAccess@VCUtlString@@VCNmClipDocEvent_PlayResponse@@@@
 .?AV?$CToolAttrDirectMemberAccess@VCUtlString@@VCNmClipDocEvent_Sound@@@@
 .?AV?$CToolAttrDirectMemberAccess@VCUtlString@@VCNmClipDocEvent_SoundBase@@@@
 .?AV?$CToolAttrDirectMemberAccess@VCUtlString@@VCNmClipDocEvent_TaggedSound@@@@
@@ -7113,9 +7221,11 @@ $modelname$_surface
 .?AV?$CToolAttrDirectMemberAccess@W4CNmEventRelevance_t@@VCNmClipDocEvent_Particle@@@@
 .?AV?$CToolAttrDirectMemberAccess@W4CNmEventRelevance_t@@VCNmClipDocEvent_SoundBase@@@@
 .?AV?$CToolAttrDirectMemberAccess@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_BodyGroup@@@@
+.?AV?$CToolAttrDirectMemberAccess@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_DestructiblePartDestroy@@@@
 .?AV?$CToolAttrDirectMemberAccess@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_EntityAttribute@@@@
 .?AV?$CToolAttrDirectMemberAccess@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_MaterialAttribute@@@@
 .?AV?$CToolAttrDirectMemberAccess@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_Particle@@@@
+.?AV?$CToolAttrDirectMemberAccess@W4CNmEventTargetEntity_t@@VCNmClipDocEvent_PlayResponse@@@@
 .?AV?$CToolAttrDirectMemberAccess@W4ComparisonType_t@CNmTimeConditionNode@@VCNmGraphDocTimeConditionNode@@@@
 .?AV?$CToolAttrDirectMemberAccess@W4Comparison_t@CNmFloatComparisonNode@@VCNmGraphDocFloatComparisonNode@@@@
 .?AV?$CToolAttrDirectMemberAccess@W4Comparison_t@CNmIDComparisonNode@@VCNmGraphDocIDComparisonNode@@@@
@@ -7124,6 +7234,7 @@ $modelname$_surface
 .?AV?$CToolAttrDirectMemberAccess@W4InfoType_t@CNmCurrentSyncEventNode@@VCNmGraphDocCurrentSyncEventNode@@@@
 .?AV?$CToolAttrDirectMemberAccess@W4Info_t@CNmTargetInfoNode@@VCNmGraphDocTargetInfoNode@@@@
 .?AV?$CToolAttrDirectMemberAccess@W4Info_t@CNmVectorInfoNode@@VCNmGraphDocVectorInfoNode@@@@
+.?AV?$CToolAttrDirectMemberAccess@W4MaskMode_t@CNmGraphDocTransitionNode@@V2@@@
 .?AV?$CToolAttrDirectMemberAccess@W4NmCachedValueMode_t@@VCNmGraphDocCachedBoolNode@@@@
 .?AV?$CToolAttrDirectMemberAccess@W4NmCachedValueMode_t@@VCNmGraphDocCachedFloatNode@@@@
 .?AV?$CToolAttrDirectMemberAccess@W4NmCachedValueMode_t@@VCNmGraphDocCachedIDNode@@@@
@@ -7160,7 +7271,6 @@ $modelname$_surface
 .?AV?$CToolAttrDirectMemberAccess@W4Operator_t@CNmTimeConditionNode@@VCNmGraphDocTimeConditionNode@@@@
 .?AV?$CToolAttrDirectMemberAccess@W4ParticleAttachment_t@@VCNmClipDocEvent_Particle@@@@
 .?AV?$CToolAttrDirectMemberAccess@W4Position_t@CNmSoundEventBase@@VCNmClipDocEvent_SoundBase@@@@
-.?AV?$CToolAttrDirectMemberAccess@W4SamplingMode_t@CNmRootMotionData@@VCNmGraphDocOrientationWarpNode@@@@
 .?AV?$CToolAttrDirectMemberAccess@W4SamplingMode_t@CNmRootMotionData@@VCNmGraphDocTargetWarpNode@@@@
 .?AV?$CToolAttrDirectMemberAccess@W4SearchRule_t@CNmGraphDocIDEventConditionNode@@V2@@@
 .?AV?$CToolAttrDirectMemberAccess@W4SpeedScale_t@CNmClipDocument@@V2@@@
@@ -7347,6 +7457,7 @@ $modelname$_surface
 .?AV?$CToolAttrGetSetAccess@MVCModelDocAclParameters@@@@
 .?AV?$CToolAttrGetSetAccess@MVCModelDocAnimBaseParams@@@@
 .?AV?$CToolAttrGetSetAccess@MVCModelDocAnimBlendLayerPoseParam@@@@
+.?AV?$CToolAttrGetSetAccess@MVCModelDocAnimBoneOffset@@@@
 .?AV?$CToolAttrGetSetAccess@MVCModelDocAnimConstraintAttachmentInput@@@@
 .?AV?$CToolAttrGetSetAccess@MVCModelDocAnimConstraintBoneInput@@@@
 .?AV?$CToolAttrGetSetAccess@MVCModelDocAnimConstraintDotToMorph@@@@
@@ -7933,12 +8044,13 @@ $modelname$_surface
 .?AV?$CToolAttrGetSetAccess@_NVCModelDocStickerMarkupLocator@@@@
 .?AV?$CToolAttrGetSetAccess@_NVCModelDocVSNAPBase@@@@
 .?AV?$CToolAttrGetSetAccess@_NVCModelDocVSNAPFile@@@@
+.?AV?$CToolAttrGetSetAccess@_NVCModelDocVSNAPParticle@@@@
 .?AV?$CToolAttrGetSetAccess@_NVCRenderMeshSimplifyParams@@@@
 .?AV?$CToolAttrKV3FGDProvider@VCModelDocAnimEvent@@@@
 .?AV?$CToolAttrKV3FGDProvider@VCModelDocGenericGameData@@@@
 .?AV?$CToolAttrKV3FGDProvider@VCNmClipDocEvent_Legacy@@@@
 .?AV?$CToolAttrTableForStruct_StaticAndDynamic@VCNmClipDocEvent_Legacy@@@@
-.?AV?$CUtlOrderedSet@PEAVCModelDocNode@@@@
+.?AV?$CUtlVectorSet@PEAVCModelDocNode@@@@
 .?AV?$IToolAttrConcreteDataAccess@E@@
 .?AV?$IToolAttrConcreteDataAccess@H@@
 .?AV?$IToolAttrConcreteDataAccess@I@@
@@ -7954,6 +8066,7 @@ $modelname$_surface
 .?AV?$IToolAttrConcreteDataAccess@UPoint_t@CNmBlendSpace1D@@@@
 .?AV?$IToolAttrConcreteDataAccess@URange_t@@@@
 .?AV?$IToolAttrConcreteDataAccess@URemapRange_t@CNmGraphDocFloatRemapNode@@@@
+.?AV?$IToolAttrConcreteDataAccess@UResponseCriteria_t@CNmClipDocEvent_PlayResponse@@@@
 .?AV?$IToolAttrConcreteDataAccess@USecondarySkeleton_t@CNmSkeletonDocument@@@@
 .?AV?$IToolAttrConcreteDataAccess@UStateEvent_t@CNmGraphDocStateNode@@@@
 .?AV?$IToolAttrConcreteDataAccess@UTimedStateEvent_t@CNmGraphDocStateNode@@@@
@@ -7968,6 +8081,7 @@ $modelname$_surface
 .?AV?$IToolAttrConcreteDataAccess@V?$CUtlVector@UParameterSet_t@CNmGraphDocDataDictionary@@HV?$CUtlVectorMemory_Growable@UParameterSet_t@CNmGraphDocDataDictionary@@H$0A@@@@@@@
 .?AV?$IToolAttrConcreteDataAccess@V?$CUtlVector@UParameter_t@CNmGraphDocDataDictionary@@HV?$CUtlVectorMemory_Growable@UParameter_t@CNmGraphDocDataDictionary@@H$0A@@@@@@@
 .?AV?$IToolAttrConcreteDataAccess@V?$CUtlVector@UPoint_t@CNmBlendSpace1D@@HV?$CUtlVectorMemory_Growable@UPoint_t@CNmBlendSpace1D@@H$0A@@@@@@@
+.?AV?$IToolAttrConcreteDataAccess@V?$CUtlVector@UResponseCriteria_t@CNmClipDocEvent_PlayResponse@@HV?$CUtlVectorMemory_Growable@UResponseCriteria_t@CNmClipDocEvent_PlayResponse@@H$0A@@@@@@@
 .?AV?$IToolAttrConcreteDataAccess@V?$CUtlVector@USecondarySkeleton_t@CNmSkeletonDocument@@HV?$CUtlVectorMemory_Growable@USecondarySkeleton_t@CNmSkeletonDocument@@H$0A@@@@@@@
 .?AV?$IToolAttrConcreteDataAccess@V?$CUtlVector@UStateEvent_t@CNmGraphDocStateNode@@HV?$CUtlVectorMemory_Growable@UStateEvent_t@CNmGraphDocStateNode@@H$0A@@@@@@@
 .?AV?$IToolAttrConcreteDataAccess@V?$CUtlVector@UTimedStateEvent_t@CNmGraphDocStateNode@@HV?$CUtlVectorMemory_Growable@UTimedStateEvent_t@CNmGraphDocStateNode@@H$0A@@@@@@@
@@ -8034,6 +8148,7 @@ $modelname$_surface
 .?AV?$IToolAttrConcreteDataAccess@W4InfoType_t@CNmCurrentSyncEventNode@@@@
 .?AV?$IToolAttrConcreteDataAccess@W4Info_t@CNmTargetInfoNode@@@@
 .?AV?$IToolAttrConcreteDataAccess@W4Info_t@CNmVectorInfoNode@@@@
+.?AV?$IToolAttrConcreteDataAccess@W4MaskMode_t@CNmGraphDocTransitionNode@@@@
 .?AV?$IToolAttrConcreteDataAccess@W4MaterialGroupMode_t@CModelDocBaseBreakPiece@@@@
 .?AV?$IToolAttrConcreteDataAccess@W4MergeSkeletonOverwriteExisting_t@@@@
 .?AV?$IToolAttrConcreteDataAccess@W4MeshGenerationMode_t@CModelDocLODGroupImpostor@@@@
@@ -8146,6 +8261,7 @@ $modelname$_surface
 .?AV?$IToolAttr_TypedValue@W4InfoType_t@CNmCurrentSyncEventNode@@@@
 .?AV?$IToolAttr_TypedValue@W4Info_t@CNmTargetInfoNode@@@@
 .?AV?$IToolAttr_TypedValue@W4Info_t@CNmVectorInfoNode@@@@
+.?AV?$IToolAttr_TypedValue@W4MaskMode_t@CNmGraphDocTransitionNode@@@@
 .?AV?$IToolAttr_TypedValue@W4MaterialGroupMode_t@CModelDocBaseBreakPiece@@@@
 .?AV?$IToolAttr_TypedValue@W4MergeSkeletonOverwriteExisting_t@@@@
 .?AV?$IToolAttr_TypedValue@W4MeshGenerationMode_t@CModelDocLODGroupImpostor@@@@
@@ -8212,6 +8328,7 @@ $modelname$_surface
 .?AV?$IToolAttr_TypedValue@W4Type_t@CNmClothEvent@@@@
 .?AV?$IToolAttr_TypedValue@W4Type_t@CNmParticleEvent@@@@
 .?AV?$IToolAttr_TypedValue@_N@@
+.?AV?$_Func_base@XHH@std@@
 .?AV?$_Func_base@XPEAVCData@CNmGraphDocParameterizedClipSelectorNode@@@std@@
 .?AV?$_Func_base@XPEAVCData@CNmGraphDocVariationDataNode@@@std@@
 .?AV?$_Func_base@XPEAVCData@CNmGraphDocVariationIDComparisonNode@@@std@@
@@ -8220,8 +8337,15 @@ $modelname$_surface
 .?AV?$_Func_base@XPEBVCData@CNmGraphDocVariationIDComparisonNode@@@std@@
 .?AV?$_Func_base@_NPEBVCNmGraphDocNode@@@std@@
 .?AV?$_Func_impl_no_alloc@P6AXPEBDPEAVCBufferString@@@ZXPEBDPEAV1@@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$AddMatrixToMatrix@$00VCVariableMatrix@@V1@@MatrixMath@@YAXAEBVCVariableMatrix@@PEAV3@@Z@XHH@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$AddMatrixToMatrix@$0A@VCVariableMatrix@@V1@@MatrixMath@@YAXAEBVCVariableMatrix@@PEAV3@@Z@XHH@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$MatrixMultiply@$00VCVariableMatrix@@V1@@MatrixMath@@YAXAEBV?$CSparseMatrixBase@M@@AEBVCVariableMatrix@@PEAV4@@Z@XHH@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$MatrixMultiply@$0A@VCVariableMatrix@@V1@@MatrixMath@@YAXAEBV?$CSparseMatrixBase@M@@AEBVCVariableMatrix@@PEAV4@@Z@XHH@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$ScaleMatrix@$00VCVariableMatrix@@@MatrixMath@@YAXAEAVCVariableMatrix@@M@Z@XHH@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$ScaleMatrix@$0A@VCVariableMatrix@@@MatrixMath@@YAXAEAVCVariableMatrix@@M@Z@XHH@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??EnsureCorrectWeights@CnmGraphDocChainLookatNode@@AEAAXXZ@XPEAVCData@3@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??GetLogicAndEventIDs@CNmGraphDocVariationIDComparisonNode@@UEBAXAEAV?$CUtlVector@VCGlobalSymbol@@HV?$CUtlVectorMemory_Growable@VCGlobalSymbol@@H$0A@@@@@@Z@XPEBVCData@3@@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??InitDependencyCounters@?$CSweepBlockProcessor@$00@@IEAAXXZ@XHH@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??OnDynamicPinCreation@CNmGraphDocParameterizedClipSelectorNode@@UEAAXUV_uuid_t@@@Z@XPEAVCData@3@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??OnDynamicPinCreation@CNmGraphDocParameterizedSelectorNode@@EEAAXUV_uuid_t@@@Z@XPEAVCData@CNmGraphDocParameterizedClipSelectorNode@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??PreDynamicPinDestruction@CNmGraphDocParameterizedClipSelectorNode@@UEAAXUV_uuid_t@@@Z@XPEAVCData@3@@std@@
@@ -8229,13 +8353,17 @@ $modelname$_surface
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??RenameLogicAndEventIDs@CNmGraphDocVariationIDComparisonNode@@UEAAXVCGlobalSymbol@@0@Z@XPEAVCData@3@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??ReplaceResourceReference@CNmGraphDocVariationDataNode@@UEAA_NAEBVCResourceName@@0@Z@XPEAVCData@3@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??UpdateAllClonedStates@CNmGraphDocStateNode@@SAXPEAVCNmGraphDocGraph@@_N@Z@_NPEBVCNmGraphDocNode@@@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?4???$InnerProduct@$00@MatrixMath@@YAMPEBM0H@Z@XHH@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?4???$InnerProduct@$0A@@MatrixMath@@YAMPEBM0H@Z@XHH@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?4???$SAXPY2@$00@MatrixMath@@YAXMV?$span@$$CBM$0?0@std@@V?$span@M$0?0@4@M01@Z@XHH@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?4???$SAXPY2@$0A@@MatrixMath@@YAXMV?$span@$$CBM$0?0@std@@V?$span@M$0?0@4@M01@Z@XHH@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?4??Upgrade@CNmGraphDocParameterizedClipSelectorNode@@EEAAXH@Z@XPEAVCData@3@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?4??Upgrade@CNmGraphDocParameterizedSelectorNode@@EEAAXH@Z@XPEAVCData@CNmGraphDocParameterizedClipSelectorNode@@@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?CB@??SetupAccelerationStructure@RayTracingEnvironment@@QEAAXXZ@X$$V@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?M@??RefineNode@RayTracingEnvironment@@AEAAXHPEBHHPEBUTriangleBounds_t@@V?$Vec3D@M@@2HPEAVCUtlMultiJobProcessor@@@Z@X$$V@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?6??FilterInY@CSOAContainer@@QEAAXHVIntAABB_t@@HPEBM_N@Z@X$$V@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?6??FilterInZ@CSOAContainer@@QEAAXHVIntAABB_t@@HPEBM_N@Z@X$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@?7??Upgrade@CNmGraphDocParameterizedClipSelectorNode@@EEAAXH@Z@XPEAVCData@3@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@?7??Upgrade@CNmGraphDocParameterizedSelectorNode@@EEAAXH@Z@XPEAVCData@CNmGraphDocParameterizedClipSelectorNode@@@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_2>@?BJ@??RefineNode@RayTracingEnvironment@@AEAAXHPEBHHPEBUTriangleBounds_t@@V?$Vec3D@M@@2HPEAVCUtlMultiJobProcessor@@@Z@X$$V@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_5>@?CF@??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@XHH@std@@
 .?AVAllocator@psd@@
 .?AVCAdapter_ModelDocErrorHandler_As_ErrorListener@@
 .?AVCAimConstraint@@
@@ -8253,6 +8381,7 @@ $modelname$_surface
 .?AVCArrayElementAccess@?$CConcreteToolAttr@V?$CUtlVector@UParameterSet_t@CNmGraphDocDataDictionary@@HV?$CUtlVectorMemory_Growable@UParameterSet_t@CNmGraphDocDataDictionary@@H$0A@@@@@VCNmGraphDocDataDictionary@@X@@
 .?AVCArrayElementAccess@?$CConcreteToolAttr@V?$CUtlVector@UParameter_t@CNmGraphDocDataDictionary@@HV?$CUtlVectorMemory_Growable@UParameter_t@CNmGraphDocDataDictionary@@H$0A@@@@@UParameterSet_t@CNmGraphDocDataDictionary@@X@@
 .?AVCArrayElementAccess@?$CConcreteToolAttr@V?$CUtlVector@UPoint_t@CNmBlendSpace1D@@HV?$CUtlVectorMemory_Growable@UPoint_t@CNmBlendSpace1D@@H$0A@@@@@VCNmBlendSpace1D@@X@@
+.?AVCArrayElementAccess@?$CConcreteToolAttr@V?$CUtlVector@UResponseCriteria_t@CNmClipDocEvent_PlayResponse@@HV?$CUtlVectorMemory_Growable@UResponseCriteria_t@CNmClipDocEvent_PlayResponse@@H$0A@@@@@VCNmClipDocEvent_PlayResponse@@X@@
 .?AVCArrayElementAccess@?$CConcreteToolAttr@V?$CUtlVector@USecondarySkeleton_t@CNmSkeletonDocument@@HV?$CUtlVectorMemory_Growable@USecondarySkeleton_t@CNmSkeletonDocument@@H$0A@@@@@VCNmSkeletonDocument@@X@@
 .?AVCArrayElementAccess@?$CConcreteToolAttr@V?$CUtlVector@UStateEvent_t@CNmGraphDocStateNode@@HV?$CUtlVectorMemory_Growable@UStateEvent_t@CNmGraphDocStateNode@@H$0A@@@@@VCNmGraphDocStateNode@@X@@
 .?AVCArrayElementAccess@?$CConcreteToolAttr@V?$CUtlVector@UTimedStateEvent_t@CNmGraphDocStateNode@@HV?$CUtlVectorMemory_Growable@UTimedStateEvent_t@CNmGraphDocStateNode@@H$0A@@@@@VCNmGraphDocStateNode@@X@@
@@ -8350,6 +8479,7 @@ $modelname$_surface
 .?AVCIKJointConstraintData_Hinge@@
 .?AVCIKJointConstraintData_Plane@@
 .?AVCKV3FGDToolAttr@@
+.?AVCLambdaJob@?1???$QueueJobWithFlags@V<lambda_1>@?1??Spawn@CTinyBVHJobGroup@@CAXP6AXPEAX@ZPEBXI0@Z@@IThreadPool@@QEAA?AV?$CSmartPtr@VCThreadedJob@@VCRefCountAccessor@@@@PEBDW4JobPriority_t@@I$$QEAV<lambda_1>@?1??Spawn@CTinyBVHJobGroup@@CAXP6AXPEAX@ZPEBXI2@Z@@Z@
 .?AVCModelConfigElement@@
 .?AVCModelConfigElement_AttachedModel@@
 .?AVCModelConfigElement_Command@@
@@ -8799,6 +8929,7 @@ $modelname$_surface
 .?AVCModelGamedataModuleMetadataProvider@@
 .?AVCModelInstanceManager@@
 .?AVCMorphConstraint@@
+.?AVCMultiLineFormatOutputStream@@
 .?AVCNmAdditiveBlendTask@@
 .?AVCNmAndNode@@
 .?AVCNmAnimDocument@@
@@ -8832,6 +8963,7 @@ $modelname$_surface
 .?AVCNmClipDocEvent_CameraFOV@@
 .?AVCNmClipDocEvent_Cloth@@
 .?AVCNmClipDocEvent_Contact@@
+.?AVCNmClipDocEvent_DestructiblePartDestroy@@
 .?AVCNmClipDocEvent_EntityAttribute@@
 .?AVCNmClipDocEvent_FloatCurve@@
 .?AVCNmClipDocEvent_Foot@@
@@ -8841,6 +8973,7 @@ $modelname$_surface
 .?AVCNmClipDocEvent_MaterialAttribute@@
 .?AVCNmClipDocEvent_OrientationWarp@@
 .?AVCNmClipDocEvent_Particle@@
+.?AVCNmClipDocEvent_PlayResponse@@
 .?AVCNmClipDocEvent_RootMotion@@
 .?AVCNmClipDocEvent_Sound@@
 .?AVCNmClipDocEvent_SoundBase@@
@@ -8865,6 +8998,7 @@ $modelname$_surface
 .?AVCNmControlParameterVectorNode@@
 .?AVCNmCurrentSyncEventIDNode@@
 .?AVCNmCurrentSyncEventNode@@
+.?AVCNmDestructiblePartDestroyEvent@@
 .?AVCNmDocTool@@
 .?AVCNmDurationScaleNode@@
 .?AVCNmEntityAttributeEventBase@@
@@ -9057,6 +9191,7 @@ $modelname$_surface
 .?AVCNmParameterizedSelectorNode@@
 .?AVCNmParticleEvent@@
 .?AVCNmPassthroughNode@@
+.?AVCNmPlayResponseEvent@@
 .?AVCNmPoseNode@@
 .?AVCNmPoseTask@@
 .?AVCNmReferencePoseNode@@
@@ -9122,7 +9257,6 @@ $modelname$_surface
 .?AVCToolAttrHost@@
 .?AVCTwistConstraint@@
 .?AVCUndoHistory@@
-.?AVCUtlMultiJobProcessor@@
 .?AVCnmGraphDocChainLookatNode@@
 .?AVCnmGraphDocConstBoneTargetNode@@
 .?AVCnmGraphDocConstBoolNode@@
@@ -9284,6 +9418,7 @@ Add a voronoi plane mesh primitive.
 Add box mesh primitive.
 Add plane mesh primitive.
 Add to Selection
+AddMatrixToMatrix
 Additional Anim Files
 Additional Materials
 Additional animation files which will be merged into the loaded animation.  Animation channels will be overwritten by later files.  The last source file to define an animation channel (bone/morph) wins.  Earlier occurrences of that animation channel in subsequent animation files will overwritten.  The resulting animation frame count will be the maximum of all specified animation files.  Animation files which are shorter will have additional copies of their final frames added to the end for padding. 
@@ -9297,7 +9432,7 @@ Additive Blend (Masked): %.2f%%
 Additive Blend: %.2f%%
 Additive Type
 AdditiveBlendTask - Trying to perform an additive blend using a parent space pose
-Adds an bone local transform offset to a single specified bone on every frame.
+Adds an bone local transform offset to a single specified bone.<br><b>Full Frame Range</b>: The offset is applied to every frame, scaled by Weight.<br><b>Anim Curve</b>: The offset is applied over the frame range of the 2D animation curve.  The Frame is the X Axis (horizontal), the Weight is the Y Axis (vertical).  Frames outside of the curve's frame range are left alone, so start and end the curve at 0 to blend in and out.<br>A Weight of 0 is no offset, 1 is the full offset, values outside of [0, 1] extrapolate.<br>Curve data is not evaluated at run time, the curve is sampled once per frame of the animation.
 Adjust Acceleration
 AdobeDeflate
 Affect All Bones
@@ -9378,6 +9513,7 @@ Angle Offset (Deg)
 Angle Streams In Radians
 Angle Threshold
 Angle Vertical
+Angles From Bone 0
 Angular Damping
 Angular Damping Ratio
 Angular Dot Product
@@ -9463,7 +9599,6 @@ Ankle Bone
 Another integer value attribute that is not directly associated with a member variable
 AntiAliasStrength
 Antishrink Strength
-Any meshes in the rendermesh file which have no skinning will skinned to their transform and that transform will be made into a bone.  Has no effect unless the model has animation
 Any of These: 
 Any of these:
 Apex Frame
@@ -9561,6 +9696,7 @@ Automatically export a representative FBX of this model next to the VMDL for ref
 Average face normals after resetting them.
 Average vertex normals over given distance to point away from neighbors.
 Avoids normal seams on UV boundaries. Turning it off is faster and saves some GPU memory.
+AxisAlignedDualDepthMap_t::AxisAlignedDualDepthMap_t(), C:\buildworker\source2_dota_rel_2019_win64\build\src\modeldoc_lib\modeldoc_clothshape_sdf.cpp:577
 B (Optional)
 B channel
 B channel not found!\n
@@ -9584,6 +9720,7 @@ BC4_UNORM
 BC5_SNORM
 BC5_TYPELESS
 BC5_UNORM
+BVH::Build( void (*customGetAABB)( .. ), instCount ), instCount == 0.
 BVH::BuildHPLOC( .. ), no mutual nearest neighbors; NaN bounds?
 BVH::BuildHPLOC( .. ), primCount == 0.
 BVH::BuildHQTask( .. ), task stack overflow; tree too deep.
@@ -9594,6 +9731,8 @@ BVH::PrepareBuild( .. ), prims == 0.
 BVH::PrepareHQBuild( .. ), indices == 0.
 BVH::PrepareHQBuild( .. ), prims == 0.
 BVH::PrepareHQBuild( .. ), zero primitives.
+BVH::PrepareSIMDBuild( .. ), primCount == 0.
+BVH::PrepareSIMDBuild( .. ), stride must be multiple of 16.
 BVH_Verbose::Optimize( .. ), bvh may have holes; Compact() first.
 BVH_Verbose::Optimize( .. ), bvhNode == 0.
 BVH_Verbose::Refit( .. ), bvh used indexed tris.
@@ -9656,6 +9795,7 @@ BaselineNoise
 BaselineSharpness
 BayerGreenSplit
 BeenSimplified
+Before simplifying the copy, move the skinning of DNA joints the model's DNA rigs drop at this LOD group's DNA LOD to their nearest parent that stays, so the copy only skins the joints the DNA LOD lists ( its LOD joint lists ). Twist and swing joints follow the rig's <b>Drop Twists From DNA LOD</b> instead. A rig's DNA LOD here: its LOD Map in Manual mode, the LOD group's index in Auto mode; LOD 0 Only rigs limit nothing.
 Begin
 Bend Stiffness
 Bend-and-Stretch Springs
@@ -9714,7 +9854,6 @@ Bone Influence Filter
 Bone Influence Filter Threshold
 Bone Input :: 
 Bone Mask Blend
-Bone Mask Blend In Time Percentage
 Bone Mask ID: %s doesnt exist on Skeleton: %s
 Bone Mask Selector
 Bone Mask Switch
@@ -9732,7 +9871,6 @@ Bone Weight 1
 Bone Weight 2
 Bone Weight 3
 Bone flags markup data
-Bone mask blend time needs to be greater than zero!
 Bone name
 Bone names must differ
 Bone or Attachment
@@ -9783,6 +9921,10 @@ BreakPieceSimpleParticles
 Brightness
 Build Backfaces
 Build Sides
+BuildHybridSDF(), C:\buildworker\source2_dota_rel_2019_win64\build\src\modeldoc_lib\modeldoc_clothshape_sdf.cpp:843
+BuildHybridSDF(), C:\buildworker\source2_dota_rel_2019_win64\build\src\modeldoc_lib\modeldoc_clothshape_sdf.cpp:912
+BuildHybridSDF: Computing distances
+BuildHybridSDF: Flood filling
 Burst Offset CP
 Burst Params CP ( Burst Scale / Burst Randomize / Break Damage )
 By default angle data is expected in degrees. Check this if the data is specified in radians.
@@ -9807,6 +9949,7 @@ C:\buildworker\source2_dota_rel_2019_win64\build\src\public\mathlib\range.h
 C:\buildworker\source2_dota_rel_2019_win64\build\src\public\tier0\utlblockvector.h
 C:\buildworker\source2_dota_rel_2019_win64\build\src\thirdparty\tinybvh\inc_tiny_bvh.h
 C:\buildworker\source2_dota_rel_2019_win64\build\src\thirdparty\tinybvh\tiny_bvh_base.h
+C:\buildworker\source2_dota_rel_2019_win64\build\src\thirdparty\tinybvh\tiny_bvh_x86_float.h
 C:\buildworker\source2_dota_rel_2019_win64\build\src\toolrenderutils\toolmatsysutils.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\toolrenderutils\toolstandardmodels.cpp
 CAssociateResourceBlockLoader::BlockingLoadResourceFileData: Trying to load an illegal resource name %s!\n
@@ -9953,6 +10096,8 @@ CModelDocClothShape
 CModelDocClothShapeBox
 CModelDocClothShapeCapsule
 CModelDocClothShapeSDF
+CModelDocClothShapeSDF::FinishCompileRigid took %.3f sec, %d voxels {%d,%d,%d}\n
+CModelDocClothShapeSDF::FinishCompileRigid(), C:\buildworker\source2_dota_rel_2019_win64\build\src\modeldoc_lib\modeldoc_clothshape_sdf.cpp:1168
 CModelDocClothShapeSphere
 CModelDocClothSpring
 CModelDocClothStiffHinge
@@ -10169,6 +10314,7 @@ CNmChainLookatNode::CDefinition::InstantiateNode
 CNmChainLookatTask::CNmChainLookatTask
 CNmClipDocEvent_Cloth::ValidateTrack
 CNmClipDocEvent_Contact::ValidateTrack
+CNmClipDocEvent_DestructiblePartDestroy::ValidateTrack
 CNmClipDocEvent_EntityAttribute::ValidateTrack
 CNmClipDocEvent_ID::ValidateTrack
 CNmClipDocEvent_Legacy::ValidateTrack
@@ -10187,7 +10333,8 @@ CNmPoseBufferPool::CreateCachedPoseBufferInternal
 CNmPoseBufferPool::GenerateNewCachedPoseID
 CNmPoseBufferPool::RecordState
 CNmSkeleton::DrawDebug
-CNmStateMachineNode::CDefinition::PostInstantiateNode
+CNmStateMachineNode::CDefinition::OnGraphInitialize
+CNmStateMachineNode::CDefinition::OnGraphShutdown
 CNmStateNode::TransitionFlag_t::TransitionFlag_t
 CP 0 must specify an attachment point name if using PATTACH_POINT or PATTACH_POINT_FOLLOW attachment type!
 CP 1 must specify an attachment point name if using PATTACH_POINT or PATTACH_POINT_FOLLOW attachment type!
@@ -10195,6 +10342,8 @@ CParentAttachmentName
 CPiecewiseCurve
 CRenderMeshSimplifyParams
 CResourceName
+CSOAContainer::FilterInX(), C:\buildworker\source2_dota_rel_2019_win64\build\src\mathlib\extended\soacontainer.cpp:2404
+CSOAContainer::IterateSlices
 CStrongHandle
 CStrongHandleCopyable
 CStrongHandleVoid
@@ -10289,12 +10438,14 @@ Can't find this node in the list of all groom group nodes.
 Cannot Find "%s" Stream On Mesh
 Cannot Find "%s" Vertex Map On Mesh
 Cannot Find Bone Parent Stream For Bone :: %s, Parent :: %s
+Cannot Merge: Frame Rate %d of additional animation "%s" doesn't match Frame Rate %d of base animation "%s"\n
 Cannot Merge: Frame Rate %d of additional animation "%s" doesn't match Frame Rate %d of main animation "%s"\n
 Cannot add bone named '%s', one already exists.
 Cannot add multiple instances of singleton node type: %s
 Cannot add node before root: %s
 Cannot add node with duplicate name: %s (Namespace '%s')
 Cannot allocate abstract class
+Cannot create convex hull from %d verts
 Cannot find RenderMesh node named '%s'.
 Cannot find RenderMesh node named [ empty name ].
 Cannot find bone named '%s' in file: %s 
@@ -10305,6 +10456,7 @@ Cannot find parent bone named '%s' in parent node's data.
 Cannot find source animation :: %s
 Cannot handle different per-sample values for field "%s"
 Cannot have both the direction and the offset inputs set, these are mutually exclusive!
+Cannot locate bone named %s.
 Cannot override stream '%s' - unsupported type '%s'
 Cannot read Color map %s.
 Cannot read TIFF header
@@ -10562,6 +10714,8 @@ Computed Cavity Map for %i pixels in %.3f (%i pixels per job, %i total traces)\n
 Computed PointOcclusionMap for %i pixels in %.3f (%i pixels per job, %i total traces)\n
 Computes Bent Normals
 Computes wrinkle map values for morphs
+Computing distance field Z slice [%d/%d]\n
+Computing distance field floodfill (pass %d)...\n
 Condition
 Conditions
 Config
@@ -10653,6 +10807,7 @@ Create Left
 Create Right
 CreateDocument failed
 CreateIndexBufferFromIndexArray(61): 
+CreateSemaphoreW
 Creates an animation from the model's bind pose
 Cull Unskinned Verts
 Current Sync Event
@@ -10697,8 +10852,8 @@ Default ID
 Default Mask
 Default Root Bone Name
 Default to old body ordering for now
-Default: %.2f
 Default: %.3f
+Default: %.4f
 Default: %s
 Default: From Node
 DefaultAnimGraph2
@@ -10739,6 +10894,8 @@ Desired Velocity
 Dest node has no mesh data
 Destination FaceVertex Stream Name
 Destination Mesh
+Destructible Part Destroy
+DestructiblePartDestroy: HitGroup = %s, Part = %d, Force = %.2f, Radius = %.2f
 Detail Layer
 Didn't expect '=' for non-flags non-choices variable %s
 Different Indices On Mesh vs Bind Pose For "%s" Added Anchor Bone
@@ -10844,8 +11001,8 @@ EXIFIFDOffset
 EXRHeader variable is not initialized.
 Ease In/Out
 Ease Time
-Ease Time: %.2f
-Ease Time: %.2fs
+Ease Time: %.4f
+Ease Time: %.4fs
 Ease in/out
 Ease: %s
 Easing
@@ -10879,6 +11036,7 @@ Element.CNmClipDocEvent_CameraDOF
 Element.CNmClipDocEvent_CameraFOV
 Element.CNmClipDocEvent_Cloth
 Element.CNmClipDocEvent_Contact
+Element.CNmClipDocEvent_DestructiblePartDestroy
 Element.CNmClipDocEvent_EntityAttribute
 Element.CNmClipDocEvent_FloatCurve
 Element.CNmClipDocEvent_Foot
@@ -10888,6 +11046,8 @@ Element.CNmClipDocEvent_Legacy
 Element.CNmClipDocEvent_MaterialAttribute
 Element.CNmClipDocEvent_OrientationWarp
 Element.CNmClipDocEvent_Particle
+Element.CNmClipDocEvent_PlayResponse
+Element.CNmClipDocEvent_PlayResponse::ResponseCriteria_t
 Element.CNmClipDocEvent_RootMotion
 Element.CNmClipDocEvent_Sound
 Element.CNmClipDocEvent_TaggedSound
@@ -11060,7 +11220,6 @@ End Effector Rotation Fix Behaviour
 End Frame
 End Frame Number
 End Loop
-EnsureCapacity
 Entity Attribute
 Entity Attribute Base
 Entity Attribute Float
@@ -11071,6 +11230,7 @@ Entry State
 Entry State Conditions
 EnumArray
 Epsilon
+Epsilon: %.4f
 Equal to
 Error (not warn)
 Error Threshold
@@ -11252,6 +11412,7 @@ False: input node
 Far Field Only
 Fast Drag
 Fast Sweep
+FastSweep Eikonal Solver took %.1f ms / %s voxels\n
 Fatal error in %s, line %i:\n%s\n
 Favor higher density in mesh UV density calculation
 Fax3Decode1D
@@ -11416,6 +11577,8 @@ Generate Sampling Alias Table
 Generate decal UVs on the specified channel
 GenerateAnchorBones
 GenerateDecalUVs
+GenerateDistanceFieldFromTrianglesUsingHeatMethod
+GenerateDistanceFieldFromTrianglesWithVoting
 Generates a distance field using the mesh triangles selected in child nodes.
 Generates a new animation which is a smooth blend from A to B
 Generates a texture indicating per-pixel occlusion from a point source.
@@ -11582,6 +11745,8 @@ IKJointConstraint_Hinge
 IKJointConstraint_Plane
 IKV3TransferInterface_ResourceLoad
 IKV3TransferInterface_ResourceSave
+IModelDocLoaderUtils unavailable
+IModelDocUtils unavailable
 IND)ind)"
 INLINE
 INVALID SUBTYPE!
@@ -11589,10 +11754,12 @@ ISO JBIG
 IT DOES HAPPEN!\n
 If False
 If Lerp Type is Full Frame Range, this is the fixed scale value applied, the curve is used otherwise
+If Lerp Type is Full Frame Range, this is the fixed weight of the offset on every frame, the curve is used otherwise
 If True
 If animation has been subtracted in ModelDoc to create an additive animation to be used with AnimGraph, set this to true
 If any faces with a given material are selected, expand the selection to include ALL faces using those materials.
 If enabled writes the modified normals into a separate vertex stream to be used by the shader. Otherwise modifies meshes original normals.
+If set this embedded piece will spawn and copy the hierarchy from the breakable that spawned this.
 If set, considers failure cases to be errors. Failures are warnings by default.
 If set, the offset of the extracted motion channels from the origin is removed and stored as a queryable value on the animation
 If set, this config will be active by default when the model open in the editor.
@@ -11629,6 +11796,7 @@ Ignore Source Root Motion
 Ignore Target Root Motion
 Ignore faces whose material matches this substring.
 IgnoreWhenAutoGeneratingIKLocks
+Ignoring Empty Hold @ Frame %d, Count %d :: Count Must Be > 0
 Ignoring Empty Hold Frame :: %d, Count :: %d, Count Must Be > 0
 Ignoring duplicate bone anim channel :: %s
 Ignoring duplicate morph anim channel :: %s
@@ -11692,11 +11860,14 @@ Inherit All Joints
 Inherit Material Index
 Inherit Material Name
 Inherit Owner Name
+Inherit Parent Hierarchy
 Inherit RGB Tint
 InitCCITTFax3
+InitDependencyCounters
 Initial Value
 InkNames
 InkSet
+InnerProduct
 Input %d
 Input (Driver)
 Input Axis
@@ -11730,6 +11901,7 @@ Inv-Select '
 Invalid %s: %s
 Invalid Attribute Name!
 Invalid Empty Animations, Src Frame Count :: %d, Dst Frame Count :: %d
+Invalid Hold Frame %d -- Frame %d Out Of Range, Valid Range: [ %d, %d ]
 Invalid ID detected!
 Invalid Internal Point
 Invalid KV3 syntax for args: %s (%s)
@@ -11740,6 +11912,7 @@ Invalid Peak %.2g for Incremental Shape "%s", valid range [0.0, 1.0]
 Invalid Peak value %.2g == next Peak value %.2g on Incremental Shape "%s"
 Invalid Setup
 Invalid Sound Name!
+Invalid Start Frame %d > End Frame %d, Empty Animation
 Invalid Tagged Sound Name!
 Invalid YCbCr subsampling
 Invalid anim file
@@ -11824,6 +11997,7 @@ IsSet()
 Island %d: Interesting! Island passed clip check but not distance check\n
 Item.Medium
 Iterate to Element
+IterateRows
 Iterations
 J%f%f%f%f%f%f%f%f
 JIGGLE_BONE
@@ -11920,6 +12094,7 @@ LightmapUV
 LightmapUVW
 Limit SDF to a subset of RenderMesh nodes (otherwise use all RenderMesh nodes)
 Limit Search To Source State
+Limit Skinning To DNA LOD
 Line length mismatch
 Linear Damping
 Linear Damping Ratio
@@ -12002,7 +12177,10 @@ Mask
 Mask %d
 Mask 0
 Mask Channel
+Mask Hold Time Percentage
 Mask ID
+Mask Mode
+Mask Source Pose Hold Time Percentage needs to be in the following range: (0.0, %.2f]
 Mask Weight: %.2f
 Mask: %s
 Masked Scale
@@ -12037,6 +12215,7 @@ MaterialGroup
 MaterialGroupEditor
 MaterialGroupList
 Materials/VertexData
+MatrixMultiply
 MatrixWorldToCamera
 MatrixWorldToScreen
 Matteing
@@ -12112,6 +12291,7 @@ MeshWrapDeformer_TransferDeltas(175):  :: No positions in specified mesh
 MeshWrapDeformer_TransferDeltas(182):  :: No deltas in specified mesh
 MeshWrapDeformer_TransferDeltas(194):  :: Cannot compute mesh triangulation
 Meshes
+Meshes in this render mesh file that have no skinning are skinned to their parent transform, and that transform is kept as a bone in the model's skeleton.
 Metacarpal Bone
 Min Length
 Min Morph Shape
@@ -12234,6 +12414,7 @@ Need to select either vertices, edges, or faces.
 Need to specify a bone name.
 Negate Result
 Negated Absolute Result
+Negative distances on border, most negative distance=%f
 Negative duration is not supported!
 Negative speed scale is not supported!
 Neither
@@ -12331,6 +12512,7 @@ No space to write per-sample shorts
 No space to write per-sample values
 No support for converting user data format to LogL
 No support for converting user data format to LogLuv
+No triangles found, cannot build SDF
 No vertex attribute name specified
 No vertices selected by index and weight threshold.
 NoCollapse
@@ -12644,6 +12826,8 @@ Plastic
 Plasticity
 Play End Cap
 Play In Reverse
+Play Response
+PlayResponse: Concept = %s, Criteria = %s
 Point 0
 Point 1
 Point Bones At
@@ -12816,8 +13000,6 @@ Range_t::GetPercentageThrough
 RawDataUniqueID
 RawGameKeys
 Ray Length
-RayTracingEnvironment::RefineNode
-RayTracingEnvironment::RefineNodeJob
 Re-Center Pivot (to Selection)
 React to Weapons
 Read Cached Pose
@@ -12969,7 +13151,7 @@ Rotation Angle Z
 Rotation Ignore Threshold
 Rotation Only
 Rotation Weight
-Rotation added to the bone on every frame in local space
+Rotation added to the bone in local space at a weight of 1
 Row Fixed Blend Val
 Row pixels integer overflow (rowpixels %u)
 RowsPerStrip
@@ -12977,6 +13159,7 @@ Rule
 Rule Condition
 Run Targeted Stack
 Runtime is referencing editor-only config '%s'
+SAXPY2
 SGILog
 SGILog compression cannot handle non-contiguous data
 SGILog compression supported only for %s, or raw data
@@ -13006,6 +13189,7 @@ Scale Source Node
 Scale value for the tension strength of compressed parts of the mesh.
 Scale value for the tension strength of stretched parts of the mesh.
 ScaleAndMirror
+ScaleMatrix
 ScaleSet
 ScaleSetEditor
 ScaleSetList
@@ -13161,6 +13345,7 @@ Skin Parented Transforms
 Skin Threshold
 Skin all the geometry in this mesh to a single bone.
 SkinToSingleBone
+SkinToSingleBone: bone '%s' is not in the skeleton, the mesh will not be skinned to it
 Skinned
 Skinny Hull (vertices all on 1 line segment)
 Skip channel (do not modify)
@@ -13189,7 +13374,9 @@ Soft Link
 Softbody
 Software
 Solver Settings
+Some events have a negative part index
 Some events have invalid characters in their IDs
+Some events have no hit group set
 Some events have unset IDs
 Some events have unset event classes
 Sort By Color
@@ -13265,7 +13452,7 @@ Start Loop Frame
 Start Sync Event Offset
 Start Time
 Start Value
-Start Value: %.2fs
+Start Value: %.4fs
 Start frame :: %d > End frame :: %d, will result in an empty animation
 State Completed
 State Completed Conditions are only allowed to be connected to a single transition
@@ -13569,7 +13756,7 @@ Translation Ignore Threshold
 Translation Offset
 Translation Only
 Translation Weight
-Translation added to the bone on every frame in local space
+Translation added to the bone in local space at a weight of 1
 Treat Warnings as Errors
 Triangulation Failed - You have invalid parameter values!
 Tried to load a polymorphic pointer with no '%s' key
@@ -13667,6 +13854,7 @@ Use Start Value
 Use UV2 for Lightmap Charting
 Use a higher quality solver for this joint. Improves accuracy / stiffness but increases CPU cost.
 Use for faces
+Use the bind-pose orientation of Bone 0 for this particle's angles/normal. Angles are then applied as an offset in the bone's space.
 Use to generate a triangle-area-weighted alias table. Helps the particle system to create uniformly-spaced particles along the mesh
 UseBaseVertex
 UseTintColor
@@ -13840,6 +14028,7 @@ YPosition
 YResolution
 Yaw Bounce
 Yaw Friction
+You have a mask set for a transition but the mask mode is set to none! Either disconnect the mask or set the desired mask mode!
 You have too many input options (max is 32) - please remove some options to continue!
 You need to connect at least one of the movement/facing input pins!
 You need to have either the direction or the offset node connected!
@@ -13854,8 +14043,8 @@ ZIPVSetField
 Zero Pose Task
 Zero frame animations are not supported for warping!
 Zero input vector for info node!
-[%.2f, %.2f] to [%.2f, %.2f]
 [%.3f, %.3f]
+[%.4f, %.4f] to [%.4f, %.4f]
 [%s] %s
 [...] flood filling 
 [...] sorting vertices 
@@ -13882,7 +14071,6 @@ Zero input vector for info node!
 \n***ERROR*** [PsdExtract] File seems to be corrupt, reserved bytes are not zero.
 \n***ERROR*** [PsdExtract] File seems to be corrupt, signature does not match "8BPS".
 \n***ERROR*** [PsdExtract] File seems to be corrupt, version does not match 1 or 2.
-\nIHDRPLTEIDATIENDtRNScHRMgAMAiCCPsBITsRGBtEXtzTXtiTXtbKGDhISTpHYssPLTtIMEoFFseXIf
 \n[ERR] Not enough memory, shop for some more RAM. See you!\n
 \ng default\n
 \r[%2d%s] constraining 
@@ -13896,6 +14084,7 @@ Zero input vector for info node!
 \r[100] polygonizing (%lld ms)\n
 \r[100] sorting vertices (%lld ms)\n
 \r[WRN] %d crossing edges detected - unfixed\n
+\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t%s\n
 _CustomCommand
 _CustomCommand%d
 _InFrameSpine
@@ -14005,6 +14194,7 @@ angle_dot_product
 angle_limit
 angle_streams_are_radians
 angle_threshold
+angles_from_bone
 angles_key
 angular_damping
 angular_damping_ratio
@@ -14189,6 +14379,7 @@ capsulepos2
 capture_region
 capture_renderdoc
 center_key
+cg solver
 channel_a
 channel_b
 channel_black
@@ -14515,6 +14706,7 @@ fade_in_time
 fade_out_time
 fail_on_empty
 far_field_only
+fast sweeping block function
 feeder_bone
 ffd_layers
 fff?
@@ -14522,10 +14714,13 @@ file_browse
 file_type
 filter_bone_influence_threshold
 filter_bones
+filterinY
+filterinZ
 find_str
 fixed_blend
 fixed_blend_val
 fj".T\CMek2>x
+flBias=%?
 fl_override_timing_value
 flagchoices
 flags value
@@ -14553,6 +14748,7 @@ for strip array
 force_motion_disabled
 force_scale
 force_world_collision_on_all_nodes
+frags%d.png
 frame_count
 frame_offset
 frame_range
@@ -14618,6 +14814,9 @@ goal_damping
 goal_strength
 goal_strength_bias
 gradient
+gradientx
+gradienty
+gradientz
 gravity_z
 greater_than
 greater_than_or_equal_to
@@ -14724,6 +14923,7 @@ inherit_all_joints
 inherit_owner
 inherit_owner_index
 inherit_owner_name
+inherit_parent_hierarchy
 initial_value
 initial_value_src
 input_axis
@@ -14807,6 +15007,7 @@ lightmap
 lightmapuv
 limit_ccw
 limit_cw
+limit_to_dna_lod_joints
 limits_enabled
 lineOrder
 linear_damping
@@ -14880,7 +15081,6 @@ m_InputDependencies
 m_Inputs
 m_Int
 m_IntArray
-m_Items
 m_KV3Metadata
 m_LegacyDefaultStr
 m_LongName
@@ -15003,6 +15203,7 @@ materials/tools/selection_overlay_nocull.vmat
 materials/tools/vertex_color_translucent.vmat
 materials/tools/wireframe_vertex_color.vmat
 materials/tools/wireframe_vertex_color_translucent.vmat
+matrix assembly
 matrix3x4_t
 matrix3x4a_t
 maxSpringTension
@@ -15098,6 +15299,7 @@ must be either LogLUV or LogL
 nIdx < 128
 nNumBuffersChecked < NmCachedPoseID_t::s_nMaxNumberOfCachedPoses
 nSourceMaskBufferIdx != nTargetMaskBufferIdx
+nX=%? nY=%?
 name_mode
 name_prompt
 navlink
@@ -15108,6 +15310,7 @@ new_name
 new_parent_bone
 new_parent_bone_name
 new_style
+nfrags%d.png
 no composite (not saved with Maximize Compatibility)
 no memory during frame initialization.
 no_blend
@@ -15344,6 +15547,7 @@ rbf_type
 read past end of file (truncated/corrupt)
 readonly
 recomputeVertices
+recurse
 reference_bone
 remap_from_max
 remap_from_min
@@ -15424,6 +15628,8 @@ scriptlist
 scripts/activity_modifier_weights.txt
 scripts/collision_detail_layers.vdata
 scripts/physics_particles.vdata!%s
+sdf_postweep.png
+sdf_presweep.png
 searchable_key
 searchable_key_fields
 secondarygraph
@@ -15579,6 +15785,7 @@ surface_prop_override
 surface_property
 suspender
 swap_left_and_right_bones
+sweep took %s secs
 swing_offset_angle
 switch_threshold
 tag_list
@@ -15622,6 +15829,8 @@ tile
 tiles
 time value must be connected for time controlled clip node
 time_multiplier
+tinybvh build task
+tinybvh parallel for
 tip_mass
 tipoffset
 tipparentbone

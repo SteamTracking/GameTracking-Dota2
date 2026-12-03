@@ -69,6 +69,7 @@ class DOTAAbilityDefinition_t
 	CUtlString m_sLinkedShardAbility;
 	CUtlString m_sLinkedForbiddenTomeAbility;
 	CUtlString m_sDependentOnAbility;
+	CUtlString m_sAffixModifierName;
 	int32 m_nKillToastOverride;
 	int32 m_iLevelsBetweenUpgrades;
 	int32 m_iRequiredLevel;

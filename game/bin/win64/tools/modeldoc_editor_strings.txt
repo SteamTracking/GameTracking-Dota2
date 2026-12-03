@@ -31,6 +31,11 @@
  --- Can't represent 'AnimSubtract (ModelSpace)' doc node in new clip
  --- Can't represent 'LinearDelta' doc node in new clip
  --- Footstep event: no attachmentOrBone specified - leaving attachmentOrBone unset
+ --- Legacy event: converting '%s' to a Cloth event drops peaktailend, executeOnHierarchy, stop_on_seq_change, use_layer_sequence and Operation
+ --- Legacy event: converting '%s' to a Cloth event with Length <= 0, which the Cloth event track rejects
+ --- Legacy event: converting '%s' to an IK Target event drops MaxIntensity and LockBodyFacing
+ --- Legacy event: converting '%s'to a (constant) FloatCurve event but have no space to create a 1 frame duration key
+ --- Legacy event: converting '%s'to an ID event but found %d (non null) KeyValue members
  --- Treating 'AnimSubtract (ModelSpace)' doc node as AnimSubtract (JointSpace)
  ... Truncated %d more warnings & errors ...
  <<< ModelDocProgress_End\n
@@ -165,10 +170,12 @@ $ha_%s
 %i shapes
 %s  %.1f
 %s "%s" %d-%s%s
+%s %.2f
 %s %.3f
 %s %d "%s" {%.2f,%.2f,%.2f}
 %s %d "%s" {%.2f,%.2f,%.2f} %.2f
 %s %d Node%s
+%s %s:\n%s\n
 %s (%.2f, %.2f, %.2f)
 %s (%d/%u)
 %s * %s
@@ -185,7 +192,6 @@ $ha_%s
 %s [%d] %s%s%s
 %s did not shut down correctly the last time it was used.\nMore recent autosaves exist of the files you were working on.\nWould you like to recover the last saved versions of the files that were open?\n
 %s must be either a cloth collision shape, a proxy mesh or a cloth chain
-%s took %8.6f seconds. %g iterations/sec
 %s%s (%.0f%%)
 %s%s%03d.%s%s
 %s%s: Could not find 'root' chain
@@ -548,16 +554,7 @@ $ha_%s
 .?AUCAttr_no_member@?P@??GetStaticAttributes@CModelPreviewAttachment3@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?P@??GetStaticAttributes@CModelPreviewClothSimdPrism@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?P@??GetStaticAttributes@CModelPreviewSequence@@MEAAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
-.?AUExplicitProducer@?$ConcurrentQueue@HUConcurrentQueueDefaultTraits@moodycamel@@@moodycamel@@
-.?AUImplicitProducer@?$ConcurrentQueue@HUConcurrentQueueDefaultTraits@moodycamel@@@moodycamel@@
-.?AUProducerBase@?$ConcurrentQueue@HUConcurrentQueueDefaultTraits@moodycamel@@@moodycamel@@
 .?AUbase_vector_t@@
-.?AV<lambda_1>@?1???$AddMatrixToMatrix@$00VCVariableMatrix@@V1@@MatrixMath@@YAXAEBVCVariableMatrix@@PEAV2@@Z@
-.?AV<lambda_1>@?1???$AddMatrixToMatrix@$0A@VCVariableMatrix@@V1@@MatrixMath@@YAXAEBVCVariableMatrix@@PEAV2@@Z@
-.?AV<lambda_1>@?1???$MatrixMultiply@$00VCVariableMatrix@@V1@@MatrixMath@@YAXAEBV?$CSparseMatrixBase@M@@AEBVCVariableMatrix@@PEAV3@@Z@
-.?AV<lambda_1>@?1???$MatrixMultiply@$0A@VCVariableMatrix@@V1@@MatrixMath@@YAXAEBV?$CSparseMatrixBase@M@@AEBVCVariableMatrix@@PEAV3@@Z@
-.?AV<lambda_1>@?1???$ScaleMatrix@$00VCVariableMatrix@@@MatrixMath@@YAXAEAVCVariableMatrix@@M@Z@
-.?AV<lambda_1>@?1???$ScaleMatrix@$0A@VCVariableMatrix@@@MatrixMath@@YAXAEAVCVariableMatrix@@M@Z@
 .?AV<lambda_1>@?1???$SetFunction@P8CBaseEditorApp@@EAAXXZ$$V@CBindableCommand@?$CBindTargetDescriptor@VCModelDocEditorApp@@@@QEAAAEAV12@W4BindableCommandStage_t@@P8CBaseEditorApp@@EAAXXZ@Z@
 .?AV<lambda_1>@?1???$SetFunction@P8CBaseEditorApp@@EAAX_N@Z_N@CBindableCommand@?$CBindTargetDescriptor@VCModelDocEditorApp@@@@QEAAAEAV12@W4BindableCommandStage_t@@P8CBaseEditorApp@@EAAX_N@Z1@Z@
 .?AV<lambda_1>@?1???$SetFunction@P8CBindableCamera@@EAAXW4BindableCameraAdjustSpeed_t@@@ZW42@@CBindableCommand@?$CBindTargetDescriptor@VCBindableCamera@@@@QEAAAEAV12@W4BindableCommandStage_t@@P8CBindableCamera@@EAAXW4BindableCameraAdjustSpeed_t@@@Z1@Z@
@@ -597,20 +594,16 @@ $ha_%s
 .?AV<lambda_1>@?1??CollectShapesFromPicker@CModelDocWizard_PhysicsShapeDetailLayer@@QEBAXPEAVCModelDocEditorSession@@PEAVCModelDoc@@AEAV?$CUtlVector@PEAVCModelDocPhysicsDetailLayerBase@@HV?$CUtlVectorMemory_Growable@PEAVCModelDocPhysicsDetailLayerBase@@H$0A@@@@@AEAV?$CUtlVector@PEAVCModelDocBasePhysicsShape@@HV?$CUtlVectorMemory_Growable@PEAVCModelDocBasePhysicsShape@@H$0A@@@@@@Z@
 .?AV<lambda_1>@?1??ExportModelToFile@@YA_NPEAVQWidget@@AEBUExportModelOptions_t@@PEBDV?$CWeakHandle@UInfoForResourceTypeCModel@@@@PEBV?$CUtlVector@Vmatrix3x4a_t@@HV?$CUtlVectorMemory_Growable@Vmatrix3x4a_t@@H$0A@@@@@@Z@
 .?AV<lambda_1>@?1??GetIndexedVertexGenerator@@YA?AV?$function@$$A6AXV?$span@$$CBV?$Triangle_t@V?$Vec3D@M@@@@$0?0@std@@@Z@std@@AEAV?$CUtlVector@HHV?$CUtlVectorMemory_Growable@HH$0A@@@@@AEAV?$CUtlVector@V?$Vec3D@M@@HV?$CUtlVectorMemory_Growable@V?$Vec3D@M@@H$0A@@@@@AEAV?$CUtlHashMap@V?$Vec3D@M@@HV?$CDefEquals@V?$Vec3D@M@@@@U?$DefaultHashFunctor@V?$Vec3D@M@@@@H@@@Z@
-.?AV<lambda_1>@?1??InitDependencyCounters@?$CSweepBlockProcessor@$00@@IEAAXXZ@
 .?AV<lambda_1>@?1??TryConvertLegacyAnimEvent@@YA?AUConvertLegacyAnimEventResult_t@@PEBDPEBVKeyValues3@@MMAEBUConvertLegacyAnimEventContext_t@@@Z@
 .?AV<lambda_1>@?1??UpdateGraphReferences@@YAXPEAVQWidget@@AEBVCResourceName@@1@Z@
-.?AV<lambda_1>@?4???$InnerProduct@$00@MatrixMath@@YAMPEBM0H@Z@
-.?AV<lambda_1>@?4???$InnerProduct@$0A@@MatrixMath@@YAMPEBM0H@Z@
-.?AV<lambda_1>@?4???$SAXPY2@$00@MatrixMath@@YAXMV?$span@$$CBM$0?0@std@@V?$span@M$0?0@3@M01@Z@
-.?AV<lambda_1>@?4???$SAXPY2@$0A@@MatrixMath@@YAXMV?$span@$$CBM$0?0@std@@V?$span@M$0?0@3@M01@Z@
-.?AV<lambda_1>@?6??FilterInY@CSOAContainer@@QEAAXHVIntAABB_t@@HPEBM_N@Z@
-.?AV<lambda_1>@?6??FilterInZ@CSOAContainer@@QEAAXHVIntAABB_t@@HPEBM_N@Z@
-.?AV<lambda_1>@?DL@??Render@CModelDocSceneHUD@@UEAAXPEAVCToolRenderContext@@@Z@
+.?AV<lambda_1>@?DP@??Render@CModelDocSceneHUD@@UEAAXPEAVCToolRenderContext@@@Z@
 .?AV<lambda_1>@?P@???0CQSoundPickerDialog@@QEAA@PEAVQWidget@@W4EPickerMode@1@W4EPickerColumns@1@PEBVCResourceName@@PEBVCUtlString@@4@Z@
 .?AV<lambda_1_>@?0???0CAssetSelectionListenerHelper@@QEAA@PEAVIAssetSelectionListener@@@Z@
+.?AV<lambda_2>@?1??TryConvertLegacyAnimEvent@@YA?AUConvertLegacyAnimEventResult_t@@PEBDPEBVKeyValues3@@MMAEBUConvertLegacyAnimEventContext_t@@@Z@
 .?AV<lambda_2_>@?0???0CAssetSelectionListenerHelper@@QEAA@PEAVIAssetSelectionListener@@@Z@
-.?AV<lambda_5>@?CF@??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@
+.?AV<lambda_3>@?1??TryConvertLegacyAnimEvent@@YA?AUConvertLegacyAnimEventResult_t@@PEBDPEBVKeyValues3@@MMAEBUConvertLegacyAnimEventContext_t@@@Z@
+.?AV<lambda_4>@?1??TryConvertLegacyAnimEvent@@YA?AUConvertLegacyAnimEventResult_t@@PEBDPEBVKeyValues3@@MMAEBUConvertLegacyAnimEventContext_t@@@Z@
+.?AV<lambda_5>@?1??TryConvertLegacyAnimEvent@@YA?AUConvertLegacyAnimEventResult_t@@PEBDPEBVKeyValues3@@MMAEBUConvertLegacyAnimEventContext_t@@@Z@
 .?AV?$CBaseAppSystem@VIToolSystem2@@@@
 .?AV?$CBaseConcreteToolAttr@HUCreateAttachmentFromVertexOpts_t@@@@
 .?AV?$CBaseConcreteToolAttr@HVCModelPreviewClothSDF@@@@
@@ -1236,23 +1229,8 @@ $ha_%s
 .?AV?$CDefaultToolAttrTableForStruct@UDuplicateAndMirrorAttachmentOpts_t@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCModelPreviewMeshDrawCall_t@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCModelPreviewMeshInputLayoutField_t@@@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?1???0AxisAlignedDualDepthMap_t@@QEAA@PEAVRayTracingEnvironment@@AEBUAABB_t@@W4AxisAlignedDualDepthMapAxis_t@@MHHH@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?1??AssignClusters@@YAXAEBV?$CUtlVector@V?$VectorND@$08@@HV?$CUtlVectorMemory_Growable@V?$VectorND@$08@@H$0A@@@@@AEAV?$CUtlVector@HHV?$CUtlVectorMemory_Growable@HH$0A@@@@@0AEBV?$KDTree@V?$VectorND@$08@@@kdt@@@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?1??FilterInX@CSOAContainer@@QEAAXHVIntAABB_t@@HPEBM_N@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?4??BuildHybridSDF@@YAXPEAUFeBuildSDFRigid_t@@AEBV?$CUtlVector@V?$Vec3D@M@@HV?$CUtlVectorMemory_Growable@V?$Vec3D@M@@H$0A@@@@@M@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?L@??MarchingCubes@@YAXPEBMHHHAEBV?$function@$$A6AXV?$span@$$CBV?$Triangle_t@V?$Vec3D@M@@@@$0?0@std@@@Z@std@@V?$Vec3D@M@@2MHH@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?1??GenerateDistanceFieldFromTrianglesWithVoting@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@@YAXHHPEBD$$QEAV1?1??GenerateDistanceFieldFromTrianglesWithVoting@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?1??Run@?$CSweepBlockProcessor@$00@@QEAAXXZ@@@YAXHHPEBD$$QEAV1?1??Run@?$CSweepBlockProcessor@$00@@QEAAXXZ@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?8???$IterateRows@V<lambda_1>@?1???$TransformRGB@V<lambda_2>@?BA@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@FloatBitMap_t@@QEAAX$$QEAV<lambda_2>@?BA@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@Z@@CSOAContainer@@QEAAX$$QEAV1?1???$TransformRGB@V<lambda_2>@?BA@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@FloatBitMap_t@@QEAAX$$QEAV<lambda_2>@?BA@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@Z@_N@Z@@@YAXHHPEBD$$QEAV1?8???$IterateRows@V<lambda_1>@?1???$TransformRGB@V<lambda_2>@?BA@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@FloatBitMap_t@@QEAAX$$QEAV<lambda_2>@?BA@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@Z@@CSOAContainer@@QEAAX$$QEAV1?1???$TransformRGB@V<lambda_2>@?BA@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@FloatBitMap_t@@QEAAX$$QEAV<lambda_2>@?BA@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@Z@_N@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?8???$IterateRows@V<lambda_1>@?1???$TransformRGB@V<lambda_3>@?BJ@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@FloatBitMap_t@@QEAAX$$QEAV<lambda_3>@?BJ@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@Z@@CSOAContainer@@QEAAX$$QEAV1?1???$TransformRGB@V<lambda_3>@?BJ@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@FloatBitMap_t@@QEAAX$$QEAV<lambda_3>@?BJ@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@Z@_N@Z@@@YAXHHPEBD$$QEAV1?8???$IterateRows@V<lambda_1>@?1???$TransformRGB@V<lambda_3>@?BJ@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@FloatBitMap_t@@QEAAX$$QEAV<lambda_3>@?BJ@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@Z@@CSOAContainer@@QEAAX$$QEAV1?1???$TransformRGB@V<lambda_3>@?BJ@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@FloatBitMap_t@@QEAAX$$QEAV<lambda_3>@?BJ@??GenerateDistanceFieldFromTriangles@CVoxelArray@@QEAAXPEBV?$Vec3D@M@@HPEBHHHHW4DistanceFieldGeneratorAlgorithm_t@@@Z@@Z@_N@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?8???$IterateRows@V<lambda_1>@?1??RemoveInteriorISOSurfaceSamples@CSOAContainer@@QEAAXHMH@Z@@CSOAContainer@@QEAAX$$QEAV1?1??RemoveInteriorISOSurfaceSamples@2@QEAAXHMH@Z@_N@Z@@@YAXHHPEBD$$QEAV1?8???$IterateRows@V<lambda_1>@?1??RemoveInteriorISOSurfaceSamples@CSOAContainer@@QEAAXHMH@Z@@CSOAContainer@@QEAAX$$QEAV1?1??RemoveInteriorISOSurfaceSamples@2@QEAAXHMH@Z@_N@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?8???$IterateRows@V<lambda_6>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@CSOAContainer@@QEAAX$$QEAV<lambda_6>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@_N@Z@@@YAXHHPEBD$$QEAV1?8???$IterateRows@V<lambda_6>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@CSOAContainer@@QEAAX$$QEAV<lambda_6>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@_N@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?8???$IterateSlices@V<lambda_3>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@CSOAContainer@@QEAAX$$QEAV<lambda_3>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@_N@Z@@@YAXHHPEBD$$QEAV1?8???$IterateSlices@V<lambda_3>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@CSOAContainer@@QEAAX$$QEAV<lambda_3>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@_N@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_1>@?8???$IterateSlices@V<lambda_3>@?1??GenerateDistanceFieldFromTrianglesWithVoting@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@CSOAContainer@@QEAAX$$QEAV<lambda_3>@?1??GenerateDistanceFieldFromTrianglesWithVoting@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@_N@Z@@@YAXHHPEBD$$QEAV1?8???$IterateSlices@V<lambda_3>@?1??GenerateDistanceFieldFromTrianglesWithVoting@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@CSOAContainer@@QEAAX$$QEAV<lambda_3>@?1??GenerateDistanceFieldFromTrianglesWithVoting@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@_N@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_2>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@@YAXHHPEBD$$QEAV<lambda_2>@?1??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_1>@?M@???$ParallelFor@$00V<lambda_2>@?CI@??GenerateDistanceFieldFromTrianglesWithVoting@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@@@YAXHHPEBD$$QEAV<lambda_2>@?CI@??GenerateDistanceFieldFromTrianglesWithVoting@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_2>@?BA@??BuildHybridSDF@@YAXPEAUFeBuildSDFRigid_t@@AEBV?$CUtlVector@V?$Vec3D@M@@HV?$CUtlVectorMemory_Growable@V?$Vec3D@M@@H$0A@@@@@M@Z@@CParallelProcessLauncher@@
-.?AV?$CParallelLambdaJob@V<lambda_2>@?CC@??FinishCompileRigid@CModelDocClothShapeSDF@@QEBA_NAEBVCTransform@@PEAUFeBuildSDFRigid_t@@PEAVIModelDocErrorHandler@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelProcessorAbstract@V?$CParallelProcessor@UTransmissionJob_t@@V?$CFuncJobItemProcessor@UTransmissionJob_t@@@@$00@@@@
 .?AV?$CPropertyAttributeEditorFactoryBase@VCQAttributeEditor_Activity@@@@
 .?AV?$CPropertyAttributeEditorFactoryBase@VCQAttributeEditor_ModelDocAssetBrowse@@@@
@@ -1455,8 +1433,8 @@ $ha_%s
 .?AV?$IToolAttr_TypedValue@W4RenderPrimitiveType_t@@@@
 .?AV?$IToolAttr_TypedValue@W4VertexAttachmentAlignModeSchema_t@@@@
 .?AV?$_Binder@U_Unforced@std@@P8CQExportModelProgressDialog@@EAA_NPEBD@ZPEAV3@AEBU?$_Ph@$00@2@@std@@
+.?AV?$_Func_base@V?$optional@M@std@@PEBVKeyValues3@@@std@@
 .?AV?$_Func_base@VCUtlString@@PEBVCModelDocAtom@@@std@@
-.?AV?$_Func_base@XHH@std@@
 .?AV?$_Func_base@XPEAVCBindableCamera@@@std@@
 .?AV?$_Func_base@XPEAVCLightingControlRig@@@std@@
 .?AV?$_Func_base@XPEAVCModelDocAtom@@@std@@
@@ -1483,12 +1461,6 @@ $ha_%s
 .?AV?$_Func_base@XPEAVIExportModel@@@std@@
 .?AV?$_Func_base@XV?$span@$$CBV?$Triangle_t@V?$Vec3D@M@@@@$0?0@std@@@std@@
 .?AV?$_Func_base@_NPEBD@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$AddMatrixToMatrix@$00VCVariableMatrix@@V1@@MatrixMath@@YAXAEBVCVariableMatrix@@PEAV3@@Z@XHH@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$AddMatrixToMatrix@$0A@VCVariableMatrix@@V1@@MatrixMath@@YAXAEBVCVariableMatrix@@PEAV3@@Z@XHH@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$MatrixMultiply@$00VCVariableMatrix@@V1@@MatrixMath@@YAXAEBV?$CSparseMatrixBase@M@@AEBVCVariableMatrix@@PEAV4@@Z@XHH@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$MatrixMultiply@$0A@VCVariableMatrix@@V1@@MatrixMath@@YAXAEBV?$CSparseMatrixBase@M@@AEBVCVariableMatrix@@PEAV4@@Z@XHH@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$ScaleMatrix@$00VCVariableMatrix@@@MatrixMath@@YAXAEAVCVariableMatrix@@M@Z@XHH@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$ScaleMatrix@$0A@VCVariableMatrix@@@MatrixMath@@YAXAEAVCVariableMatrix@@M@Z@XHH@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$SetFunction@P8CBaseEditorApp@@EAAXXZ$$V@CBindableCommand@?$CBindTargetDescriptor@VCModelDocEditorApp@@@@QEAAAEAV23@W4BindableCommandStage_t@@P8CBaseEditorApp@@EAAXXZ@Z@XPEAVCModelDocEditorApp@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$SetFunction@P8CBaseEditorApp@@EAAX_N@Z_N@CBindableCommand@?$CBindTargetDescriptor@VCModelDocEditorApp@@@@QEAAAEAV23@W4BindableCommandStage_t@@P8CBaseEditorApp@@EAAX_N@Z1@Z@XPEAVCModelDocEditorApp@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$SetFunction@P8CBindableCamera@@EAAXW4BindableCameraAdjustSpeed_t@@@ZW42@@CBindableCommand@?$CBindTargetDescriptor@VCBindableCamera@@@@QEAAAEAV23@W4BindableCommandStage_t@@P8CBindableCamera@@EAAXW4BindableCameraAdjustSpeed_t@@@Z1@Z@XPEAV5@@std@@
@@ -1528,20 +1500,16 @@ $ha_%s
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??CollectShapesFromPicker@CModelDocWizard_PhysicsShapeDetailLayer@@QEBAXPEAVCModelDocEditorSession@@PEAVCModelDoc@@AEAV?$CUtlVector@PEAVCModelDocPhysicsDetailLayerBase@@HV?$CUtlVectorMemory_Growable@PEAVCModelDocPhysicsDetailLayerBase@@H$0A@@@@@AEAV?$CUtlVector@PEAVCModelDocBasePhysicsShape@@HV?$CUtlVectorMemory_Growable@PEAVCModelDocBasePhysicsShape@@H$0A@@@@@@Z@VCUtlString@@PEBVCModelDocAtom@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??ExportModelToFile@@YA_NPEAVQWidget@@AEBUExportModelOptions_t@@PEBDV?$CWeakHandle@UInfoForResourceTypeCModel@@@@PEBV?$CUtlVector@Vmatrix3x4a_t@@HV?$CUtlVectorMemory_Growable@Vmatrix3x4a_t@@H$0A@@@@@@Z@XPEAVIExportModel@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??GetIndexedVertexGenerator@@YA?AV?$function@$$A6AXV?$span@$$CBV?$Triangle_t@V?$Vec3D@M@@@@$0?0@std@@@Z@std@@AEAV?$CUtlVector@HHV?$CUtlVectorMemory_Growable@HH$0A@@@@@AEAV?$CUtlVector@V?$Vec3D@M@@HV?$CUtlVectorMemory_Growable@V?$Vec3D@M@@H$0A@@@@@AEAV?$CUtlHashMap@V?$Vec3D@M@@HV?$CDefEquals@V?$Vec3D@M@@@@U?$DefaultHashFunctor@V?$Vec3D@M@@@@H@@@Z@XV?$span@$$CBV?$Triangle_t@V?$Vec3D@M@@@@$0?0@4@@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??InitDependencyCounters@?$CSweepBlockProcessor@$00@@IEAAXXZ@XHH@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??TryConvertLegacyAnimEvent@@YA?AUConvertLegacyAnimEventResult_t@@PEBDPEBVKeyValues3@@MMAEBUConvertLegacyAnimEventContext_t@@@Z@XPEAVCNmClipDocEvent_ID@@PEBV4@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??UpdateGraphReferences@@YAXPEAVQWidget@@AEBVCResourceName@@1@Z@X$$V@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?4???$InnerProduct@$00@MatrixMath@@YAMPEBM0H@Z@XHH@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?4???$InnerProduct@$0A@@MatrixMath@@YAMPEBM0H@Z@XHH@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?4???$SAXPY2@$00@MatrixMath@@YAXMV?$span@$$CBM$0?0@std@@V?$span@M$0?0@4@M01@Z@XHH@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?4???$SAXPY2@$0A@@MatrixMath@@YAXMV?$span@$$CBM$0?0@std@@V?$span@M$0?0@4@M01@Z@XHH@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?6??FilterInY@CSOAContainer@@QEAAXHVIntAABB_t@@HPEBM_N@Z@X$$V@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?6??FilterInZ@CSOAContainer@@QEAAXHVIntAABB_t@@HPEBM_N@Z@X$$V@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?DL@??Render@CModelDocSceneHUD@@UEAAXPEAVCToolRenderContext@@@Z@XPEAVCModelDocAtom@@@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?DP@??Render@CModelDocSceneHUD@@UEAAXPEAVCToolRenderContext@@@Z@XPEAVCModelDocAtom@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?P@???0CQSoundPickerDialog@@QEAA@PEAVQWidget@@W4EPickerMode@2@W4EPickerColumns@2@PEBVCResourceName@@PEBVCUtlString@@4@Z@XAEBUAssetSelectionInfo_t@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1_>@?0???0CAssetSelectionListenerHelper@@QEAA@PEAVIAssetSelectionListener@@@Z@XAEBUAssetSelectionInfo_t@@@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_2>@?1??TryConvertLegacyAnimEvent@@YA?AUConvertLegacyAnimEventResult_t@@PEBDPEBVKeyValues3@@MMAEBUConvertLegacyAnimEventContext_t@@@Z@XPEAVCNmClipDocEvent_ID@@PEBV4@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_2_>@?0???0CAssetSelectionListenerHelper@@QEAA@PEAVIAssetSelectionListener@@@Z@XAEBUAssetSelectionInfo_t@@@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_5>@?CF@??GenerateDistanceFieldFromTrianglesUsingHeatMethod@CVoxelArray@@IEAAXPEBV?$Vec3D@M@@HHH@Z@XHH@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_3>@?1??TryConvertLegacyAnimEvent@@YA?AUConvertLegacyAnimEventResult_t@@PEBDPEBVKeyValues3@@MMAEBUConvertLegacyAnimEventContext_t@@@Z@XPEAVCNmClipDocEvent_ID@@PEBV4@@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_4>@?1??TryConvertLegacyAnimEvent@@YA?AUConvertLegacyAnimEventResult_t@@PEBDPEBVKeyValues3@@MMAEBUConvertLegacyAnimEventContext_t@@@Z@XPEAVCNmClipDocEvent_ID@@PEBV4@@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_5>@?1??TryConvertLegacyAnimEvent@@YA?AUConvertLegacyAnimEventResult_t@@PEBDPEBVKeyValues3@@MMAEBUConvertLegacyAnimEventContext_t@@@Z@V?$optional@M@std@@PEBV4@@std@@
 .?AV?$_Func_impl_no_alloc@V?$_Binder@U_Unforced@std@@P8CQExportModelProgressDialog@@EAA_NPEBD@ZPEAV3@AEBU?$_Ph@$00@2@@std@@_NPEBD@std@@
 .?AV?$_Ref_count_obj2@VCVolumetricCustomTrace@CParticleSystemQuery_ToolScene@@@std@@
 .?AVCAnimCapturePreviewModel@@
@@ -1982,7 +1950,6 @@ $ha_%s
 .?AVCModelPreviewWeightlist@@
 .?AVCMorphControllerAttr@@
 .?AVCMorphUIController@@
-.?AVCMultiLineFormatOutputStream@@
 .?AVCMultiTimelineGroup@@
 .?AVCMultiTimelineItem@@
 .?AVCNmSimpleErrorLogAndListener@@
@@ -2083,7 +2050,6 @@ $ha_%s
 .?AVCQLabeledWidget@@
 .?AVCQLightingPopupUI@@
 .?AVCQLineEditWithFocus@@
-.?AVCQMainWindow@@
 .?AVCQMasterMorphWeightWidget@@
 .?AVCQMaterialGroupRow@@
 .?AVCQMenuOperationAction@@
@@ -3234,6 +3200,7 @@ $ha_%s
 ?font@QAction@@QEBA?AVQFont@@XZ
 ?foreground@QTreeWidgetItem@@QEBA?AVQBrush@@H@Z
 ?frameWidth@QFrame@@QEBAHXZ
+?fromBase64@QByteArray@@SA?AV1@AEBV1@@Z
 ?fromHsv@QColor@@SA?AV1@HHHH@Z
 ?fromNativeSeparators@QDir@@SA?AVQString@@AEBV2@@Z
 ?fromString@QFont@@QEAA_NAEBVQString@@@Z
@@ -3526,6 +3493,7 @@ $ha_%s
 ?text@QKeyEvent@@QEBA?AVQString@@XZ
 ?text@QTableWidgetItem@@QEBA?AVQString@@XZ
 ?tip@QStatusTipEvent@@QEBA?AVQString@@XZ
+?toBase64@QByteArray@@QEBA?AV1@XZ
 ?toDouble@QString@@QEBANPEA_N@Z
 ?toFloat@QVariant@@QEBAMPEA_N@Z
 ?toHsv@QColor@@QEBA?AV1@XZ
@@ -3645,7 +3613,6 @@ Add to version control?
 AddFileToVersionControl
 AddFileToVersionControl - OpenFileForAdd failed: %s\n
 AddGravity
-AddMatrixToMatrix
 AddPrefabReference
 AddRow
 Adds a physics particle shape that best fits the selected physics shape
@@ -3764,9 +3731,9 @@ Autosaved %i
 Autosaves Enabled
 Average Velocity: %f, %f, %f\n
 Axial Edge Bends
+Axis
 Axis Size:
 Axis and bones aren't orthogonal
-AxisAlignedDualDepthMap_t::AxisAlignedDualDepthMap_t(), C:\buildworker\source2_dota_rel_2019_win64\build\src\modeldoc_lib\modeldoc_clothshape_sdf.cpp:577
 BLENDINDICES
 BackBufferBlit
 BackgroundColorChanged
@@ -3835,10 +3802,6 @@ BreakPiecePreview
 Browse...
 BrowseButton
 Build Ragdoll
-BuildHybridSDF(), C:\buildworker\source2_dota_rel_2019_win64\build\src\modeldoc_lib\modeldoc_clothshape_sdf.cpp:843
-BuildHybridSDF(), C:\buildworker\source2_dota_rel_2019_win64\build\src\modeldoc_lib\modeldoc_clothshape_sdf.cpp:912
-BuildHybridSDF: Computing distances
-BuildHybridSDF: Flood filling
 BuildWatch
 Builds an IK chain
 C:\buildworker\source2_dota_rel_2019_win64\build\_build_\tools\modeldoc_editor\_vpc_modeldoc_editor\default\win64\_msvc_\Retail\modeldoc_editor.pdb
@@ -3917,8 +3880,6 @@ CLightingControlRig::ReloadLightRigConfig
 CLightingPreviewPopupUI
 CModelDocAnimMarkupBase*
 CModelDocAtomWeakHandle
-CModelDocClothShapeSDF::FinishCompileRigid took %.3f sec, %d voxels {%d,%d,%d}\n
-CModelDocClothShapeSDF::FinishCompileRigid(), C:\buildworker\source2_dota_rel_2019_win64\build\src\modeldoc_lib\modeldoc_clothshape_sdf.cpp:1168
 CModelDocEditorApp
 CModelDocEditorSession
 CModelDocEditorTool_GamePreviewTool_Grab
@@ -3985,6 +3946,7 @@ CModelPreviewPhysicsShape_Sphere
 CModelPreviewPoseParameter
 CModelPreviewSequence
 CMorphUIController
+CNmClipDocEvent_SetIkTarget
 CQ2DBlendDelegate
 CQAnimBlendEntryWidget
 CQAnimBlendListWidget
@@ -4214,8 +4176,6 @@ CQWeightWidget
 CQuickReplaceDialog
 CRecomputeModelInstance
 CRenderOptionsPopupUI
-CSOAContainer::FilterInX(), C:\buildworker\source2_dota_rel_2019_win64\build\src\mathlib\extended\soacontainer.cpp:2404
-CSOAContainer::IterateSlices
 CSkeletonDemoRecorder
 CSkeletonDemoRecorder: Cannot load %s: %s\n
 CSosFieldDataVsnd constructed with empty vsnd\n
@@ -4271,6 +4231,7 @@ Camera Motion
 CameraLookAtSelection
 Can only merge BreakPieceEmbedded nodes
 Can only merge breakpieces that share a parent
+Can't open %s, since the file doesn't exist.\n
 Cancel and keep my changes
 Cancel creation?
 CancelButton
@@ -4280,12 +4241,10 @@ Cannot Duplicate - no nodes selected
 Cannot Duplicate - none of the selected nodes can be duplicated. Singleton nodes cannot be duplicated.
 Cannot Find Analysis Node Error :: %s\n
 Cannot Find Model
-Cannot Merge: Frame Rate %d of additional animation "%s" doesn't match Frame Rate %d of base animation "%s"\n
 Cannot Reload
 Cannot compile bone %d %s: %s
 Cannot compile rod %d : %s
 Cannot copy - no selected nodes
-Cannot create convex hull from %d verts
 Cannot delete (no nodes selected)
 Cannot find bone '%s' in document
 Cannot find brekpiece model '%s'
@@ -4293,7 +4252,6 @@ Cannot find real parent of virtual node %d:%s\n
 Cannot load %s: %s\n
 Cannot load model %s\n
 Cannot load toolscenevismodes: %s\n
-Cannot locate bone named %s.
 Cannot match frame counts animations with non-matching frame rates.\n
 Cannot merge mismatched files (%s and %s)
 Cannot open 
@@ -4454,8 +4412,6 @@ Compiling dependent assets.
 Compiling...
 Component Display
 Component:
-Computing distance field Z slice [%d/%d]\n
-Computing distance field floodfill (pass %d)...\n
 Config refers to ModelConfig/SpawnConfig which includes the Bone Merge Tool and Anim Scope Prop preview
 Confirm Deletion
 Connect Edges
@@ -4550,7 +4506,6 @@ CreateNmClips
 CreateOneOfEveryNode
 CreatePrefabFromSelection
 CreatePreviewWindowMenu
-CreateSemaphoreW
 Created attachment '%s' (%d influence%s)  
 Creates a ladder folder with points for rung positions
 Creates cloth shapes from physics shapes
@@ -4792,6 +4747,7 @@ Failed to load mesh
 Failed to make full skeleton path from: %s\n
 Failed to mark compiled file for delete: %s
 Failed to mark file for delete: %s
+Failed to open
 Failed to remove all exported nodes
 Failed to remove prop_data
 Failed to rename compiled file from: %s to: %s, attempting to delete
@@ -4808,7 +4764,6 @@ Failed to save skeleton: %s, Error: %s\n
 Failed to save: %s
 Far field Only 
 Fast Asset Search
-FastSweep Eikonal Solver took %.1f ms / %s voxels\n
 FeAntiTunnel group is too large (%d), clamping to 16 bits\n
 FeEffectCompile: invalid Wind strength\n
 FeEffectCompile: unknown effect type %s\n
@@ -4818,6 +4773,7 @@ FeModelBuilder: Follower #%d %s is following parent #%d %s, which is also a foll
 Feather Weight In
 Feather Weight Out
 Feather Weights (%s-%s)
+Features/%s
 Field Of View
 File Opened by Other User
 File Opened by Other Users
@@ -4907,8 +4863,6 @@ GamePreviewTool_Grab
 GamePreviewTool_Shoot
 GamePreviewTool_Spawn
 Generate Impostor
-GenerateDistanceFieldFromTrianglesUsingHeatMethod
-GenerateDistanceFieldFromTrianglesWithVoting
 GenerateSoundEventFromVSnd
 GeneratesUnits
 Generic Model Document
@@ -5010,10 +4964,8 @@ IKChain: %s, expected end_effector "%s", found "%s"
 IKChain: %s, found %d bones, expected %d
 IKChain: %s, no joints, cannot find end effector
 IModelConfigWidgetTarget
-IModelDocLoaderUtils unavailable
 IModelDocPickListener
 IModelDocProgressListener
-IModelDocUtils unavailable
 IMultiTimelineItem*
 IMultiTimelineItem**
 IToolFrameworkAudioSettingsListener
@@ -5033,7 +4985,6 @@ If true, this draw call has blend weights & indices, i.e. skinning data
 If true, this mesh has blend weights & indices, i.e. skinning in its draw calls
 Ignore Treadmill Motion
 Ignoring
-Ignoring Empty Hold @ Frame %d, Count %d :: Count Must Be > 0
 Ignoring file '%1' - not in CONTENT folder
 Ignoring request to open file %s because the editor is currently in the process of opening another file.\n
 Implicit Value
@@ -5090,7 +5041,6 @@ Include Only
 IncreaseMoveSpeed
 Individual Probes
 Inefficient Cloth Ropes: %d overlapped node bases\n
-InitDependencyCounters
 InitRandom
 Initial Document
 Initial Offset
@@ -5098,7 +5048,6 @@ Initial Offset Rotation
 Initial Offset Scale
 Initial Offset Translation
 Initial material assigned for this draw call, can vary during rendering via material groups
-InnerProduct
 Input Constraints
 Input Fields On The Draw Call, i.e. Vertex Data
 Input Layout Fields
@@ -5119,9 +5068,7 @@ Internal Error: attribute %s is expected to be float but is of type %d
 Internal Error: attribute %s is expected to be int but is of type %d
 Internal Error: attribute %s is expected to be string but is of type %d
 Internal error - CreateFinalConfigList called twice
-Invalid Hold Frame %d -- Frame %d Out Of Range, Valid Range: [ %d, %d ]
 Invalid Name! Try again:
-Invalid Start Frame %d > End Frame %d, Empty Animation
 Invalid Tags
 Invalid archetype definition "%s", "%s" no value specified
 Invalid archetype definition "%s", "%s" should be a string
@@ -5150,7 +5097,6 @@ ItemBeginChange
 ItemChanged
 ItemSlots
 ItemsContextMenuRequested
-IterateRows
 Joint Center
 Joint Direction Bias
 Joint Type
@@ -5224,6 +5170,7 @@ Lock To Goal
 Lock To Parent
 Lock To Parent 
 Lock Visibility
+LockBodyFacing
 Locked (Driven by current config)
 LookAt Chain Bone Changed
 LookAt Chain Bones
@@ -5287,13 +5234,14 @@ Material "%1" is not present in the source model.\nClick to remove from this mat
 Material "%s" doesn't support skinning but model has bones & animation, mesh will not animate.
 Material Group:
 Material:
-MatrixMultiply
+Materials changed and RT Proxies might be out of date. Force recompile (F9) to update proxies.
 Max Autosave Space 2
 Max Bounds
 Max Saves Per Map
 Max Tension Changed
 MaxBonesLOD0
 MaxBonesLOD1
+MaxIntensity
 MaxPolygonsLOD0
 MaxPolygonsLOD1
 Merge
@@ -5544,7 +5492,6 @@ Name of the field, i.e. position, normal, etc..
 NavMesh: %i
 NavMesh: NONE
 Needs Compiling
-Negative distances on border, most negative distance=%f
 Never
 New Anim Graph
 New Anim Graph 2
@@ -5606,7 +5553,6 @@ No physics shapes selected. Must select one or more physics shapes to simulated 
 No position data!
 No preview model to pick a vertex from.
 No prop_data present in the base document. (Check commands or imports?)
-No triangles found, cannot build SDF
 Node %1 is %2 not a supported type
 Node %d "%s" has more than one rope going through it. It's weird, and will throw away all but one computed node basis\n
 Node %d "%s" used to be both node-base and free-node. Now it's node-base
@@ -5649,6 +5595,7 @@ Not all nodes removed
 Not an anim
 Not enough frames for analysis: %d
 Not enough joints
+Not opening %s, since it's outside the mod's content folder.\n
 Note: The soundevent you've selected is not in this games mod. You'll need to copy it into this mod at some point.
 Note: This is the list of currently-resident sound events, and may differ set of events available during a running game.
 Nothing selected.
@@ -6144,6 +6091,7 @@ OpenForDelete - Failed to open file for delete:%s\n
 OpenForMove
 OpenForMove - Failed to open file for move from: %s to :%s\n
 OpenSelectedPrefabs
+Opened with errors
 Opens an assetbrowser to add a new bone merge model
 Option to suppress Model Modifier Warnings in the viewport.
 Orient Node
@@ -6485,7 +6433,6 @@ Rotation: %f\n
 RowClicked
 RowDoubleClicked
 Rule[%d] %d ops
-SAXPY2
 SIG_ContentsExpanded
 SIG_ContentsExpandedByUser
 SOUND
@@ -6508,7 +6455,6 @@ Saves an the current bone merge list as an Editor Config ModelDoc prefab
 Saving   :: %s\n
 Scale Factor:
 Scale:
-ScaleMatrix
 ScaleSet %s Active For Preview
 Scanning graphs and updating any found references...
 SceneCameraChanged
@@ -6823,6 +6769,7 @@ TakeFocus
 TakeRenderDocCapture
 Target Node Name
 Target prefab is overridden in mod '%s' but the model is in mod '%s'. The compiled model will not use the prefab from mod '%s'
+TargetIdentifier
 Temp_ModelPreviewMassCalculation
 Test_%s
 Texture Tiling
@@ -7305,7 +7252,6 @@ capsule_point0
 capsule_point1
 categoryOrder
 cciimm
-cg solver
 chain_side
 chains
 channelName
@@ -7468,12 +7414,9 @@ extent_origin_left
 extent_origin_right
 extra_preview_system
 face_count
-fast sweeping block function
 fetched: %s : %.3f\n
 ffValueOut
 fileList
-filterinY
-filterinZ
 finger_index
 finger_index_2_L
 finger_index_2_R
@@ -7497,7 +7440,6 @@ finger_thumb_2_R
 first_bodygroup
 firstpersoncamerapreview
 fixable
-flBias=%?
 flCycle
 flHeight
 flMaxTension
@@ -7519,7 +7461,7 @@ foot_motion_events
 foot_name
 foot_r
 forceVisible
-frags%d.png
+force_radius
 frames
 g_pToolSceneNodeFactory
 game:tools/images/animgraph_editor/animgraph_camera_lock.png
@@ -7620,13 +7562,12 @@ game:tools/stylesheets/qanimgrapheditor.qss
 game_data_class
 game_preview_entities
 game_preview_maps
+gameinfofeature
+gameinfofeature expects one quoted key, i.e. gameinfofeature( 'FeatureName' )
 gangindex
 gangtotal
 geometry
 glass_fracture
-gradientx
-gradienty
-gradientz
 gridSubdivisions
 groundGridScale
 groundHeight
@@ -7785,6 +7726,7 @@ m_flStrayRadiusInv
 m_flStrayRadiusRelaxationFactor
 m_flStretchiness
 m_flWorldFriction
+m_ikID
 m_nBone
 m_nBones
 m_nChildBone
@@ -7799,6 +7741,7 @@ m_nRopeOptions
 m_pieces
 m_sMaterialName
 m_sSemanticName
+m_targetID
 m_vecOutline
 m_vecSpeculationPosMiddle
 m_xTransform
@@ -7818,7 +7761,6 @@ materials/tools/modeldoc_texture_generator_preview.vmat
 materials/tools/show_bent_normals.vmat
 materials/tools/show_normals.vmat
 materials/tools/show_tangent_space.vmat
-matrix assembly
 max( %s, %s )
 max_bounds
 meshPrefixName
@@ -7873,12 +7815,10 @@ nState
 nSubdivisions
 nToolID
 nValidGroupIndex
-nX=%? nY=%?
 negative goal damping
 negative goal strength
 newCycle
 newTextValIn
-nfrags%d.png
 no_import
 no_mod
 node
@@ -7931,6 +7871,7 @@ parent_bone_0
 parent_bone_1
 parent_bone_2
 parent_chain
+part_index
 particle_attachments
 particle_cfg_list
 particle_control_point
@@ -7960,6 +7901,7 @@ previous
 primary
 primitivelist
 probe
+property_editor_layouts
 public.vsnd_files
 qPoint
 qsFilterText
@@ -7967,7 +7909,6 @@ qsText
 quad%d
 radiant
 readbackcolor
-recurse
 reference_quad%d
 relative_angles_0
 relative_angles_1
@@ -8015,8 +7956,6 @@ scripts/npc/npc_units.txt
 scripts/propdata.vdata
 scripts/tools/modeldoc_motion_analysis.vdata
 scrollArea
-sdf_postweep.png
-sdf_presweep.png
 select_anim
 selectedModelIndex
 selfCollisionCluster
@@ -8094,7 +8033,6 @@ sqrt( %s )
 stances
 submenu_folders
 surfacepropertyeditor
-sweep took %s secs
 swing_relax
 tagContainerWidget
 target_node_name
@@ -8360,6 +8298,7 @@ view_controls_source
 view_controls_streams
 view_controls_uvmap
 view_controls_vismode
+vmdl_c
 vmix
 vmodel
 vmt_templates

@@ -66,6 +66,7 @@
 %1\n\nWarning - This file is currently opened by:\n\n%2
 %d trace results\n
 %f%c%f
+%s %s:\n%s\n
 %s '%s'
 %s '%s' is not compatible (is '%s' but need '%s')
 %s (%s used by '%s')
@@ -151,12 +152,12 @@
 (no args)
 (no messages)
 (vdata subclass of %s)
-*** CVfx::StartupSanityCheck(7556): Programmer Error! The order of VfxVariableSourceType_t does not match s_shaderVariableSource!\n
+*** CVfx::StartupSanityCheck(7668): Programmer Error! The order of VfxVariableSourceType_t does not match s_shaderVariableSource!\n
 *** Error masking unused parts! Equal sign not found after token "%s"! (line %d)\n
-*** VfxPopulateSourceCache(1221): Error opening file "%s"!\n\n
-*** VfxPopulateSourceCache(1229): Error opening file "%s"!\n\n
-*** VfxReadAndPrepForCrc(1381): Source cache incomplete, file "%s" missing!\n\n
-*** VfxReadAndPrepForCrc(1393): Error masking unused parts for "%s"!\n\n
+*** VfxPopulateSourceCache(1222): Error opening file "%s"!\n\n
+*** VfxPopulateSourceCache(1230): Error opening file "%s"!\n\n
+*** VfxReadAndPrepForCrc(1382): Source cache incomplete, file "%s" missing!\n\n
+*** VfxReadAndPrepForCrc(1394): Error masking unused parts for "%s"!\n\n
 *.*_autosave
 *.vnmclip
 *.vpcf
@@ -243,6 +244,7 @@
 .?AUCAttr_m_bNotCondition@?1??GetAttributeTable_CPulseDoc_Outflow_LoopWhile@CPulseDoc_Outflow_LoopWhile@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bRangeIncludesEndpoint@?1??GetAttributeTable_CPulseDoc_Outflow_LoopIntegerRange@CPulseDoc_Outflow_LoopIntegerRange@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_bWaitForChildOutflows@?1??GetAttributeTable_CPulseDoc_Step_Timeline@CPulseDoc_Step_Timeline@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_m_boneMaskID@?1??GetAttributeTable_CChoreoEvent_ANIM_CLIP@CChoreoEvent_ANIM_CLIP@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_eType@?1??GetAttributeTable_CChoreoChannel@CChoreoChannel@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_flTimeFromPrevious@?1??GetAttributeTable_PulseTimelineEventDefinition_t@PulseTimelineEventDefinition_t@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_iAttachType@?1??GetAttributeTable_CPetVariableConfiguration@CPetVariableConfiguration@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -278,15 +280,16 @@
 .?AUCAttr_m_vcdFilename@?1??GetAttributeTable_CPulseDoc_Outflow_PlayVCD@CPulseDoc_Outflow_PlayVCD@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_m_vecAdditionalActorsData@?1??GetAttributeTable_CPulseDoc_Outflow_ScriptedSequence@CPulseDoc_Outflow_ScriptedSequence@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetAttributeTable_CChoreoActor@CChoreoActor@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_AG2_EVENT_REQUIREMENT@CChoreoEvent_AG2_EVENT_REQUIREMENT@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_ANIMGRAPH_CONTROLLER@CChoreoEvent_ANIMGRAPH_CONTROLLER@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_ANIM_CLIP@CChoreoEvent_ANIM_CLIP@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_BaseLocalEvent@CChoreoEvent_BaseLocalEvent@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
-.?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_BaseMood@CChoreoEvent_BaseMood@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_CommonBase@CChoreoEvent_CommonBase@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_EXPRESSION@CChoreoEvent_EXPRESSION@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_EXTERNAL_ANIMGRAPH@CChoreoEvent_EXTERNAL_ANIMGRAPH@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_EXTERNAL_ANIMGRAPH_CONTROL@CChoreoEvent_EXTERNAL_ANIMGRAPH_CONTROL@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_FACE@CChoreoEvent_FACE@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_FACING_REQUIREMENT@CChoreoEvent_FACING_REQUIREMENT@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_FIRETRIGGER@CChoreoEvent_FIRETRIGGER@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_GESTURE@CChoreoEvent_GESTURE@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?2??GetAttributeTable_CChoreoEvent_INTERRUPT@CChoreoEvent_INTERRUPT@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -368,13 +371,15 @@
 .?AUCAttr_no_member@?7??GetAttributeTable_CChoreoEvent_EXTERNAL_ANIMGRAPH@CChoreoEvent_EXTERNAL_ANIMGRAPH@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?7??GetAttributeTable_CChoreoEvent_LOCATOR@CChoreoEvent_LOCATOR@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?7??GetAttributeTable_CChoreoEvent_LOOKAT@CChoreoEvent_LOOKAT@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
-.?AUCAttr_no_member@?8??GetAttributeTable_CChoreoActor@CChoreoActor@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?8??GetAttributeTable_CChoreoEvent_ANIM_CLIP@CChoreoEvent_ANIM_CLIP@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?8??GetAttributeTable_CChoreoEvent_EXTERNAL_ANIMGRAPH@CChoreoEvent_EXTERNAL_ANIMGRAPH@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?8??GetAttributeTable_CChoreoEvent_LOCATOR@CChoreoEvent_LOCATOR@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?8??GetAttributeTable_CChoreoEvent_LOOKAT@CChoreoEvent_LOOKAT@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?9??GetAttributeTable_CChoreoEvent_ANIM_CLIP@CChoreoEvent_ANIM_CLIP@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?9??GetAttributeTable_CChoreoEvent_LOCATOR@CChoreoEvent_LOCATOR@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_no_member@?BA@??GetAttributeTable_CChoreoEvent_ANIM_CLIP@CChoreoEvent_ANIM_CLIP@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_no_member@?BB@??GetAttributeTable_CChoreoEvent_ANIM_CLIP@CChoreoEvent_ANIM_CLIP@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
+.?AUCAttr_no_member@?BC@??GetAttributeTable_CChoreoEvent_ANIM_CLIP@CChoreoEvent_ANIM_CLIP@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?L@??GetAttributeTable_CChoreoEvent_ANIM_CLIP@CChoreoEvent_ANIM_CLIP@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?L@??GetAttributeTable_CChoreoEvent_LOCATOR@CChoreoEvent_LOCATOR@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
 .?AUCAttr_no_member@?M@??GetAttributeTable_CChoreoEvent_ANIM_CLIP@CChoreoEvent_ANIM_CLIP@@SAXPEAV?$CUtlVector@PEAVIBaseToolAttr@@HV?$CUtlVectorMemory_Growable@PEAVIBaseToolAttr@@H$0A@@@@@@Z@
@@ -530,6 +535,7 @@
 .?AV?$CBaseConcreteToolAttr@MVCChoreoEvent_ANIM_CLIP@@@@
 .?AV?$CBaseConcreteToolAttr@MVCChoreoEvent_BaseLocalEvent@@@@
 .?AV?$CBaseConcreteToolAttr@MVCChoreoEvent_CommonBase@@@@
+.?AV?$CBaseConcreteToolAttr@MVCChoreoEvent_FACING_REQUIREMENT@@@@
 .?AV?$CBaseConcreteToolAttr@MVCChoreoEvent_LOCATOR@@@@
 .?AV?$CBaseConcreteToolAttr@MVCChoreoEvent_LOOKAT@@@@
 .?AV?$CBaseConcreteToolAttr@MVCChoreoEvent_LOOP@@@@
@@ -560,6 +566,7 @@
 .?AV?$CBaseConcreteToolAttr@V?$Vec3D@M@@VCChoreoActor@@@@
 .?AV?$CBaseConcreteToolAttr@V?$Vec3D@M@@VCChoreoEvent_LOCATOR@@@@
 .?AV?$CBaseConcreteToolAttr@VCGlobalSymbol@@VCChoreoChannel@@@@
+.?AV?$CBaseConcreteToolAttr@VCGlobalSymbol@@VCChoreoEvent_ANIM_CLIP@@@@
 .?AV?$CBaseConcreteToolAttr@VCPetEditableType@@VCPetVariableNode@@@@
 .?AV?$CBaseConcreteToolAttr@VCPetVariableConfiguration@@VCPetVariableNode@@@@
 .?AV?$CBaseConcreteToolAttr@VCPulseEditableType@@VCBasePulseInparamPort@@@@
@@ -574,9 +581,9 @@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@UPulseTimelineEventDefinition_t@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCBasePulseOutparamPort@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCChoreoActor@@@@
+.?AV?$CBaseConcreteToolAttr@VCUtlString@@VCChoreoEvent_AG2_EVENT_REQUIREMENT@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCChoreoEvent_ANIMGRAPH_CONTROLLER@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCChoreoEvent_ANIM_CLIP@@@@
-.?AV?$CBaseConcreteToolAttr@VCUtlString@@VCChoreoEvent_BaseMood@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCChoreoEvent_CommonBase@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCChoreoEvent_EXPRESSION@@@@
 .?AV?$CBaseConcreteToolAttr@VCUtlString@@VCChoreoEvent_EXTERNAL_ANIMGRAPH@@@@
@@ -689,6 +696,7 @@
 .?AV?$CBaseConcreteToolAttrValue@MVCChoreoEvent_ANIM_CLIP@@@@
 .?AV?$CBaseConcreteToolAttrValue@MVCChoreoEvent_BaseLocalEvent@@@@
 .?AV?$CBaseConcreteToolAttrValue@MVCChoreoEvent_CommonBase@@@@
+.?AV?$CBaseConcreteToolAttrValue@MVCChoreoEvent_FACING_REQUIREMENT@@@@
 .?AV?$CBaseConcreteToolAttrValue@MVCChoreoEvent_LOCATOR@@@@
 .?AV?$CBaseConcreteToolAttrValue@MVCChoreoEvent_LOOKAT@@@@
 .?AV?$CBaseConcreteToolAttrValue@MVCChoreoEvent_LOOP@@@@
@@ -701,13 +709,14 @@
 .?AV?$CBaseConcreteToolAttrValue@V?$Vec3D@M@@VCChoreoActor@@@@
 .?AV?$CBaseConcreteToolAttrValue@V?$Vec3D@M@@VCChoreoEvent_LOCATOR@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCGlobalSymbol@@VCChoreoChannel@@@@
+.?AV?$CBaseConcreteToolAttrValue@VCGlobalSymbol@@VCChoreoEvent_ANIM_CLIP@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@UPulseDynamicOutflowDef_t@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@UPulseTimelineEventDefinition_t@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCBasePulseOutparamPort@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCChoreoActor@@@@
+.?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCChoreoEvent_AG2_EVENT_REQUIREMENT@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCChoreoEvent_ANIMGRAPH_CONTROLLER@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCChoreoEvent_ANIM_CLIP@@@@
-.?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCChoreoEvent_BaseMood@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCChoreoEvent_CommonBase@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCChoreoEvent_EXPRESSION@@@@
 .?AV?$CBaseConcreteToolAttrValue@VCUtlString@@VCChoreoEvent_EXTERNAL_ANIMGRAPH@@@@
@@ -828,6 +837,7 @@
 .?AV?$CConcreteToolAttr@MVCChoreoEvent_ANIM_CLIP@@X@@
 .?AV?$CConcreteToolAttr@MVCChoreoEvent_BaseLocalEvent@@X@@
 .?AV?$CConcreteToolAttr@MVCChoreoEvent_CommonBase@@X@@
+.?AV?$CConcreteToolAttr@MVCChoreoEvent_FACING_REQUIREMENT@@X@@
 .?AV?$CConcreteToolAttr@MVCChoreoEvent_LOCATOR@@X@@
 .?AV?$CConcreteToolAttr@MVCChoreoEvent_LOOKAT@@X@@
 .?AV?$CConcreteToolAttr@MVCChoreoEvent_LOOP@@X@@
@@ -858,6 +868,7 @@
 .?AV?$CConcreteToolAttr@V?$Vec3D@M@@VCChoreoActor@@X@@
 .?AV?$CConcreteToolAttr@V?$Vec3D@M@@VCChoreoEvent_LOCATOR@@X@@
 .?AV?$CConcreteToolAttr@VCGlobalSymbol@@VCChoreoChannel@@X@@
+.?AV?$CConcreteToolAttr@VCGlobalSymbol@@VCChoreoEvent_ANIM_CLIP@@X@@
 .?AV?$CConcreteToolAttr@VCPetEditableType@@VCPetVariableNode@@X@@
 .?AV?$CConcreteToolAttr@VCPetVariableConfiguration@@VCPetVariableNode@@X@@
 .?AV?$CConcreteToolAttr@VCPulseEditableType@@VCBasePulseInparamPort@@X@@
@@ -872,9 +883,9 @@
 .?AV?$CConcreteToolAttr@VCUtlString@@UPulseTimelineEventDefinition_t@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCBasePulseOutparamPort@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCChoreoActor@@X@@
+.?AV?$CConcreteToolAttr@VCUtlString@@VCChoreoEvent_AG2_EVENT_REQUIREMENT@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCChoreoEvent_ANIMGRAPH_CONTROLLER@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCChoreoEvent_ANIM_CLIP@@X@@
-.?AV?$CConcreteToolAttr@VCUtlString@@VCChoreoEvent_BaseMood@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCChoreoEvent_CommonBase@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCChoreoEvent_EXPRESSION@@X@@
 .?AV?$CConcreteToolAttr@VCUtlString@@VCChoreoEvent_EXTERNAL_ANIMGRAPH@@X@@
@@ -1008,6 +1019,7 @@
 .?AV?$CConcreteToolAttrGetSet@MVCChoreoEvent_ANIM_CLIP@@@@
 .?AV?$CConcreteToolAttrGetSet@MVCChoreoEvent_BaseLocalEvent@@@@
 .?AV?$CConcreteToolAttrGetSet@MVCChoreoEvent_CommonBase@@@@
+.?AV?$CConcreteToolAttrGetSet@MVCChoreoEvent_FACING_REQUIREMENT@@@@
 .?AV?$CConcreteToolAttrGetSet@MVCChoreoEvent_LOCATOR@@@@
 .?AV?$CConcreteToolAttrGetSet@MVCChoreoEvent_LOOKAT@@@@
 .?AV?$CConcreteToolAttrGetSet@MVCChoreoEvent_LOOP@@@@
@@ -1019,13 +1031,14 @@
 .?AV?$CConcreteToolAttrGetSet@V?$Vec3D@M@@VCChoreoActor@@@@
 .?AV?$CConcreteToolAttrGetSet@V?$Vec3D@M@@VCChoreoEvent_LOCATOR@@@@
 .?AV?$CConcreteToolAttrGetSet@VCGlobalSymbol@@VCChoreoChannel@@@@
+.?AV?$CConcreteToolAttrGetSet@VCGlobalSymbol@@VCChoreoEvent_ANIM_CLIP@@@@
 .?AV?$CConcreteToolAttrGetSet@VCUtlString@@UPulseDynamicOutflowDef_t@@@@
 .?AV?$CConcreteToolAttrGetSet@VCUtlString@@UPulseTimelineEventDefinition_t@@@@
 .?AV?$CConcreteToolAttrGetSet@VCUtlString@@VCBasePulseOutparamPort@@@@
 .?AV?$CConcreteToolAttrGetSet@VCUtlString@@VCChoreoActor@@@@
+.?AV?$CConcreteToolAttrGetSet@VCUtlString@@VCChoreoEvent_AG2_EVENT_REQUIREMENT@@@@
 .?AV?$CConcreteToolAttrGetSet@VCUtlString@@VCChoreoEvent_ANIMGRAPH_CONTROLLER@@@@
 .?AV?$CConcreteToolAttrGetSet@VCUtlString@@VCChoreoEvent_ANIM_CLIP@@@@
-.?AV?$CConcreteToolAttrGetSet@VCUtlString@@VCChoreoEvent_BaseMood@@@@
 .?AV?$CConcreteToolAttrGetSet@VCUtlString@@VCChoreoEvent_CommonBase@@@@
 .?AV?$CConcreteToolAttrGetSet@VCUtlString@@VCChoreoEvent_EXPRESSION@@@@
 .?AV?$CConcreteToolAttrGetSet@VCUtlString@@VCChoreoEvent_EXTERNAL_ANIMGRAPH@@@@
@@ -1125,6 +1138,7 @@
 .?AV?$CDefaultToolAttrTableForStruct@UValueSwitchCase_t@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoActor@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoChannel@@@@
+.?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_AG2_EVENT_REQUIREMENT@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_ANIMGRAPH_CONTROLLER@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_ANIM_CLIP@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_BaseLocalEvent@@@@
@@ -1135,6 +1149,7 @@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_EXTERNAL_ANIMGRAPH@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_EXTERNAL_ANIMGRAPH_CONTROL@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_FACE@@@@
+.?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_FACING_REQUIREMENT@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_FIRETRIGGER@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_FLEXANIMATION@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_GESTURE@@@@
@@ -1144,8 +1159,6 @@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_LOCK_FACING@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_LOOKAT@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_LOOP@@@@
-.?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_MOOD@@@@
-.?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_MOOD_BODY@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_PERMIT_RESPONSES@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_PLAYER_CAMERA_CONTROL@@@@
 .?AV?$CDefaultToolAttrTableForStruct@VCChoreoEvent_PLAY_RESPONSE@@@@
@@ -1284,7 +1297,7 @@
 .?AV?$CPropertyAttributeEditorFactoryBaseVariableHeight@VCQPerParticleFloatInputEditor@@@@
 .?AV?$CPropertyAttributeEditorFactoryBaseVariableHeight@VCQPerParticleVecInputEditor@@@@
 .?AV?$CPulseExpressionVisitor@UPulseExprWithPrecedence_t@@@@
-.?AV?$CPulseExpressionVisitor@V?$CUtlOrderedSet@PEBVCPulseDocNode@@@@@@
+.?AV?$CPulseExpressionVisitor@V?$CUtlVectorSet@PEBVCPulseDocNode@@@@@@
 .?AV?$CPulseInflow@VCPulseDoc_BaseFlow@@@@
 .?AV?$CPulseInflow@VCPulseDoc_BaseOutflow@@@@
 .?AV?$CPulseInflow@VCPulseDoc_BaseStep@@@@
@@ -1421,6 +1434,7 @@
 .?AV?$CToolAttrGetSetAccess@MVCChoreoEvent_ANIM_CLIP@@@@
 .?AV?$CToolAttrGetSetAccess@MVCChoreoEvent_BaseLocalEvent@@@@
 .?AV?$CToolAttrGetSetAccess@MVCChoreoEvent_CommonBase@@@@
+.?AV?$CToolAttrGetSetAccess@MVCChoreoEvent_FACING_REQUIREMENT@@@@
 .?AV?$CToolAttrGetSetAccess@MVCChoreoEvent_LOCATOR@@@@
 .?AV?$CToolAttrGetSetAccess@MVCChoreoEvent_LOOKAT@@@@
 .?AV?$CToolAttrGetSetAccess@MVCChoreoEvent_LOOP@@@@
@@ -1432,13 +1446,14 @@
 .?AV?$CToolAttrGetSetAccess@V?$Vec3D@M@@VCChoreoActor@@@@
 .?AV?$CToolAttrGetSetAccess@V?$Vec3D@M@@VCChoreoEvent_LOCATOR@@@@
 .?AV?$CToolAttrGetSetAccess@VCGlobalSymbol@@VCChoreoChannel@@@@
+.?AV?$CToolAttrGetSetAccess@VCGlobalSymbol@@VCChoreoEvent_ANIM_CLIP@@@@
 .?AV?$CToolAttrGetSetAccess@VCUtlString@@UPulseDynamicOutflowDef_t@@@@
 .?AV?$CToolAttrGetSetAccess@VCUtlString@@UPulseTimelineEventDefinition_t@@@@
 .?AV?$CToolAttrGetSetAccess@VCUtlString@@VCBasePulseOutparamPort@@@@
 .?AV?$CToolAttrGetSetAccess@VCUtlString@@VCChoreoActor@@@@
+.?AV?$CToolAttrGetSetAccess@VCUtlString@@VCChoreoEvent_AG2_EVENT_REQUIREMENT@@@@
 .?AV?$CToolAttrGetSetAccess@VCUtlString@@VCChoreoEvent_ANIMGRAPH_CONTROLLER@@@@
 .?AV?$CToolAttrGetSetAccess@VCUtlString@@VCChoreoEvent_ANIM_CLIP@@@@
-.?AV?$CToolAttrGetSetAccess@VCUtlString@@VCChoreoEvent_BaseMood@@@@
 .?AV?$CToolAttrGetSetAccess@VCUtlString@@VCChoreoEvent_CommonBase@@@@
 .?AV?$CToolAttrGetSetAccess@VCUtlString@@VCChoreoEvent_EXPRESSION@@@@
 .?AV?$CToolAttrGetSetAccess@VCUtlString@@VCChoreoEvent_EXTERNAL_ANIMGRAPH@@@@
@@ -1818,18 +1833,19 @@
 .?AVCChoreoActor@@
 .?AVCChoreoChannel@@
 .?AVCChoreoEvent@@
+.?AVCChoreoEvent_AG2_EVENT_REQUIREMENT@@
 .?AVCChoreoEvent_ANIMGRAPH_CONTROLLER@@
 .?AVCChoreoEvent_ANIM_CLIP@@
 .?AVCChoreoEvent_BaseGlobalEvent@@
 .?AVCChoreoEvent_BaseLocalEvent@@
 .?AVCChoreoEvent_BaseLocalEventWithRamp@@
-.?AVCChoreoEvent_BaseMood@@
 .?AVCChoreoEvent_CommonBase@@
 .?AVCChoreoEvent_DISABLE_BLINK@@
 .?AVCChoreoEvent_EXPRESSION@@
 .?AVCChoreoEvent_EXTERNAL_ANIMGRAPH@@
 .?AVCChoreoEvent_EXTERNAL_ANIMGRAPH_CONTROL@@
 .?AVCChoreoEvent_FACE@@
+.?AVCChoreoEvent_FACING_REQUIREMENT@@
 .?AVCChoreoEvent_FIRETRIGGER@@
 .?AVCChoreoEvent_FLEXANIMATION@@
 .?AVCChoreoEvent_GESTURE@@
@@ -1839,8 +1855,6 @@
 .?AVCChoreoEvent_LOCK_FACING@@
 .?AVCChoreoEvent_LOOKAT@@
 .?AVCChoreoEvent_LOOP@@
-.?AVCChoreoEvent_MOOD@@
-.?AVCChoreoEvent_MOOD_BODY@@
 .?AVCChoreoEvent_PERMIT_RESPONSES@@
 .?AVCChoreoEvent_PLAYER_CAMERA_CONTROL@@
 .?AVCChoreoEvent_PLAY_RESPONSE@@
@@ -2031,7 +2045,6 @@
 .?AVCQGlobalToolsCornerWidget@@
 .?AVCQHoverButton@@
 .?AVCQLineEditWithFocus@@
-.?AVCQMainWindow@@
 .?AVCQMdiArea@@
 .?AVCQNamedValueEditor@@
 .?AVCQParticleChildWidget@@
@@ -2597,6 +2610,7 @@
 ?fill@QImage@@QEAAXAEBVQColor@@@Z
 ?find@QWidget@@SAPEAV1@_K@Z
 ?fragment@QUrl@@QEBA?AVQString@@V?$QFlags@W4ComponentFormattingOption@QUrl@@@@@Z
+?fromBase64@QByteArray@@SA?AV1@AEBV1@@Z
 ?geometry@QSpacerItem@@UEBA?AVQRect@@XZ
 ?getOpenFileNames@QFileDialog@@SA?AVQStringList@@PEAVQWidget@@AEBVQString@@11PEAV4@V?$QFlags@W4Option@QFileDialog@@@@@Z
 ?hasHeightForWidth@QLayoutItem@@UEBA_NXZ
@@ -2736,6 +2750,7 @@
 ?text@QTableWidgetItem@@QEBA?AVQString@@XZ
 ?timerEvent@QMdiArea@@MEAAXPEAVQTimerEvent@@@Z
 ?tip@QStatusTipEvent@@QEBA?AVQString@@XZ
+?toBase64@QByteArray@@QEBA?AV1@XZ
 ?toLatin1@QString@@QEHAA?AVQByteArray@@XZ
 ?toStdString@QString@@QEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
 ?topLeft@QRectF@@QEBA?AVQPointF@@XZ
@@ -2757,8 +2772,13 @@ A link that specifies where data comes from
 A note with a border to be placed around other nodes. Fully surrounded nodes will stick to the note.
 A resource error occurred.
 A timeout occurred.
+AE_CHOREO_EXIT_WARP
 AE_CHOREO_LOOP
+AE_CHOREO_PERFORMANCE_COMPLETE
 AFTERS:\n
+AG2 Event Name
+AG2 Event Requirement [%s]
+AG2EventName
 About &Qt
 Access a particular element of an array by index
 Access type cannot be unified! CP index %d is type %s, prior type was %s
@@ -2775,6 +2795,7 @@ Active Sessions:
 Activity
 Activity %s has %d sequences with a total weight of %d!\n
 Actor
+Actor or anchor to warp to. If left empty, warps to the target of the last move-to event
 Actor: %s
 ActorName
 Add %s
@@ -2932,6 +2953,7 @@ Bone Mask ID
 Bone merges this entity to a parent entity. Call again passing nothing to end the bone merge.
 Bone or Attachment Point Name (Child)
 Bone or Attachment Point Name (Parent)
+BoneMaskID
 Boolean inverse - true converts to false and false converts to true.<br>Represented in expressions as <tt>!VALUE</tt>
 Branch %d
 Branch Imported Particles?
@@ -2970,15 +2992,16 @@ CBasePulsePort::CMD_TOGGLE_CANVAS_VISIBILITY
 CBindableCamera
 CChoreoActor
 CChoreoChannel
+CChoreoEvent_AG2_EVENT_REQUIREMENT
 CChoreoEvent_ANIMGRAPH_CONTROLLER
 CChoreoEvent_ANIM_CLIP
 CChoreoEvent_BaseLocalEvent
-CChoreoEvent_BaseMood
 CChoreoEvent_CommonBase
 CChoreoEvent_EXPRESSION
 CChoreoEvent_EXTERNAL_ANIMGRAPH
 CChoreoEvent_EXTERNAL_ANIMGRAPH_CONTROL
 CChoreoEvent_FACE
+CChoreoEvent_FACING_REQUIREMENT
 CChoreoEvent_FIRETRIGGER
 CChoreoEvent_GESTURE
 CChoreoEvent_INTERRUPT
@@ -3229,10 +3252,10 @@ CUtlLeanVectorBase<struct UtlRBTreeNode_t<class CChoreoEvent_GESTURE *,unsigned 
 CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct CUtlMemoryBlockAllocator<class CVfxStaticComboData,class CMemAllocAllocator>::MemPage_t,int,class CMemAllocAllocator>,struct CUtlMemoryBlockAllocator<class CVfxStaticComboData,class CMemAllocAllocator>::MemPage_t,int>::EnsureUnusedCapacity
 CUtlMemoryBlockAllocator<class CVfxStaticComboData,class CMemAllocAllocator>::AddPage
 CUtlVector<CUtlString>&
-CVfx::CreateFromVcs(8264): Error opening file %s\n
-CVfx::CreateFromVcs(8297): VCS3 %s Load Failure: %s\n
-CVfx::CreateFromVcs(8310): VCS3 %s Load Failure: %s\n
-CVfx::CreateFromVcs(8339): VCS %s Unserialize hit EOF\n
+CVfx::CreateFromVcs(8376): Error opening file %s\n
+CVfx::CreateFromVcs(8409): VCS3 %s Load Failure: %s\n
+CVfx::CreateFromVcs(8422): VCS3 %s Load Failure: %s\n
+CVfx::CreateFromVcs(8451): VCS %s Unserialize hit EOF\n
 CVfx::ParseResourceFileHeader
 Call
 Call %s
@@ -3251,6 +3274,7 @@ Can only assign literal empty (invalid) - no other Panel Handle values.
 Can only author a null SNDEVT_GUID literal value.
 Can't compile a return without a known signature
 Can't create new child
+Can't open %s, since the file doesn't exist.\n
 Cancel and keep my changes
 Cannot Redo
 Cannot Reload
@@ -3325,7 +3349,6 @@ Compile Resulting Resources?
 CompileTargets
 Compiler error: Compiling expr didn't generate outparam
 Compiler error: Inparam was not already visited
-Concept
 Concept Name
 Concurrent Definition Count
 Concurrent System Count
@@ -3399,7 +3422,6 @@ Create an InitVec that mimics the old 'Random Vector' operator
 Create an TransformToVector that mimics the old 'Remap CP To Vector' operator
 Created "%1" but could not add it to version control. Add it by hand before submitting.
 Creates a new temporary variable that is scoped to this flow of execution. Any node after this one should be able to access this variable. To use in an expression, prefix with '@'. Each cursor that passes through this node gets its own copy of the value. If a downstream node Sets it, the new value is visible to any child cursors started by this one.
-Criteria
 Criteria Key/Value(s)
 Current System:   Active/Max/Allocated: %6d/%6d/%6d\nTotal %2d Systems: Active/Max/Allocated: %6d/%6d/%6d\n
 Current Value
@@ -3607,8 +3629,8 @@ Face Actor
 FaceposerSectionPause
 FaceposerSoundEventChooser
 Faceposer_ActorSuggestions
+Faceposer_AnimEventSuggestions
 Faceposer_AnimGraphParametersSuggestions
-Faceposer_BaseMoodSuggestions
 Faceposer_BoneMaskIDSuggestions
 Faceposer_ExpressionGroupSuggestions
 Faceposer_ExpressionNameSuggestions
@@ -3620,6 +3642,7 @@ Faceposer_LookSpeedSuggestions
 Faceposer_LookTypeSuggestions
 Faceposer_SequenceNameSuggestions
 Facial Animation
+Facing Requirement
 Fail Behavior
 Failed to assign %s '%s' onto '%s'
 Failed to compile Property: %s
@@ -3630,6 +3653,7 @@ Failed to compile value
 Failed to convert field '%s'.
 Failed to load '%1':\nError while loading the file:\n%2
 Failed to load compiled asset for '%s'. Possible compile failure.
+Failed to open
 Failed to open document to add variable!
 Failed to open document to modify node
 Failed to read file
@@ -3639,6 +3663,7 @@ Failed to save upgraded child particle system: %s
 Failed to save upgraded particle system %s to %s\n
 Failed to version
 Fast Asset Search
+Features/%s
 File Opened by Other User
 File Opened by Other Users
 File does not contain a root object of type '%s'
@@ -3700,6 +3725,7 @@ FourVectors
 Frame: 
 FrameSliderPressed
 From
+From the start of the AE_CHOREO_EXIT_WARP event, warps the root motion to the anchor's exit target, or to the last move-to's exit target if no anchor is set
 Functions
 Gain:
 Gait Override
@@ -3778,6 +3804,7 @@ If the VCD is paused, resumes playback
 If these requirements fail, what does the cursor do? If connected to a selector, we MUST skip downstream nodes.
 If true, the entity will be immediately moved to the destination
 If true, the move-to params for this event will be exposed as ports to pulse
+If true, the warp anchor is exposed externally to the entity that owns this VCD
 If true, then this anchor will be exposed externally to the entity that owns this VCD
 Ignore External Lookats
 Ignore Look At?
@@ -3977,11 +4004,6 @@ ModelInput
 Modulo %
 Monitor Switch: 
 Monitors an observable value and owns a child cursor for whichever case the value currently matches.<br>When the value moves to a different case the previous child cursor is canceled and the matching case fires a new one. Keywords: switch, state, observable, monitor
-Mood
-Mood Body: %s
-Mood: %s
-MoodName
-Moods File
 MotionVectorsMaxDistance
 MouseControlCamera
 MouseControlCamera2D
@@ -4082,6 +4104,7 @@ Noise Range:
 Noise Turbulence:
 Noise Type:
 Not Equal !=
+Not opening %s, since it's outside the mod's content folder.\n
 Notched
 Notched Range:
 Note: The soundevent you've selected is not in this games mod. You'll need to copy it into this mod at some point.
@@ -4304,6 +4327,7 @@ Open the %1 tool
 OpenMenuForChildrenOfAsset
 OpenMenuForParentsOfAsset
 OpenSession
+Opened with errors
 Optional External Graph
 Optional for display only.
 Optional sync group if there is more than one scripted sequence in the Pulse graph that you want to sync with. Leave blank to have this automatically generated.
@@ -4411,6 +4435,7 @@ Particles/Budget_IntersectionTests
 Particles/Budget_OverallocationThreshold
 Particles/Budget_RenderUS
 Particles/Budget_SimulationUS
+Particles/CustomShaders
 Paste Preview State
 Pauses a cursor by putting it to sleep until an unrelated event wakes it. Keywords: wait, yield.
 Per-Particle Float
@@ -4938,6 +4963,8 @@ ToggleLockCameraHeight
 ToggleProfilerControls
 ToggleSettingsPopup
 ToggleVisualizerControls
+Tolerance (degrees)
+ToleranceDegrees
 Tone Mapping
 Too many dimensions of array index
 ToolAttr command '%s' failed.
@@ -5124,7 +5151,10 @@ Wants Handshake
 Warning!
 Warp Root Motion
 WarpAlignWithTargetAtLastWarpEvent
+WarpAnchorIsExternal
+WarpAnchorName
 WarpEnabled
+WarpExitEnabled
 WarpUseAlignmentBone
 When evaluating these requirements, how do we aggregate the results?
 When finishing the sequence, if the NPC uses the navmesh, ensure the NPC is on a valid location on the navmesh.
@@ -5209,6 +5239,7 @@ _to_curve_
 accompany_npcs
 additional_source_file_ref
 adds_cursor_tag
+ag2_event_requirement
 alert_attr
 allow_broadcast_array
 allow_broadcast_domain
@@ -5315,6 +5346,7 @@ external_graph_choreo_a
 extra_preview_system
 eye_ramp
 faceposermodel
+facing_requirement
 false_val
 fileList
 finish_scene_on_completion
@@ -5491,6 +5523,8 @@ game:tools/images/valve_style/arrow_right_disabled.png
 game:tools/images/vconsole/appicon.ico
 game:tools/images/vconsole/appicon_dev.ico
 gamedata
+gameinfofeature
+gameinfofeature expects one quoted key, i.e. gameinfofeature( 'FeatureName' )
 generic_initialize_observable
 geometry
 gs_5_0
@@ -5656,12 +5690,14 @@ m_argValueArray
 m_attribIdx
 m_attributes
 m_bAllowLayerOverride
+m_bAnchorIsExternal
 m_bCachedShowActivatorByDefault
 m_bCachedShowCallerByDefault
 m_bCondition
 m_bDevShader
 m_bDomainValueBroadcast
 m_bEnabled && ( m_bReplaceTextureWithGradient || m_hTexture != "" )
+m_bExitEnabled
 m_bGlobalsBDA
 m_bHasShaderProgram
 m_bIsLayerConstant
@@ -5758,6 +5794,7 @@ m_programData
 m_programHashes
 m_registerType
 m_ruleType
+m_sAnchorName
 m_sDynamicVCDFileParam
 m_scriptedSequenceDataMain
 m_shaderComboSourceType
@@ -5811,10 +5848,6 @@ mode_key
 model input '%s' unrecognized variable type '%s'
 model_key
 modes
-mood
-moodbody
-moods_file
-moodsfile
 ms_6_5
 nCol
 nColumn
@@ -5891,7 +5924,7 @@ previous_duration
 primary
 primary_type
 procedural_help_info
-property_editor_settings
+property_editor_layouts
 ps_5_0
 ps_6_0
 psrs
@@ -5934,10 +5967,8 @@ scratchcolor_ui_material_on_model
 scratchdepth_debugoverlay
 scratchdepth_screenspace
 screen
-scripts//moods_default.vdata
 scripts//npc_units.vdata
 scripts/itemtest_manifest.txt
-scripts/moods_default.vdata
 scripts/npc/npc_heroes.txt
 scripts/npc/npc_heroes_staging.txt
 second
@@ -5999,6 +6030,7 @@ target_arg_name
 templates
 test.txt
 to_subtype
+tolerance_degrees
 tonemapping
 toolSpecificUI
 tools/images/common/control_pause_sm.png

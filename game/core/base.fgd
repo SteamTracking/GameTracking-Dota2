@@ -1025,23 +1025,14 @@ metadata
 
 @PointClass base( Targetname, SndOpvarSetPointBaseAddition1, SndOpvarSetPointBase ) tags( Sound ) iconsprite("editor/snd_opvar_set.vmat") = snd_opvar_set_path_corner:
 [
-	pathCornerEntityName(target_destination) : "Path Corner Starting Entity" : "" : "The name of the entity that is at the start of the path. A path_corner or snd_opvar_set_path_helper."
+	pathCornerEntityName(target_destination) : "Path Corner Starting Entity" : "" : "The name of the entity that is at the start of the path"
 	useParentedPath(bool) : "Enable Path Corner Parenting" : "false" : "Enables the path corner entities to be parented to another entity and update their position accordingly"
 ]
 
-@PointClass base( Targetname ) tags( Sound ) iconsprite("editor/snd_opvar_set.vmat") line(255 255 255, targetname, target) = snd_opvar_set_path_helper :
-	"One node in a chain for snd_opvar_set_enclosure or snd_opvar_set_path_corner. Link nodes with Next Helper."
+@PointClass base( Targetname, SndOpvarSetPointBase ) tags( Sound ) iconsprite("editor/snd_opvar_set.vmat") line(255 255 255, targetname, meshEntityName) = snd_opvar_set_mesh :
+	"Sets an opvar to Distance Map Maximum while the listener is inside a trigger's mesh, and Distance Map Minimum outside."
 [
-	target(target_destination) : "Next Helper" : "" : "The next snd_opvar_set_path_helper in the chain."
-	isDoor(boolean) : "Door To Next" : 0 : "The segment from this helper to the next is a doorway."
-]
-
-@PointClass base( Targetname, SndOpvarSetPointBase ) tags( Sound ) iconsprite("editor/snd_opvar_set.vmat") drawangles{} line(255 255 255, targetname, pathHelperEntityName) vecline_local( heightTop, 200, 255, 200 ) vecline_local( heightBottom, 255, 200, 200 ) = snd_opvar_set_enclosure :
-	"Sets an opvar to Distance Map Maximum inside a closed loop of snd_opvar_set_path_helpers and Distance Map Minimum outside. The loop is flattened onto the plane through this entity, using its local Z as up."
-[
-	pathHelperEntityName(target_destination) : "Path Helper Starting Entity" : "" : "The first snd_opvar_set_path_helper in the loop. The last helper always closes back to it."
-	heightTop(local_point) : "Height Top" : "0 0 128" : "Top of the inside region. Only this point's local Z is used."
-	heightBottom(local_point) : "Height Bottom" : "0 0 -16" : "Bottom of the inside region. Only this point's local Z is used."
+	meshEntityName(target_destination) : "Mesh Trigger" : "" : "The trigger whose mesh defines the volume, e.g. a trigger_multiple. Only its shape is used."
 ]
 
 @BaseClass = SndOpvarSetPointAutoRoomBase
@@ -2612,6 +2603,8 @@ metadata
 	effect_name(particlesystem) [report] : "Particle System Name"
 	start_active(boolean) : "Start Active?" : 1
 	no_save(boolean) : "Don't Save" : 0
+
+	aggregate(boolean) : "Fire and Forget with Aggregation" : 0 : "Aggregated Fire and Forget systems attempt to create with aggregation at the info_particle_system position.  They will not follow the info_particle_system after created, but starting the system repeatedly will aggregate additional copies.  Does not support setting CP Targets, stopping the effect, or following the info_particle_system, but repeat starts will retrigger the effect at the current info_particle_system position."
 
 	snapshot_file(resource:vsnap) { enabled={ variable="snapshot_mesh" value="0" } } : "Particle Snapshot File" : "" : "Name of .VSNAP (Particle Snapshot File) to be loaded and used by this particle system (e.g. 'smoke_snapshot1')"
 	snapshot_mesh(node_id) : "Particle Snapshot Node" : "" : "Id of a node in the map to be used to generate a particle snapshot, if specified Particle Snapshot File is ignored."
@@ -4208,6 +4201,7 @@ metadata
 				lumpMode = "PointTemplate"
 				targetWorldKey = "worldName"
 				targetLumpKey = "entityLumpName"
+				sourceKeysPrefix = "Template"
 			}
 		]
 	}
@@ -4762,7 +4756,23 @@ metadata
 	output OnStartTouch(void) : "Fired when it touches with another entity. Activator is the other entity."
 ]
 
-@BaseClass base(Targetname, BasePhysicsNoSettleAttached) = TwoObjectPhysics
+@BaseClass = ConstraintSoundInfo
+[
+	minSoundThreshold(float) : "Minimum Sound Velocity" : "6" : "When travelling below this many units/sec, will not play any sound."
+	maxSoundThreshold(float) : "Full Sound Velocity" : "80" : "When travelling at this speed or above, will play sound at full volume."
+	slidesoundfwd(sound) : "Travel sound (forward)" : "" : "Play this sound when travelling forward along the constraint axis"
+	slidesoundback(sound) : "Travel sound (backward)" : "" : "Play this sound when travelling backward along the constraint axis"
+	
+	reversalsoundthresholdSmall(float) : "Reversal sound threshold (small)" : "0" : "When accelerating by more than this many units/sec^2 opposite to direction of travel, play the small reversal sound." 
+	reversalsoundthresholdMedium(float) : "Reversal sound threshold (medium)" : "0" : "When accelerating by more than this many units/sec^2 opposite to direction of travel, play the medium reversal sound."
+	reversalsoundthresholdLarge(float) : "Reversal sound threshold (large)" : "0" : "When accelerating by more than this many units/sec^2 opposite to direction of travel, play the large reversal sound."
+	
+	reversalsoundSmall(sound) : "Reversal sound (small)" : "" : "Play this sound when making a hard reverse over the small threshold but less than medium"
+	reversalsoundMedium(sound) : "Reversal sound (medium)" : "" : "Play this sound when making a hard reverse over the medium threshold but less than large"
+	reversalsoundLarge(sound) : "Reversal sound (large)" : "" : "Play this sound when making a hard reverse over the large threshold"
+]
+
+@BaseClass base(Targetname, BasePhysicsNoSettleAttached, ConstraintSoundInfo) = TwoObjectPhysics
 [
 	spawnflags(flags) =
 	[
@@ -4850,23 +4860,7 @@ metadata
 // Physics constraints
 //
 //--------------------------------------------------------------------------------------------------
-@BaseClass = ConstraintSoundInfo
-[
-	minSoundThreshold(float) : "Minimum Sound Velocity" : "6" : "When travelling below this many units/sec, will not play any sound."
-	maxSoundThreshold(float) : "Full Sound Velocity" : "80" : "When travelling at this speed or above, will play sound at full volume."
-	slidesoundfwd(sound) : "Travel sound (forward)" : "" : "Play this sound when travelling forward on helper axis"
-	slidesoundback(sound) : "Travel sound (backward)" : "" : "Play this sound when travelling backward on helper axis"
-	
-	reversalsoundthresholdSmall(float) : "Reversal sound threshold (small)" : "0" : "When accelerating by more than this many units/sec^2 opposite to direction of travel, play the small reversal sound." 
-	reversalsoundthresholdMedium(float) : "Reversal sound threshold (medium)" : "0" : "When accelerating by more than this many units/sec^2 opposite to direction of travel, play the medium reversal sound."
-	reversalsoundthresholdLarge(float) : "Reversal sound threshold (large)" : "0" : "When accelerating by more than this many units/sec^2 opposite to direction of travel, play the large reversal sound."
-	
-	reversalsoundSmall(sound) : "Reversal sound (small)" : "" : "Play this sound when making a hard reverse over the small threshold but less than medium"
-	reversalsoundMedium(sound) : "Reversal sound (medium)" : "" : "Play this sound when making a hard reverse over the medium threshold but less than large"
-	reversalsoundLarge(sound) : "Reversal sound (large)" : "" : "Play this sound when making a hard reverse over the large threshold"
-]
-
-@PointClass halfgridsnap editormodel("models/editor/axis_helper") arc_range{ axis_key = "hingeaxis" is_local_axis = false min_angle_key = "min_rotation" max_angle_key = "max_rotation" } base(TwoObjectPhysics, ConstraintSoundInfo) tags( Physics ) = phys_hinge : 
+@PointClass halfgridsnap editormodel("models/editor/axis_helper") arc_range{ axis_key = "hingeaxis" is_local_axis = false min_angle_key = "min_rotation" max_angle_key = "max_rotation" } base(TwoObjectPhysics) tags( Physics ) = phys_hinge : 
 	"A physically simulated hinge. Use the helper to define the axis of rotation."
 [
 	hingefriction(float) : "Friction" : "0" : "Resistance/friction in the hinge. A value of 1 will hold the child object still under gravity"
@@ -4887,8 +4881,8 @@ metadata
 	//input TurnMotorOn(void) : "Turn Motor On, use 0 target velocity to turn on the friction"
 	input TurnMotorOff(void) : "Turn Motor Off, will turn all friction off"
 	//input SetMotorTorqueFactor(float) : "Set Motor torque factor, dimentionless, alternative to setting torque directly in Newton*meters, 1.0 = resist gravity"
-	input SetMotorTargetVelocity(float) : "Set Motor target velocity in deg/sec, use 0 to just turn friction on"
-	input SetMotorTargetAngle(float) : "Set Motor target angle, degrees. Exact number depends on constrained bodies reference frames and initial configuration. See constraint limits for reference to sensible range of values."
+	input SetMotorTargetVelocity(float) : "Set the motor target velocity in deg/sec. Only takes effect while the motor is in velocity mode (e.g. after SetAngularVelocity); use SetAngularVelocity to start driving the hinge."
+	input SetMotorTargetAngle(float) : "Drive the hinge to a target angle using a position motor. Normalized: 0 = min rotation limit, 1 = max rotation limit (with no limits set, 0..1 maps to -180..180 degrees)."
 	//input TurnMotorTargetAngleOn(void) : "Set Motor to Angle mode. When on, motor will attempt to drive to the given target angle with given target velocity, and stop there"
 	//input TurnMotorTargetAngleOff(void) : "Set Motor to Velocity mode. When on, motor will attempt to drive at the given velocity/direction, regardless of the current angle of the motor"
 	
@@ -4901,7 +4895,7 @@ metadata
 ]
 
 
-@PointClass halfgridsnap editormodel("models/editor/axis_helper") arc_range{ axis_key = "hingeaxis" is_local_axis = true min_angle_key = "min_rotation" max_angle_key = "max_rotation" } base(TwoObjectPhysics, ConstraintSoundInfo) tags( Physics ) = phys_hinge_local : 
+@PointClass halfgridsnap editormodel("models/editor/axis_helper") arc_range{ axis_key = "hingeaxis" is_local_axis = true min_angle_key = "min_rotation" max_angle_key = "max_rotation" } base(TwoObjectPhysics) tags( Physics ) = phys_hinge_local : 
 	"A physically simulated hinge. Use the helper to define the axis of rotation."
 [
 	hingefriction(float) : "Friction" : "0" : "Resistance/friction in the hinge"
@@ -4922,8 +4916,8 @@ metadata
 	//input TurnMotorOn(void) : "Turn Motor On, use 0 target velocity to turn on the friction"
 	input TurnMotorOff(void) : "Turn Motor Off, will turn all friction off"
 	//input SetMotorTorqueFactor(float) : "Set Motor torque factor, dimentionless, alternative to setting torque directly in Newton*meters, 1.0 = resist gravity"
-	input SetMotorTargetVelocity(float) : "Set Motor target velocity in deg/sec, use 0 to just turn friction on"
-	input SetMotorTargetAngle(float) : "Set Motor target angle, degrees. Exact number depends on constrained bodies reference frames and initial configuration. See constraint limits for reference to sensible range of values."
+	input SetMotorTargetVelocity(float) : "Set the motor target velocity in deg/sec. Only takes effect while the motor is in velocity mode (e.g. after SetAngularVelocity); use SetAngularVelocity to start driving the hinge."
+	input SetMotorTargetAngle(float) : "Drive the hinge to a target angle using a position motor. Normalized: 0 = min rotation limit, 1 = max rotation limit (with no limits set, 0..1 maps to -180..180 degrees)."
 	//input TurnMotorTargetAngleOn(void) : "Set Motor to Angle mode. When on, motor will attempt to drive to the given target angle with given target velocity, and stop there"
 	//input TurnMotorTargetAngleOff(void) : "Set Motor to Velocity mode. When on, motor will attempt to drive at the given velocity/direction, regardless of the current angle of the motor"
 		
@@ -4943,7 +4937,7 @@ metadata
 	[
 	]
 
-	friction(float) : "Friction" : "0" : "Resistance/friction in the constraint"
+	joint_friction(float) : "Friction" : "0" : "Resistance/friction in the constraint"
 
 	enable_swing_limit(boolean) : "Enable Swing Limit" : 0 : "Limit relative rotation away from the constraint's Z axis"
 	swing_limit(float) : "Swing Limit" : "0" : "Maximum swing angle in degrees, if the swing limit is enabled"
@@ -4973,7 +4967,7 @@ metadata
 	"The constraint keeps the sum of the distances between the pulley points and their suspended objects constant."
 [
 	addlength(float) : "Additional Length" : "0" : "Add (or subtract) this amount to the rest length of the pulley rope."
-	gearratio(float) : "Pulley Gear Ratio" : "1" : "Add (or subtract) this amount to the rest length of the pulley rope."
+	gearratio(float) : "Pulley Gear Ratio" : "1" : "The constraint keeps (rope length 1 + ratio * rope length 2) constant, so with a ratio above 1, Entity 2 moves slower than Entity 1 but is pulled with proportionally more force."
 	position2(vecline) : "Pulley Position 2" : : "The position of the pulley for Entity 2. The pulley for Entity 1 is the origin of this constraint entity. Entity 1 is always suspended from pulley point 1, and Entity 2 is always suspended from pulley point 2."
 	spawnflags(flags) =
 	[
@@ -4982,7 +4976,7 @@ metadata
 	]
 ]
 
-@PointClass halfgridsnap base(TwoObjectPhysics, ConstraintSoundInfo) editormodel("models/editor/axis_helper.vmdl") tags( Physics ) = phys_slideconstraint : 
+@PointClass halfgridsnap base(TwoObjectPhysics) editormodel("models/editor/axis_helper.vmdl") tags( Physics ) = phys_slideconstraint : 
 	"A constraint that constrains an entity along a line segment."
 [
 	spawnflags(flags) =
@@ -4998,8 +4992,7 @@ metadata
 	enableangularconstraint(boolean) : "Enable Angular Constraint" : 1
 	motorfrequency(float) : "Motor frequency" : "10" : "Range 0 - 30 (only used when driving the relative offset through the offset input)"
 	motordampingratio(float) : "Motor damping ratio" : "1" : "Range 0 - 1 (only used when driving the relative offset through the offset input)"
-	motormaxforcemultiplier(float) : "Motor max force" : "0" : "Measured in multiples (e.g. 10x) of the mass where zero means NO limit (only used when driving the relative offset through the offset input)"
-	useEntityPivot(boolean) : "Force Pivot" : 0 : "Force joint position as constraint pivot"
+	useEntityPivot(boolean) : "Place Pivot At Constraint Origin" : 0 : "If true, the reference point constrained by the limit is placed at the constraint origin instead of at the origin of the sliding body."
 	
 	// Inputs
 	input SetOffset(float) : "Normalized input to drive along the slide axis. E.g 0 = min limit and 1 = max limit"
@@ -5156,7 +5149,7 @@ metadata
 	[
 	]
 
-	enablelinearconstraint(boolean) : "Enable Lateral Constraint" : 1
+	enablelateralconstraint(boolean) : "Enable Lateral Constraint" : 1
 	enableverticalconstraint(boolean) : "Enable Vertical Constraint" : 1
 	enableangularconstraint(boolean) : "Enable Angular Constraint" : 1
 	enablelimit(boolean) : "Enable Limit" : 0 : "Prevents the object from moving off the ends of the spline. Don't use on splines that are meant to loop."
@@ -7238,7 +7231,7 @@ metadata
 ]
 
 
-@PointClass base(Targetname, Parentname, EnableDisable) tags( Lighting ) sphere() 
+@PointClass base(Targetname, Parentname, EnableDisable) tags( Lighting ) 
 	box_oriented
 	{
 		box_min = "box_mins"
@@ -7579,5 +7572,283 @@ centered_box_oriented
 	"Causes nav mesh to be generated here and at all points that are reachable via ground movement from here."
 [
 ]
+
+@PathNodeClass base(Targetname, Parentname) tags( Conveyor ) editormodel( "models/editor/axis_helper_thick", hideininactiveinstance ) = path_node_mover
+[
+	path_parameter_string(string) : "Path Parameter" : "" : "A string argument which will be passed to OnPassThrough."
+
+	output OnStartFromOrInSegment(string) : "Fired when func_mover starts at this node or some point inbetween this node and the next."
+	output OnStoppedOnOrInSegment(string) : "Fired when func_mover stops at this node or some point inbetween this node and the previous."
+	output OnPassThrough(string) : "Fired when func_mover moves through this node."
+	output OnPassThroughForward(string) : "Fired when func_mover moves through this node while moving forward."
+	output OnPassThroughReverse(string) : "Fired when func_mover moves through this node while moving in reverse."
+]
+
+@PathClass base(Targetname, Parentname) tags( PathLogical ) 
+	metadata
+	{
+		path_node_class = "path_node_mover"
+		supports_loop = true
+		entity_tool_name = "Mover"
+		entity_tool_tip = "Mover moves entities along the path"
+		entity_tool_group = "Mover"
+	} = path_mover
+[
+	path_mover_spawner_name(target_destination) : "Path Mover Spawner" : "" : "If specified, will use this spawner to spawn movers on the spline."
+	path_mover_router_name(target_destination) : "Path Mover Router" : "" : "If specified, can use this router to route calls to movers on the path."
+	sample_spacing(float) : "Sample Spacing" : "24.0" : "This number is used to cache off distances on the spline. The lower the value the more accurate distance lookups will be and therefore the mover will be more accurate to distance constraints, speeds, etc. The tradeoff is the lower the value the more space and compute we use in the mover. So don't change this unless you really need accurate mover spacing and changing it also fixes that issue.."
+	ignore_parent_rotation(boolean) : "Ignore Parent Rotation" : "0" : "If true and this path is parented to something, ignore that parents rotation."
+
+	always_reevaluate_path( boolean ) : "Always Reevaluate Bezier ( Expensive, Use With Caution )" : "0" : "If the nodes in this path are constantly being moved around and warped, check this box. "
+]
+
+@PointClass base(Targetname)
+	selected_line( 255 255 255, targetname, entity_template01 )
+	selected_line( 255 255 255, targetname, entity_template02 )
+	selected_line( 255 255 255, targetname, entity_template03 )
+	selected_line( 255 255 255, targetname, entity_template04 )
+	selected_line( 255 255 255, targetname, path_mover_name )
+	metadata
+	{
+		entity_tool_name = "Mover Entity Spawner"
+		entity_tool_tip = "Entity spawner path_movers"
+		entity_tool_group = "Mover"
+	}
+= path_mover_entity_spawner
+[
+	entity_template01(target_destination) : "Point_template 01" : "" : "Name of the point_template to spawn must have a mover"
+	entity_template02(target_destination) : "Point_template 02" : "" : "Name of the point_template to spawn must have a mover"
+	entity_template03(target_destination) : "Point_template 03" : "" : "Name of the point_template to spawn must have a mover"
+	entity_template04(target_destination) : "Point_template 04" : "" : "Name of the point_template to spawn must have a mover"
+
+	template_selection_strategy(intchoices) : "Selection Strategy" : 0 : "How to determine which template to pick next.<br><br>Count Sequential - Will choose sequentially but a specified count of each given by template params.<br>Weighted Random - Will choose randomly weighted by the template params.<br>Count Random - Will choose randomly from a bag holding the count of each given by the template params, refilling the bag once it is empty." =
+	[
+		0: "Count Sequential"
+		1: "Weighted Random"
+		2: "Count Random"
+	]
+
+	param_template01(integer) : "Param_template 01" : "1" : "Param for selection strategy"
+	param_template02(integer) : "Param_template 02" : "1" : "Param for selection strategy"
+	param_template03(integer) : "Param_template 03" : "1" : "Param for selection strategy"
+	param_template04(integer) : "Param_template 04" : "1" : "Param for selection strategy"
+
+	enabled(boolean) : "Enabled" : "1" : "If set the spawner spawns enabled, waits for an Enable input otherwise."
+	spawn_frequency_seconds(float) : "Spawn Seconds" : "0.0" : "If non-zero will spawn the current point template on the path on this frequency."
+	spawn_frequency_dist_to_nearest(float) : "Spawn Distance" : "0.0" : "If non-zero, the spawner will spawn the current point template when the nearest mover on the spline is this far away."
+	max_active(integer) : "Max Active" : "-1" : "If not set to -1 this is the max allowed movers on the spline."
+	destroy_mover_at_end(boolean) : "Destroy Mover at End" : "1" : "If true the mover and everhing in the associated template will get destroyed at the end of its path."
+	prepopulate_on_spawn(boolean) : "Prepopulate Path On Spawn" : "0" : "If set, the spawner will prepopulate the path with point templates spaced 'Spawn Distance' apart. This will ignore the enabled status of the spawner. That way you can use a spawner just to fill a path if desired."
+	path_mover_name(target_destination) : "Path Mover" : "" : "If specified this spawner will be associated with the given path."
+	path_node_start_name(target_destination) : "Path Start" : "" : "Name of the starting path node. If left empty will use the closest point on the spline to the spawner as the starting point."
+
+	input Enable(void) : "Enables the spawner."
+	input Disable(void) : "Disables the spawner."
+	input Toggle(void) : "Toggles enable state of spawner."
+	input RemoveFromTemplate(string) : "If the provided entity name matches one of those spawned from the template the spawner will not delete this entity when the mover arrives at the end of the path."
+	input Spawn(void) : "If called spawn a point template if the spawner is enabled but ignoring spawn rules."
+	input ForceSpawn(void) : "If called spawn a point template regardless of spawn rules and whether or not the spawner is enabled."
+	input SetPathNodeStart(target_destination) : "Sets the starting location for the spawner."
+	input KillTemplateGroup(ehandle) : "Check the spawner for this entity, if it exists as a mover in it kill the template group (all entities spawned with this mover) associated with it."
+
+	output OnTemplateSpawned(void) : "Fired at the end of each spawn call."
+	output OnTemplateGroupSpawned(void) : "Fired at the end of each template group spawned (when the spawn causes spawn count to equal max active)."
+]
+
+
+
+//----------------------------------------------------------------------------
+
+@PointClass base(Targetname)
+	metadata
+	{
+		entity_tool_name = "Mover Router"
+		entity_tool_tip = "Routes entio to movers on a path."
+		entity_tool_group = "Mover"
+	}
+= func_mover_router
+[
+	input Start(void) : "Make the mover bein moving along the specified path in whatever direction it was last traveling. Movers spawn in a forward moving state."
+	input StartForward(void) : "Make the mover begin moving along the specified path."
+	input StartReverse(void) : "Make the mover begin moving along the specified path in reverse."
+	input Stop(void) : "Make the mover stop moving."
+	input StopImmediate(void) : "Make the mover stop moving ignoring any possible deceleration."
+	input SetSpeed(float) : "Sets the movers max speed, it will accelerate to this speed linearly from its given speed over a timespan given by time_to_reach_max_speed."
+	input ClearStartFollowingClosestMover(void) : "Disable following closest mover."
+	input ClearFollowMoverEntity(void) : "Clears the follow mover."
+	input SetMoverIndex(integer) : "Sets the mover index."
+
+	path_mover_name(target_destination) : "Path Mover" : "" : "If specified this spawner will be associated with the given path."
+	mover_index(int) : "Mover Index" : "0" : "The index of the mover to route calls to, 0 represents the forward most mover, 1 the 2nd, etc."
+	route_to_all_movers(boolean) : "Route to All Movers" : "0" : "If set entio to this router will be forward to all movers on the path."
+]
+
+//----------------------------------------------------------------------------
+
+@PointClass base(Targetname)
+	metadata
+	{
+		entity_tool_name = "Mover Path Transition Helper"
+		entity_tool_tip = "Manages transitioning movers between paths by dynamically spawning a new path between them."
+		entity_tool_group = "Mover"
+	}
+= point_mover_path_transition_helper :"Manages transitioning movers between paths by dynamically spawning a new path between them."
+[
+	input StartTransition(api)
+
+	output OnTransitionFinished(void) : ""
+]
+
+//----------------------------------------------------------------------------
+
+@SolidClass base(Targetname, Parentname, RenderFields) drawangles_local{ angles_key = "movedir" }
+mover_helper()
+vecline_local( offset_from_path, 255, 255, 128, hideifzero )
+= func_mover :
+	"A brush entity that moves along a spline."
+[
+	subclass_name( subclass_choice:scripts/mover.vdata ) { sort_priority = 85 } : "Speed Curve Subclass" : "func_mover_linear" : "Subclass used for func movers speed curves."
+	move_type(intchoices) : "Move Type" : "2" : "The type of movement. Looping movers will start their path over when they pass the end. Oscillating movers will oscillate back and forth on their path. Stop at end movers will stop once they arrive at the last node of their path." =
+	[
+		0 : "Loop"
+		1 : "Oscillate"
+		2 : "Stop at End"
+	]
+	path_name(target_destination) : "Path name" : "" : "Name of the path the entity will follow."
+	path_node_start(target_destination) : "Path Start" : "" : "Name of the starting path node. If left empty will start at the first."
+	path_node_end(target_destination) : "Path End" : "" : "Only relevant to Stop at End movers. Name of the ending path node. If left empty mover will calculate its end node as the last in the node list."
+	ignore_end_node(bool) : "Ignore End Node" : "0" : "If set will ignore path_node_end or path_node_start if a Stop at End mover is moving in reverse."
+	is_linear_mover(bool) : "Is Linear Mover" : "0" : "If this field is true, the mover will attach itself to its spline in hammer and force that spline to always be linear. Moving the mover will also move the spline with respect to it."
+	speed(float) : "Speed" : "100.0" : "Speed in which the entity travels along the path."
+	orientation_update(intchoices) : "Orientation Mode" : 0 : "Dictates the way the mover changes its angles over time.<br><br>Forward Follows Path - The movers local space forward will always point forward along the path. The movers original up will be used to determine its new up but will be projected into a valid up angle.<br>Forward Follows Path with Fixed Pitch - The movers local space forward will point forward along the path while ignoring any pitch changes that would occur in doing so.<br>Forward Follows th and Up Matches Path Node - The movers local space forward will point forward along the patch while its up will match the path nodes up it recently traveled through uses time_to_blend_to_new_orientation to dictate how long it should take to blend to its new up.<br>Orientation Matches Path Node - Orientation blends between path node orientations using time_to_blend_to_new_orientation.<br>Fixed - Orientation does not change.<br>Forward Faces player - Movers local space forward will face the player.<br>Forward Faces Movement - Movers local space forward will face the movers direction of movement." =
+	[
+		0: "Forward Follows Path"
+		1: "Forward Follows Path with Fixed Pitch"
+		2: "Forward Follows Path and Up Matches Path Node"
+		3: "Orientation Matches Path Node"
+		4: "Fixed"
+		5: "Forward Faces Player"
+		6: "Forward Faces Movement"
+		7: "Forward Faces Movement and Up Matches Path Node"
+		8: "Forward Faces Entity"
+	]
+	time_to_blend_to_new_orientation(float) : "Orientation Mode Blend Time" : "-1.0" : "If the orientation update has to blend between its current and target orientation this value dictates how long that blend should take in seconds, if set to -1.0 it will take the full length of the segment to complete its blend. Blends happen anytime part of the control point orientation is used in the movers orientation."
+	transition_orientation_correction_time(float) : "Transition Orientation Correction Time" : "0.5" : "How long in seconds the mover takes to blend out any sudden change in orientation caused by transitioning to a new path, such as the tangent or node orientations differing between two paths whose nodes are in the same place. 0 snaps to the new orientation."
+	starts_moving(boolean) : "Starts Moving" : "0" : "If true the mover will spawn and begin moving along its path. Otherwise expects a Start input to begin moving."
+	starts_in_reverse(boolean) : "Starts in Reverse" : "0" : "If true the mover will spawn set to reverse. If Starts Moving is selected in this mode it will cause the mover to spawn moving in reverse."
+	starts_at_closest_point(boolean) : "Starts at Closest Point" : "0" : "If true, and if we don't specify a node to start at, we'll start at the closest point on the spline."
+	starts_at_end(boolean) : "Starts at End" : "0" : "If true the mover will spawn at the end node of its associated path."
+	starts_following_closest_mover(boolean) : "Starts Following Closest Mover" : "0" : "If true after spawning will attempt to follow the closest mover on the same path as this one."
+	starts_following_closest_mover_when_within_distance(float) : "Starts Following Closest Mover Within Distance" : "-1.0" : "If non-zero will begin following the closest mover when this mover gets within this distance."
+	starts_following_closest_mover_when_outside_distance(float) : "Starts Following Closest Mover Outside Distance" : "-1.0" : "If non-zero will begin following the closest mover when this mover gets outside this distance."
+	starts_following_closest_mover_strategy(intchoices) : "Starts Following Closest Mover Strategy" : "0" =
+	[
+		0: "Find Closest Mover Forward"
+		1: "Find Closest Mover Reverse"
+		2: "Find Closest Mover Bidirectional"
+	]
+	solid(intchoices) : "Collisions" : 0 =
+	[
+		0: "Not Solid"
+		6: "Use VPhysics"
+	]
+	lock_delay(float) : "Lock Delay" : 0 : "Custom delay when locking this entity in a timespace volume."
+	time_to_reach_max_speed(float) : "Time to Max Speed" : "0.0" : "Time in seconds it should take for the mover to reach max speed. If set to 0.0 the mover will instantly take on its speed value."
+	time_to_reach_zero_speed(float) : "Time to Zero Speed" : "0.0" : "Time in seconds it should take for the mover to reach zero speed. If set to 0.0 the mover will instantly stop."
+	distance_to_reach_max_speed(float) : "Distance to Max Speed" : "0.0" : "Distance the mover should travel before reaching its max speed. The mover will accelerate at a constant rate to max speed across the provided distance. This will override whatever is set for time_to_reach_max_speed."
+	distance_to_reach_zero_speed(float) : "Distance to Zero Speed" : "0.0" : "Distance away from the movers end it will begin stopping. The mover will decelerate at a constant rate to 0 speed when it is this distance away from its end. This will override whatever is set for time_to_reach_zero_speed."
+	disable_deceleration_to_stop(boolean) : "Disable Deceleration to Stop" : "0" : "If enabled the mover will not decelerate to its stop location but will still use its deceleration if explicitly told to stop."
+	start_forward_sound(sound): "Start Forward Sound" : "" : "Sound to play when mover starts forward."
+	loop_forward_sound(sound): "Loop Forward Sound" : "" : "Sound to play when mover is moving forward."
+	stop_forward_sound(sound): "Stop Forward Sound" : "" : "Sound to play when mover stops while moving forward."
+	start_reverse_sound(sound): "Start Reverse Sound" : "" : "Sound to play when mover starts in reverse, inherits from 'Start Forward Sound' if left empty."
+	loop_reverse_sound(sound): "Loop Reverse Sound" : "" : "Sound to play when mover is moving in reverse, inherits from 'Loop Forward Sound' if left empty."
+	stop_reverse_sound(sound): "Stop Reverse Sound" : "" : "Sound to play when mover stops while moving in reverse, inherits from 'Stop Forward Sound' if left empty."
+	arrive_at_destination_sound(sound): "Arrive at Destination Sound" : "" : "Sound that plays when the mover reaches the node its traveling to. This would be the end node if the mover is set to Stop at End."
+	CreateMovableNavMesh(boolean) : "Create Movable Nav Mesh" : 0 : "Create a navigation mesh that moves with this entity."
+	create_surface_graph( boolean ) : "Create Movable Surface Graph" : 0 : "Generate metadata to allow for fire propogation on this entity."
+	AllowMovableNavMeshDockingOnEntireEntity(boolean) : "Movable Nav Mesh, Allow Docking on Full Entity" : "0" : "If this entity creates a movable nav mesh, then allow docking test across the entire entity."
+	orientation_match_entity(target_destination) : "Orientation Match Entity" : "" : "If set will override this entities orientation with the movers orientation changes."
+	orientation_face_entity(target_destination) : "Orientation Face Entity" : "" : "If set and 'Forward Faces Entity' is enabled, always face this entity (overridden by input SetFaceEntity)"
+	pause_when_time_stops(boolean) : "Pause When Time Stops" : 0 : "Pause when the world time is stopped (Player is in locked timespace)"
+	follow_entity(target_destination) : "Follow Entity" : "" : "If set the mover will follow the entity by going to the closest point on the spline to this entity. Differs from Follow Mover Entity in this can be an arbitrary entity off the spline."
+	follow_other_mover_entity(target_destination) : "Follow Mover Entity" : "" : "If set the mover will maintain a distance from another mover on the same spline - the distance is given by Follow Mover Distance. This feature is only really meant to work with stop at end and looping movers. It also assumes the mover is behind its follow target."
+	follow_other_mover_distance(float) : "Follow Mover Distance" : "-1.0" : "If set in conjuction with follow_other_mover_entity the mover will maintain this distance between the target entity. If left unset, -1, the mover will use the distance between itself and the target mover on spawn as the distance to maintain."
+	follow_other_mover_ratio(float) : "Follow Mover Ratio" : "0.5" : "If set in conjuction with follow_other_mover_entity and Ratio constraint type, this mover will take on this fraction of the total distance the mover its following has traveled on the spline."
+	follow_other_mover_spring_strength(float) : "Follow Mover Spring Strength" : "2.0" : "If set in conjuction with follow_other_mover_entity and a Spring constraint, this value will be used for the spring strength."
+	follow_other_mover_coupler_range(vector2d) : "Follow Mover Coupler Range" : "8.0 16.0" : "If set in conjuction with follow_other_mover_entity and a Coupler constraint, this vector will be used as a hard distance constraint when the mover is below some min distance (the x value) or greater than the max distance (the y value). Otherwise the mover will be drawn to the center of this range with a spring using the spring strength."
+	follow_other_mover_constraint(intchoices) : "Follow Mover Constraint" : 0 =
+	[
+		0: "Distance"
+		1: "Spring"
+		2: "Ratio"
+		3: "Coupler"
+	]
+	follow_other_mover_constraint_priority(integer) : "Follow Mover Constraint Priority" : "0" : "If multiple movers spawn with constraint rules, this priority will dictate which constraint gets set up first. 0 is max priority."
+	path_rebuild_strategy(intchoices) : "Path Rebuild Strategy" : 0 : "If the movers underlying path gets rebuilt this is the strategy the mover will use when deciding its new location." =
+	[
+		0: "Doesn't Move"
+		1: "Maintain T Value"
+		2: "Use Current Nodes T Value"
+	]
+	offset_from_path(vector) : "Offset From Path" : "0 0 0" : "The mover rides its path displaced by this offset instead of sitting directly on it. The offset is in the movers own space, so it rotates with the mover and stays put relative to it as the path banks and turns. Everything else about the mover is unchanged - it picks the same point on the path, fires the same node pass through events at the same time, and follows and is followed by other movers at the same distances, exactly as if it had no offset. The offset is carried across transitions to other paths too."
+
+	input Start(void) : "Make the mover bein moving along the specified path in whatever direction it was last traveling. Movers spawn in a forward moving state."
+	input StartForward(void) : "Make the mover begin moving along the specified path."
+	input StartReverse(void) : "Make the mover begin moving along the specified path in reverse."
+	input Stop(void) : "Make the mover stop moving."
+	input StopImmediate(void) : "Make the mover stop moving ignoring any possible deceleration."
+	input DisconnectFromPath(void) : "Make the mover disconnect from its path and stop moving."
+	input Toggle(void) : "Stop if moving and start if not."
+	input ToggleDirection(void) : "Changes direction of the mover. Starts moving in reverse if moving forward and moving forward if going in reverse. If the mover is stopped it'll begin moving in the opposite direction of what it believes is its current direction."
+	input Pause(void) : "Pauses the movers move tick."
+	input Unpause(void) : "Unpauses the movers move tick."
+	input SetSpeed(float) : "Sets the movers max speed, it will accelerate to this speed linearly from its given speed over a timespan given by time_to_reach_max_speed."
+	input SetSpeedImmediate(float) : "Set the movers max speed and set its current speed ignoring time_to_reach_max_speed."
+	input SetTimeToReachMaxSpeed(float) : "Set the time it takes for the mover to reach its max speed value."
+	input SetTimeToReachZeroSpeed(float) : "Set the time it takes for the mover to come to a stop."
+	input SetDistanceToReachMaxSpeed(float) : "Set the distance it takes for the mover to reach its max speed value."
+	input SetDistanceToReachZeroSpeed(float) : "Set the distance it takes for the mover to come to a stop."
+	input TeleportToPathNode(api)
+	input MoveToPathNode(api)
+	input TransitionToPathNode(api) 
+	input TransitionToPathNodeStartForward(api)
+	input TransitionToPathNodeStartReverse(api)
+	input TransitionToPath(api) 
+	input TransitionToPathStartForward(api) 
+	input TransitionToPathStartReverse(api) 
+	input SetTimeToBlendToNewOrientation(float) : "Sets time to roll to new up which is the time in seconds it should take for the mover to reach its new up."
+	input SetOrientationMode(integer) : "Sets the orientation mode to one of the enum values specified in Orientation Mode."
+	input SetMoveType(integer) : "Sets the movement mode to one of the enum values specified in Move Type."
+	input SetOffsetFromPath(vector) : "Sets the offset from the path the mover rides at, in the movers own space. The mover snaps to the new offset, its location along the path is unchanged."
+	input SetFollowEntity(api)
+	input SetFollowEntityForward(api)
+	input SetFollowEntityReverse(api)
+	input SetFollowDistance(float) : "Set the distance (along the path) this mover should maintain from the entity being followed."
+	input SetFollowMinimumSpeed(float) : "Set the minimum allowed speed while following an entity. Default is 0, meaning the mover can completely stop once reached closest point to entity."
+	input SetFollowMoverConstraintType(integer) : "Sets the follow mover constraint type. 0 for distance, 1 for spring."
+	input SetFollowMoverSpringStrength(float) : "Sets the follow mover spring strength."
+	input SetFaceEntity(api)
+	input SetTimeToTraverseToNextNode(float) : "Sets the time to traverse to next node."
+	input SetFollowMoverEntity(api)
+	input ClearStartFollowingClosestMover(void) : "Disable following closest mover."
+	input ClearFollowMoverEntity(void) : "Clears the follow mover."
+	input SetFollowMoverEntityToClosestOnSpline(void) : "Sets the follow mover entity to the closest on the spline."
+	input DeleteFollowMoverSpringConstraint(void) : "If connected to a mover via a spring constraint, delete the constraint."
+	input ClearPathEnd(void) : "Clears the mover path end."
+	
+	output OnStart(void) : "Fired when func_mover begins moving."
+	output OnStartForward(void) : "Fired when func_mover begins moving forward."
+	output OnStartReverse(void) : "Fired when func_mover begins moving reverse."
+	output OnStop(void) : "Fired when func_mover begins stopping."
+	output OnStopped(void) : "Fired when func_mover comes to a complete stop."
+	output OnMovementEnd(void) : "Fired when func_mover stops moving. That means this fires when the mover arrives at its end node or receives a Stop input."
+	output OnTimeLocked(void) : "Time has been stopped for this entity."
+	output OnTimeUnlocked(void) : "Time has restarted for this entity."
+	output OnNodePassed(string) : "Fired a node is passed. The parameter is the node's Path Parameter"
+	output OnTransitionToPathNodeComplete(void) : "Fired when the mover is done transitioning to its new path."
+	output OnRemove(void) : "Fired when the func_mover is deleted. Target by name, !self / !caller / !activator will not resolve to the mover."
+]
+
 
 

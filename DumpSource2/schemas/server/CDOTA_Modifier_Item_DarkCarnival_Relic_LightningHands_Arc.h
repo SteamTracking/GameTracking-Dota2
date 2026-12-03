@@ -1,0 +1,11 @@
+class CDOTA_Modifier_Item_DarkCarnival_Relic_LightningHands_Arc : public CDOTA_Buff
+{
+	float32 radius;
+	int32 jump_count;
+	float32 jump_delay;
+	float32 int_damage_multiplier;
+	float32 m_flArcDamage;
+	int32 m_iCurJumpCount;
+	VectorWS m_vCurTargetLoc;
+	CUtlVector< CHandle< CBaseEntity > > m_hHitEntities;
+};

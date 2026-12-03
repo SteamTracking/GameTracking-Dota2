@@ -8,12 +8,14 @@
         Validity\n
     Signature Algorithm: 
     { no data }\n
+ !"#$%&'()*+,-./
  %s%lu (%s0x%lx)\n
  (%ld unused bits)\n
  (%s ZSTD compressed %.1f%%)
  (%s encoded @ %.1f bits per meshlet triangle v%i)
  (%s encoded @ %.1f bytes per triangle v%i)
  (%s encoded @ %.1f bytes per vertex v%i)
+ (%s z3 compressed %.1f%%)
  (INVALID PSS PARAMETERS)\n
  (Negative)
  * Requested DmAttribute of value of type "%s" From DmAttribute "%s" which is type "%s"\n
@@ -32,6 +34,7 @@
  filename="smime.p7s"%s%s
  fnumber=%d ofs=0x%x sz=%d
  for 
+ in %.1fms (%.2fmb/sec)
  micalg="
  name=
  name="%s"%s
@@ -101,6 +104,7 @@ $prefix_element$
 %02X%02X
 %02X:
 %02d%02d%02d%02d%02d%02dZ
+%02i%% %s, %i->%i (-%s)
 %02x 
 %02x%c
 %02x%s
@@ -283,6 +287,7 @@ $prefix_element$
 .?AV?$CDmAttributeOp@_K@@
 .?AV?$CDmAttributeOp@_N@@
 .?AV?$CDmElementFactory@VCDmElement@@@@
+.?AV?$CParallelLambdaJob@V<lambda_1>@?1???$ParallelForEach@AEAY03$$CBUSetting_t@?1??CheckMeshCompressionZ3@@YAXAEAV?$CUtlVector@UMeshCompressionResult_t@@HV?$CUtlVectorMemory_Growable@UMeshCompressionResult_t@@H$0A@@@@@PEBXH@Z@V<lambda_1>@?1??2@YAX01H@Z@@@YAXAEAY03$$CBUSetting_t@?1??CheckMeshCompressionZ3@@YAXAEAV?$CUtlVector@UMeshCompressionResult_t@@HV?$CUtlVectorMemory_Growable@UMeshCompressionResult_t@@H$0A@@@@@PEBXH@Z@PEBD$$QEAV1?1??3@YAX01H@Z@HHW4JobPriority_t@@@Z@@CParallelProcessLauncher@@
 .?AV?$CParallelLambdaJob@V<lambda_1>@?1??WriteInMemoryEXRFast@FloatBitMap_t@@IEBA_NAEAVCUtlBuffer@@@Z@@CParallelProcessLauncher@@
 .?AV?$CUndoArrayAttributeSetMultipleValueElement@E@@
 .?AV?$CUndoArrayAttributeSetMultipleValueElement@H@@
@@ -1144,6 +1149,7 @@ Binary (deterministic sequential ids)
 Binary: Element uses unknown element type %s\n
 Biometric Info
 BlockEncodingForResource - Failed to load asset types configuration file: %s\n
+Body
 BrowInV
 Buffer too small
 C:/Program Files/Beyond Compare 4/BCompare.exe
@@ -1154,6 +1160,7 @@ C:\buildworker\source2_dota_rel_2019_win64\build\src\datamodel\dependencygraph.c
 C:\buildworker\source2_dota_rel_2019_win64\build\src\public\tier0\check_cast.h
 C:\buildworker\source2_dota_rel_2019_win64\build\src\public\tier0\utlblockvector.h
 C:\buildworker\source2_dota_rel_2019_win64\build\src\public\vpklib\packedstore.h
+C:\buildworker\source2_dota_rel_2019_win64\build\src\thirdparty\tinybvh\inc_tiny_bvh.h
 C:\buildworker\source2_dota_rel_2019_win64\build\src\utils\resourceinfo\resourceinfo.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\vpklib\packedstore.cpp
 CA Compromise
@@ -2341,6 +2348,7 @@ LOAD_IV
 LOG_MESSAGE
 LONG
 LONG_C2I
+LZ4HC level %i
 Last two rows as percentage of total size %f %%:\n
 Leaking %i elements\n
 LeftFingers
@@ -2580,6 +2588,7 @@ Oakley-EC2N-4
 Object Signer
 Object Signing
 Object Signing CA
+On disk %s
 Only Some Reasons
 OpenSSL 1.0.2j  26 Sep 2016
 OpenSSL CMAC method
@@ -3312,6 +3321,8 @@ Thread32First
 Thread32Next
 Time Stamp signing
 Time Stamping
+TinyBVH: %s
+TinyBVHFatalError
 TongueCurl
 TongueD
 TongueH
@@ -3628,10 +3639,12 @@ X9_62_PENTANOMIAL
 X9cm
 You must type in 
 You need to read the OpenSSL FAQ, http://www.openssl.org/support/faq.html
+Z3 level %i lambda %.1f
 ZFP compression is not supported in this build
 ZLIB
 ZLONG
 ZSTD
+ZSTD level %i
 [%02d:%02d:%02d] 
 [%d] Aborting undo '%s'\n
 [%d] Popping undo '%s'\n
@@ -3773,6 +3786,8 @@ ZSTD
 \t[ Input ]\n
 \t[ Operations ]\n
 \t\n--- (Unsupported texture version: %d)\n\n
+\t\t%10s 
+\t\t%10s uncompressed\n
 \t\tCreation Flags =%s%s%s%s\n
 \t\tIndexSize = %i bytes\n
 \t\tIndices = %i\n
@@ -3791,10 +3806,9 @@ ZSTD
 \t\t[-game_res_kv3] <mod name>\n
 \t\t[-maxelements max_elements] \n
 \t\t[-module_dep] <module name>\n
+\t\t\t%i results below threshold (saves %s and <=%i%% of size)\n
 \t\t\t%s%i %s @%i-%i
 \t\t\t%s%i %s @%i-%i\n
-\t\t\tLZ4HC level %i, %i->%i (%02i%% -%s) in %.1fms (%.2fmb/sec)\n
-\t\t\tZSTD level %i, %i->%i (%02i%% -%s) in %.1fms (%.2fmb/sec)\n
 \t\t\t\t\n\n\n\n\n\n\n\n\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r
 \t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t%hu
 \tm_flDuration  = %.6f\n
@@ -4304,6 +4318,7 @@ comp
 compatible
 compile
 compileAsOverride
+compress
 compressed length too long
 compressed-data
 compressedtangentframe
@@ -4748,7 +4763,7 @@ enc_key
 encapContentInfo
 encipherOnly
 encode error
-encoding %s %d format %s %d\n
+encoding %63s %d format %63s %d\n
 encoding error
 encrypt error
 encrypted length too long
@@ -7167,7 +7182,6 @@ valuePivot
 valuePosition
 valueTransform
 valuechannel
-values
 vanim
 variable has no value
 variableOverrideKeys

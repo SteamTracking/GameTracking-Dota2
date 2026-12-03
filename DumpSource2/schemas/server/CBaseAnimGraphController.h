@@ -5,6 +5,7 @@ class CBaseAnimGraphController : public CSkeletonAnimationController
 	CNetworkUtlVectorBase< CGlobalSymbol > m_vecSecondarySkeletonSlotIDs;
 	CNetworkUtlVectorBase< CHandle< CBaseAnimGraph > > m_vecSecondarySkeletons;
 	int32 m_nSecondarySkeletonMasterCount;
+	CNetworkUtlVectorBase< ResourceId_t > m_vecSecondarySkeletonResourceIds;
 	float32 m_flSoundSyncTime;
 	uint32 m_nActiveIKChainMask;
 	HSequence m_hSequence; // = -1
@@ -36,6 +37,5 @@ class CBaseAnimGraphController : public CSkeletonAnimationController
 	ResourceId_t m_primaryGraphId;
 	CNetworkUtlVectorBase< ResourceId_t > m_vecExternalGraphIds;
 	CGlobalSymbol m_sAnimGraph2Identifier;
-	CAnimGraph2InstancePtr m_pGraphInstanceAG2;
 	CExternalAnimGraphList m_vecExternalGraphs;
 };

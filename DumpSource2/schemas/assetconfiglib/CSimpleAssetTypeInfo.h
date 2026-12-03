@@ -18,6 +18,7 @@ class CSimpleAssetTypeInfo
 	bool m_bCannotBeShown;
 	bool m_bIsNontrivialChildAssetType;
 	bool m_bSuppressFullFingerprintCalculation;
+	CUtlVector< CUtlString > m_ThumbnailFingerprintSkipTypes;
 	bool m_bIgnoreCompiledState;
 	bool m_bContentFileIsText;
 	bool m_bPrefersLivePreview;

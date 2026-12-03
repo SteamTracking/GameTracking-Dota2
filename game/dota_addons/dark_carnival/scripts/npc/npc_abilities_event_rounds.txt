@@ -1,0 +1,643 @@
+"DOTAAbilities"
+{
+    //=================================================================================================================
+    // Balance Act: Jump
+    //=================================================================================================================
+    "dark_carnival_tight_rope_jump"
+    {
+
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "MaxLevel"                      "1"
+
+        "AbilityCastAnimation"          "ACT_DOTA_CAST_ABILITY_1"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_MOVEMENT"
+
+        // Casting
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastPoint"              "0.0"
+        "AbilityCastRange"              "300"
+
+        // Time
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCooldown"               "0.7"
+
+        // Cost
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityManaCost"               "0"
+
+        // Special
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+            "jump_range"                "140"
+            "jump_duration"             "0.4"
+            "jump_height"               "120"
+            "stun_radius"               "100"
+            "stun_duration"             "0"
+        }
+    }
+
+    //=================================================================================================================
+    // Balance Act: Shield
+    //=================================================================================================================
+    "dark_carnival_tight_rope_shield"
+    {
+
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "MaxLevel"                      "1"
+
+        "AbilityCastAnimation"          "ACT_DOTA_CAST_ABILITY_2"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
+
+        // Casting
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastPoint"              "0.0"
+
+        // Time
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCooldown"               "12"
+
+        // Cost
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityManaCost"               "0"
+
+        // Special
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+            "duration"                  "2"
+        }
+    }
+
+    //=================================================================================================================
+    // Balance Act: Dagger Thrower
+    //=================================================================================================================
+    "dark_carnival_tight_rope_dagger_thrower"
+    {
+
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "MaxLevel"                      "1"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+
+        // Special
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+            "dagger_throw_rate_min"     "2.0"
+            "dagger_throw_rate_max"     "4.0"
+            "dagger_speed_min"          "200"
+            "dagger_speed_max"          "600"
+            "dagger_width"              "16"
+            "back_throw_delay"          "5"
+            "front_throw_exit_clearance" "300"
+            "gold_coin_gold_amount"     "40"
+            "gold_coin_max_count"       "25"
+            "gold_coin_spawn_window"    "60"
+            "gold_coin_chance"          "25"
+            "attribute_tome_chance"     "5"
+            "attribute_tome_max_count"  "4"
+            "attribute_tome_all_stats"  "1"
+            "life_count"                "1"
+            "min_life_spawn_time"       "15"
+            "max_life_spawn_time"       "35"
+            "fall_duration"             "1.2"
+            "fall_distance"             "220"
+            "fall_bounce_height"        "160"
+            "fall_depth"                "700"
+        }
+    }
+
+    //=================================================================================================================
+    // Unicycle Race 
+    //=================================================================================================================
+    "unicycle_race_summon_unicycle"
+    {
+
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "MaxLevel"                      "1"
+        "BaseClass"                     "ringmaster_summon_unicycle"
+
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_SILENCE | DOTA_ABILITY_BEHAVIOR_AFFECTED_BY_MUTE | DOTA_ABILITY_BEHAVIOR_IS_FAKE_ITEM | DOTA_ABILITY_BEHAVIOR_ROOT_DISABLES | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_SHOW_IN_GUIDES"
+        "AbilityCastAnimation"          "ACT_DOTA_CAST_ABILITY_3"
+        "AbilityCastGestureSlot"        "DEFAULT"
+
+        // Stats
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCooldown"               "3.0"
+        "AbilitySharedCooldown"         "dark_carnival_souvenir"
+        "AbilityCastPoint"              "0.5"
+
+        "AbilityCharges"                "99"
+        "AbilityChargeRestoreTime"      "0"
+        "InitialAbilityCharges"         "0"
+
+        // Special
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+            "mount_cast_point"          "0.5"
+            "mount_duration"            "10.0"
+            "tree_impact_speed_divisor" "4.0"
+            "max_speed"                 "750"
+            "acceleration"              "175"
+            "turn_rate_min"             "90"
+            "turn_rate_max"             "130"
+            "impact_radius"             "75"
+            "knockback_distance"        "70"
+            "rider_knockback_distance"  "100"
+            "damage_grace_period"       "1.5"
+            "damage_threshold"          "20"
+            "speed_boost_speed"         "35"
+            "crash_stun_duration"       "1.0"
+            "banana_stun_duration"      "1.5"
+            "knock_off_distance"        "200"
+            "remount_radius"            "150"
+        }
+    }
+
+    //=================================================================================================================
+    // Unicycle Race Speed Boost
+    //=================================================================================================================
+    "unicycle_race_speed_boost"
+    {
+
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityTextureName"            "ringmaster_summon_unicycle"
+
+        "MaxLevel"                      "1"
+
+        "AbilityCastAnimation"          "ACT_DOTA_CAST_ABILITY_1"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING | DOTA_ABILITY_BEHAVIOR_IGNORE_SILENCE"
+
+        // Casting
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastPoint"              "0.0"
+
+        // Time     
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCooldown"               "5"
+
+        // Cost
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityManaCost"               "0"
+
+        // Special
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+               "duration"              "2"
+        }
+    }
+
+    //=================================================================================================================
+    // Unicycle Race Slow Down
+    //=================================================================================================================
+    "unicycle_race_slow_down"
+    {
+
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "MaxLevel"                      "1"
+
+        "AbilityCastAnimation"          "ACT_DOTA_CAST_ABILITY_2"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING | DOTA_ABILITY_BEHAVIOR_IGNORE_SILENCE"
+
+        // Casting
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastPoint"              "0.0"
+
+        // Time
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCooldown"               "1"
+
+        // Cost
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityManaCost"               "0"
+
+        // Special
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+            "duration"                  "0.5"
+            "deceleration"              "1000"
+        }
+    }
+
+    //=================================================================================================================
+    // Unicycle Race Bananas
+    //=================================================================================================================
+    "unicycle_race_bananas"
+    {
+
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "MaxLevel"                      "1"
+
+        "AbilityCastAnimation"          "ACT_DOTA_CAST_ABILITY_1"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING | DOTA_ABILITY_BEHAVIOR_IGNORE_SILENCE"
+
+        // Casting
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastPoint"              "0.0"
+
+        // Time
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCooldown"               "20"
+
+        // Cost
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityManaCost"               "0"
+
+        // Special
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+            "toss_duration"             "1.5"
+            "toss_height"               "350"
+            "banana_radius"             "100"
+            "banana_model_scale"        "1.75"
+        }
+    }
+
+    //=================================================================================================================
+    // Unicycle Race: Track
+    //=================================================================================================================
+    "dark_carnival_unicycle_race_track"
+    {
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "MaxLevel"                      "1"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+
+        // Special
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+            "coin_count"                "47"
+            "life_count"                "1"
+            "attribute_tome_count"      "4"
+            "banana_count"              "8"
+            "minimum_spacing"           "400"
+            "trail_min_drops"           "4"
+            "trail_max_drops"           "12"
+            "trail_drop_spacing"        "140"
+            "trail_amplitude"           "120"
+            "trail_wavelength"          "800"
+            "pickup_radius"             "70"
+            "banana_radius"             "50"
+            "banana_minimum_spacing"    "500"
+            "banana_start_clearance"    "300"
+            "banana_model_scale"        "1.75"
+            "coin_model_scale"          "0.8"
+            "attribute_tome_model_scale" "1.0"
+            "life_model_scale"          "1.0"
+
+            "gold_per_coin"             "10"
+            "gold_per_lap"              "200"
+            "attribute_tome_all_stats"  "1"
+
+            "airlift_time_limit"        "25"
+            "courier_speed"             "1200"
+            "courier_flight_height"     "250"
+            "courier_passenger_offset"  "150"
+            "drop_off_door_distance"    "400"
+        }
+    }
+
+    //=================================================================================================================
+    // Creature: Bonus Chicken passive
+    //=================================================================================================================
+    "dark_carnival_bonus_chicken"
+    {
+
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityTextureName"            "alchemist_goblins_greed"
+
+        "IsOnCastBar"                   "0"
+
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+        "SpellImmunityType"             "SPELL_IMMUNITY_ENEMIES_YES"
+
+        // Special
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+            "total_gold"                "2500 4000"
+            "time_limit"                "60.0"
+            "gold_bag_duration"         "8.0"
+            "speed_gain_per_bag_drop"   "3"    
+            "bags_per_drop"             "3"
+            "damage_per_drop"           "200 400"
+            "gold_per_bag"              "20 40"
+            "portal_enter_delay"        "0.75"
+            "portal_sink_duration"      "1.0"
+            "portal_sink_depth"         "150"
+        }
+    }
+
+    //=================================================================================================================
+    // Rolling Globe: Mad Dash!
+    //=================================================================================================================
+    "dark_carnival_rolling_globe_mad_dash"
+    {
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "MaxLevel"                      "1"
+
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
+
+        // Casting
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastPoint"              "0.0"
+
+        // Time
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCooldown"               "7"
+
+        // Cost
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityManaCost"               "0"
+
+        // Special
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+            "duration"                  "1.5"
+            "acceleration_multiplier"   "2.6"
+            "animation_rate"            "2.4"
+            "catch_breath_duration"     "1"
+        }
+    }
+
+    //=================================================================================================================
+    // Rolling Globe: Arena
+    //=================================================================================================================
+    "dark_carnival_rolling_globe_arena"
+    {
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "MaxLevel"                      "1"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+
+        // Special
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+            // Balls
+            "ball_radius"               "80"
+            "ball_move_speed"           "300"
+            "mount_duration"            "0.5"
+            "mount_jump_height"         "150"
+            "rolling_drag"              "1"
+            "coast_drag"                "1"
+            "arrive_radius"             "40"
+            "bump_restitution"          "1.0"
+            "bump_stun_duration"        "1.0"
+            "fall_duration"             "1.0"
+            "fall_depth"                "800"
+            "respawn_time"              "3"
+            "dismount_distance"         "150"
+            "hop_off_door_distance"     "350"
+            "hop_off_speed"             "1200"
+            "hop_off_height"            "350"
+
+            // Drops
+            "drop_rate_min"             "0.05"
+            "drop_rate_max"             "0.25"
+            "drop_height"               "1400"
+            "fall_speed_min"            "300"
+            "fall_speed_max"            "500"
+            "catch_height"              "250"
+            "catch_radius"              "130"
+            "coin_gold_amount"          "30"
+            "coin_model_scale"          "0.8"
+            "bomb_chance"               "15"
+            "bomb_radius"               "275"
+            "bomb_model_scale"          "1.0"
+            "attribute_tome_chance"     "3"
+            "attribute_tome_max_count"  "4"
+            "attribute_tome_all_stats"  "1"
+            "attribute_tome_model_scale" "1.0"
+            "life_count"                "1"
+            "min_life_spawn_time"       "10"
+            "max_life_spawn_time"       "30"
+            "life_model_scale"          "1.0"
+
+            // Wind
+            "wind_interval_min"         "4"
+            "wind_interval_max"         "9"
+            "wind_speed"                "370"
+            "wind_duration"             "4"
+            "final_wind_speed"          "700"
+        }
+    }
+
+    //=================================================================================================================
+    // Hero Cannonball: Fire!
+    //=================================================================================================================
+    "dark_carnival_hero_cannonball_fire"
+    {
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "MaxLevel"                      "1"
+
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
+
+        // Casting
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastPoint"              "0.0"
+
+        // Time
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCooldown"               "0"
+
+        // Cost
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityManaCost"               "0"
+    }
+
+    //=================================================================================================================
+    // Hero Cannonball: Arena
+    //=================================================================================================================
+    "dark_carnival_hero_cannonball_arena"
+    {
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "MaxLevel"                      "1"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+
+        // Special
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+            // Cannons
+            "aim_pitch"                 "40"
+            "min_aim_pitch"             "15"
+            "max_aim_pitch"             "65"
+            "icon_height"               "220"
+            "leave_distance"            "75"
+
+            // Flight
+            "launch_speed"              "1125"
+            "launch_height"             "100"
+            "gravity"                   "1012.5"
+            "max_flight_time"           "6"
+            "fall_depth"                "800"
+            "explosion_radius"          "250"
+            "respawn_time"              "0.5"
+            "reload_time"               "1.0"
+
+            // Targets
+            "target_normal_count"       "50"
+            "target_golden_count"       "10"
+            "target_red_count"          "15"
+            "target_attribute_tome_count" "4"
+            "target_life_count"         "1"
+            "target_normal_speed_min"   "120"
+            "target_normal_speed_max"   "180"
+            "target_golden_speed_min"   "180"
+            "target_golden_speed_max"   "270"
+            "target_red_speed_min"      "105"
+            "target_red_speed_max"      "225"
+            "target_attribute_tome_speed_min" "330"
+            "target_attribute_tome_speed_max" "330"
+            "target_life_speed_min"     "495"
+            "target_life_speed_max"     "495"
+            "target_normal_points"      "4"
+            "target_golden_points"      "25"
+            "target_red_points"         "-10"
+            "points_display_time"       "2"
+            "target_model_scale"        "2.2"
+            "target_attribute_tome_model_scale" "1.0"
+            "target_life_model_scale"   "1.0"
+            "target_hit_linger_time"    "1.0"
+            "target_height_min"         "48"
+            "target_height_max"         "48"
+            "attribute_tome_all_stats"  "3"
+
+            // Rewards
+            "gold_per_point"            "10"
+        }
+    }
+
+    //=================================================================================================================
+    // Mystery Box: Open (the hero's interaction with a ringmaster box)
+    //=================================================================================================================
+    "dark_carnival_mystery_box_open"
+    {
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "MaxLevel"                      "1"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_CHANNELLED | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_IGNORE_SILENCE | DOTA_ABILITY_BEHAVIOR_HIDDEN"
+        "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_BOTH"
+        "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_ALL"
+        "AbilityUnitTargetFlags"        "DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
+        "AbilityCastAnimation"          "ACT_DOTA_GENERIC_CHANNEL_1"
+        "IsCastableWhileHidden"         "1"
+
+        // Casting
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastPoint"              "0.0"
+        "AbilityCastRange"              "200"
+        "AbilityChannelTime"            "1.0"
+    }
+
+    //=================================================================================================================
+    // Mystery Box: Arena
+    //=================================================================================================================
+    "dark_carnival_mystery_box_arena"
+    {
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "MaxLevel"                      "1"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+
+        // Special
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+            // Setup
+            "hero_box_count"            "0"
+            "hero_box_speed"            "1500"
+            "respawn_time"              "6"
+            "open_tries"                "3"
+
+            // Drops
+            "attribute_tome_count"      "4"
+            "life_count"                "1"
+            "landmine_count"            "0"
+            "landmine_arm_delay"        "1.4"
+            "landmine_radius"           "380"
+            "big_coin_count"            "12"
+            "big_coin_gold_amount"      "500"
+            "big_coin_model_scale"      "1.5"
+            "small_coin_gold_amount"    "150"
+            "small_coin_model_scale"    "0.7"
+            "attribute_tome_model_scale" "1.0"
+            "life_model_scale"          "1.0"
+            "revealed_drop_duration"    "1.5"
+            "attribute_tome_all_stats"  "3"
+
+            // Intro
+            "camera_pan_delay"          "0.5"
+            "camera_pan_duration"       "1.5"
+            "intro_walk_distance"       "500"
+            "reveal_duration"           "6"
+            "box_spawn_duration"        "1.0"
+
+            // Shuffles
+            "slow_shuffle_count"        "3"
+            "slow_shuffle_speed"        "300"
+            "slow_shuffle_delay"        "0.8"
+            "fast_shuffle_count"        "4"
+            "fast_shuffle_speed"        "950"
+            "fast_shuffle_delay"        "0.2"
+            "shuffle_pair_percent"      "80"
+            "settle_duration"           "1.5"
+            "camera_return_duration"    "0.5"
+
+            // After the buzzer; seconds every box left is shown open before the camera heads back
+            "end_reveal_duration"       "2"
+        }
+    }
+
+    //=================================================================================================================
+    // Big Top Brawl: Arena
+    //=================================================================================================================
+    "dark_carnival_player_battle_arena"
+    {
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "MaxLevel"                      "1"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+
+        // Special
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+            // Setup
+            "intro_time_per_hero"       "1.2"
+
+            // Fight
+            "respawn_time"              "3"
+            "victory_pose_time"         "3"
+
+            // Rewards
+            "min_coins"                 "5"
+            "max_coins"                 "10"
+
+            // Final Life
+            "last_life_drain_delay"     "5"
+            "last_life_drain_tick_interval" "1"
+            "last_life_drain_start_pct" "5"
+            "last_life_drain_pct_increase" "5"
+            "last_life_drain_increase_interval" "2"
+        }
+    }
+}

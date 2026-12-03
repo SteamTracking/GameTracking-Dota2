@@ -22,7 +22,7 @@ class C_OP_RenderStandardLight : public CParticleFunctionRenderer
 	// MPropertySuppressExpr = "m_nLightType == PARTICLE_LIGHT_TYPE_FX"
 	bool m_bCastShadows;
 	// MPropertyFriendlyName = "dynamic bounce (RTGI)"
-	// MPropertySuppressExpr = "!m_bCastShadows || m_nLightType == PARTICLE_LIGHT_TYPE_FX || mod == csgo"
+	// MPropertySuppressExpr = "!m_bCastShadows || m_nLightType == PARTICLE_LIGHT_TYPE_FX || !gameinfofeature( 'RTGI' )"
 	bool m_bDynamicBounce;
 	// MPropertyFriendlyName = "bounce scale"
 	// MPropertySuppressExpr = "!m_bDynamicBounce"
@@ -52,8 +52,9 @@ class C_OP_RenderStandardLight : public CParticleFunctionRenderer
 	// MPropertyFriendlyName = "render specular"
 	// MPropertySuppressExpr = "m_nLightType == PARTICLE_LIGHT_TYPE_FX"
 	bool m_bRenderSpecular; // = true
-	// MPropertyFriendlyName = "light cookie string"
-	CUtlString m_lightCookie;
+	// MPropertyFriendlyName = "light cookie"
+	// MPropertySuppressExpr = "m_nLightType != PARTICLE_LIGHT_TYPE_SPOT"
+	CStrongHandle< InfoForResourceTypeCTextureBase > m_hLightCookie;
 	// MPropertyFriendlyName = "light priority"
 	int32 m_nPriority;
 	// MPropertyFriendlyName = "fog lighting mode"

@@ -131,5 +131,8 @@ enum EEventPointAuditAction : uint32_t
 	eEventAudit_OverworldFortuneRequest = 134,
 	eEventAudit_OverworldFortunePermanentReward = 135,
 	eEventAudit_OverworldFortuneTellerStoryNodeReward = 136,
-	eEventAudit_Count = 137,
+	eEventAudit_DarkCarnivalBlessingLevelPurchase = 137,
+	eEventAudit_DarkCarnivalHeroUnlock = 138,
+	eEventAudit_DarkCarnivalAchievementUnlock = 139,
+	eEventAudit_Count = 140,
 };

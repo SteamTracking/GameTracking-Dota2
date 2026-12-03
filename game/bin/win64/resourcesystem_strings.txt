@@ -22,6 +22,7 @@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??InitForFileRead@CAsyncResourceDataRequest@@AEAAXPEBUResourceBindingBase_t@@W4ResourceManifestLoadPriority_t@@_NPEBD@Z@XPEAVIAsyncReadRequest2@@W4AsyncRequestStatus_t@@@std@@
 .?AV?$_Ref_count_obj2@VCAsyncResourceDataRequest@@@std@@
 .?AV?$enable_shared_from_this@VCAsyncResourceDataRequest@@@std@@
+.?AVCAddonListChangeListener@@
 .?AVCAsyncResourceDataRequest@@
 .?AVCCodeResourceManifestManager@@
 .?AVCExampleSchemaVData_PolymorphicBase@@
@@ -48,6 +49,7 @@
 .?AVCTestResourceTypeManager@@
 .?AVCVConResourceProfileCommandHandler@@
 .?AVCVDataTypeManager@@
+.?AVIAddonListChangeNotify@@
 .?AVIAsyncProcessedDataResult@@
 .?AVIAsyncResourceDataRequest@@
 .?AVIAsyncResourceDataRequestOwner@@
@@ -121,6 +123,7 @@ CUtlBlockVector<struct UtlLinkedListElem_t<class CStreamingResourceData *,unsign
 CUtlBlockVector<struct UtlLinkedListElem_t<class CStreamingResourceData *,unsigned short>,unsigned short,class CMemAllocAllocator>::GrowCount
 CUtlBlockVector<struct UtlLinkedListElem_t<struct ExtRefList_t *,unsigned int>,unsigned int,class CMemAllocAllocator>::EnsureCapacity
 CUtlBlockVector<struct UtlLinkedListElem_t<struct ExtRefList_t *,unsigned int>,unsigned int,class CMemAllocAllocator>::GrowCount
+CUtlDict<struct CResourceSystem::ResourceDigestEntry_t,class CDefFastCaselessStringLess>::Insert
 CUtlHashtable
 CUtlLeanVectorBase<struct UtlLinkedListElem_t<class CResourceManifest *,unsigned short>,unsigned short,class CMemAllocAllocator>::EnsureCapacity
 CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct CUtlHashMap<unsigned __int64,int,class CDefEquals<unsigned __int64>,struct DefaultHashFunctor<unsigned __int64>,int>::HashBucket_t,int,class CMemAllocAllocator>,struct CUtlHashMap<unsigned __int64,int,class CDefEquals<unsigned __int64>,struct DefaultHashFunctor<unsigned __int64>,int>::HashBucket_t,int>::AddMultipleToTail
@@ -160,6 +163,8 @@ Failed to find [K32]EnumProcessModules and [K32]GetModuleFileNameExA.\n
 Failed to find or register resource "%s" for external reference: referring resource is %s\n
 Failed to load resource "%s" and ExitOnResourceLoadFailure was set and it's not in badresources_whitelist.txt\n\tUse '-allow_missing_resources' to ignore.
 Failed to open handle for this process.\n
+Failed to read resource digest: %s (err: %s)\n
+Failed to save resource digest %s (err: %s)\n
 ForceSynchronizationAndBlockUntilManifestLoaded
 Forgot to remove resource type manager for type %s!\n
 FourVectors
@@ -175,11 +180,13 @@ IKV3TransferInterface_ResourceSave
 Idle (ResourceSystemSleep)
 InstallResourceTypeManager
 IsResourceManifestGroupKnown: Manifest group name is empty or null\n
+Loaded %d resource digests for %s in %.3f seconds.\n
 MKV3TransferName
 MPropertyCustomEditor
 MResourceTypeForInfoType
 Manifest %s references non-existent resource '%s'\n
 No DATA block for resource\n
+No resource digest found for '%s'\n
 Only wrote %d (of %d) values when saving map!
 RESOURCE_MANIFEST_HANDLE_INVALID
 RESOURCE_TYPE_NONE
@@ -191,6 +198,7 @@ Range_t
 Re-entrant calls to CResourceSystem::PreShutdown()\n
 Reentrant call to CResourceSystem::BlockUntilManifestLoaded() while already in a frame update!\n
 Reentrant call to CResourceSystem::FrameUpdate()!\n
+Removed %d orphaned resource digests.\n
 Resource "%s" was explicitly loaded with a blocking load.\n
 Resource "%s" was not precached and could not be loaded by a just in time blocking load.
 Resource "%s" was not precached and could not be loaded by a just in time blocking load.\n
@@ -199,11 +207,14 @@ Resource leak tracking is not supported in this build.\n
 Resource system profile mode %s\n
 ResourceBinding_t
 ResourceBlockUntilManifestLoaded
+ResourceSystem/EnableResourceDigests
 ResourceSystem/ExitOnResourceLoadFailure
 ResourceSystem/SpewBlockingLoads
 ResourceSystemFrame
 ResourceSystemWaitingForFutureWork
+Saved %d resource digests in %.3f seconds.\n
 SetGrowSize
+Skipping saving resource digest because search path changed\n
 SphereBase_t
 Tried to double-register resource manager for two resource types! ( "%lld" and "%lld")\n
 Tried to install a NULL resource manager for resource type "%lld"!\n
@@ -211,6 +222,7 @@ Tried to install a placeholder resource manager for an existing resource type "%
 Tried to install two resource managers for the same resource type "%lld"!\n
 Tried to load resource reference '%s' from a value without a resource reference specific type.
 Tried to release UGC that hasn't been referenced: %lld\n
+Unable to ensure resource digest up to date outside of content builder or tools mode!\n
 UnregisterNamedManifest called, but we are not shutting down!!!\n
 Unsupported version %d for resource '%s' (Expected %d)\n
 Update_Internal
@@ -237,6 +249,7 @@ _include
 _localization_path
 bad_weak_ptr
 badresources_whitelist.txt
+binary
 ch.GetPointer() == rh
 enable_profiling
 flc_columns
@@ -259,6 +272,7 @@ newSerial == i + 1
 panorama_image
 pthis->HandleUtils_Deref( ch )->m_ResourceId == key
 pthis->StaticDeref( ch, true ) == nullptr
+readonly_resource_digest.vrd
 removed
 resource_leaks: Invalid resource name '%s'\n
 resource_leaks: No resource named '%s'\n
@@ -291,9 +305,10 @@ vpdi
 vphys
 vptest
 vrman
+vseq
 vsgraph
 vsndevts
-vsndstckvseq
+vsndstck
 vsurf
 vsvg
 vvis

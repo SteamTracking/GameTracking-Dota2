@@ -61,10 +61,8 @@ $SFXDetailBlendMode
 %s::%s (%u)
 %s::%s (Entity Output Handler)
 '%s' (%s) -> Chunk%d I%d 
-(builtin)
 (min=%g max=%g)
 *** Test failure: "%s"
-,m_nStride=%d m_pData=%p )
 .?AUCPulseCell_BooleanSwitchState_DebugInfo_t@@
 .?AUCPulseCell_IntervalTimer_DebugInfo_t@@
 .?AUCPulseCell_ObservableSwitchState_DebugInfo_t@@
@@ -80,7 +78,7 @@ $SFXDetailBlendMode
 .?AV<lambda_1>@?3??RenderBatchedCollections@CParticleCollection@@SAXAEAUParticleRenderingContext_t@@AEAUParticleBatchingContext_t@@@Z@
 .?AV<lambda_1>@?4??GPUSimulateParticles@CParticleCollection@@QEAAXPEAVIRenderContext@@W4GPUSimulationStage@@AEAVCRenderAttributes@@@Z@
 .?AV<lambda_1>@?4??UploadModelSurfaceForGPUSimulation@@YAXPEAVCParticleCollection@@AEBVCParticleModelInput@@I@Z@
-.?AV<lambda_1>@?CH@??RenderSelfInternal@CParticleCollection@@AEAAXAEAUParticleRenderingContext_t@@AEAUParticleBatchingContext_t@@I@Z@
+.?AV<lambda_1>@?CF@??RenderSelfInternal@CParticleCollection@@AEAAXAEAUParticleRenderingContext_t@@AEAUParticleBatchingContext_t@@I@Z@
 .?AV<lambda_2>@?7??Operate@C_OP_VelocityMatchingForce@@UEBAXPEAVCParticleCollection@@MPEAX@Z@
 .?AV<lambda_2>@?8??AddForces@C_OP_IntraParticleForce@@UEBAXPEAVFourVectors@@PEAVCParticleCollection@@AEBV?$CUtlLocalStackArray@T__m128@@$00@@HMPEAX@Z@
 .?AV<lambda_3>@?BA@???$VisitAllOverlappingPairs@$0A@@?$CObjectTree@HUParticleObjectTreeOptions_t@CParticleCollection@@@ObjectTree@@QEBAXAEBV?$function@$$A6AXPEBUObjectPairCollisionList_t@@@Z@std@@@Z@
@@ -201,6 +199,7 @@ $SFXDetailBlendMode
 .?AV?$CParticleFunctionDefinitionTyped@VC_OP_AlphaDecay@@@@
 .?AV?$CParticleFunctionDefinitionTyped@VC_OP_AttractToControlPoint@@@@
 .?AV?$CParticleFunctionDefinitionTyped@VC_OP_BasicMovement@@@@
+.?AV?$CParticleFunctionDefinitionTyped@VC_OP_BeamNoise@@@@
 .?AV?$CParticleFunctionDefinitionTyped@VC_OP_BoxConstraint@@@@
 .?AV?$CParticleFunctionDefinitionTyped@VC_OP_CPOffsetToPercentageBetweenCPs@@@@
 .?AV?$CParticleFunctionDefinitionTyped@VC_OP_CPVelocityForce@@@@
@@ -503,7 +502,7 @@ $SFXDetailBlendMode
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?3??RenderBatchedCollections@CParticleCollection@@SAXAEAUParticleRenderingContext_t@@AEAUParticleBatchingContext_t@@@Z@V?$CUtlVector@U?$pair@VCUtlString@@V?$variant@_NMH_KVCUtlString@@V?$Vec4D@M@@PEAURenderResourceHandle_t__@@Umonostate@std@@@std@@@std@@HV?$CUtlVectorMemory_Growable@U?$pair@VCUtlString@@V?$variant@_NMH_KVCUtlString@@V?$Vec4D@M@@PEAURenderResourceHandle_t__@@Umonostate@std@@@std@@@std@@H$0A@@@@@$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?4??GPUSimulateParticles@CParticleCollection@@QEAAXPEAVIRenderContext@@W4GPUSimulationStage@@AEAVCRenderAttributes@@@Z@V?$CUtlVector@U?$pair@VCUtlString@@V?$variant@_NMH_KVCUtlString@@V?$Vec4D@M@@PEAURenderResourceHandle_t__@@Umonostate@std@@@std@@@std@@HV?$CUtlVectorMemory_Growable@U?$pair@VCUtlString@@V?$variant@_NMH_KVCUtlString@@V?$Vec4D@M@@PEAURenderResourceHandle_t__@@Umonostate@std@@@std@@@std@@H$0A@@@@@$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?4??UploadModelSurfaceForGPUSimulation@@YAXPEAVCParticleCollection@@AEBVCParticleModelInput@@I@Z@X$$V@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?CH@??RenderSelfInternal@CParticleCollection@@AEAAXAEAUParticleRenderingContext_t@@AEAUParticleBatchingContext_t@@I@Z@V?$CUtlVector@U?$pair@VCUtlString@@V?$variant@_NMH_KVCUtlString@@V?$Vec4D@M@@PEAURenderResourceHandle_t__@@Umonostate@std@@@std@@@std@@HV?$CUtlVectorMemory_Growable@U?$pair@VCUtlString@@V?$variant@_NMH_KVCUtlString@@V?$Vec4D@M@@PEAURenderResourceHandle_t__@@Umonostate@std@@@std@@@std@@H$0A@@@@@$$V@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?CF@??RenderSelfInternal@CParticleCollection@@AEAAXAEAUParticleRenderingContext_t@@AEAUParticleBatchingContext_t@@I@Z@V?$CUtlVector@U?$pair@VCUtlString@@V?$variant@_NMH_KVCUtlString@@V?$Vec4D@M@@PEAURenderResourceHandle_t__@@Umonostate@std@@@std@@@std@@HV?$CUtlVectorMemory_Growable@U?$pair@VCUtlString@@V?$variant@_NMH_KVCUtlString@@V?$Vec4D@M@@PEAURenderResourceHandle_t__@@Umonostate@std@@@std@@@std@@H$0A@@@@@$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@?7??Operate@C_OP_VelocityMatchingForce@@UEBAXPEAVCParticleCollection@@MPEAX@Z@XPEBUObjectPairCollisionList_t@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@?8??AddForces@C_OP_IntraParticleForce@@UEBAXPEAVFourVectors@@PEAVCParticleCollection@@AEBV?$CUtlLocalStackArray@T__m128@@$00@@HMPEAX@Z@XPEBUObjectPairCollisionList_t@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_3>@?BA@???$VisitAllOverlappingPairs@$0A@@?$CObjectTree@HUParticleObjectTreeOptions_t@CParticleCollection@@@ObjectTree@@QEBAXAEBV?$function@$$A6AXPEBUObjectPairCollisionList_t@@@Z@std@@@Z@XHH@std@@
@@ -703,6 +702,7 @@ $SFXDetailBlendMode
 .?AVC_OP_AlphaDecay@@
 .?AVC_OP_AttractToControlPoint@@
 .?AVC_OP_BasicMovement@@
+.?AVC_OP_BeamNoise@@
 .?AVC_OP_BoxConstraint@@
 .?AVC_OP_CPOffsetToPercentageBetweenCPs@@
 .?AVC_OP_CPVelocityForce@@
@@ -1005,6 +1005,7 @@ $SFXDetailBlendMode
 .?AVISceneObjectListener@@
 .?AVISequence@@
 7?sk3mx>>*vn[9d
+9a\v6<
 <DEBUG-Only>
 <elt type not set>
 <non-RTTI type>
@@ -1116,6 +1117,7 @@ C:\buildworker\source2_dota_rel_2019_win64\build\src\particles\particle_sceneobj
 C:\buildworker\source2_dota_rel_2019_win64\build\src\particles\particle_sort.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\particles\particlecollection.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\particles\particlesystemmgr.cpp
+C:\buildworker\source2_dota_rel_2019_win64\build\src\thirdparty\tinybvh\inc_tiny_bvh.h
 CBufferString
 CColorGradient
 CEntityNameString
@@ -1128,7 +1130,7 @@ CKV3TransferInterface_PulseEnum_Load
 CONTENT ERROR: Unable to find %s '%s' in model '%s' referenced in particle system '%s'\n
 CP %d
 CParticleCollection::AllocateSharedGPUBufferSlots Slot %d BDAOffset %d: %s\n
-CParticleCollection::EvaluatePerFrameGPUSimulationState(3906): 
+CParticleCollection::EvaluatePerFrameGPUSimulationState(3895): 
 CParticleCollection::GenerateSortedIndexList
 CParticleCollection::InitializeNewParticles
 CParticleCollection::SetControlPointOrientationFLU
@@ -1138,15 +1140,12 @@ CParticleCollectionBindingInstance::HACK_UnusedBinding
 CParticleFloatInput::MEmitKV3TransferPreLoadFn failed\n
 CParticleNamedValueRef
 CParticleObjectDesc
-CParticleObjectDesc::OnPreRender(361): 
 CParticleSnapshot::%s - Invalid attribute mapping specified (must be one-to-one)!\n
 CParticleSystemMgr::CreateParticleCollection( Name String )
 CParticleSystemMgr::FindParticleSystem
 CParticleSystemMgr::InitAttributeTable has an out-of-date attribute list! (element %d not set up)\n
 CParticleTransformInput::MEmitKV3TransferPreLoadFn failed\n
 CParticleVecInput::MEmitKV3TransferPreLoadFn failed\n
-CParticleVecInputEvaluator(
-CParticleVecInputEvaluator(m_nHeadPadding=%d,
 CPiecewiseCurve
 CPulseArraylib
 CPulseArraylib::ArrayAppend
@@ -1247,6 +1246,7 @@ CPulseMathlib::Log10
 CPulseMathlib::Log2
 CPulseMathlib::MakeAngle
 CPulseMathlib::MakeAngleFromForwardVector
+CPulseMathlib::MakeAngleFromForwardVectorWithReferenceUp
 CPulseMathlib::MakeColor
 CPulseMathlib::MakeTransform
 CPulseMathlib::MakeVector
@@ -1365,6 +1365,7 @@ Clamp value to range (float)
 Clamp value to range (int)
 Clamp vector
 Class does not allow allocation from its schema binding
+Classic Beam Noise
 Closest Point On Line
 Closest Point On Line Segment
 Closest Point On World Line
@@ -1418,7 +1419,7 @@ Cull relative to model
 Cull relative to plane
 Cull relative to ray trace environment
 Cull relative to sky visibility
-Cull relative to sphere
+Cull relative to sphere or capsule
 Cull when crossing plane
 Cull when crossing sphere
 Cursor Has Tag
@@ -1444,7 +1445,6 @@ Domain: %s\n
 Dot Product Vector
 Dot Product of Vector a 
 Drive CP from global sound float
-Elapsed time = %f\n
 Element Access R%d <- R%d[R%d]
 Emit continuously
 Emit instantaneously
@@ -1506,6 +1506,7 @@ Fail Outflow
 Failed to allocate an instance of a class of type '%s'
 Failed to allocate an instance of class '%s' (type '%s')
 Failed to init snapshot data for resource '%s'\n
+Features/GPUParticles
 Finalize Bricks
 Find all the yielded cursors on this graph and cancel them.
 Find all the yielded cursors on this graph with the matching tag and cancel them.
@@ -1643,6 +1644,7 @@ Is In Test Mode
 Is Valid Vector
 Is Valid World Vector
 Jump to Instr I%d
+KAT\tKAT\tKAT\tKAT\tK
 KeyValues3
 Kill All Other Cursors
 Kill Cursors With Tag
@@ -1723,6 +1725,7 @@ MVectorIsSometimesCoordinate
 Made disabling operators + children actually fully work.\n
 Make Angle
 Make Angle From Forward Vector
+Make Angle From Forward Vector With Reference Up
 Make Color
 Make Transform
 Make Vector
@@ -1738,6 +1741,7 @@ Make a Vector from component parts.
 Make a Vector2D from component parts.
 Make a World Vector from component parts.
 Make an Angle from a Forward Vector
+Make an Angle from a Forward Vector, with a reference Up vector to influence final rotation
 Make an Angle from component parts
 Manual Animation Frame
 Max Float
@@ -1864,7 +1868,6 @@ Particles/Budget_ProfilePoint3US
 Particles/Budget_ProfilePoint4US
 Particles/Budget_RenderUS
 Particles/Budget_SimulationUS
-Particles/GPUParticles
 Particles/MixedResoluion/Slices
 Particles/ParticlePixelCBSlot
 Particles/ParticleTextureBaseSlot
@@ -2061,7 +2064,7 @@ Render sprite trail
 Render sprites
 Render standard light
 Render volumetric smoke
-RenderOps_Init(15280): 
+RenderOps_Init(15516): 
 RenderSimpleModelCollection is missing a model to render
 Repeatedly Trigger Child Group
 Restart effect after duration
@@ -2258,6 +2261,8 @@ TextureLayer4
 This is the overall duration. If -1 timer will continue forever. During this duration, we will fire a new child cursor at each Interval.
 Time since the start of the timer
 Time varying force
+TinyBVH: %s
+TinyBVHFatalError
 Took %g uS per iteration to create+destroy %s, %gUs for create+sim
 Total Frames
 Total Render (us)
@@ -2401,6 +2406,7 @@ default_sort
 deg2rad
 densityVolume.InterpolatedVoxel( 0, Vector( 0.f, 0.f, 0.f ) )=%?
 domain_scope
+electrified
 element
 error.vpcf
 exp2
@@ -2485,7 +2491,6 @@ m_Stops
 m_TagValue
 m_bConditionValue
 m_bFirstEvaluate
-m_buffer=
 m_flSlopeIncoming
 m_flSlopeOutgoing
 m_hCursorOnOtherGraph
@@ -2508,7 +2513,6 @@ max_render
 max_sim
 medium
 mesh group
-nFirstParticle=%?
 nFormat
 nKillPriority
 nMaxElements
@@ -2521,6 +2525,7 @@ not obeying particle system stencil of failure to parse stencil comparison strin
 not rendering particle system because of failure ot parse stencil write string %s\n
 num_particles
 o\t\raHC
+on_fire
 opacity
 operators
 optionallycompressedtangentframe
@@ -2626,7 +2631,6 @@ translucent
 type_restriction_is_enum_flags
 vLineA
 vLineB
-vMins=%?
 vPoint
 value0
 value1
@@ -2635,6 +2639,7 @@ value4
 value:fulltype
 vec2
 vec2ang
+vec2angUp
 vec2wvec
 vec4
 vecValue
@@ -2642,6 +2647,7 @@ vecValueA
 vecValueB
 very_fast
 vn[90
+water
 worldTransformInverse
 wvec
 wvec2vec

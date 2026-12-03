@@ -69,6 +69,7 @@
 #endif
 #if defined(__cplusplus)
 #line
+$Element
 %*s 
 %10s
 %13s
@@ -96,7 +97,7 @@
 (channel = 
 (end of input).\n\t This indicates a poorly specified lexer RULE\n\t or unterminated input element such as: "STRING["]\n
 (unnamed)
-*** CVfx::StartupSanityCheck(7556): Programmer Error! The order of VfxVariableSourceType_t does not match s_shaderVariableSource!\n
+*** CVfx::StartupSanityCheck(7668): Programmer Error! The order of VfxVariableSourceType_t does not match s_shaderVariableSource!\n
 *** Error adding variable to array!\n
 *** Error masking unused parts! Equal sign not found after token "%s"! (line %d)\n
 *** Error! Multiple dynamic combos are putting the same constant (%s) in different descriptor sets. This won't work correctly.\n
@@ -105,12 +106,12 @@
 *** Error! Multiple dynamic combos are putting the same texure (%s) in different descriptor set slots. This won't work correctly.\n
 *** Problem remapping texture reference!\n
 *** UNKNOWN ***
-*** VfxInit(188): Don't call VfxInit() more than once!
-*** VfxInit(196): g_pFullFileSystem must be set up before calling VfxInit!\n
-*** VfxPopulateSourceCache(1221): Error opening file "%s"!\n\n
-*** VfxPopulateSourceCache(1229): Error opening file "%s"!\n\n
-*** VfxReadAndPrepForCrc(1381): Source cache incomplete, file "%s" missing!\n\n
-*** VfxReadAndPrepForCrc(1393): Error masking unused parts for "%s"!\n\n
+*** VfxInit(189): Don't call VfxInit() more than once!
+*** VfxInit(197): g_pFullFileSystem must be set up before calling VfxInit!\n
+*** VfxPopulateSourceCache(1222): Error opening file "%s"!\n\n
+*** VfxPopulateSourceCache(1230): Error opening file "%s"!\n\n
+*** VfxReadAndPrepForCrc(1382): Source cache incomplete, file "%s" missing!\n\n
+*** VfxReadAndPrepForCrc(1394): Error masking unused parts for "%s"!\n\n
 , GetFont used
 , LoadFont used
 , at offset %d
@@ -232,6 +233,8 @@
 //---------------------------------------------------------------------------//\n
 //-----------------------------------\n
 0123456789)"
+1\fC=1\fC=1\fC=
+333?
 333?+
 33s?+
 : lexer error %d :\n\t%s at offset %d, 
@@ -246,19 +249,20 @@
 <no text for the token>
 <non-RTTI type>
 =\t ();,\n\r<>
+A%mB
 A%mB,
 ANTLR3_EXCEPTION number %d (%08X).\n
 ANTLR3_EXCEPTION: %s\n
 Actually dude, we didn't seem to be expecting anything here, or at least\n
 AddFontMemResourceEx
-AddRenderStateValueLoadToCommandBuffer(1895): Invalid data type for render state variable %s in material "%s"!\n
-AddRenderStateValueLoadToCommandBuffer(1936): Invalid data type for render state variable %s in material "%s"!\n
-AddRenderStateValueLoadToCommandBuffer(2022): Invalid data type for render state variable %s in material "%s"!\n
-AddRenderStateValueLoadToCommandBuffer(2030): Invalid variable source type for render state variable %s in material "%s"!\n
-AddRenderStateVariableToCommandBuffer(2095): Unsupported render state type in material "%s"!\n
-AddRenderStateVariableToCommandBuffer(2243): Unsupported render state in material "%s"!\n
-AddSamplerStateVariableToCommandBuffer(2316): Unsupported sampler state type for "%s" in material "%s"!\n
-AddSamplerStateVariableToCommandBuffer(2338): Unsupported sampler state type for "%s" in material "%s"!\n
+AddRenderStateValueLoadToCommandBuffer(1898): Invalid data type for render state variable %s in material "%s"!\n
+AddRenderStateValueLoadToCommandBuffer(1939): Invalid data type for render state variable %s in material "%s"!\n
+AddRenderStateValueLoadToCommandBuffer(2025): Invalid data type for render state variable %s in material "%s"!\n
+AddRenderStateValueLoadToCommandBuffer(2033): Invalid variable source type for render state variable %s in material "%s"!\n
+AddRenderStateVariableToCommandBuffer(2098): Unsupported render state type in material "%s"!\n
+AddRenderStateVariableToCommandBuffer(2246): Unsupported render state in material "%s"!\n
+AddSamplerStateVariableToCommandBuffer(2319): Unsupported sampler state type for "%s" in material "%s"!\n
+AddSamplerStateVariableToCommandBuffer(2341): Unsupported sampler state type for "%s" in material "%s"!\n
 All Bad! Talk to Brian and Alex. g_pRenderHardwareConfig is NULL which means we won't load this material correctly: %s\n
 All static combo permutations currently loaded:\n
 All static combos set to zero
@@ -362,10 +366,10 @@ CUtlMemoryBlockAllocator<struct CFontTextureCache::Page_t,class CMemAllocAllocat
 CUtlMemoryBlockAllocator<struct UtlRBTreeNode_t<struct CFontTextureCache::CacheEntry_t,unsigned short>,class CMemAllocAllocator>::AddPage
 CUtlNTree overflow!\n
 CUtlStreamBuffer does not support TEXT_BUFFER's use CUtlBuffer\n
-CVfx::CreateFromVcs(8264): Error opening file %s\n
-CVfx::CreateFromVcs(8297): VCS3 %s Load Failure: %s\n
-CVfx::CreateFromVcs(8310): VCS3 %s Load Failure: %s\n
-CVfx::CreateFromVcs(8339): VCS %s Unserialize hit EOF\n
+CVfx::CreateFromVcs(8376): Error opening file %s\n
+CVfx::CreateFromVcs(8409): VCS3 %s Load Failure: %s\n
+CVfx::CreateFromVcs(8422): VCS3 %s Load Failure: %s\n
+CVfx::CreateFromVcs(8451): VCS %s Unserialize hit EOF\n
 CVfx::ParseResourceFileHeader
 CVfxStaticComboData::Decompress
 Cannot allocate abstract class
@@ -440,22 +444,22 @@ G(knN
 GLSL.std.450
 Geometry Shader
 GetCharABCWidthsW
-GetDefaultValueFromVariableDescription(411): Trying to set VFX_VARIABLE_TYPE_MATRIX_* but this isn't supported yet! In material "%s"\n
-GetDefaultValueFromVariableDescription(416): Bad VFX_VARIABlE type for VFX_VARIABLE_SOURCE_SET_BY_ARTIST %s in material "%s"!\n
+GetDefaultValueFromVariableDescription(414): Trying to set VFX_VARIABLE_TYPE_MATRIX_* but this isn't supported yet! In material "%s"\n
+GetDefaultValueFromVariableDescription(419): Bad VFX_VARIABlE type for VFX_VARIABLE_SOURCE_SET_BY_ARTIST %s in material "%s"!\n
 GetGlyphOutlineA
-GetRenderStateValue(1095): Invalid data type for render state variable %s in material "%s"!\n
-GetRenderStateValue(1148): Invalid data type for render state variable %s in material "%s"!\n
-GetRenderStateValue(1155): Error evaluating expression for render state variable %s in material "%s"!\n
-GetRenderStateValue(1161): Invalid variable source type for render state variable %s in material "%s"!\n
-GetSpecConstantValues(1351): Specialization constant "%s" in material "%s" is driven by a DynamicParams expression, which cannot be baked into the shader.\n
-GetSpecConstantValues(1361): Could not evaluate specialization constant "%s" in material "%s"! Talk to a programmer!\n
-GetSpecConstantValues(1381): Specialization constant "%s" (id %u) in material "%s" resolved to both %u and %u.\n
-GetValueFromDynamicMaterialParam(553): Trying to set VFX_VARIABLE_TYPE_MATRIX_* but this isn't supported yet! In material "%s"\n
-GetValueFromDynamicMaterialParam(558): Bad VFX_VARIABlE type for VFX_VARIABLE_SOURCE_SET_BY_ARTIST %s in material "%s"!\n
-GetValueFromMaterialParam(471): Trying to set VFX_VARIABLE_TYPE_MATRIX_* but this isn't supported yet! In material "%s"\n
-GetValueFromMaterialParam(476): Bad VFX_VARIABlE type for VFX_VARIABLE_SOURCE_SET_BY_ARTIST %s in material "%s"!\n
-GetValueFromMaterialParamAsVector4D(1595): Trying to set VFX_VARIABLE_TYPE_MATRIX_* but this isn't supported yet! In material "%s"\n
-GetValueFromMaterialParamAsVector4D(1600): Bad VFX_VARIABlE type for VFX_VARIABLE_SOURCE_SET_BY_ARTIST %s in material "%s"!\n
+GetRenderStateValue(1098): Invalid data type for render state variable %s in material "%s"!\n
+GetRenderStateValue(1151): Invalid data type for render state variable %s in material "%s"!\n
+GetRenderStateValue(1158): Error evaluating expression for render state variable %s in material "%s"!\n
+GetRenderStateValue(1164): Invalid variable source type for render state variable %s in material "%s"!\n
+GetSpecConstantValues(1354): Specialization constant "%s" in material "%s" is driven by a DynamicParams expression, which cannot be baked into the shader.\n
+GetSpecConstantValues(1364): Could not evaluate specialization constant "%s" in material "%s"! Talk to a programmer!\n
+GetSpecConstantValues(1384): Specialization constant "%s" (id %u) in material "%s" resolved to both %u and %u.\n
+GetValueFromDynamicMaterialParam(556): Trying to set VFX_VARIABLE_TYPE_MATRIX_* but this isn't supported yet! In material "%s"\n
+GetValueFromDynamicMaterialParam(561): Bad VFX_VARIABlE type for VFX_VARIABLE_SOURCE_SET_BY_ARTIST %s in material "%s"!\n
+GetValueFromMaterialParam(474): Trying to set VFX_VARIABLE_TYPE_MATRIX_* but this isn't supported yet! In material "%s"\n
+GetValueFromMaterialParam(479): Bad VFX_VARIABlE type for VFX_VARIABLE_SOURCE_SET_BY_ARTIST %s in material "%s"!\n
+GetValueFromMaterialParamAsVector4D(1598): Trying to set VFX_VARIABLE_TYPE_MATRIX_* but this isn't supported yet! In material "%s"\n
+GetValueFromMaterialParamAsVector4D(1603): Bad VFX_VARIABlE type for VFX_VARIABLE_SOURCE_SET_BY_ARTIST %s in material "%s"!\n
 Glyph Miss: FontHandle_t:0x%8.8llx (%s), %s\n
 GraphicsMisc
 HEADER
@@ -463,6 +467,8 @@ HEX_DIGIT
 I could not work out what I was expecting, like so many of us these days!\n
 IKV3TransferInterface_ResourceLoad
 IKV3TransferInterface_ResourceSave
+ISGN4
+ISGN<
 IS_DIRECTX
 IS_PC
 IS_SM_
@@ -532,6 +538,7 @@ NoZPrepass
 Not safe to 'new' this class due to alignment requirements
 OCTAL_ESC
 OSGN
+OSGN,
 PC SM 5.0 (D3D11)
 PC SM 5.0 (VULKAN)
 PC SM 6.0 (VULKAN)
@@ -545,6 +552,7 @@ PS_CS
 PS_RENDER_STATE
 PS_RS
 PS_RTX
+PackedInstanceData_t
 Parser encountered %i errors parsing compile targets expression "%s"\n
 PerViewConstantBufferVR_t
 PerViewConstantBuffer_t
@@ -568,11 +576,15 @@ RepresentativeTexture
 Requires
 Requires%d
 Requires%d( 
+SHEX Q
+SHEXTe
 SHEXt[
+SPV_KHR_physical_storage_buffer
 SPV_KHR_storage_buffer_storage_class
 SUPPORTS_CS
 SUPPORTS_GS
 SV_ClipDistance
+SV_IsFrontFace
 SV_Position
 SV_Target
 S_DEBUG_ASSERTS_ENABLED
@@ -581,6 +593,7 @@ S_GPU_DEVICE_ID
 S_GPU_VENDOR_ID
 S_MOLTEN_VK
 S_NEEDS_MESHLET_OVERFLOW_HANDLING
+S_OPACITY_MICROMAPS
 S_REVERSE_DEPTH_BUFFER
 S_SHADER_QUALITY
 S_SUBGROUP_WAVE_OPS
@@ -588,15 +601,15 @@ S_SUPPORTS_CLIP_DISTANCE
 S_SUPPORTS_DX_11_1
 S_TOOLS_ENABLED
 S_VR
-SetRenderStateValueFromVariable(1220): Unsupported render state type in material "%s"!\n
-SetSamplerStateValueFromVariable(1238): Sampler index %d out of bounds for "%s" in material "%s"!\n
-SetSamplerStateValueFromVariable(1311): Unsupported sampler state type for "%s" in material "%s"!\n
+SetRenderStateValueFromVariable(1223): Unsupported render state type in material "%s"!\n
+SetSamplerStateValueFromVariable(1241): Sampler index %d out of bounds for "%s" in material "%s"!\n
+SetSamplerStateValueFromVariable(1314): Unsupported sampler state type for "%s" in material "%s"!\n
 SetSubTextureRGBA: Invalid texture id %i\n
 SetTextAlign
 SetTextureRGBA: Invalid texture id %i\n
-SetVariable(1472): Could not bind constant buffer "%s" because the constant buffer handle was invalid in material "%s"!\n
-SetVariable(1489): Error setting constant for REGISTER_FLOAT4 for "%s" in material "%s"! Talk to a programmer!\n
-SetVariableValue(1003): Unknown variable type for %s in material "%s"!\n
+SetVariable(1475): Could not bind constant buffer "%s" because the constant buffer handle was invalid in material "%s"!\n
+SetVariable(1492): Error setting constant for REGISTER_FLOAT4 for "%s" in material "%s"! Talk to a programmer!\n
+SetVariableValue(1006): Unknown variable type for %s in material "%s"!\n
 Shader %s attribute "%s" has inconsistent value or type across multiple shaders of a feature combo! [
 Shader %s doesn't support compile target %s\n
 Shader Quality set to %d\n
@@ -671,7 +684,8 @@ Vertex Shader
 VertexColorUVPos_t
 VertexUVPosColorNormalAndTangent_t
 VfxComboType_t
-VfxDynamicShaderCompile(), C:\buildworker\source2_dota_rel_2019_win64\build\src\vfx\vfx_common.cpp:8921
+VfxCompileTargetIsInPlatformGroup
+VfxDynamicShaderCompile(), C:\buildworker\source2_dota_rel_2019_win64\build\src\vfx\vfx_common.cpp:9033
 VfxInit
 VfxLoadShaderSource(16): Cannot use absolute paths for shader includes. Found %s\n
 VfxLoadShaderSource(77): Cannot read file "%s"\n
@@ -707,13 +721,13 @@ WARNING: Invalid resource version (%d): %s\n
 \n*** A feature in %s doesn't start with "F_"! Aborting shader compile!\n\n
 \n*** A static combo in %s doesn't start with "S_"! Aborting shader compile!\n\n
 \n*** CMaterial2::LoadShadersAndSetupModes(1601): Error! Trying to load material "%s" without any params!\n
-\n*** CVfx::ParseBoolFromFile(6866): Error opening file "%s"!\n\n
-\n*** CVfx::ParseCombosAndRulesFromFileHelper(7063): Error opening file "%s"!\n\n
-\n*** CVfx::ParseDescriptionFromFile(6951): Error opening file "%s"!\n\n
-\n*** CVfx::ParseFeaturesFromFile(6552): Error opening file "%s"!\n\n
-\n*** CVfx::ParseIncludeFiles(6510): Error opening include file in features list"%s"!\n\n
-\n*** CVfx::ParseModesFromFile(6360): Error opening file "%s"!\n\n
-\n*** CVfx::ParseVersionFromFile(6912): Error opening file "%s"!\n\n
+\n*** CVfx::ParseBoolFromFile(6978): Error opening file "%s"!\n\n
+\n*** CVfx::ParseCombosAndRulesFromFileHelper(7175): Error opening file "%s"!\n\n
+\n*** CVfx::ParseDescriptionFromFile(7063): Error opening file "%s"!\n\n
+\n*** CVfx::ParseFeaturesFromFile(6664): Error opening file "%s"!\n\n
+\n*** CVfx::ParseIncludeFiles(6622): Error opening include file in features list"%s"!\n\n
+\n*** CVfx::ParseModesFromFile(6472): Error opening file "%s"!\n\n
+\n*** CVfx::ParseVersionFromFile(7024): Error opening file "%s"!\n\n
 \n*** Combo "%s" in %s doesn't match a known combo source!\n\n
 \n*** Combo "%s" in %s either does not follow the 0..N format, is not a valid dynamic combo name, or doesn't match an existing feature or mode argument!\n\n
 \n*** Combo "%s" in %s has arg %s that doesn't match an existing feature!\n\n
@@ -768,8 +782,8 @@ WARNING: Invalid resource version (%d): %s\n
 \n*** Unable to parse Version in HEADER section of %s!\n\n
 \n*** Unknown rule "%s" in %s!\n\n
 \n*** Unknown text found in FEATURES section in %s: "%s"\n\n
-\n*** VfxGetCompileTargetsFromVfxFile(1496): Error opening file "%s"!\n\n
-\n*** VfxGetUsedShaderProgramsFromVfxFile(1573): Error opening file "%s"!\n\n
+\n*** VfxGetCompileTargetsFromVfxFile(1497): Error opening file "%s"!\n\n
+\n*** VfxGetUsedShaderProgramsFromVfxFile(1574): Error opening file "%s"!\n\n
 \n//-----------------------------------\n
 \nCMaterial2::LoadShadersAndSetupModes(1596): Error! Material "%s" is already loaded!\n
 \nCMaterial2::LoadShadersAndSetupModes(1627): Cannot find shader entry in material "%s"! Using error.vfx!\n
@@ -790,13 +804,26 @@ WARNING: Invalid resource version (%d): %s\n
 \nUsage: mat_assert_on_shader_use [shader_substring]\n       (no arguments disables the assert)\n\nExample: mat_assert_on_shader_use error.vfx - Assert when the error shader is used\n         mat_assert_on_shader_use sky       - Assert when sky.vfx or sky_cheap.vfx is used\n\n
 \nVCS file format is invalid for %s\n
 \nVCS file version is %d instead of %d for %s\n
-\nVfxDynamicShaderCompile(9002): Dynamic shader compile failed for %s in "%s"!\n
+\nVfxDynamicShaderCompile(9114): Dynamic shader compile failed for %s in "%s"!\n
+\n\n\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
 \n\t%02i%% (%i/%i)
 \n\t\tDynamic:
+\n\v\t\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
 \src\shaders\
 \t The lexer was matching from line %d, offset %d, which\n\t 
 \t%.*s\n
+\t\n\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
 \t\tStatic:
+\t\t\n\v\v\n\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
+\t\t\n\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
+\t\t\t\t\n\n\v\v\v\t\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
+\t\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
+\v\t\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
+\v\v\t\t\t\t\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
+\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
+\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
+\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
+\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
 ^^^ Attribute-based texture warning is now disabled after outputting 50 warnings.\n
 ^^^ Constant buffer warning is now disabled after outputting 50 warnings.\n
 __Attribute__
@@ -846,7 +873,9 @@ expected an integer or the name of a #define
 expected an integer, got "%.*s" ( #define names can be used in combo declarations and rules, but not in FEATURES )
 externaldescriptorset
 features
+fff?
 fff?+
+fff?8 
 firstrenderstatelement < 0 : i = %d, frse = %d\n
 float2
 float3
@@ -856,17 +885,29 @@ float4x3
 float4x4
 frac
 g_bFogTypeEnabled
+g_bIsToolsView
+g_bOtherEnabled3
 g_bOtherFxEnabled
 g_bRoughnessParams
+g_bShaderPerfTest
 g_bStereoEnabled
 g_bTexCoordScaleByModel
 g_bUseSecondaryUvForDetailTexture
 g_bWrinkleOverride
+g_flAoProxyDownres
+g_flBeginMixingRoughness
+g_flCablePixelRadiusScale
 g_flDetailNormalStrength
 g_flDetailTexCoordRotation
 g_flDirectionalLightmapMinZ
 g_flDirectionalLightmapStrength
+g_flEnvMapPositionBias
 g_flEnvMapScalar
+g_flEnvPuddleRippleDirection
+g_flEnvPuddleRippleStrength
+g_flEnvRainStrength
+g_flEnvWetnessCoverage
+g_flEnvWetnessDryingAmount
 g_flFadeExponent
 g_flFarPlane
 g_flFogBlendToBackground
@@ -877,15 +918,30 @@ g_flHenyeyGreensteinCoeff
 g_flInvFogRange
 g_flLightBinnerFarPlane
 g_flLightMapScalar
+g_flMBOIT_Bias
+g_flMBOIT_LogFar
+g_flMBOIT_LogNear
+g_flMBOIT_Overestimation
+g_flMBOIT_Scale
+g_flMixedResolutionViewportScale
 g_flMod2xIdentity
 g_flModelTintAmount
 g_flNearPlane
 g_flNegFogStartOverFogRange
 g_flPad2
+g_flProbeClampPlaneDistance
+g_flRealTime
+g_flScopeMagnification
+g_flShaderFeatureTestValue
 g_flStereoCameraIndex
 g_flTime
 g_flToneMapScalarGamma
 g_flToneMapScalarLinear
+g_flToolsVisCubemapReflectionRoughness
+g_flUnusedAfterAo
+g_flUnusedEnvironmentEffect1
+g_flUnusedEnvironmentEffect2
+g_flUnusedEnvironmentEffect3
 g_flViewportMaxZ
 g_flViewportMinZ
 g_flWindAnimationAmplitudeX
@@ -895,6 +951,7 @@ g_flWindAnimationRate
 g_flWindAnimationVarianceInSpace
 g_flWrinkleOverride
 g_mVolFogFromWorld
+g_matPrimaryViewWorldToProjection
 g_matProjectionToWorld
 g_matViewToProjection
 g_matWorldToProjection
@@ -904,8 +961,32 @@ g_matvCubeFogSkyWsToOs
 g_nScaleTexCoordUByModelScaleAxis
 g_nScaleTexCoordVByModelScaleAxis
 g_sTransformTexture
+g_tBRDFLookupTextureIndex
+g_tBlueNoiseTextureIndex
+g_tCubemapFogTextureIndex
+g_tDynamicAmbientOcclusionDepthIndex
+g_tDynamicAmbientOcclusionTextureIndex
+g_tExtra_MomentIndex
+g_tLowShaderQualityFallbackCubemap
+g_tMomentsIndex
+g_tParticleShadowBufferIndex
+g_tRainRipplesTextureIndex
+g_tSSAOIndex
+g_tSnowSparkleTextureIndex
 g_tTransformTexture
+g_tUnused0
+g_tUnused1
+g_tUnused2
+g_tUnusedTextureIndex1
+g_tUnusedTextureIndex2
+g_tUnusedTextureIndex3
+g_tWetnessDropletsTextureIndex
+g_tWetnessFlowingTextureIndex
+g_tWetnessWavesTextureIndex
+g_tZeroth_MomentIndex
+g_vAoProxyDepthInvTextureSize
 g_vAoProxyDownres
+g_vBlueNoiseMask
 g_vCameraAngles
 g_vCameraDirWs
 g_vCameraPositionWs
@@ -914,6 +995,8 @@ g_vCameraUpDirWs
 g_vClipPlane0
 g_vColorTint
 g_vCubeFogCullingParams
+g_vCubeFogCullingParams_MaxOpacity
+g_vCubeFog_ExposureBias
 g_vCubeFog_Height_Offset_Scale_Exponent_Log2Mip
 g_vCubeFog_Offset_Scale_Bias_Exponent
 g_vDepthPsToVsConversion
@@ -941,6 +1024,7 @@ g_vPerViewConstantExtraData0
 g_vPerViewConstantExtraData1
 g_vPerViewConstantExtraData2
 g_vPerViewConstantExtraData3
+g_vPlayerVisibilityParams
 g_vPositionKeyFramesInvDim
 g_vRenderTargetSize
 g_vSphericalVignetteBiasAndScale
@@ -969,6 +1053,7 @@ game_controls
 gamelayer
 gs_5_0
 gs_6_0
+iEJA
 iEJA+
 int2
 int3
@@ -1102,6 +1187,10 @@ modes
 ms_6_5
 nBatchIndices <= 16384
 nBatchIndices <= nMaxIndexCountPerPass
+nPrevFrameTransformIndex
+nSrgbColor
+nTransformIndex
+nVertexCacheOffset
 near '%c' :\n
 near char(%#02X) :\n
 normalize_safe
@@ -1156,6 +1245,7 @@ texture2dindex
 texture3dindex
 texturecubearrayindex
 texturecubeindex
+v8>2
 vfx_dx11
 vfx_vulkan
 vfxc

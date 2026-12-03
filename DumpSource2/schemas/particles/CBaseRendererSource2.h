@@ -26,6 +26,7 @@ class CBaseRendererSource2 : public CParticleFunctionRenderer
 	// MPropertySortPriority = 600
 	SpriteCardShaderType_t m_nShaderType;
 	// MPropertyFriendlyName = "Custom Shader"
+	// MPropertyAttributeSuggestionName = "particle_custom_shader"
 	// MPropertySuppressExpr = "m_nShaderType != SPRITECARD_SHADER_CUSTOM"
 	// MPropertySortPriority = 600
 	CUtlString m_strShaderOverride;
@@ -89,7 +90,7 @@ class CBaseRendererSource2 : public CParticleFunctionRenderer
 	bool m_bGammaCorrectVertexColors;
 	// MPropertyFriendlyName = "Saturate color pre alphablend"
 	// MPropertySortPriority = 300
-	// MPropertySuppressExpr = "mod != dota && mod != hlx"
+	// MPropertySuppressExpr = "!gameinfofeature( 'ParticleSaturateColorPreAlphaBlend' )"
 	bool m_bSaturateColorPreAlphaBlend;
 	// MPropertyFriendlyName = "add self amount over alphablend"
 	// MPropertySortPriority = 300
@@ -113,11 +114,11 @@ class CBaseRendererSource2 : public CParticleFunctionRenderer
 	CParticleCollectionRendererFloatInput m_flFogAmount;
 	// MPropertyFriendlyName = "Apply fog of war to color"
 	// MPropertySortPriority = 300
-	// MPropertySuppressExpr = "mod != dota"
+	// MPropertySuppressExpr = "!gameinfofeature( 'ParticleFogOfWarTint' )"
 	bool m_bTintByFOW;
 	// MPropertyFriendlyName = "Apply global light to color"
 	// MPropertySortPriority = 300
-	// MPropertySuppressExpr = "mod != dota"
+	// MPropertySuppressExpr = "!gameinfofeature( 'ParticleGlobalLightTint' )"
 	bool m_bTintByGlobalLight;
 	// MPropertyStartGroup = "Color and alpha adjustments/Alpha Reference"
 	// MPropertyFriendlyName = "alpha reference"
@@ -172,14 +173,14 @@ class CBaseRendererSource2 : public CParticleFunctionRenderer
 	bool m_bOnlyRenderInEffectsBloomPass;
 	// MPropertyFriendlyName = "Only Render in effects water pass"
 	// MPropertySortPriority = 1050
-	// MPropertySuppressExpr = "mod != csgo && mod != hlx"
+	// MPropertySuppressExpr = "!gameinfofeature( 'ParticleEffectsWaterRenderPass' )"
 	bool m_bOnlyRenderInEffectsWaterPass;
 	// MPropertyFriendlyName = "Use Mixed Resolution Rendering"
 	// MPropertySortPriority = 1200
 	bool m_bUseMixedResolutionRendering;
 	// MPropertyFriendlyName = "Only Render in effects game overlay pass"
 	// MPropertySortPriority = 1210
-	// MPropertySuppressExpr = "mod != csgo"
+	// MPropertySuppressExpr = "!gameinfofeature( 'ParticleEffectsGameOverlayRenderPass' )"
 	bool m_bOnlyRenderInEffecsGameOverlay;
 	// MPropertyStartGroup = "Stencil"
 	// MPropertyFriendlyName = "stencil test ID"

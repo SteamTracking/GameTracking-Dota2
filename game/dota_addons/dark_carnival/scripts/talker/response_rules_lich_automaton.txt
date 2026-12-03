@@ -1,0 +1,159 @@
+criterion "IsLichAutomaton" "classname" "npc_dota_lich_automaton" weight 5 required
+criterion "IsLichAutomatonDeadMansDrift" "ability_name" "dark_carnival_lich_automaton_dead_mans_drift" weight 5 required
+criterion "IsLichAutomatonChainFrost" "ability_name" "dark_carnival_lich_automaton_chain_frost_linear" weight 5 required
+criterion "IsLichAutomatonIceSpire" "ability_name" "dark_carnival_lich_automaton_lich_ice_spire" weight 5 required
+criterion "IsLichAutomatonImpendingGaze" "ability_name" "dark_carnival_lich_automaton_impending_gaze" weight 5 required
+criterion "IsLichAutomatonHypothermia" "ability_name" "dark_carnival_lich_automaton_hypothermia" weight 5 required
+
+Response lich_automaton_CustomIsBossIntro
+{
+	speak "lich_auto_lich_spawn_02"
+	speak "lich_auto_lich_spawn_03"
+	speak "lich_auto_lich_spawn_04"
+	speak "lich_auto_lich_spawn_05"
+}
+
+Rule lich_automaton_CustomIsBossIntro_Rule
+{
+	criteria Custom IsLichAutomaton IsBossIntro
+	response lich_automaton_CustomIsBossIntro
+}
+
+Response lich_automaton_CustomIsAbilityUseIsLichAutomatonDeadMansDrift
+{
+	speak "lich_auto_lich_move_14" respeakdelay 20
+	speak "lich_auto_lich_move_04" respeakdelay 20
+	speak "lich_auto_lich_move_13" respeakdelay 20
+	speak "lich_auto_lich_move_16" respeakdelay 20
+	speak "lich_auto_lich_move_17" respeakdelay 20
+}
+
+Rule lich_automaton_CustomIsAbilityUseIsLichAutomatonDeadMansDrift_Rule
+{
+	criteria Custom IsLichAutomaton IsAbilityUse IsLichAutomatonDeadMansDrift
+	response lich_automaton_CustomIsAbilityUseIsLichAutomatonDeadMansDrift
+}
+
+Response lich_automaton_CustomIsAbilityUseIsLichAutomatonChainFrost
+{
+	speak "lich_auto_lich_ability_chain_01" respeakdelay 20
+	speak "lich_lich_ability_chain_02" respeakdelay 20
+	speak "lich_lich_ability_chain_03" respeakdelay 20
+	speak "lich_lich_ability_chain_04" respeakdelay 20
+	speak "lich_lich_ability_chain_06" respeakdelay 20
+	speak "lich_lich_ability_chain_07" respeakdelay 20
+	speak "lich_lich_ability_chain_08" respeakdelay 20
+	speak "lich_lich_ability_chain_09" respeakdelay 20
+	speak "lich_auto_lich_ability_chain_10" respeakdelay 20
+}
+
+Rule lich_automaton_CustomIsAbilityUseIsLichAutomatonChainFrost_Rule
+{
+	criteria Custom IsLichAutomaton IsAbilityUse IsLichAutomatonChainFrost
+	response lich_automaton_CustomIsAbilityUseIsLichAutomatonChainFrost
+}
+
+Response lich_automaton_CustomIsAbilityUseIsLichAutomatonIceSpireChance_35%
+{
+	speak "lich_auto_lich_attack_02" respeakdelay 20
+	speak "lich_auto_lich_attack_04" respeakdelay 20
+	speak "lich_auto_lich_attack_05" respeakdelay 20
+	speak "lich_auto_lich_attack_09" respeakdelay 20
+	speak "lich_auto_lich_attack_10" respeakdelay 20
+}
+
+Rule lich_automaton_CustomIsAbilityUseIsLichAutomatonIceSpireChance_35%_Rule
+{
+	criteria Custom IsLichAutomaton IsAbilityUse IsLichAutomatonIceSpire Chance_35%
+	response lich_automaton_CustomIsAbilityUseIsLichAutomatonIceSpireChance_35%
+}
+
+Response lich_automaton_CustomIsAbilityUseIsLichAutomatonImpendingGaze
+{
+	speak "lich_lich_ability_ritual_01" respeakdelay 20
+	speak "lich_auto_lich_ability_ritual_02" respeakdelay 20
+	speak "lich_auto_lich_ability_ritual_03" respeakdelay 20
+	speak "lich_auto_lich_ability_ritual_04" respeakdelay 20
+	speak "lich_auto_lich_ability_ritual_05" respeakdelay 20
+	speak "lich_lich_ability_ritual_06" respeakdelay 20
+	speak "lich_auto_lich_ability_ritual_13" respeakdelay 20
+}
+
+Rule lich_automaton_CustomIsAbilityUseIsLichAutomatonImpendingGaze_Rule
+{
+	criteria Custom IsLichAutomaton IsAbilityUse IsLichAutomatonImpendingGaze
+	response lich_automaton_CustomIsAbilityUseIsLichAutomatonImpendingGaze
+}
+
+Response lich_automaton_CustomIsAbilityUseIsLichAutomatonHypothermia
+{
+	speak "lich_lich_ability_chain_05" respeakdelay 20
+}
+
+Rule lich_automaton_CustomIsAbilityUseIsLichAutomatonHypothermia_Rule
+{
+	criteria Custom IsLichAutomaton IsAbilityUse IsLichAutomatonHypothermia
+	response lich_automaton_CustomIsAbilityUseIsLichAutomatonHypothermia
+}
+
+Response lich_automaton_CustomIsLaugh
+{
+	speak "lich_auto_lich_laugh_01" respeakdelay 20
+	speak "lich_auto_lich_laugh_02" respeakdelay 20
+	speak "lich_auto_lich_laugh_03" respeakdelay 20
+	speak "lich_auto_lich_laugh_04" respeakdelay 20
+	speak "lich_auto_lich_laugh_05" respeakdelay 20
+	speak "lich_auto_lich_laugh_06" respeakdelay 20
+}
+
+Rule lich_automaton_CustomIsLaugh_Rule
+{
+	criteria Custom IsLichAutomaton IsLaugh
+	response lich_automaton_CustomIsLaugh
+}
+
+Response lich_automaton_CustomIsHeroKilled
+{
+	speak "lich_auto_lich_kill_01"
+	speak "lich_auto_lich_kill_02"
+	speak "lich_auto_lich_kill_03"
+	speak "lich_auto_lich_kill_04"
+	speak "lich_auto_lich_kill_05"
+	speak "lich_auto_lich_kill_06"
+	speak "lich_auto_lich_kill_07"
+	speak "lich_auto_lich_kill_08"
+	speak "lich_auto_lich_kill_09"
+	speak "lich_auto_lich_kill_10"
+	speak "lich_auto_lich_kill_11"
+	speak "lich_auto_lich_kill_12"
+	speak "lich_auto_lich_kill_13"
+	speak "lich_auto_lich_kill_14"
+}
+
+Rule lich_automaton_CustomIsHeroKilled_Rule
+{
+	criteria Custom IsLichAutomaton IsHeroKilled
+	response lich_automaton_CustomIsHeroKilled
+}
+
+Response lich_automaton_Death
+{
+	speak "lich_auto_lich_death_02"
+	speak "lich_auto_lich_death_03"
+	speak "lich_auto_lich_death_04"
+	speak "lich_auto_lich_death_05"
+	speak "lich_auto_lich_death_06"
+	speak "lich_auto_lich_death_08"
+	speak "lich_auto_lich_death_10"
+	speak "lich_auto_lich_death_11"
+	speak "lich_auto_lich_death_12"
+	speak "lich_auto_lich_death_13"
+	speak "lich_auto_lich_death_14"
+	speak "lich_auto_lich_death_15"
+}
+
+Rule lich_automaton_Death_Rule
+{
+	criteria IsLichAutomaton Death
+	response lich_automaton_Death
+}

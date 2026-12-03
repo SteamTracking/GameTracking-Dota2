@@ -45,13 +45,15 @@
 .?AVtcm_client@r1@detail@tbb@@
 .?AVterminate_on_exception_control@r1@detail@tbb@@
 .?AVthread_dispatcher@r1@detail@tbb@@
+.?AVthread_reference_vertex@r1@detail@tbb@@
 .?AVthread_request_observer@r1@detail@tbb@@
 .?AVthread_request_serializer@r1@detail@tbb@@
 .?AVthread_request_serializer_proxy@r1@detail@tbb@@
 .?AVunsafe_wait@r1@detail@tbb@@
 .?AVuser_abort@r1@detail@tbb@@
 .?AVversioned_object@rml@@
-2021.12.0
+.?AVwait_tree_vertex_interface@d1@detail@tbb@@
+2022.3.0
 ?_Execute_once@std@@YAHAEAUonce_flag@1@P6AHPEAX1PEAPEAX@Z1@Z
 ?_Throw_C_error@std@@YAXH@Z
 ?_XGetLastError@std@@YAXXZ
@@ -88,6 +90,7 @@
 ?create_itt_sync@r1@detail@tbb@@YAXPEAXPEB_W1@Z
 ?current_context@r1@detail@tbb@@YAPEAVtask_group_context@d1@23@XZ
 ?current_suspend_point@r1@detail@tbb@@YAPEAUsuspend_point_type@123@XZ
+?current_task_ptr@r1@detail@tbb@@YAPEAVtask@d1@23@XZ
 ?deallocate@r1@detail@tbb@@YAXAEAVsmall_object_pool@d1@23@PEAX_K@Z
 ?deallocate@r1@detail@tbb@@YAXAEAVsmall_object_pool@d1@23@PEAX_KAEBUexecution_data@523@@Z
 ?deallocate_bounded_queue_rep@r1@detail@tbb@@YAXPEAE_K@Z
@@ -98,13 +101,18 @@
 ?downgrade_to_reader@r1@detail@tbb@@YA_NAEAVscoped_lock@queuing_rw_mutex@d1@23@@Z
 ?enqueue@r1@detail@tbb@@YAXAEAVtask@d1@23@AEAVtask_group_context@523@PEAVtask_arena_base@523@@Z
 ?enqueue@r1@detail@tbb@@YAXAEAVtask@d1@23@PEAVtask_arena_base@523@@Z
+?enter_parallel_phase@r1@detail@tbb@@YAXPEAVtask_arena_base@d1@23@_K@Z
 ?execute@r1@detail@tbb@@YAXAEAVtask_arena_base@d1@23@AEAVdelegate_base@523@@Z
 ?execute_and_wait@r1@detail@tbb@@YAXAEAVtask@d1@23@AEAVtask_group_context@523@AEAVwait_context@523@1@Z
+?execution_slot@r1@detail@tbb@@YAGAEBVtask_arena_base@d1@23@@Z
 ?execution_slot@r1@detail@tbb@@YAGPEBUexecution_data@d1@23@@Z
+?exit_parallel_phase@r1@detail@tbb@@YAXPEAVtask_arena_base@d1@23@_K@Z
 ?fill_core_type_indices@r1@detail@tbb@@YAXPEAH_J@Z
 ?fill_numa_indices@r1@detail@tbb@@YAXPEAH@Z
 ?finalize@r1@detail@tbb@@YA_NAEAVtask_scheduler_handle@d1@23@_J@Z
 ?get@r1@detail@tbb@@YAXAEAVtask_scheduler_handle@d1@23@@Z
+?get_assertion_handler@r1@detail@tbb@@YAP6AXPEBDH00@ZXZ
+?get_thread_reference_vertex@r1@detail@tbb@@YAPEAVwait_tree_vertex_interface@d1@23@PEAV4523@@Z
 ?global_control_active_value@r1@detail@tbb@@YA_KH@Z
 ?initialize@r1@detail@tbb@@YAXAEAVtask_arena_base@d1@23@@Z
 ?initialize@r1@detail@tbb@@YAXAEAVtask_group_context@d1@23@@Z
@@ -136,6 +144,7 @@
 ?release@r1@detail@tbb@@YAXAEAVscoped_lock@rtm_rw_mutex@d1@23@@Z
 ?reset@r1@detail@tbb@@YAXAEAVtask_group_context@d1@23@@Z
 ?resume@r1@detail@tbb@@YAXPEAUsuspend_point_type@123@@Z
+?set_assertion_handler@r1@detail@tbb@@YAP6AXPEBDH00@ZP6AX0H00@Z@Z
 ?set_end_of_input@r1@detail@tbb@@YAXAEAVbase_filter@d1@23@@Z
 ?spawn@r1@detail@tbb@@YAXAEAVtask@d1@23@AEAVtask_group_context@523@@Z
 ?spawn@r1@detail@tbb@@YAXAEAVtask@d1@23@AEAVtask_group_context@523@G@Z
@@ -159,7 +168,7 @@
 ALLOCATOR
 Assertion %s failed (located in the %s function, line in file: %d)\n
 Attempt to exceed implementation defined length limits
-C:\temp\onetbb-ci\msvc_19.16_cxx14_64_md_relwithdebinfo\tbb12.pdb
+C:\Temp\onetbb-ci\msvc_19.16_cxx14_64_md_relwithdebinfo\tbb12.pdb
 ConvertThreadToFiberEx
 CreateEventExA
 CreateEventExW
@@ -172,22 +181,25 @@ Detailed description: %s\n
 Failed to destroy filter TLS
 GetActiveProcessorCount
 GetActiveProcessorGroupCount
+GetFileAttributesA
 GetModuleFileName
 GetModuleHandleEx
 GetNativeSystemInfo
 GetThreadGroupAffinity
 INTEL_ITTNOTIFY_GROUPS
 INTEL_LIBITTNOTIFY64
-ITT-API-Version 3.24.2 (20230630)
+ITT-API-Version 3.24.4 (20230630)
 Illegal tagged_msg cast
 Index out of requested size range
 Invalid hash load factor
 IsThreadAFiber
 KMP_FOR_TCHECK
 KMP_FOR_TPROFILE
+LoadLibraryExA
 MSVCP140.dll
 Processor groups
 RML might limit the number of workers to %u while %u is requested.\n
+SearchPathA
 Stack size is limited to unsigned int range
 Step must be positive
 SwitchToFiber
@@ -206,6 +218,8 @@ UNAVAILABLE
 Unsafe to wait further
 User-initiated abort has terminated this operation
 VCRUNTIME140.dll
+WINTRUST.dll
+WinVerifyTrust
 Wrong max_threads_per_core constraints field value.
 \n@(#) $Revision$\n
 _CxxThrowException
@@ -213,6 +227,8 @@ _Mtx_destroy_in_situ
 _Mtx_init_in_situ
 _Mtx_lock
 _Mtx_unlock
+_Query_perf_counter
+_Query_perf_frequency
 _Thrd_yield
 __C_specific_handler
 __CxxFrameHandler3
@@ -226,6 +242,7 @@ __TBB_internal_destroy_system_topology
 __TBB_internal_get_default_concurrency
 __TBB_internal_initialize_system_topology
 __TBB_internal_restore_affinity
+__TBB_internal_set_tbbbind_assertion_handler
 __TBB_make_rml_server
 __acrt_iob_func
 __itt_api_fini
@@ -431,6 +448,7 @@ _register_onexit_function
 _seh_filter_dll
 _wcsdup
 abort
+api-ms-win-crt-convert-l1-1-0.dll
 api-ms-win-crt-environment-l1-1-0.dll
 api-ms-win-crt-heap-l1-1-0.dll
 api-ms-win-crt-runtime-l1-1-0.dll
@@ -488,11 +506,13 @@ join_node (tag_matching)
 lhs->my_param < d1::global_control::parameter_max
 libittnotify.dll
 limiter_node
+list<T> too long
 lstrcmpA
 malloc
 map/set<T> too long
 mark
 max_allowed_parallelism cannot be 0.
+mbsrtowcs
 memcpy
 memmove
 memset
@@ -503,7 +523,7 @@ node
 num_resource_strings
 object_name
 oneTBB: %s\t%s\n
-oneTBB: SPECIFICATION VERSION\t1.0\noneTBB: VERSION\t\t2021.12.0\noneTBB: INTERFACE VERSION\t12120\noneTBB: TBB_USE_DEBUG\t0\noneTBB: TBB_USE_ASSERT\t0\n
+oneTBB: SPECIFICATION VERSION\t104\noneTBB: VERSION\t\t2022.3.0\noneTBB: INTERFACE VERSION\t12170\noneTBB: TBB_USE_DEBUG\t0\noneTBB: TBB_USE_ASSERT\t0\n
 output_port
 output_port_0
 output_port_1

@@ -28,6 +28,7 @@ class C_ParticleSystem : public C_BaseModelEntity
 	Vector m_vecDataCPValue;
 	int32 m_nTintCP;
 	Color m_clrTint;
+	bool m_bAggregate;
 	// MNotSaved
 	bool m_bOldActive;
 	// MNotSaved

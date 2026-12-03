@@ -402,6 +402,8 @@ message CMsgDOTAMatchmakingStatsResponse {
 	optional uint32 matchgroups_version = 1;
 	repeated uint32 legacy_searching_players_by_group_source2 = 7;
 	repeated .CMsgMatchmakingMatchGroupInfo match_groups = 8;
+	optional uint32 experimental_event_games_remaining = 9;
+	optional uint32 experimental_event_matchmaking_end_time = 10;
 }
 
 message CMsgDOTAUpdateMatchmakingStats {
@@ -2939,6 +2941,95 @@ message CMsgClientToGCPurchaseLabyrinthBlessingsResponse {
 	optional .CMsgClientToGCPurchaseLabyrinthBlessingsResponse.EResponse result = 1 [default = k_eInternalError];
 }
 
+message CMsgDarkCarnivalActivatedBlessings {
+	repeated int32 blessing_ids = 2 [boxed_type = "BlessingID_t"];
+}
+
+message CMsgClientToGCDarkCarnivalPurchaseBlessingLevel {
+	optional uint32 current_level = 1;
+	optional uint32 num_levels = 2 [default = 1];
+}
+
+message CMsgClientToGCDarkCarnivalPurchaseBlessingLevelResponse {
+	enum EResponse {
+		k_eInternalError = 0;
+		k_eSuccess = 1;
+		k_eNotEnoughCurrency = 2;
+		k_eMaxLevel = 3;
+		k_eLevelMismatch = 4;
+		k_eTimeout = 5;
+		k_eNotAllowed = 6;
+	}
+
+	optional .CMsgClientToGCDarkCarnivalPurchaseBlessingLevelResponse.EResponse result = 1 [default = k_eInternalError];
+	optional uint32 blessing_level = 2;
+}
+
+message CMsgClientToGCDarkCarnivalSaveActivatedBlessings {
+	optional .CMsgDarkCarnivalActivatedBlessings blessings = 1;
+}
+
+message CMsgClientToGCDarkCarnivalSaveActivatedBlessingsResponse {
+	enum EResponse {
+		k_eInternalError = 0;
+		k_eSuccess = 1;
+		k_eInvalidTree = 3;
+		k_eTimeout = 4;
+		k_eNotAllowed = 5;
+	}
+
+	optional .CMsgClientToGCDarkCarnivalSaveActivatedBlessingsResponse.EResponse result = 1 [default = k_eInternalError];
+}
+
+message CMsgClientToGCDarkCarnivalPurchaseHeroUnlock {
+	optional int32 hero_id = 1 [boxed_type = "HeroID_t"];
+}
+
+message CMsgClientToGCDarkCarnivalPurchaseHeroUnlockResponse {
+	enum EResponse {
+		k_eInternalError = 0;
+		k_eSuccess = 1;
+		k_eNotEnoughCurrency = 2;
+		k_eAlreadyUnlocked = 3;
+		k_eInvalidHero = 4;
+		k_eTimeout = 5;
+		k_eNotAllowed = 6;
+	}
+
+	optional .CMsgClientToGCDarkCarnivalPurchaseHeroUnlockResponse.EResponse result = 1 [default = k_eInternalError];
+}
+
+message CMsgClientToGCDarkCarnivalGetPlayerStats {
+}
+
+message CMsgClientToGCDarkCarnivalGetPlayerStatsResponse {
+	enum EResponse {
+		k_eInternalError = 0;
+		k_eSuccess = 1;
+		k_eTimeout = 2;
+		k_eNotAllowed = 3;
+	}
+
+	optional .CMsgClientToGCDarkCarnivalGetPlayerStatsResponse.EResponse result = 1 [default = k_eInternalError];
+	repeated uint64 stat_values = 2;
+	repeated int32 collected_souvenir_ids = 3;
+	repeated int32 collected_antique_ids = 4;
+}
+
+message CMsgClientToGCDarkCarnivalDevResetPlayerStats {
+}
+
+message CMsgClientToGCDarkCarnivalDevResetPlayerStatsResponse {
+	enum EResponse {
+		k_eInternalError = 0;
+		k_eSuccess = 1;
+		k_eTimeout = 2;
+		k_eNotAllowed = 3;
+	}
+
+	optional .CMsgClientToGCDarkCarnivalDevResetPlayerStatsResponse.EResponse result = 1 [default = k_eInternalError];
+}
+
 message CMsgClientToGCGetStickerbookRequest {
 	optional uint32 account_id = 1;
 }
@@ -3406,4 +3497,17 @@ message CMsgGCToClientInviteToDemoMode {
 	optional fixed64 server_id = 1;
 	optional fixed64 from_player = 2;
 	optional bool party_invite = 3;
+}
+
+message CMsgClientToGCUpdatePartyEventGameLevel {
+}
+
+message CMsgClientToGCUpdatePartyEventGameLevelResponse {
+	enum EResultCode {
+		k_eInternalError = 0;
+		k_eSuccess = 1;
+		k_eRateLimit = 2;
+	}
+
+	optional .CMsgClientToGCUpdatePartyEventGameLevelResponse.EResultCode result = 1 [default = k_eInternalError];
 }

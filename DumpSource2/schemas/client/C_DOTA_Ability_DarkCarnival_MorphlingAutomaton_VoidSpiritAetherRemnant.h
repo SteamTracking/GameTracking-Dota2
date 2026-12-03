@@ -1,0 +1,3 @@
+class C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_VoidSpiritAetherRemnant : public C_DOTABaseAbility
+{
+};

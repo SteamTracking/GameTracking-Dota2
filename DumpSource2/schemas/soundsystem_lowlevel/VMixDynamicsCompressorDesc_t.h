@@ -18,10 +18,20 @@ class VMixDynamicsCompressorDesc_t
 	float32 m_flWetMix; // = 1
 	// MPropertyFriendlyName = "SideChain Highpass"
 	float32 m_flSCHighPassFreq;
-	// MPropertyFriendlyName = "Compressor Type"
-	VMixCompressorType_t m_nCompressorType; // = "MixBus"
+	// MPropertyFriendlyName = "Compressor Mode"
+	VMixCompressorMode_t m_nCompressorMode; // = "SmoothDual"
+	// MPropertyFriendlyName = "Second Attack time Scale (>1)"
+	float32 m_flAttackTime2Scale; // = 10
+	// MPropertyFriendlyName = "Second Release time Scale (>1)"
+	float32 m_flReleaseTime2Scale; // = 25
+	// MPropertyFriendlyName = "Maximum Compression (dB)"
+	float32 m_fldbRange; // = 24
 	// MPropertyFriendlyName = "Peak mode"
 	bool m_bPeakMode;
+	// MPropertyFriendlyName = "Log domain"
+	bool m_bLogDomain; // = true
+	// MPropertyFriendlyName = "Apply makeup gain for non-linear softmax input"
+	bool m_bSoftMaxMakeup; // = true
 	// MPropertyFriendlyName = "Auto Make-up Gain"
 	bool m_bAutoMakeupGain;
 };

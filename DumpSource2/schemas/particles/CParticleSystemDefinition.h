@@ -110,7 +110,7 @@ class CParticleSystemDefinition : public IParticleSystemDefinition
 	// MPropertyFriendlyName = "minimum required rendered frames"
 	int32 m_nMinimumFrames;
 	// MPropertyFriendlyName = "simulated on the GPU"
-	// MPropertySuppressExpr = "mod != hlx"
+	// MPropertySuppressExpr = "!gameinfofeature( 'GPUParticles' )"
 	// MPropertyAutoRebuildOnChange
 	bool m_bIsGPUParticleSystem;
 	// MPropertyStartGroup = "Performance Options"

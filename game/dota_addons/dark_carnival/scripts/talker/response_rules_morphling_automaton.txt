@@ -1,0 +1,148 @@
+criterion "Ismorphling_automaton" "classname" "npc_dota_morphling_automaton" weight 5 required
+criterion "IsMorphlingAutomatonAgiAdaptiveStrike" "ability_name" "dark_carnival_morphling_automaton_agi_adaptive_strike" weight 5 required
+criterion "IsMorphlingAutomatonStrWaveform" "ability_name" "dark_carnival_morphling_automaton_str_waveform" weight 5 required
+
+Response morphling_automaton_CustomIsBossIntro
+{
+	speak "morphling_auto_mrph_spawn_04"
+	speak "morphling_auto_mrph_spawn_05"
+	speak "morphling_auto_mrph_spawn_06"
+	speak "morphling_auto_mrph_spawn_08"
+}
+
+Rule morphling_automaton_CustomIsBossIntro_Rule
+{
+	criteria Custom Ismorphling_automaton IsBossIntro
+	response morphling_automaton_CustomIsBossIntro
+}
+
+Response morphling_automaton_CustomIsAbilityUseIsMorphlingAutomatonAgiAdaptiveStrikeChance_25%
+{
+	speak "morphling_auto_mrph_attack_02" respeakdelay 20
+	speak "morphling_auto_mrph_attack_03b" respeakdelay 20
+	speak "morphling_auto_mrph_attack_07" respeakdelay 20
+	speak "morphling_auto_mrph_attack_08" respeakdelay 20
+	speak "morphling_auto_mrph_cast_03" respeakdelay 20
+}
+
+Rule morphling_automaton_CustomIsAbilityUseIsMorphlingAutomatonAgiAdaptiveStrikeChance_25%_Rule
+{
+	criteria Custom Ismorphling_automaton IsAbilityUse IsMorphlingAutomatonAgiAdaptiveStrike Chance_25%
+	response morphling_automaton_CustomIsAbilityUseIsMorphlingAutomatonAgiAdaptiveStrikeChance_25%
+}
+
+Response morphling_automaton_CustomIsAbilityUseIsMorphlingAutomatonStrWaveformChance_50%
+{
+	speak "morphling_auto_mrph_attack_03" respeakdelay 20
+	speak "morphling_auto_mrph_move_04" respeakdelay 20
+	speak "morphling_auto_mrph_move_06" respeakdelay 20
+	speak "morphling_auto_mrph_move_12" respeakdelay 20
+}
+
+Rule morphling_automaton_CustomIsAbilityUseIsMorphlingAutomatonStrWaveformChance_50%_Rule
+{
+	criteria Custom Ismorphling_automaton IsAbilityUse IsMorphlingAutomatonStrWaveform Chance_50%
+	response morphling_automaton_CustomIsAbilityUseIsMorphlingAutomatonStrWaveformChance_50%
+}
+
+Response morphling_automaton_CustomIsTransform
+{
+	speak "morphling_auto_mrph_attack_06"
+	speak "morphling_auto_mrph_cast_02"
+	speak "morphling_auto_mrph_level_02a"
+	speak "morphling_auto_mrph_level_04"
+	speak "morphling_auto_mrph_level_07"
+}
+
+Rule morphling_automaton_CustomIsTransform_Rule
+{
+	criteria Custom Ismorphling_automaton IsTransform
+	response morphling_automaton_CustomIsTransform
+}
+
+Response morphling_automaton_CustomIsMorph
+{
+	speak "morphling_auto_mrph_ability_replicate_01" respeakdelay 20
+	speak "morphling_auto_mrph_ability_replicate_02" respeakdelay 20
+	speak "morphling_auto_mrph_ability_replicate_03" respeakdelay 20
+	speak "morphling_auto_mrph_ability_repfriend_02" respeakdelay 20
+}
+
+Rule morphling_automaton_CustomIsMorph_Rule
+{
+	criteria Custom Ismorphling_automaton IsMorph
+	response morphling_automaton_CustomIsMorph
+}
+
+Response morphling_automaton_CustomIsPhaseChange
+{
+	speak "morphling_auto_mrph_anger_03"
+	speak "morphling_auto_mrph_respawn_02"
+	speak "morphling_auto_mrph_respawn_08"
+	speak "morphling_auto_mrph_level_07a"
+}
+
+Rule morphling_automaton_CustomIsPhaseChange_Rule
+{
+	criteria Custom Ismorphling_automaton IsPhaseChange
+	response morphling_automaton_CustomIsPhaseChange
+}
+
+Response morphling_automaton_CustomIsLaugh
+{
+	speak "morphling_auto_mrph_laugh_01" respeakdelay 20
+	speak "morphling_auto_mrph_laugh_02" respeakdelay 20
+	speak "morphling_auto_mrph_laugh_03" respeakdelay 20
+	speak "morphling_auto_mrph_laugh_04" respeakdelay 20
+	speak "morphling_auto_mrph_laugh_07" respeakdelay 20
+	speak "morphling_auto_mrph_laugh_08" respeakdelay 20
+	speak "morphling_auto_mrph_laugh_09" respeakdelay 20
+	speak "morphling_auto_mrph_laugh_10" respeakdelay 20
+}
+
+Rule morphling_automaton_CustomIsLaugh_Rule
+{
+	criteria Custom Ismorphling_automaton IsLaugh
+	response morphling_automaton_CustomIsLaugh
+}
+
+Response morphling_automaton_CustomIsHeroKilled
+{
+	speak "morphling_auto_mrph_kill_01"
+	speak "morphling_auto_mrph_kill_02"
+	speak "morphling_auto_mrph_kill_04"
+	speak "morphling_auto_mrph_kill_05"
+	speak "morphling_auto_mrph_kill_06"
+	speak "morphling_auto_mrph_kill_07"
+	speak "morphling_auto_mrph_kill_08"
+	speak "morphling_auto_mrph_kill_09"
+	speak "morphling_auto_mrph_kill_10"
+	speak "morphling_auto_mrph_kill_11"
+}
+
+Rule morphling_automaton_CustomIsHeroKilled_Rule
+{
+	criteria Custom Ismorphling_automaton IsHeroKilled
+	response morphling_automaton_CustomIsHeroKilled
+}
+
+Response morphling_automaton_Death
+{
+	speak "morphling_auto_mrph_death_02"
+	speak "morphling_auto_mrph_death_03"
+	speak "morphling_auto_mrph_death_04"
+	speak "morphling_auto_mrph_death_05"
+	speak "morphling_auto_mrph_death_06"
+	speak "morphling_auto_mrph_death_07"
+	speak "morphling_auto_mrph_death_08"
+	speak "morphling_auto_mrph_death_09"
+	speak "morphling_auto_mrph_death_10"
+	speak "morphling_auto_mrph_death_11"
+}
+
+Rule morphling_automaton_Death_Rule
+{
+	criteria Ismorphling_automaton Death
+	response morphling_automaton_Death
+}
+

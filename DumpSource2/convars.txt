@@ -55,9 +55,6 @@ adsp_wall_height 128 (developmentonly defensive)
 ag2_network_recipeshape_cache_size 32 (min: 1, max: 1024, developmentonly gamedll dontrecord)
 	Cache size for recently-used pose recipe shapes.
 
-ag2_preserve_params_on_reload false (developmentonly gamedll clientdll replicated)
-	When an animgraph is reloaded, should the underlying system restore all params?
-
 ag2_use_networked_serialization_context_demo true (developmentonly gamedll clientdll replicated dontrecord)
 	Use networked compatibility serialization context in demo playback.
 
@@ -131,9 +128,6 @@ animevent_debug false (developmentonly gamedll clientdll replicated)
 	Print info about each animevent fired
 
 animgraph2_enable_parallel_update true (developmentonly gamedll clientdll replicated defensive)
-	<no description>
-
-animgraph2_serialize_pose_recipe_in_pre_pack_entities true (developmentonly gamedll clientdll replicated defensive)
 	<no description>
 
 animgraph_debug false (gamedll clientdll replicated cheat)
@@ -259,9 +253,6 @@ animgraph_trace_static_only false (gamedll clientdll replicated cheat)
 animgraph_verify_dirty_netvar_optimization false (developmentonly replicated defensive)
 	<no description>
 
-asset_thumbnails_background_file_crcs true (developmentonly)
-	Read the file CRCs that thumbnail fingerprints need on a background thread instead of the main thread
-
 asset_thumbnails_batch_assets_per_frame 4 (developmentonly)
 	<no description>
 
@@ -279,6 +270,9 @@ asset_thumbnails_held_asset_seconds 30 (developmentonly)
 
 asset_thumbnails_held_assets 8 (developmentonly)
 	<no description>
+
+asset_thumbnails_old_fingerprint_style false (developmentonly defensive)
+	Thumbnail fingerprints don't follow strong references and leave out the preview model
 
 asset_thumbnails_server_download true (developmentonly)
 	<no description>
@@ -345,9 +339,6 @@ assetsystem_slow_file_crc_ms 0 (developmentonly)
 
 assetsystem_verbose_fingerprints false (developmentonly)
 	Enable to print detailed info every time an assetfingerprint is calculated
-
-assetthumbnail_old_fingerprint_style false (developmentonly defensive)
-	Set to true to revert to old behavior
 
 attached_output_stall_ms 250 (developmentonly defensive)
 	<no description>
@@ -1074,6 +1065,9 @@ cl_ignorepackets false (cheat)
 
 cl_input_enable_raw_keyboard false (release)
 	Enable raw keyboard input
+
+cl_input_enable_rumble false (archive release)
+	<no description>
 
 cl_interp_ag2_for_non_ag2_entities true (developmentonly clientdll)
 	<no description>
@@ -3571,14 +3565,38 @@ dota_damage_flash true (gamedll archive)
 dota_dark_carnival_act_switch_confirmed false (clientdll hidden archive)
 	<no description>
 
+dota_dark_carnival_blessing_tutorials_dismissed "" (clientdll archive per_user)
+	Space separated names of the Dark Carnival Blessings page tutorial tooltips the player has dismissed.
+
 dota_dark_carnival_click_rooms_to_focus true (developmentonly clientdll)
 	<no description>
+
+dota_dark_carnival_cogliacci_death_delay 3 (gamedll cheat)
+	Seconds Cogliacci lingers at 1 HP delivering his defeat line before he explodes and dies.
+
+dota_dark_carnival_cogliacci_force_phase -1 (developmentonly gamedll cheat)
+	Force Cogliacci into a single attack phase (ECogliacciPhase)
 
 dota_dark_carnival_darken_path_ends true (developmentonly clientdll)
 	<no description>
 
+dota_dark_carnival_debug_camp_spaces false (developmentonly gamedll clientdll replicated cheat)
+	<no description>
+
+dota_dark_carnival_debug_frog_shaman_swing false (developmentonly gamedll cheat)
+	Draws translucent circles for each damage check of the Frog Shaman's Swing.
+
+dota_dark_carnival_debug_life_stealer_swipe false (developmentonly gamedll cheat)
+	Draws the Life Stealer Automaton's Swipe hit area and marks which units it hit (green) or missed (red).
+
 dota_dark_carnival_debug_playtest true (developmentonly clientdll archive)
 	<no description>
+
+dota_dark_carnival_dev_ascension_level -1 (developmentonly gamedll clientdll replicated cheat)
+	Overrides the Dark Carnival ascension level. Negative uses the real custom game difficulty.
+
+dota_dark_carnival_event_npc_interact_range 350 (gamedll cheat)
+	2D distance at which a hero ordered to an event NPC starts the interaction.
 
 dota_dark_carnival_fake_current_time_days 0 (developmentonly clientdll)
 	<no description>
@@ -3586,7 +3604,82 @@ dota_dark_carnival_fake_current_time_days 0 (developmentonly clientdll)
 dota_dark_carnival_fortune_teller_time_between_welcome_backs 10 (developmentonly clientdll defensive)
 	<no description>
 
+dota_dark_carnival_game_mode_arcana_cards_enable false (gamedll clientdll replicated cheat)
+	<no description>
+
+dota_dark_carnival_game_mode_debug_flow_grid 0 (developmentonly gamedll clientdll replicated cheat)
+	<no description>
+
+dota_dark_carnival_game_mode_debug_rebuild_static_props false (developmentonly gamedll clientdll replicated cheat)
+	<no description>
+
+dota_dark_carnival_game_mode_debug_respawn_points false (developmentonly gamedll clientdll replicated cheat)
+	<no description>
+
+dota_dark_carnival_game_mode_dev_enable_affixes true (developmentonly gamedll clientdll replicated cheat)
+	<no description>
+
+dota_dark_carnival_game_mode_dev_force_template_paths false (developmentonly gamedll clientdll replicated cheat)
+	Only select template path pieces for path shapes that have one.
+
+dota_dark_carnival_game_mode_dev_test_map_seed 0 (developmentonly gamedll clientdll replicated cheat)
+	<no description>
+
+dota_dark_carnival_game_mode_door_prize_hero_specific_slot true (developmentonly gamedll)
+	One of the door prize options is always a souvenir specific to the player's hero. The other options exclude hero specific souvenirs.
+
+dota_dark_carnival_game_mode_eldritch_augment_mode 2 (developmentonly gamedll)
+	0: eldritch augments roll as separate augments on their own shop components. 1: eldritch augments add their debuff to a normal augment on the same component. 2: after normal augments roll, the same number of eldritch augments roll, each either alone on a component or stacked onto a rolled augment.
+
+dota_dark_carnival_game_mode_eldritch_augment_stack_chance 0.5 (developmentonly gamedll)
+	In eldritch augment mode 2, the chance each eldritch augment stacks onto a rolled augment instead of appearing alone on a component.
+
+dota_dark_carnival_game_mode_enable_dynamic_flow_grids false (developmentonly gamedll clientdll replicated cheat)
+	<no description>
+
+dota_dark_carnival_game_mode_enable_item_pool_logs false (developmentonly gamedll)
+	<no description>
+
+dota_dark_carnival_game_mode_force_airlock_event_npc "" (developmentonly gamedll clientdll replicated cheat)
+	Forces the named scheduled airlock event NPC to appear in the airlock after the first combat round.
+
+dota_dark_carnival_game_mode_force_encounters "" (developmentonly gamedll clientdll replicated cheat)
+	Comma-delimited list of encounter names. Any round that can roll one of these encounters will pick one of them at random.
+
+dota_dark_carnival_game_mode_fow_reveal_airlock false (developmentonly gamedll clientdll replicated cheat)
+	<no description>
+
+dota_dark_carnival_game_mode_gym_enabled false (developmentonly gamedll clientdll replicated cheat)
+	<no description>
+
+dota_dark_carnival_game_mode_limited_time_offer_ignore_souvenir_restrictions true (developmentonly gamedll)
+	<no description>
+
+dota_dark_carnival_game_mode_map_generation_max_rounds_to_generate -1 (developmentonly gamedll clientdll replicated cheat)
+	<no description>
+
+dota_dark_carnival_game_mode_show_spawners_closer_to_exit false (developmentonly gamedll clientdll replicated cheat)
+	<no description>
+
+dota_dark_carnival_game_mode_show_tutorial true (clientdll archive per_user)
+	Show tutorial tooltips in the Dark Carnival game mode.
+
+dota_dark_carnival_game_mode_tutorials_dismissed "" (clientdll archive per_user)
+	Space separated names of the Dark Carnival tutorial tooltips the player has dismissed.
+
+dota_dark_carnival_game_mode_uncap_enemy_kill_rewards true (developmentonly gamedll clientdll replicated cheat)
+	<no description>
+
+dota_dark_carnival_hero_cannonball_debug false (developmentonly gamedll cheat)
+	Continuously draws the explosion radius around each Hero Cannonball in flight and the origins of all targets, green if inside a radius and red if not.
+
 dota_dark_carnival_max_pan_away_before_zoom_out 250 (developmentonly clientdll)
+	<no description>
+
+dota_dark_carnival_music_battle_duration 10 (developmentonly gamedll defensive)
+	<no description>
+
+dota_dark_carnival_music_battle_rest_time 5 (developmentonly gamedll defensive)
 	<no description>
 
 dota_dark_carnival_node_tooltip_show_delay 0.2 (developmentonly clientdll)
@@ -3595,8 +3688,47 @@ dota_dark_carnival_node_tooltip_show_delay 0.2 (developmentonly clientdll)
 dota_dark_carnival_onboarding_state 0 (clientdll hidden archive)
 	<no description>
 
+dota_dark_carnival_overlaymap_curtain_open -1 (developmentonly clientdll defensive)
+	<no description>
+
 dota_dark_carnival_overworld_center_to_rooms false (developmentonly clientdll)
 	<no description>
+
+dota_dark_carnival_pick_outro_fade_duration 0.5 (developmentonly gamedll clientdll replicated cheat)
+	<no description>
+
+dota_dark_carnival_pick_outro_run_duration 2 (developmentonly gamedll clientdll replicated cheat)
+	<no description>
+
+dota_dark_carnival_pickup_attract_radius 300 (gamedll cheat)
+	Distance at which a Dark Carnival pickup starts flying towards a hero.
+
+dota_dark_carnival_pickup_bob_amplitude 4 (gamedll cheat)
+	Vertical bob of an idle Dark Carnival pickup.
+
+dota_dark_carnival_pickup_carry_height 200 (gamedll cheat)
+	Height above a carrying unit's origin that a carried Dark Carnival pickup rides at.
+
+dota_dark_carnival_pickup_hover_height 24 (gamedll cheat)
+	Height above the ground a landed Dark Carnival pickup rests at.
+
+dota_dark_carnival_pickup_launch_duration 0.3 (gamedll cheat)
+	Seconds a Dark Carnival pickup spends in the air after spawning.
+
+dota_dark_carnival_pickup_launch_height 100 (gamedll cheat)
+	Apex height above the start point for a spawning Dark Carnival pickup.
+
+dota_dark_carnival_pickup_launch_scatter 250 (gamedll cheat)
+	Max horizontal distance a Dark Carnival pickup lands from its spawn point.
+
+dota_dark_carnival_pickup_seek_duration 0.3 (gamedll cheat)
+	Seconds a Dark Carnival pickup takes to reach the hero once attracted.
+
+dota_dark_carnival_pickup_seek_lift 60 (gamedll cheat)
+	How far above the hero's head a Dark Carnival pickup peaks while flying in.
+
+dota_dark_carnival_pickup_seek_snap 4 (gamedll cheat)
+	Exponent of the Dark Carnival pickup flight curve. 1 is linear, higher values start slow and snap into the hero.
 
 dota_dark_carnival_portrait_preview_in_node_debug false (developmentonly clientdll)
 	<no description>
@@ -3607,11 +3739,17 @@ dota_dark_carnival_reveal_interior_rooms_when_hovered true (developmentonly clie
 dota_dark_carnival_room_path_alpha 1 (developmentonly clientdll)
 	<no description>
 
+dota_dark_carnival_show_blessing_tutorials true (clientdll archive per_user)
+	Show tutorial tooltips on the Dark Carnival Blessings page.
+
 dota_dark_carnival_sticky_tooltip_time_required 0.4 (developmentonly clientdll)
 	<no description>
 
 dota_dark_carnival_store_fake_coins -1 (developmentonly clientdll)
 	Fake the number of coins shown in the UI. -1 disables it.
+
+dota_dark_carnival_unicycle_race_debug_trails false (developmentonly gamedll cheat)
+	Continuously draws the sine wave each Unicycle Race drop trail was laid out along.
 
 dota_dark_carnival_visual_novel_auto_advance_delay 2 (developmentonly clientdll)
 	<no description>
@@ -3653,6 +3791,9 @@ dota_db_fake_ascention_unlock 0 (developmentonly clientdll)
 	<no description>
 
 dota_db_fake_mmr_reset_time 0 (developmentonly clientdll)
+	<no description>
+
+dota_dc_windrunner_focus_fire_fx_threshold 1 (gamedll clientdll replicated cheat)
 	<no description>
 
 dota_dead_unit_delete_time 1 (gamedll cheat)
@@ -3704,6 +3845,9 @@ dota_debug_location_y 0.01 (developmentonly gamedll defensive)
 	<no description>
 
 dota_debug_onstage_seats false (developmentonly clientdll defensive)
+	<no description>
+
+dota_debug_pet_always_follows_illusion false (developmentonly gamedll defensive)
 	<no description>
 
 dota_debug_ping_cycle_pings false (developmentonly clientdll)
@@ -4798,15 +4942,6 @@ dota_health_bar_hurt_effect true (clientdll archive per_user)
 dota_health_bar_ice_blast_shatter_threshold true (developmentonly clientdll defensive)
 	<no description>
 
-dota_health_bar_madness false (developmentonly clientdll defensive)
-	<no description>
-
-dota_health_bar_madness_vertical_scale 0.8 (developmentonly clientdll defensive)
-	<no description>
-
-dota_health_bar_max_health_cap true (developmentonly clientdll defensive)
-	<no description>
-
 dota_health_bar_pips true (developmentonly clientdll defensive)
 	<no description>
 
@@ -4865,9 +5000,6 @@ dota_help_tips_active_per_category 2 (developmentonly clientdll defensive)
 	<no description>
 
 dota_help_tips_enabled true (clientdll archive per_user)
-	<no description>
-
-dota_hero_auto_graball false (developmentonly clientdll defensive)
 	<no description>
 
 dota_hero_demo_allow_connections false (clientdll archive per_user)
@@ -5168,6 +5300,9 @@ dota_hud_hide_overlaymap true (developmentonly clientdll defensive)
 	<no description>
 
 dota_hud_hide_topbar false (developmentonly clientdll defensive)
+	<no description>
+
+dota_hud_ingame_predictions_hide false (developmentonly clientdll defensive)
 	<no description>
 
 dota_hud_killcam_delay 1.3 (clientdll hidden cheat)
@@ -6641,9 +6776,6 @@ dota_play_custom_server "" (developmentonly clientdll defensive)
 	<no description>
 
 dota_play_custom_server_name "" (developmentonly clientdll defensive)
-	<no description>
-
-dota_play_diretide_invert_daily_bonus false (developmentonly clientdll)
 	<no description>
 
 dota_play_predict_hpq_state true (developmentonly clientdll defensive)
@@ -9403,12 +9535,6 @@ fake_chat_members 0 (developmentonly clientdll defensive)
 fake_custom_lobbies 0 (developmentonly clientdll)
 	Show additional lobbies in the lobby list
 
-fake_event_game_active -1 (developmentonly clientdll defensive)
-	<no description>
-
-fake_event_game_countdown -1 (developmentonly clientdll defensive)
-	<no description>
-
 fake_low_behavior_for_ranked false (developmentonly clientdll)
 	<no description>
 
@@ -10237,6 +10363,9 @@ imgui_enable_input false (developmentonly gamedll clientdll replicated cheat)
 imgui_ent_text_enable true (developmentonly gamedll clientdll archive replicated cheat menubar_item)
 	Show Entity Text in Window
 
+imgui_show_damage_history false (developmentonly gamedll archive replicated cheat menubar_item)
+	Game/Damage History
+
 imgui_temp_enable false (developmentonly gamedll clientdll replicated cheat)
 	if imgui should display temporarily
 
@@ -10257,6 +10386,9 @@ in_spewent -1 (developmentonly gamedll clientdll replicated)
 
 in_spewinput 0 (developmentonly gamedll clientdll replicated)
 	Spew input, 0 = off, 1 = server, 2 = client, 3 = both
+
+ingame_predictions_allow_players_to_vote false (developmentonly clientdll)
+	<no description>
 
 input_button_code_is_scan_code_scd true (archive per_user)
 	Bind keys based on keyboard position instead of key name
@@ -11140,6 +11272,9 @@ nav_draw_mesh_grid false (gamedll cheat)
 nav_draw_mesh_offset 1 (gamedll cheat)
 	Vertical offset for drawing the mesh (useful for flat planes where the mesh is often a fixed offset from the physical ground
 
+nav_draw_proc_links false (gamedll cheat)
+	Draw procedural nav link volumes regardless of tags; detail follows nav_proclinks_debug.
+
 nav_draw_space_boundary 0 (developmentonly gamedll)
 	Draw the boundaries of the 3d nav space. 1 = draw flying space, 2 = draw swimming space
 
@@ -11226,9 +11361,6 @@ nav_gen_false false (gamedll cheat)
 
 nav_gen_freeway_split_tol 1 (gamedll cheat)
 	<no description>
-
-nav_gen_freeway_split_vertical_extent 0 (gamedll cheat)
-	Half height of the freeway split slab, 0 uses the freeway half width
 
 nav_gen_island_removal false (gamedll cheat)
 	<no description>
@@ -12133,6 +12265,9 @@ panorama_console_max_lines 2000 (developmentonly clientdll hidden defensive)
 panorama_console_position_and_size "" (clientdll hidden archive)
 	<no description>
 
+panorama_console_use_draw_layout true (developmentonly clientdll hidden defensive)
+	<no description>
+
 panorama_daisy_wheel "ABXY" (developmentonly clientdll hidden defensive)
 	Daisy wheel input mode: RS | ABXY
 
@@ -12274,6 +12409,9 @@ panorama_js_minidumps false (developmentonly hidden defensive)
 panorama_label_draw_rects 0 (developmentonly clientdll hidden defensive)
 	When labels paint, draw the rectangles for the character ranges. 0 = none, 1 = all, 2 = text only, 3 = inline objects only
 
+panorama_label_use_draw_layout true (developmentonly clientdll hidden defensive)
+	<no description>
+
 panorama_label_wrap_before_shrink true (developmentonly clientdll hidden defensive)
 	Should labels try to wrap text before using text-overflow: shrink
 
@@ -12310,12 +12448,6 @@ panorama_render_target_cache_max_size 31457280 (developmentonly hidden defensive
 panorama_script_cache_enabled true (developmentonly hidden defensive)
 	Enable script caching to speed up recompiling scripts multiple times.
 
-panorama_show_fps false (developmentonly defensive)
-	<no description>
-
-panorama_show_fps_scale 1 (developmentonly defensive)
-	<no description>
-
 panorama_simple_borders_no_comp_layer true (developmentonly hidden defensive)
 	<no description>
 
@@ -12331,7 +12463,7 @@ panorama_spew_async_event_substring "" (developmentonly hidden defensive)
 panorama_spew_layout_invalidates false (developmentonly hidden defensive)
 	<no description>
 
-panorama_stats_log_time 0 (developmentonly hidden defensive)
+panorama_stats_log_view "" (developmentonly hidden defensive)
 	<no description>
 
 panorama_streaming_load_local_images false (developmentonly clientdll defensive)
@@ -12350,6 +12482,9 @@ panorama_synced_font_size_spew false (developmentonly clientdll hidden defensive
 	Log SyncedFontSizeLabel group constraints and shared font size changes
 
 panorama_temp_comp_layer_min_dimension 512 (developmentonly hidden defensive)
+	<no description>
+
+panorama_textentry_use_draw_layout true (developmentonly clientdll hidden defensive)
 	<no description>
 
 panorama_toggledebugger_mode 0 (min: 0, max: 1, hidden archive)
@@ -12452,15 +12587,6 @@ pet_disable_test_mode false (archive cheat)
 	<no description>
 
 pet_named_value_cache_debug false (developmentonly)
-	<no description>
-
-pet_preview_gravity [0, 0, -800] (developmentonly defensive)
-	<no description>
-
-pet_preview_underwater false (developmentonly defensive)
-	<no description>
-
-pet_preview_wind [0, 0, 0] (developmentonly defensive)
 	<no description>
 
 phonemedelay 0 (developmentonly clientdll defensive)
@@ -13006,9 +13132,6 @@ r_dota_draw_water true (clientdll cheat)
 r_dota_enabled_3d_skybox_postprocess true (developmentonly clientdll defensive)
 	<no description>
 
-r_dota_force_dynamic_worldspace_texcoords false (developmentonly clientdll defensive)
-	<no description>
-
 r_dota_force_forward false (developmentonly clientdll cheat)
 	<no description>
 
@@ -13408,12 +13531,6 @@ r_memory_aliasing true (developmentonly)
 r_mipgen_compute_shader true (developmentonly defensive)
 	Use compute shader for mipgen.
 
-r_mixed_shadows_fade_in_time 0.5 (developmentonly gamedll clientdll replicated defensive)
-	<no description>
-
-r_mixed_shadows_fade_out_time 0.5 (developmentonly gamedll clientdll replicated defensive)
-	<no description>
-
 r_morphing_enabled true (cheat)
 	<no description>
 
@@ -13546,9 +13663,6 @@ r_particle_model_new8 true (developmentonly)
 r_particle_model_per_thread_count 32 (developmentonly)
 	<no description>
 
-r_particle_multiplier 1 (cheat gameinfo_cannot_override)
-	Render each particle system N times for perf testing
-
 r_particle_newinput false (developmentonly)
 	Enable input path in particle ops
 
@@ -13560,9 +13674,6 @@ r_particle_render_refreshes_sleep_timer true (developmentonly)
 
 r_particle_render_sprites_issue_vizquery true (developmentonly)
 	<no description>
-
-r_particle_render_test false (developmentonly defensive)
-	render particles 100 times and show perf
 
 r_particle_skip_postsim false (developmentonly)
 	<no description>
@@ -13596,6 +13707,12 @@ r_pixelvisibility_partial true (cheat)
 
 r_pixelvisibility_spew false (cheat)
 	<no description>
+
+r_pooled_buffer_sparse true (developmentonly defensive)
+	Reserve the VB/IBPool as a sparse buffer and commit memory to it as it grows, rather than reallocating and copying it.  Can be toggled live, which moves each pool into a new buffer.
+
+r_pooled_buffer_sparse_block_mb 128 (min: 1, developmentonly defensive)
+	Size in MB of each block of memory committed to a sparse VB/IBPool.
 
 r_prefer_loop_unrolling true (developmentonly defensive)
 	Prefer shader loop unrolling.
@@ -13674,6 +13791,9 @@ r_skip_precache_validation_check false (developmentonly defensive)
 
 r_smooth_morph_normals true (release)
 	<no description>
+
+r_sparse_texture_pool_block_mb 64 (developmentonly)
+	Size of the GPU memory blocks sparse texture page pools are made of, in MB, unless CreateSparsePagePool is given one.  Applies to pools created afterwards.
 
 r_ssao true (developmentonly defensive)
 	Set to use screen-space ambient occlusion
@@ -14221,6 +14341,9 @@ sc_fade_distance_scale_override -1 (cheat gameinfo_cannot_override)
 sc_fog_cull true (cheat gameinfo_cannot_override)
 	<no description>
 
+sc_force_dynamic_world_texcoords_in_hammer_aggregates false (developmentonly defensive)
+	<no description>
+
 sc_force_lod_level -1 (cheat gameinfo_cannot_override)
 	<no description>
 
@@ -14696,7 +14819,7 @@ snd_event_oriented_lerp_min_distance 24 (developmentonly gamedll clientdll repli
 	<no description>
 
 snd_filter "" (cheat)
-	<no description>
+	Don't start voices whose vsnd doesn't contain this (sound filter, start stage solo; ' ' AND, '|' OR, '-' NOT). Replaces other mute / solo rules.
 
 snd_foliage_db_loss 0 (gamedll cheat)
 	foliage dB loss per 1200 units
@@ -14872,6 +14995,9 @@ snd_sos_debug_trigger_opvar false (developmentonly gamedll defensive)
 snd_sos_enable_nan_check false (developmentonly)
 	<no description>
 
+snd_sos_filter_has_rules false (hidden cheat)
+	True while the sound filter has mute / solo rules: reverting it (sv_cheats 0) clears them. Set by the sound filter.
+
 snd_sos_hide_simple_parameter_overwrite_warnings true (developmentonly defensive)
 	<no description>
 
@@ -14996,7 +15122,7 @@ snd_sos_soundevent_deferred_interval_time 0.1 (developmentonly defensive)
 	<no description>
 
 snd_sos_soundevent_filter "" (cheat)
-	<no description>
+	Don't start sound events whose name doesn't contain this (sound filter, start stage solo; ' ' AND, '|' OR, '-' NOT). Replaces other mute / solo rules. "" clears.
 
 snd_sos_soundevent_max_deferred_time 5 (developmentonly defensive)
 	<no description>
@@ -15061,6 +15187,9 @@ snd_steamaudio_baked_occlusion_reflection_factor 1 (cheat)
 snd_steamaudio_baked_occlusion_reflection_regularization 0 (cheat)
 	Ambient noise energy to serve as a floor for reflection energy.
 
+snd_steamaudio_baked_occlusion_viz_source_probe_scale 1 (developmentonly defensive)
+	Hammer only. Scales the size of the source probe when visualizing baked occlusion.
+
 snd_steamaudio_custombake_dimensions_outsidefield_bake_enabled true (developmentonly defensive)
 	Enable baking outside field for probes baking custom dimensions data.
 
@@ -15087,6 +15216,9 @@ snd_steamaudio_custombake_occlusion_air_absorption_coefficient 0 (developmentonl
 
 snd_steamaudio_custombake_occlusion_bidirectional false (developmentonly defensive)
 	Run simulation from both source and listner and average the results. Potential way to reduce noise.
+
+snd_steamaudio_custombake_occlusion_log_gpu_timing false (developmentonly defensive)
+	Log the GPU time of the reflection rays, shadow rays and energy gather of each occlusion bake pass. OptiX only.
 
 snd_steamaudio_custombake_occlusion_numsimulations 1 (developmentonly defensive)
 	Number of reflection simulations to run when baking occlusion. Potential way to reduce noise.
@@ -15141,6 +15273,18 @@ snd_steamaudio_display_dimension_data_outside true (developmentonly defensive)
 
 snd_steamaudio_display_dimension_data_size true (developmentonly defensive)
 	When visualizing dimensions data at runtime, draw the size of the space.
+
+snd_steamaudio_display_occlusion_filter "" (developmentonly defensive)
+	When visualizing occlusion data at runtime, only label sounds whose event name matches this filter (case insensitive; space for AND, '|' for OR, '-' for NOT). Empty labels every sound.
+
+snd_steamaudio_display_occlusion_mode 0 (developmentonly defensive)
+	When visualizing occlusion data at runtime, which of the sounds passing the filter are labeled. 0: every sound. 1: only the latest started sound at each location, showing its value without the event name.
+
+snd_steamaudio_display_occlusion_source_probes_only false (developmentonly defensive)
+	When visualizing occlusion data at runtime, draw only the source probes of labeled sounds, not every occlusion probe.
+
+snd_steamaudio_display_occlusion_value 0 (developmentonly defensive)
+	When visualizing occlusion data at runtime, which value is labeled. 0: the baked value. 1: the calc_occlusion_info output, for sounds whose stack has that operator. Display only; it doesn't change what is heard.
 
 snd_steamaudio_dynamicpathing_max_samples 16 (developmentonly gamedll clientdll replicated defensive)
 	<no description>
@@ -15712,9 +15856,6 @@ sv_dev_entitydeltapadding_extra_min 0 (developmentonly defensive)
 sv_dev_entitydeltapadding_min_size 0 (developmentonly defensive)
 	When encoding entity deltas, if the delta size is < N bytes, then shove in N dummy bytes.  This happens before sv_dev_entitydeltapadding_extra_min/sv_dev_entitydeltapadding_extra_max
 
-sv_disable_querycache false (developmentonly gamedll clientdll replicated cheat)
-	debug - disable trace query cache
-
 sv_disable_reliable_delta_retransmit true (developmentonly defensive)
 	Assume that a reliable entity delta will be ack'ed and send future deltas relative to the last reliable delta.
 
@@ -16248,9 +16389,6 @@ sys_minidumpexpandedspew true (developmentonly defensive)
 
 sys_minidumpspewlines 2000 (release)
 	Lines of crash dump console spew to keep.
-
-target_scan_use_query_cache true (developmentonly gamedll defensive)
-	<no description>
 
 teleport_trigger_debug false (developmentonly gamedll)
 	<no description>
@@ -16825,14 +16963,14 @@ voice_stall_ms 250 (developmentonly defensive)
 voice_threshold -120 (clientdll archive)
 	decibel threshold for how loud the talker's input signal is before we think they are talking.
 
-voice_threshold_attack 0.3 (developmentonly)
+voice_threshold_attack 0.1 (developmentonly)
 	Amount of time we buffer outgoing audio to detect an onset.
 
 voice_threshold_delay 0.7 (developmentonly)
 	Amount of time the talker is silent before we infer that they are no longer talking.
 
 voice_threshold_hold 0.2 (developmentonly)
-	Amount of time after the talker starts talking we should keep listening regardless of how loud they are speaking.
+	Amount of time after the talker falls below threshold we should keep listening regardless of how loud they are speaking.
 
 voice_threshold_ramp_min_db -60 (developmentonly)
 	A dB floor of when to stop transmitting packets, the volume between this and voice_threshold will still transmit packets to allow for volume ramping.

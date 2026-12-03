@@ -1173,6 +1173,39 @@ message CMsgServerToGCGetStickerHeroesResponse {
 	repeated .CMsgServerToGCGetStickerHeroesResponse.Player players = 1;
 }
 
+message CMsgDarkCarnivalActiveBlessings {
+	optional uint32 account_id = 1;
+	optional uint32 blessing_level = 2;
+	repeated int32 blessing_ids = 3 [boxed_type = "BlessingID_t"];
+}
+
+message CMsgServerToGCGetDarkCarnivalActiveBlessings {
+	message Player {
+		optional uint32 account_id = 1;
+	}
+
+	repeated .CMsgServerToGCGetDarkCarnivalActiveBlessings.Player players = 1;
+}
+
+message CMsgServerToGCGetDarkCarnivalActiveBlessingsResponse {
+	repeated .CMsgDarkCarnivalActiveBlessings players = 1;
+}
+
+message CMsgServerToGCGetDarkCarnivalHeroUnlocks {
+	optional uint32 account_id = 1;
+}
+
+message CMsgServerToGCGetDarkCarnivalHeroUnlocksResponse {
+	enum EResponse {
+		k_eInternalError = 0;
+		k_eSuccess = 1;
+		k_eTimeout = 2;
+	}
+
+	optional .CMsgServerToGCGetDarkCarnivalHeroUnlocksResponse.EResponse result = 1 [default = k_eInternalError];
+	repeated int32 hero_ids = 2 [boxed_type = "HeroID_t"];
+}
+
 message CMsgSteamLearnMatchInfo {
 	optional uint32 average_mmr = 1;
 	optional bool radiant_won = 2;
@@ -1372,6 +1405,10 @@ message CMsgSignOutMapStats {
 	optional .CMsgMapStatsSnapshot global_stats = 2;
 }
 
+message CMsgSignOutAbilityContributionDelta {
+	optional float max_delta = 1;
+}
+
 message CMsgServerToGCNewBloomGift {
 	optional uint32 defindex = 1 [boxed_type = "item_definition_index_t"];
 	optional uint32 gifter_account_id = 2;
@@ -1389,6 +1426,7 @@ message CMsgSignOutOverworld {
 		optional uint32 overworld_id = 2 [boxed_type = "OverworldID_t"];
 		repeated uint32 desired_token_rewards = 3 [boxed_type = "OverworldTokenID_t"];
 		optional .CMsgOverworldFortune fortune = 4;
+		optional uint32 event_game_token_count = 5;
 	}
 
 	repeated .CMsgSignOutOverworld.Player players = 1;

@@ -9,6 +9,16 @@ class CDOTALabyrinthBlessingsMap
 	CUtlString m_strCurrencyGrantEventAction;
 	// MPropertyDescription = "Event action representing spending currency"
 	CUtlString m_strCurrencySpendEventAction;
+	// MPropertyDescription = "Event action counting blessing levels. Its max_grants is the max blessing level"
+	CUtlString m_strBlessingLevelEventAction;
+	// MPropertyDescription = "Currency cost of the first blessing level"
+	int32 m_nBlessingLevelBaseCost;
+	// MPropertyDescription = "Additional currency cost of each blessing level per level already owned"
+	int32 m_nBlessingLevelCostPerLevel;
+	// MPropertyDescription = "Heroes that can't be picked until they are unlocked with currency"
+	CUtlVector< BlessingHeroUnlock_t > m_vecHeroUnlocks;
+	// MPropertyDescription = "Percent bonus to currency gain per party member >1"
+	int32 m_nPartyBonusPctPerMember;
 	// MPropertyAttributeEditor = "locked_int()"
 	BlessingTypeID_t m_nNextBlessingTypeID;
 	// MPropertyAttributeEditor = "locked_int()"

@@ -1,0 +1,297 @@
+"DOTAAbilities"
+{
+    //=================================================================================================================
+    // Pugna Automaton: Summon Nether Wards
+    //=================================================================================================================
+    "dark_carnival_pugna_automaton_summon_wards"
+    {
+
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityType"                   "ABILITY_TYPE_ULTIMATE"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+        "IsOnCastBar"                   "0"
+        "MaxLevel"                      "5"
+        "FightRecapLevel"               "2"
+        "AbilitySound"                  "Hero_Pugna.NetherWard"
+
+        // Casting
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastRange"              "0"
+        "AbilityCastPoint"              "0.2"
+        "AbilityCastAnimation"          "ACT_DOTA_CAST_ABILITY_3"
+
+        // Time
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCooldown"               "32"
+
+        // Cost
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityManaCost"               "80"
+
+        // Special
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+			"radius"
+			{
+				"value"		"1400"
+				"affected_by_aoe_increase"	"1"
+			}
+			"base_damage"				"88 97 106 114 123"
+			"mana_multiplier"
+			{
+				"value"			"1.0"
+				"DamageTypeTooltip"			"DAMAGE_TYPE_MAGICAL"
+			}
+			"mana_regen"				"0"
+
+			"health_restore_pct"
+			{
+				"value"					"0"
+			}
+
+			"mana_restore_pct"
+			{
+				"value"					"0"
+			}
+
+			"attacks_to_destroy"
+			{
+				"value"				"4"
+			}
+			"spell_damage_reduction"
+			{
+				"value"						"0"
+				"DamageTypeTooltip"			"DAMAGE_TYPE_NONE"
+			}
+			"self_restoration_range"					
+			{
+				"value"			"1200"
+				"affected_by_aoe_increase"	"1"
+			}
+            "num_wards"             "1"
+            "max_nether_wards"      "2"
+            "duration"              "60"
+            "initial_cooldown"      "5"
+        }
+    }
+
+    //=================================================================================================================
+    // Pugna Automaton: Nether Ward Swap
+    //=================================================================================================================
+    "dark_carnival_pugna_automaton_nether_ward_swap"
+    {
+
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_CHANNELLED | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
+        "IsOnCastBar"                   "0"
+        "FightRecapLevel"               "1"
+        "AbilitySound"                  "Hero_Pugna.NetherWard"
+
+        // Casting
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastRange"              "0"
+        "AbilityCastPoint"              "0.1"
+		"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_4"
+		"AbilityChannelAnimation"		"ACT_DOTA_CHANNEL_ABILITY_4"
+
+        // Time
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCooldown"               "16"
+        "AbilityChannelTime"            "2.5"
+
+        // Cost
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityManaCost"               "0"
+
+        // Special
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+            "initial_cooldown"          "7"
+            "enemy_search_radius"       "750"
+
+            "cooldown_reduction_damage_threshold"   "100"
+            "cooldown_reduction"                    "0.2"
+        }
+    }
+
+    //=================================================================================================================
+    // Pugna Automaton: Nether Blast
+    //=================================================================================================================
+    "dark_carnival_pugna_automaton_nether_blast"
+    {
+
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_CHANNELLED"
+        "IsOnCastBar"                   "0"
+        "MaxLevel"                      "5"
+        "AbilityUnitDamageType"         "DAMAGE_TYPE_MAGICAL"
+        "SpellImmunityType"             "SPELL_IMMUNITY_ENEMIES_NO"
+        "FightRecapLevel"               "1"
+        "AbilitySound"                  "Hero_Pugna.NetherBlast"
+
+        // Casting
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastRange"              "0"
+        "AbilityCastPoint"              "0.2"
+        "AbilityCastAnimation"          "ACT_DOTA_CAST_ABILITY_1"
+
+        // Time
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCooldown"               "6"
+        // Overridden in code -- the real channel is blast_count * blast_delay.
+        "AbilityChannelTime"            "2.0"
+
+        // Cost
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityManaCost"               "130"
+
+        // Special
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+            "structure_damage_mod"      "65"
+            // 2s rather than the hero's 0.8s, so the boss telegraphs it.
+            "delay"                     "1.5"
+            "radius"
+            {
+                "value"                     "250"
+                "affected_by_aoe_increase"  "1"
+            }
+            "blast_damage"              "340 375 410 440 475"
+
+            "blast_count"               "5"
+            "blast_delay"               "0.9"
+
+            "initial_cooldown"          "2"
+        }
+    }
+
+    //=================================================================================================================
+    // Pugna Automaton: Decrepify
+    //=================================================================================================================
+    "dark_carnival_pugna_automaton_decrepify"
+    {
+
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK"
+        "IsOnCastBar"                   "0"
+        "MaxLevel"                      "5"
+        "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_ENEMY"
+        "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO"
+        "SpellImmunityType"             "SPELL_IMMUNITY_ENEMIES_NO"
+        "AbilityUnitDamageType"         "DAMAGE_TYPE_MAGICAL"
+        "SpellDispellableType"          "SPELL_DISPELLABLE_YES"
+        "FightRecapLevel"               "1"
+        "AbilitySound"                  "Hero_Pugna.Decrepify"
+
+        // Casting
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastPoint"              "2.5"
+
+        // Time
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCooldown"               "22"
+
+        // Cost
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityManaCost"               "0"
+
+        // Special
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+            "wave_radius"               "3000"
+            "wave_speed"                "320"
+
+            "wave_count"                "3"
+            "wave_interval"             "1.5"
+            "projectile_count"          "10"
+            "projectiles_fired"         "7"
+            "projectile_radius"         "200"
+            "wave_damage"               "245 270 295 320 345"
+
+            "bonus_heal_amp_pct_allies" "25"
+            "bonus_movement_speed_allies"   "0"
+            "bonus_spell_damage_pct"
+            {
+                "value"                 "-50"
+                "DamageTypeTooltip"     "DAMAGE_TYPE_MAGICAL"
+            }
+            "bonus_movement_speed"      "-45"
+            "AbilityDuration"           "3"
+
+            "initial_cooldown"          "7"
+        }
+    }
+
+    //=================================================================================================================
+    // Pugna Automaton: Life Drain
+    //=================================================================================================================
+    "dark_carnival_pugna_automaton_life_drain"
+    {
+
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityType"                   "ABILITY_TYPE_ULTIMATE"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_CHANNELLED | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
+        "IsOnCastBar"                   "0"
+        "MaxLevel"                      "5"
+        "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_BOTH"
+        "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_OTHER"
+        "AbilityUnitTargetFlags"        "DOTA_UNIT_TARGET_FLAG_FOW_VISIBLE | DOTA_UNIT_TARGET_FLAG_NO_INVIS"
+        "SpellImmunityType"             "SPELL_IMMUNITY_ENEMIES_NO"
+        "SpellDispellableType"          "SPELL_DISPELLABLE_NO"
+        "AbilityUnitDamageType"         "DAMAGE_TYPE_MAGICAL"
+        "FightRecapLevel"               "1"
+
+        // Casting
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastRange"              "1000"
+        "AbilityCastPoint"              "0.2"
+        "AbilityChannelTime"            "10.0"
+        "AbilityCastAnimation"          "ACT_DOTA_CAST_ABILITY_4"
+        "AbilityChannelAnimation"       "ACT_DOTA_CHANNEL_ABILITY_4"
+
+        // Time
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCooldown"               "40"
+
+        // Cost
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityManaCost"               "0"
+
+        // Special
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+            "initial_cooldown"          "33"
+            "target_search_radius"      "1200"
+
+            "heal_to_stop_pct"          "15"
+            "damage_to_interrupt"       "2000"
+            "stagger_pct_per_cc_second" "10"
+            "ramp_start_damage"
+            {
+                "value"                 "86 95 103 112 120"
+                "CalculateSpellDamageTooltip"   "1"
+                "DamageTypeTooltip"     "DAMAGE_TYPE_MAGICAL"
+            }
+            "ramp_step_damage"          "27 30 32 35 38"
+            "ramp_max_damage"           "215 235 260 280 300"
+            "heal_per_second"           "30"
+            "tick_rate"                 "0.25"
+            "drain_buffer"              "400"
+
+            "ward_life_drain_radius"    "1200"
+            "ward_min_heroes"           "2"
+            "ward_min_health"           "3"
+            "ward_damage_pct"           "75"
+        }
+    }
+}

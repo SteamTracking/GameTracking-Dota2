@@ -1,3 +1,4 @@
+ !"#$%&'()*+,-./
  &Color
  &Colors
  (%1 to cycle)
@@ -279,6 +280,7 @@
 .?AVCQInputDebugger@@
 .?AVCQInputKeyStateVisualizer@@
 .?AVCQLineEditWithArrowEvents@@
+.?AVCQMainWindow@@
 .?AVCQModalEditCurvePointDialog@@
 .?AVCQMouseDragWidget@@
 .?AVCQNoDeleteWidgetAction@@
@@ -481,6 +483,7 @@
 1OnTextDownArrow()
 1OnTextUpArrow()
 1OnToggleOrientationAction()
+1OnTopLevelChanged()
 1OnWhitespaceWarningClickedDelayed()
 1PasteColor( int )
 1PasteColor()
@@ -557,6 +560,7 @@
 2textEdited(QString)
 2textEdited(const QString &)
 2timeout()
+2topLevelChanged(bool)
 2triggered( QAction * )
 2triggered()
 2valueChanged(int)
@@ -1048,6 +1052,7 @@
 ?count@QComboBox@@QEBAHXZ
 ?count@QGridLayout@@UEBAHXZ
 ?count@QListWidget@@QEBAHXZ
+?count@QSplitter@@QEBAHXZ
 ?count@QStackedLayout@@UEBAHXZ
 ?createData@QMapDataBase@@SAPEAU1@XZ
 ?createEditor@QStyledItemDelegate@@UEBAPEAVQWidget@@PEAV2@AEBVQStyleOptionViewItem@@AEBVQModelIndex@@@Z
@@ -1306,7 +1311,6 @@
 ?freeTree@QMapDataBase@@QEAAXPEAUQMapNodeBase@@H@Z
 ?free_helper@QHashData@@QEAAXP6AXPEAUNode@1@@Z@Z
 ?fromAscii_helper@QString@@CAPEAU?$QTypedArrayData@G@@PEBDH@Z
-?fromBase64@QByteArray@@SA?AV1@AEBV1@@Z
 ?fromHtml@QTextDocumentFragment@@SA?AV1@AEBVQString@@@Z
 ?fromImage@QPixmap@@SA?AV1@AEBVQImage@@V?$QFlags@W4ImageConversionFlag@Qt@@@@@Z
 ?fromImageInPlace@QPixmap@@KA?AV1@AEAVQImage@@V?$QFlags@W4ImageConversionFlag@Qt@@@@@Z
@@ -1704,6 +1708,7 @@
 ?mouseReleaseEvent@QWidget@@MEAAXPEAVQMouseEvent@@@Z
 ?move@QWidget@@QEAAXAEBVQPoint@@@Z
 ?moveCenter@QRect@@QEAAXAEBVQPoint@@@Z
+?moveCenter@QRectF@@QEAAXAEBVQPointF@@@Z
 ?moveColumns@QAbstractItemModel@@UEAA_NAEBVQModelIndex@@HH0H@Z
 ?moveCursor@QHeaderView@@MEAA?AVQModelIndex@@W4CursorAction@QAbstractItemView@@V?$QFlags@W4KeyboardModifier@Qt@@@@@Z
 ?moveCursor@QListView@@MEAA?AVQModelIndex@@W4CursorAction@QAbstractItemView@@V?$QFlags@W4KeyboardModifier@Qt@@@@@Z
@@ -1948,7 +1953,6 @@
 ?resizeEvent@QTextEdit@@MEAAXPEAVQResizeEvent@@@Z
 ?resizeEvent@QWidget@@MEAAXPEAVQResizeEvent@@@Z
 ?restoreOverrideCursor@QGuiApplication@@SAXXZ
-?restoreState@QSplitter@@QEAA_NAEBVQByteArray@@@Z
 ?retrieveData@QMimeData@@MEBA?AVQVariant@@AEBVQString@@W4Type@2@@Z
 ?returnPressed@QLineEdit@@QEAAXXZ
 ?revert@QAbstractItemModel@@UEAAXXZ
@@ -1963,7 +1967,6 @@
 ?rowsInserted@QHeaderView@@MEAAXAEBVQModelIndex@@HH@Z
 ?rowsInserted@QListView@@MEAAXAEBVQModelIndex@@HH@Z
 ?rowsInserted@QTreeView@@MEAAXAEBVQModelIndex@@HH@Z
-?saveState@QSplitter@@QEBA?AVQByteArray@@XZ
 ?scaled@QPixmap@@QEBA?AV1@AEBVQSize@@W4AspectRatioMode@Qt@@W4TransformationMode@4@@Z
 ?scheduleDelayedItemsLayout@QAbstractItemView@@IEAAXXZ
 ?screenAt@QGuiApplication@@SAPEAVQScreen@@AEBVQPoint@@@Z
@@ -2138,6 +2141,7 @@
 ?setIconSize@QAbstractButton@@QEAAXAEBVQSize@@@Z
 ?setIconSize@QToolBar@@QEAAXAEBVQSize@@@Z
 ?setInsertPolicy@QComboBox@@QEAAXW4InsertPolicy@1@@Z
+?setInterval@QTimer@@QEAAXH@Z
 ?setItalic@QFont@@QEAAX_N@Z
 ?setItem@QTableWidget@@QEAAXHHPEAVQTableWidgetItem@@@Z
 ?setItemData@QAbstractProxyModel@@UEAA_NAEBVQModelIndex@@AEBV?$QMap@HVQVariant@@@@@Z
@@ -2367,6 +2371,7 @@
 ?splitDockWidget@QMainWindow@@QEAAXPEAVQDockWidget@@0W4Orientation@Qt@@@Z
 ?splitPath@QCompleter@@UEBA?AVQStringList@@AEBVQString@@@Z
 ?splitter@QSplitterHandle@@QEBAPEAVQSplitter@@XZ
+?splitterMoved@QSplitter@@QEAAXHH@Z
 ?start@QElapsedTimer@@QEAAXXZ
 ?start@QTimer@@QEAAXH@Z
 ?start@QTimer@@QEAAXXZ
@@ -2401,6 +2406,7 @@
 ?staticMetaObject@QSplitter@@2UQMetaObject@@B
 ?staticMetaObject@QSplitterHandle@@2UQMetaObject@@B
 ?staticMetaObject@QStandardItemModel@@2UQMetaObject@@B
+?staticMetaObject@QStatusBar@@2UQMetaObject@@B
 ?staticMetaObject@QTabWidget@@2UQMetaObject@@B
 ?staticMetaObject@QTableWidget@@2UQMetaObject@@B
 ?staticMetaObject@QTextDocument@@2UQMetaObject@@B
@@ -2470,7 +2476,6 @@
 ?timerEvent@QTimer@@MEAAXPEAVQTimerEvent@@@Z
 ?timerEvent@QToolButton@@MEAAXPEAVQTimerEvent@@@Z
 ?timerEvent@QTreeView@@MEAAXPEAVQTimerEvent@@@Z
-?toBase64@QByteArray@@QEBA?AV1@XZ
 ?toBool@QVariant@@QEBA_NXZ
 ?toFloat@QString@@QEBAMPEA_N@Z
 ?toImage@QPixmap@@QEBA?AVQImage@@XZ
@@ -2578,6 +2583,7 @@
 ?wheelEvent@QWidget@@MEAAXPEAVQWheelEvent@@@Z
 ?widget@QLayoutItem@@UEAAPEAVQWidget@@XZ
 ?widget@QScrollArea@@QEBAPEAVQWidget@@XZ
+?widget@QSplitter@@QEBAPEAVQWidget@@H@Z
 ?widgetAt@QApplication@@SAPEAVQWidget@@AEBVQPoint@@@Z
 ?width@QImage@@QEBAHXZ
 ?width@QPixmap@@QEBAHXZ
@@ -2613,6 +2619,7 @@ Alpha:
 ApplyRange
 Attempting to register the command %s for context %s multiple times\n
 AttributeFilterChanged
+AxisLock
 BEGIN_INCREMENTAL
 BUTTON
 BackGroundFill_t
@@ -2718,6 +2725,7 @@ CQConnectHelper_voidvoid
 CQCurveEditorToolbar
 CQCurveEditorWidget
 CQCurveEditorWithRange
+CQDockWidgetExtended
 CQDragOverlayWidget
 CQDraggableWidgetList
 CQDynamicWidget
@@ -2737,6 +2745,7 @@ CQInputDebugger
 CQInputKeyStateVisualizer
 CQIntSpinBoxInputDialog
 CQLineEditWithArrowEvents
+CQMainWindow
 CQModalEditCurvePointDialog
 CQMouseDragWidget
 CQPropHierarchyGutter
@@ -2774,6 +2783,8 @@ CQSmartLineEdit
 CQSmartTextEdit
 CQSplitter
 CQSplitterHandle
+CQStatusBar
+CQStatusWidget
 CQStringInputDialog
 CQTabbedStyle
 CQTabbedStyle_ToolButton_Stealthy
@@ -3027,6 +3038,7 @@ HandleFilterChanged
 HandleViewportResize
 Hex:
 Hide unless error/warning occurs
+Hold Alt to add points. Shift now adds to the selection.
 Home
 HoverItemChanged
 IBindTarget
@@ -3087,8 +3099,8 @@ Minimum
 MinimumExpanding
 Mirror
 Mixed
-ModifierAxisLock
 ModifierInsertPoint
+ModifierSelectAdd
 ModifierSelectToggle
 Mouse4
 Mouse4DoubleClick
@@ -3176,6 +3188,7 @@ OnCurveEdited
 OnCurveReplaced
 OnCurveUpdated
 OnDeleteClicked
+OnDockWidgetStateChanged
 OnDownPressed
 OnDragHideLabelShowValue
 OnEditPositionRequested
@@ -3192,6 +3205,7 @@ OnFooterMouseEvent
 OnGradientChanged
 OnGradientEditorChanged
 OnGradientEditorEscape
+OnHelpSplitterMoved
 OnHexChanged
 OnIndexChanged
 OnInteractiveColorChanged
@@ -3224,11 +3238,13 @@ OnSetColorInternal
 OnShowDocumentationWebpage
 OnShowKeyBindings
 OnStartPick
+OnStatusTimeout
 OnTextChanged
 OnTextDownArrow
 OnTextEdited
 OnTextUpArrow
 OnToggleOrientationAction
+OnTopLevelChanged
 OnTreeHoverChanged
 OnTreeMenuRequested
 OnTreeSelectionChanged
@@ -3289,6 +3305,7 @@ QGroupBox
 QHeaderViewHorizontal
 QHeaderViewVertical
 QLabel
+QLabel { padding: 0px; font-weight: bold; }
 QLineEdit
 QListWidget
 QMainWindow
@@ -3317,6 +3334,13 @@ QTreeWidgetItem*
 QVector
 QVector<double>
 QWidget
+QWidget { padding: 0px; background-color: transparent; }
+QWidget { padding: 2px; background-color : #4fb44f; color : black; }
+QWidget { padding: 2px; background-color : #5991e4; color : black; }
+QWidget { padding: 2px; background-color : #808080; color : black; }
+QWidget { padding: 2px; background-color : #b26262; color : black; }
+QWidget { padding: 2px; background-color : #e9ce93; color : black; }
+QWidget { padding: 2px;\t\t\t\t\t\t\t\t\t\t\t  }
 QWidget*
 Qt5Widgets.dll
 QtMetaTypePrivate::QSequentialIterableImpl
@@ -3426,6 +3450,7 @@ SetValueLeft
 SetValueRight
 SetValueSetFF
 SetWrapEnabled
+SetupConnections
 Shift
 Show Groups
 Show Hidden Attributes
@@ -3503,6 +3528,7 @@ Warning (problem that doesn't prevent forward progress)
 Warning: This text ends with whitespace
 Widget Debugger
 Widget Properties
+WindowStateChanged
 Writable
 X nudge per Left/Right arrow press:
 X offset
@@ -3516,6 +3542,7 @@ ZoomOut
 [Default] General information
 [NO_ACTION]
 [NoWidget]
+\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t
 ^#?([0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})
 ^#?([0-9A-Fa-f]{8}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{4}|[0-9A-Fa-f]{3})$
 __IsValveCQTabbedStyle
@@ -3618,7 +3645,11 @@ game:tools/images/common/grab_handle_nub.png
 game:tools/images/common/help_about_icon.png
 game:tools/images/common/help_documentation_page.png
 game:tools/images/common/help_keybinding_list.png
+game:tools/images/common/icon_error_sm.png
 game:tools/images/common/icon_info.png
+game:tools/images/common/icon_info_sm.png
+game:tools/images/common/icon_success_sm.png
+game:tools/images/common/icon_warning_sm.png
 game:tools/images/common/refresh.png
 game:tools/images/common/select_cursor_base.png
 game:tools/images/common/select_overlay_add.png
@@ -3655,6 +3686,7 @@ grid
 group_title
 hbox
 hcenter
+help_pane_height
 helpsystem
 hide_browse_button
 horizontalPolicy
@@ -3710,6 +3742,7 @@ pickedColor
 proped_focus_logging: %s Focus Widget: %p %s at ( %d, %d ) attrpath "%s"\n
 proped_focus_logging: %s Focus Widget: nullptr\n
 proped_focus_logging: %s\n
+properties_height
 propertyeditor
 propertyeditor.dll
 quiet
@@ -3732,7 +3765,6 @@ sliderReleased
 source_column
 source_file_searchpath
 spacing
-splitter_state
 stacked
 stacked_one
 stretch

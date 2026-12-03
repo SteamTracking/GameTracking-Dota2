@@ -1,0 +1,3 @@
+class CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphLegionCommanderPressTheAttack : public CDOTA_Ability_DarkCarnival_MorphlingAutomaton_Morph
+{
+};

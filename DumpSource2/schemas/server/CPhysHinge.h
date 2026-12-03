@@ -1,7 +1,5 @@
 class CPhysHinge : public CPhysConstraint
 {
-	// MNotSaved
-	ConstraintSoundInfo m_soundInfo;
 	CEntityIOOutput m_NotifyMinLimitReached;
 	CEntityIOOutput m_NotifyMaxLimitReached;
 	bool m_bAtMinLimit;

@@ -137,7 +137,6 @@
   valid  : %s\n
  !"#$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$Unexpected end of string.
  !"#$$$$$$\n\v\f\r
- !"#$%&'()*+,-./
  !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
  %02x
  %4d frame cache   = %12s bytes\n
@@ -967,7 +966,6 @@ $tI(knN
 .?AV?$CBaseAppSystem@VIEngineServiceMgr@@@@
 .?AV?$CBaseAppSystem@VIGameEventSystem@@@@
 .?AV?$CBaseAppSystem@VIGameResourceService@@@@
-.?AV?$CBaseAppSystem@VIGameUIFuncs@@@@
 .?AV?$CBaseAppSystem@VIGameUIService@@@@
 .?AV?$CBaseAppSystem@VIHostStateMgr@@@@
 .?AV?$CBaseAppSystem@VIInputService@@@@
@@ -1122,6 +1120,7 @@ $tI(knN
 .?AV?$CNetMessagePB@$08VCNETMsg_SpawnGroup_ManifestUpdate@@$0P@$00$0A@@@
 .?AV?$CNetMessagePB@$0?0VC2S_CONNECTION_Message@@$0A@$00$0A@@@
 .?AV?$CNetMessagePB@$0?0VC2S_CONNECT_Message@@$0A@$00$0A@@@
+.?AV?$CNetMessagePB@$0?0VC2S_CONNECT_SameProcessCheck@@$0A@$00$0A@@@
 .?AV?$CNetMessagePB@$0?0VNetMessageConnectionClosed@@$0L@$00$0A@@@
 .?AV?$CNetMessagePB@$0?0VNetMessageConnectionCrashed@@$0L@$00$0A@@@
 .?AV?$CNetMessagePB@$0?0VNetMessageSplitscreenUserChanged@@$0L@$00$0A@@@
@@ -1210,7 +1209,6 @@ $tI(knN
 .?AV?$CTier0AppSystem@VIEngineServiceMgr@@$0A@@@
 .?AV?$CTier0AppSystem@VIGameEventSystem@@$0A@@@
 .?AV?$CTier0AppSystem@VIGameResourceService@@$0A@@@
-.?AV?$CTier0AppSystem@VIGameUIFuncs@@$0A@@@
 .?AV?$CTier0AppSystem@VIGameUIService@@$0A@@@
 .?AV?$CTier0AppSystem@VIHostStateMgr@@$0A@@@
 .?AV?$CTier0AppSystem@VIInputService@@$0A@@@
@@ -1238,7 +1236,6 @@ $tI(knN
 .?AV?$CTier1AppSystem@VIEngineServiceMgr@@$0A@@@
 .?AV?$CTier1AppSystem@VIGameEventSystem@@$0A@@@
 .?AV?$CTier1AppSystem@VIGameResourceService@@$0A@@@
-.?AV?$CTier1AppSystem@VIGameUIFuncs@@$0A@@@
 .?AV?$CTier1AppSystem@VIGameUIService@@$0A@@@
 .?AV?$CTier1AppSystem@VIHostStateMgr@@$0A@@@
 .?AV?$CTier1AppSystem@VIInputService@@$0A@@@
@@ -1265,7 +1262,6 @@ $tI(knN
 .?AV?$CTier2AppSystem@VIEngineServiceMgr@@$0A@@@
 .?AV?$CTier2AppSystem@VIGameEventSystem@@$0A@@@
 .?AV?$CTier2AppSystem@VIGameResourceService@@$0A@@@
-.?AV?$CTier2AppSystem@VIGameUIFuncs@@$0A@@@
 .?AV?$CTier2AppSystem@VIGameUIService@@$0A@@@
 .?AV?$CTier2AppSystem@VIHostStateMgr@@$0A@@@
 .?AV?$CTier2AppSystem@VIInputService@@$0A@@@
@@ -1292,7 +1288,6 @@ $tI(knN
 .?AV?$CTier3AppSystem@VIEngineServiceMgr@@$0A@@@
 .?AV?$CTier3AppSystem@VIGameEventSystem@@$0A@@@
 .?AV?$CTier3AppSystem@VIGameResourceService@@$0A@@@
-.?AV?$CTier3AppSystem@VIGameUIFuncs@@$0A@@@
 .?AV?$CTier3AppSystem@VIGameUIService@@$0A@@@
 .?AV?$CTier3AppSystem@VIHostStateMgr@@$0A@@@
 .?AV?$CTier3AppSystem@VIInputService@@$0A@@@
@@ -1430,6 +1425,7 @@ $tI(knN
 .?AVCBaseGameUIInputHandler@@
 .?AVCBaseServerSpawnGroupCreatePrerequisite@@
 .?AVCBaseSpawnGroup@@
+.?AVCBaseVDataFileManager@@
 .?AVCBaseVModuleMetadataProvider@@
 .?AVCBenchmarkService@@
 .?AVCBidirMsg_PredictionEvent@@
@@ -1555,6 +1551,7 @@ $tI(knN
 .?AVCFlattenedSerializerSpewFunc_Log@@
 .?AVCFragmentRequest@CDemoStreamHttp@@
 .?AVCFrameMemDumpJob@@
+.?AVCFramePerfSampleTagRegistry@@
 .?AVCFrameSnapshotManager@@
 .?AVCGameClientConnectPrerequisite@@
 .?AVCGameEventDispatcher@@
@@ -1566,7 +1563,6 @@ $tI(knN
 .?AVCGameInfo_CDotaGameInfo_CPlayerInfo@@
 .?AVCGameResourceManifestPrerequisite@@
 .?AVCGameResourceService@@
-.?AVCGameUIFuncs@@
 .?AVCGameUIRenderCallbackGroupLayer@@
 .?AVCGameUIRenderLayer@@
 .?AVCGameUIService@@
@@ -1969,7 +1965,6 @@ $tI(knN
 .?AVIGameResourceManifestLoadCompletionCallback@@
 .?AVIGameResourceService@@
 .?AVIGameServerData@@
-.?AVIGameUIFuncs@@
 .?AVIGameUIService@@
 .?AVIHLTVServer@@
 .?AVIHostStateMgr@@
@@ -2045,6 +2040,7 @@ $tI(knN
 .?AVIUGCAddonPathResolver@@
 .?AVIVConCommDataReceived@@
 .?AVIVConsole2FlattenedSerializerListener@@
+.?AVIVDataResourceListener@@
 .?AVIVEngineClient2@@
 .?AVIVEngineServer2@@
 .?AVIVProfData@@
@@ -2252,7 +2248,7 @@ $tI(knN
 00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899
 0123456789abcdef
 0123456789abcdefghijklmnopqrstuvwxyz
-07:24:28
+09:20:37
 0: run all send jobs on main thread; 1: send jobs run asynchronously (except on dedicated server); 2: send jobs asynchronously; 3: send jobs run in parallel but block to not overlap the next tick; 4: main server clients' send jobs run in parallel, then HLTV server jobs; this approximately matches pre-async profile for a single HLTV server configuration
 0=Off, 1=Surface Wireframe, 2=Transparent Wireframe
 0=Off, 1=Visualize trace from camera, 2=Visualize occlusion, 3=Visualize far field trace from camera
@@ -2748,7 +2744,7 @@ Already recording movie!\n
 Already recording.\n
 Already saw decimal point or exponent; can't have another one.
 Always force all engine & tools to render
-Amount of time after the talker starts talking we should keep listening regardless of how loud they are speaking.
+Amount of time after the talker falls below threshold we should keep listening regardless of how loud they are speaking.
 Amount of time the talker is silent before we infer that they are no longer talking.
 Amount of time we buffer outgoing audio to detect an onset.
 Analytics
@@ -2995,22 +2991,22 @@ C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\loopmoderemoteconne
 C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\looptypeclientserver.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkclientservice.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameclient.cpp
-C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameclient.cpp:2693
-C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameclient.cpp:3719
-C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameclient.cpp:4578
-C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameclient.cpp:4874
+C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameclient.cpp:2691
+C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameclient.cpp:3717
+C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameclient.cpp:4576
+C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameclient.cpp:4877
 C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameclientbase.cpp
-C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameclientbase.cpp:2824
-C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameclientbase.cpp:4537
-C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameclientbase.cpp:4579
+C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameclientbase.cpp:2831
+C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameclientbase.cpp:4554
+C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameclientbase.cpp:4596
 C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameserver.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameserver.cpp:984
 C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameserverbase.cpp
-C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameserverbase.cpp:3093
-C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameserverbase.cpp:5787
-C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameserverbase.cpp:5853
-C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameserverbase.cpp:5942
-C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameserverbase.cpp:5948
+C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameserverbase.cpp:3105
+C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameserverbase.cpp:5799
+C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameserverbase.cpp:5865
+C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameserverbase.cpp:5954
+C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkgameserverbase.cpp:5960
 C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkp2pservice.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkserverservice.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\networkstringtable.cpp
@@ -3021,10 +3017,12 @@ C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\screenshot_service.
 C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\serversideclient.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\serversideclient.cpp:112
 C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\serversideclientbase.cpp
+C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\sv_ents_write.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\sv_packedentities.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\sv_steamauth.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\engine2\toolservice.cpp
 C:\buildworker\source2_dota_rel_2019_win64\build\src\public\appframework\tier2app.h
+C:\buildworker\source2_dota_rel_2019_win64\build\src\public\tier0\eventdispatcher.h
 C:\buildworker\source2_dota_rel_2019_win64\build\src\public\tier0\quantizedfloatencoder.h
 C:\buildworker\source2_dota_rel_2019_win64\build\src\public\tier0\threadtoolstypes.h
 C:\buildworker\source2_dota_rel_2019_win64\build\src\public\tier0\tslist.h
@@ -3179,9 +3177,50 @@ CEntityIdentity::SetEntityName called, but there is no entity name string table 
 CEntityInstance
 CEntityInstance: Root class for all entities
 CEntityKeyValues
+CEntityKeyValues::FindKey( '%s' ) returning an attribute
 CEntityOutputTemplate
 CEntityResourceManifest::AddResourceInternal( %s )\n
 CEntityResourceManifest::GetEntityLumpForTemplate
+CEvent_Dispatch<class CEventIDManager_Default,struct EventAppShutdown_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventClientAdvanceNonRenderedFrame_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventClientAdvanceTick_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventClientFrameSimulate_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventClientOutput_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventClientPauseSimulate_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventClientPollInput_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventClientPollNetworking_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventClientPostAdvanceTick_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventClientPostOutput_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventClientPostSimulate_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventClientPreOutputParallelWithServer_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventClientPreOutput_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventClientPreSimulate_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventClientProcessGameInput_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventClientProcessInput_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventClientProcessNetworking_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventClientSceneSystemThreadStateChange_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventClientSimulate_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventFrameBoundary_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventModInitialized_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventPlayerConsoleCommand_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventPostDataUpdate_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventPreDataUpdate_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventProfileStorageAvailable_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventServerAdvanceTick_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventServerBeginAsyncPostTickWork_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventServerBeginSimulate_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventServerEndAsyncPostTickWork_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventServerEndSimulate_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventServerPollNetworking_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventServerPostAdvanceTick_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventServerPostSimulate_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventServerProcessNetworking_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventSetTime_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventSimpleLoopFrameUpdate_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_Default,struct EventSplitScreenStateChanged_t,1>::DispatchEvent
+CEvent_Dispatch<class CEventIDManager_NetMessage,class CNetMessage,1>::DispatchEvent
+CEvent_Dispatch<class INetworkClientService::CEventIDManager_RelayedClientMessage,struct BogusType_t,3>::DispatchEvent
+CEvent_Dispatch<class IPeerGroupHandler::CEventIDManager_IPeerGroupHandler,struct BogusType_t,4>::DispatchEvent
 CFinalizeConnectionPrerequisite
 CFinalizeConnectionPrerequisite continuing packet processing!\n
 CFrameMemDumpJob
@@ -3487,6 +3526,8 @@ CNetworkGameServerBase::BroadcastMessage
 CNetworkGameServerBase::ConnectClient( name='%s', remote='%s' )\n
 CNetworkGameServerBase::ReplyConnection
 CNetworkGameServerBase::SetServerState (%s -> %s)\n
+CNetworkGameServerBase::WriteDeltaEntities
+CNetworkGameServerBase::WriteEntityUpdate
 CNetworkP2PService
 CNetworkP2PService::InternalBroadcastP2PNetMessage: Serialize for message %s failed!\n
 CNetworkP2PService::InternalBroadcastP2PNetMessage: Serialize for message %s overflowed!\n
@@ -3548,6 +3589,7 @@ CPU the engine is running on.
 CPUs: %s\n
 CPanoramaEngineHandler::Init
 CPanoramaInputHandler
+CPipeInstance::ClearPairedEndData
 CPlayDemoClientPrerequisite
 CPostDataUpdateCallList::AddPostDataUpdateCall: overflowed m_PostDataUpdateCalls
 CPulseArgumentPack
@@ -3673,6 +3715,7 @@ CUtlDict<class CNetworkSerializerClassInfo *,class CDefFastCaselessStringLess>::
 CUtlDict<int,class CDefFastCaselessStringLess>::Insert
 CUtlDict<struct CPrerequisiteDescriptionHelper::Analysis_t,class CDefFastCaselessStringLess>::Insert
 CUtlDict<struct FieldMatch_t,class CDefFastCaselessStringLess>::Insert
+CUtlDict<struct FramePerfSampleTag_t,class CDefFastCaselessStringLess>::Insert
 CUtlDict<struct `void __cdecl cl_checkdeclareclasses(class CCommandContext const &,class CCommand const &)'::`2'::Entry_t,class CDefFastCaselessStringLess>::Insert
 CUtlDict<struct empty_t,class CDefFastCaselessStringLess>::Insert
 CUtlDict<unsigned short,class CDefFastCaselessStringLess>::Insert
@@ -3735,6 +3778,7 @@ CallScriptFunction
 Calling Steam to write a minidump for the assert\n
 Camera settings can't be changed during a live broadcast.\n
 Can't 
+Can't %s the primary slot %d\n
 Can't %s, no game running\n
 Can't %s, no more split screen player slots!\n
 Can't %s, no splitscreen users\n
@@ -3855,6 +3899,7 @@ Client %d '%s' setting rate to %d\n
 Client %d '%s' signon state %s -> %s\n
 Client %d (eidx %d, user id %d) %s - aborting wait for ack for tick %d, stopping replay at %d>=%d\n
 Client %d(%s) tried to send a RebroadcastSourceId msg.\n
+Client %s sent split player disconnect for invalid slot %d\n
 Client %s(%d) tried to execute command "%s" before being fully connected.\n
 Client %s(%d) tried to execute command "%s" but it is not marked FCVAR_CLIENT_CAN_EXECUTE.\n
 Client GameSessionManifest
@@ -3992,7 +4037,6 @@ Could not PreloadLibrary %s - error %d: %s\n
 Could not create an instance of 
 Could not establish connection to Steam servers.\n
 Could not find type "
-Could not get ILegacyGameUI interface from client %s\n
 Couldn't allocate memory in AlignedMalloc
 Couldn't open %s\n
 Couldn't parse default value "
@@ -4078,6 +4122,7 @@ DebugUI
 DebugVisualizerMgr
 DebugVisualizerMgr2D
 Debugger
+Dec  2 2026
 December
 DeclareCurrentThreadIsMainThread
 DeclareCurrentThreadIsSecondaryMainThread
@@ -4710,6 +4755,7 @@ Frame samples:\n
 FrameAccumulateTime
 FrameBoundary
 FrameNumber
+FramePerfSampleTagsManifest
 FrameRateAmnesty
 FrameRateSpikeDump
 Framerate spike report\n
@@ -4946,7 +4992,6 @@ Hangul
 Hanunoo
 HardCancel
 HasField
-HasLegacyGameUI
 HasModAppSystems
 Hebrew
 Hello world!
@@ -5142,6 +5187,7 @@ Invalid splitscreen slot %d specified for convar in '%s'.\n
 Invalid strings::Substitute() format string: "
 Invalid symbol name: 
 Invalid value for boolean field "
+Invalid value passed to switch statement
 Invalid weak dependency index.
 Invalid wire type for CPPTYPE_INT32: 
 Invalid wire type for CPPTYPE_INT64: 
@@ -5243,7 +5289,6 @@ LayeredOnMod
 Leaf Type
 LeaveCriticalSection
 LeavePVS
-LegacyGameUI001
 LegacyUserSettingsPathID
 Lepcha
 Let demo playback and the game rules start, dump and stop the vprof lite profiler on their own.  The vprof_lite_start, vprof_lite_stop and vprof_lite_dump commands set this to 0 so that a script can drive the profiler itself.
@@ -5339,6 +5384,7 @@ LoopTypeInit
 Lost RCON connection, please retry command (%s)\n
 Lost RCON connection, please retry command.\n
 Lost RCON connection, please retry command\n
+LowLatencySleep
 Lycian
 Lydian
 M0>B
@@ -5650,7 +5696,6 @@ Not saving user configuration because host_readconfig_ignore_userconfig is set.\
 Not supported.
 Note that enum values use C++ scoping rules, meaning that enum values are siblings of their type, not children of it.  Therefore, "
 Note: should use "addip" instead of "banip".\n
-Nov 18 2026
 November
 Now recording to "%s", immediate mode, recorded length so far is %s.\n
 Now recording to "%s", recorded length so far is %s.\n
@@ -5838,6 +5883,7 @@ Packet Entities has a larger spawn group creation sequence (%u) than we received
 Packet Entities has a larger spawn group creation sequence (%u) than we received, forcing to max %u\n
 PacketEntities @%d\n
 PacketEntities tick not set\n
+PacketEntities with baseline=%d\n
 PacketEntities with delta_from=%d, tick=%d??\n
 Packets
 Pagefile: estimated %llumb CPU %llumb GPU needed, %llumb pagefile free\n
@@ -5934,7 +5980,6 @@ Plat_GetModuleFilename
 Plat_GetModuleInterfaceFactory
 Plat_GetModuleProcAddress
 Plat_GetMonitorBounds
-Plat_GetMonitorResolution
 Plat_GetNumberCpusOnline
 Plat_GetOSType
 Plat_GetPeakCommitCharge
@@ -7437,7 +7482,6 @@ VAvi001
 VBik001
 VConComm001
 VData Choice
-VENGINE_GAMEUIFUNCS_VERSION005
 VEngineCvar007
 VFileSystem017
 VM snapshot captured at %.2f\n
@@ -7445,6 +7489,7 @@ VMOD
 VMaterialSystem2_001
 VMediaFoundation001
 VModEnable
+VNotify
 VP4003
 VPK overrides: 
 VPhysics2_Interface_001
@@ -7547,17 +7592,16 @@ V_ftell
 V_fwrite
 V_isdigit_str
 V_isnand
-V_log10f
 V_log2_uint
 V_logf
 V_modff
 V_open_osfhandle
 V_powf
+V_qsort
 V_qsort_s
 V_roundd
 V_roundf
 V_setvbuf
-V_sincosf
 V_sinf
 V_snprintf
 V_sscanf
@@ -8519,6 +8563,7 @@ connect %s\n
 connect0x%08X
 connect_address
 connect_hltv
+connected_secs
 connecting
 connection aborted
 connection already in progress
@@ -9190,6 +9235,7 @@ loopback
 loopback:%d
 loopkeys
 loss
+low_cardinality_string
 low_violence
 lower
 lowest
@@ -9277,7 +9323,6 @@ m_pCPPClassname
 m_pChangeList
 m_pEntity
 m_pFrameSnapshotManager->Reset()
-m_pGameUIFuncs->Start
 m_pInfo
 m_pName
 m_pNetworkDataReferencedDescription
@@ -9370,6 +9415,7 @@ missing
 missing )
 missing ) after comment
 missing terminating ] for character class
+missing wait times
 mode
 modf
 modifierhandle, 
@@ -9854,6 +9900,8 @@ screenshot_width
 screenshots
 script
 scripts/cheatcodes.txt
+scripts/frame_perf_sample_tags_core.vdata
+scripts/frame_perf_sample_tags_game.vdata
 scripts/mod_cheatcodes.txt
 scripts/vscripts/
 scripts/vscripts/%s
@@ -10165,6 +10213,13 @@ system/network
 tCR;\HdY\
 table
 table %32.32s  %5i\n
+tag '%s' appears more than once
+tag '%s' has unsupported value case %d
+tag '%s' not declared
+tag '%s' sent as string but declared as type %d
+tag '%s' sent as uint16 but declared as type %d
+tag '%s' value %u outside declared range [%d,%d]
+tag '%s' value '%s' not in the declared list
 tanh
 target
 target_type
@@ -10415,6 +10470,7 @@ value
 value too large
 value_is_key_name
 value_override
+values
 valve
 valve_avi
 valve_webm
@@ -10533,6 +10589,7 @@ vtune
 vtune "pause" | "resume" : Suspend or resume VTune's sampling.\n
 vxml
 wKVq
+wait time %g ms out of range
 wait_time
 waiting
 waiting for IsServerRunning()

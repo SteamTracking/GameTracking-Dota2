@@ -1,3 +1,0 @@
-class CAnimGraph2InstancePtr
-{
-};

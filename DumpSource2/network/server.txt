@@ -53,8 +53,9 @@ CBaseAnimGraph
 CBaseAnimGraphController
 	AnimationAlgorithm_t m_nAnimationAlgorithm (change callbacks: AG2_OnAnimGraphDefinitionOrModeChanged)
 	CGlobalSymbol m_vecSecondarySkeletonSlotIDs (user groups: LocalPlayerAndPredictorsExclusive)
-	CHandle< CBaseAnimGraph > m_vecSecondarySkeletons (sent as: ehandle; change callbacks: OnSecondarySkeletonsChanged)
+	CHandle< CBaseAnimGraph > m_vecSecondarySkeletons (sent as: ehandle; change callbacks: AG2_OnAnimGraphSerializationContextInvalidated)
 	int m_nSecondarySkeletonMasterCount (change callbacks: AG2_OnAnimGraphDefinitionOrModeChanged)
+	ResourceId_t m_vecSecondarySkeletonResourceIds (sent as: uint64; change callbacks: AG2_OnAnimGraphSerializationContextInvalidated)
 	HSequence m_hSequence (sent as: int32; serializer: minusone; priority: 32; change callbacks: OnNetworkedSequenceChanged)
 	GameTime_t m_flSeqStartTime (sent as: float32; priority: 32; change callbacks: OnNetworkedAnimationChanged)
 	float m_flSeqFixedCycle (priority: 32; change callbacks: OnNetworkedAnimationChanged)
@@ -111,7 +112,7 @@ CBaseEntity
 	exclude by user group: Water, Player, LocalPlayerExclusive, LocalPlayerAndPredictorsExclusive
 	user group proxies: AnimTime
 	network class
-	CBodyComponent::Storage_t m_CBodyComponent (class: CBodyComponent; alias: CBodyComponent; type alias: CBodyComponent; priority: 48; user groups: CBodyComponent)
+	CBodyComponent::Storage_t m_CBodyComponent (class: CBodyComponent; alias: CBodyComponent; type alias: CBodyComponent; priority: 48)
 	int32 m_iHealth (serializer: ClampHealth; priority: 32; user groups: Player; change callbacks: ObservableRecv_m_iHealth)
 	int32 m_iMaxHealth (change callbacks: ObservableRecv_m_iMaxHealth)
 	uint8 m_lifeState (priority: 32; user groups: Player)
@@ -151,7 +152,7 @@ CBaseFilter
 
 CBaseModelEntity
 	network class
-	CHitboxComponent::Storage_t m_CHitboxComponent (class: CHitboxComponent; alias: CHitboxComponent; type alias: CHitboxComponent; user groups: CHitboxComponent)
+	CHitboxComponent::Storage_t m_CHitboxComponent (class: CHitboxComponent; alias: CHitboxComponent; type alias: CHitboxComponent)
 	CDestructiblePartsComponent * m_pDestructiblePartsSystemComponent (type alias: CDestructiblePartsSystemComponent*)
 	RenderMode_t m_nRenderMode
 	RenderFx_t m_nRenderFX
@@ -284,11 +285,11 @@ CBodyComponentSkeletonInstance
 
 CBreakable
 	network class
-	CPropDataComponent::Storage_t m_CPropDataComponent (class: CPropDataComponent; alias: CPropDataComponent; type alias: CPropDataComponent; user groups: CPropDataComponent)
+	CPropDataComponent::Storage_t m_CPropDataComponent (class: CPropDataComponent; alias: CPropDataComponent; type alias: CPropDataComponent)
 
 CBreakableProp
 	network class
-	CPropDataComponent::Storage_t m_CPropDataComponent (class: CPropDataComponent; alias: CPropDataComponent; type alias: CPropDataComponent; user groups: CPropDataComponent)
+	CPropDataComponent::Storage_t m_CPropDataComponent (class: CPropDataComponent; alias: CPropDataComponent; type alias: CPropDataComponent)
 
 CChangeLevel
 
@@ -413,6 +414,8 @@ CDOTABaseCustomHeroPickRules
 CDOTABaseGameMode
 	network class
 	CUtlString m_ForcedHUDSkin (change callbacks: OnForcedHUDSkinChanged)
+	item_definition_index_t m_nForcedMusicPackItemDef (sent as: uint32; change callbacks: OnForcedMusicPackChanged)
+	item_definition_index_t m_nForcedAnnouncerPackItemDef (sent as: uint32; change callbacks: OnForcedAnnouncerPackChanged)
 	HeroID_t m_nCustomGameForceHeroSelectionId (sent as: int32)
 	HeroFacetID_t m_nCustomGameForceHeroVariant (sent as: uint32)
 	bool m_bAlwaysShowPlayerInventory
@@ -454,6 +457,7 @@ CDOTABaseGameMode
 	bool m_bIsDaynightCycleDisabled
 	float m_flDaynightCycleAdvanceRate
 	bool m_bAreWeatherEffectsDisabled
+	bool m_bIsMinimapFogOfWarDisabled
 	bool m_bDisableHudFlip
 	bool m_bEnableFriendlyBuildingMoveTo
 	bool m_bIsDeathOverlayDisabled
@@ -774,6 +778,13 @@ CDOTAGamerulesProxy
 	network class
 	CDOTAGameRules * m_pGameRules (type alias: CDOTAGameRules*; priority: 32)
 
+CDOTAInGamePredictionState
+	network class
+	bool m_bVotingClosed
+	bool m_bAllPredictionsFinished (change callbacks: OnAllPredictionsFinished)
+	InGamePredictionData_t m_vecPredictions
+	LeagueID_t m_nLeagueID (sent as: uint32)
+
 CDOTAMutationGameMode
 	network class
 
@@ -922,6 +933,9 @@ CDOTA_Ability_Abaddon_Frostmourne
 	network class
 
 CDOTA_Ability_Abaddon_Withering_Mist
+	network class
+
+CDOTA_Ability_AbsoluteNoCC
 	network class
 
 CDOTA_Ability_AbyssalUnderlord_Abyssal_Horde
@@ -1235,7 +1249,13 @@ CDOTA_Ability_AntiMage_SpellShield
 CDOTA_Ability_ArcWarden_Flux
 	network class
 
+CDOTA_Ability_ArcWarden_Flux_DC
+	network class
+
 CDOTA_Ability_ArcWarden_MagneticField
+	network class
+
+CDOTA_Ability_ArcWarden_MagneticField_DC
 	network class
 
 CDOTA_Ability_ArcWarden_Runic_Infusion
@@ -1247,7 +1267,17 @@ CDOTA_Ability_ArcWarden_Scepter
 CDOTA_Ability_ArcWarden_SparkWraith
 	network class
 
+CDOTA_Ability_ArcWarden_SparkWraith_DC
+	network class
+
+CDOTA_Ability_ArcWarden_SummonRunes_DC
+	network class
+
 CDOTA_Ability_ArcWarden_TempestDouble
+	network class
+	EHANDLE m_hDoubles (sent as: ehandle)
+
+CDOTA_Ability_ArcWarden_TempestDouble_DC
 	network class
 	EHANDLE m_hDoubles (sent as: ehandle)
 
@@ -1263,13 +1293,28 @@ CDOTA_Ability_AttributeBonus
 CDOTA_Ability_Axe_BattleHunger
 	network class
 
+CDOTA_Ability_Axe_BattleHunger_DC
+	network class
+
 CDOTA_Ability_Axe_BerserkersCall
+	network class
+
+CDOTA_Ability_Axe_BerserkersCall_DC
 	network class
 
 CDOTA_Ability_Axe_CounterHelix
 	network class
 
+CDOTA_Ability_Axe_CounterHelix_DC
+	network class
+
 CDOTA_Ability_Axe_CullingBlade
+	network class
+
+CDOTA_Ability_Axe_CullingBlade_DC
+	network class
+
+CDOTA_Ability_Axe_OneManArmy_DC
 	network class
 
 CDOTA_Ability_Axe_One_Man_Army
@@ -1569,6 +1614,9 @@ CDOTA_Ability_Broodmother_StickySnare
 	network class
 
 CDOTA_Ability_Broodmother_WebWalk
+	network class
+
+CDOTA_Ability_CCResistance
 	network class
 
 CDOTA_Ability_CDOTA_Ability_Special_Bonus_Unique_Antimage_2
@@ -2544,6 +2592,9 @@ CDOTA_Ability_Creep_Siege
 CDOTA_Ability_CrystalMaiden_BrillianceAura
 	network class
 
+CDOTA_Ability_CrystalMaiden_BrillianceAura_DC
+	network class
+
 CDOTA_Ability_CrystalMaiden_CrystalNova
 	network class
 
@@ -2553,7 +2604,16 @@ CDOTA_Ability_CrystalMaiden_FreezingField
 CDOTA_Ability_CrystalMaiden_FreezingFieldStop
 	network class
 
+CDOTA_Ability_CrystalMaiden_FreezingFieldStop_DC
+	network class
+
+CDOTA_Ability_CrystalMaiden_FreezingField_DC
+	network class
+
 CDOTA_Ability_CrystalMaiden_Frostbite
+	network class
+
+CDOTA_Ability_CrystalMaiden_Frostbite_DC
 	network class
 
 CDOTA_Ability_CrystalMaiden_IceRink
@@ -2568,16 +2628,583 @@ CDOTA_Ability_Crystal_Maiden_Crystal_Clone
 CDOTA_Ability_Crystal_Maiden_GlacialGuard
 	network class
 
+CDOTA_Ability_DarkCarnivalTideAutomaton_Backstroke
+	network class
+
+CDOTA_Ability_DarkCarnival_Aghanim_Blink
+	network class
+
+CDOTA_Ability_DarkCarnival_Aghanim_CrystalAttack
+	network class
+
+CDOTA_Ability_DarkCarnival_Aghanim_Passive
+	network class
+
+CDOTA_Ability_DarkCarnival_Aghanim_ShardAttack
+	network class
+
+CDOTA_Ability_DarkCarnival_Aghanim_Spear
+	network class
+
+CDOTA_Ability_DarkCarnival_Aghanim_SpellSwap
+	network class
+
+CDOTA_Ability_DarkCarnival_Aghanim_StaffBeams
+	network class
+
+CDOTA_Ability_DarkCarnival_Aghanim_SummonPortals
+	network class
+
+CDOTA_Ability_DarkCarnival_AxeAutomaton_BattleHunger
+	network class
+
+CDOTA_Ability_DarkCarnival_AxeAutomaton_BerserkersCall
+	network class
+
+CDOTA_Ability_DarkCarnival_AxeAutomaton_CounterHelix
+	network class
+
+CDOTA_Ability_DarkCarnival_AxeAutomaton_CullingBlade
+	network class
+
 CDOTA_Ability_DarkCarnival_Balloon
+	network class
+
+CDOTA_Ability_DarkCarnival_Bashy_Bash
+	network class
+
+CDOTA_Ability_DarkCarnival_Bashy_Crush
+	network class
+
+CDOTA_Ability_DarkCarnival_Bashy_Passive
+	network class
+
+CDOTA_Ability_DarkCarnival_BonusChicken
+	network class
+
+CDOTA_Ability_DarkCarnival_Broodmother_IncapacitatingBite
+	network class
+
+CDOTA_Ability_DarkCarnival_Broodmother_Kidnap
+	network class
+
+CDOTA_Ability_DarkCarnival_Broodmother_LayEggs
+	network class
+
+CDOTA_Ability_DarkCarnival_Broodmother_SpinWeb
+	network class
+
+CDOTA_Ability_DarkCarnival_BubbleCannon
+	network class
+
+CDOTA_Ability_DarkCarnival_ChannelOutpost
+	network class
+	CHandle< CDOTA_BaseNPC > m_hTarget (sent as: ehandle)
+
+CDOTA_Ability_DarkCarnival_ChillingCane
+	network class
+
+CDOTA_Ability_DarkCarnival_ClownSpawner_SpawnClowns
+	network class
+
+CDOTA_Ability_DarkCarnival_Cogliacci_BounceAttack
+	network class
+
+CDOTA_Ability_DarkCarnival_Cogliacci_ImpalementArts
+	network class
+
+CDOTA_Ability_DarkCarnival_Cogliacci_Passive
+	network class
+
+CDOTA_Ability_DarkCarnival_Cogliacci_Spotlight
+	network class
+
+CDOTA_Ability_DarkCarnival_Cogliacci_TheBoxSummons
+	network class
+
+CDOTA_Ability_DarkCarnival_Cogliacci_Transformation
+	network class
+
+CDOTA_Ability_DarkCarnival_Cogliacci_UnicycleMove
+	network class
+
+CDOTA_Ability_DarkCarnival_Cogliacci_WeakManTonic
+	network class
+
+CDOTA_Ability_DarkCarnival_Cogliacci_WheelOfWonder
+	network class
+
+CDOTA_Ability_DarkCarnival_Cogliacci_Whip
+	network class
+
+CDOTA_Ability_DarkCarnival_CosmicJelly_AcidBurst
+	network class
+
+CDOTA_Ability_DarkCarnival_CosmicRoshan_GrabAndThrow
+	network class
+
+CDOTA_Ability_DarkCarnival_CosmicRoshan_Roar
+	network class
+
+CDOTA_Ability_DarkCarnival_DeathProphet_SpiritSiphon
+	network class
+
+CDOTA_Ability_DarkCarnival_FacelessVoid_TimeWalk
+	network class
+
+CDOTA_Ability_DarkCarnival_FacelessVoid_TimeZoneBolt
 	network class
 
 CDOTA_Ability_DarkCarnival_Firework
 	network class
 
+CDOTA_Ability_DarkCarnival_Flamethrower
+	network class
+
+CDOTA_Ability_DarkCarnival_FrogEmerge
+	network class
+
+CDOTA_Ability_DarkCarnival_FrogMystic_Bloodlust
+	network class
+
+CDOTA_Ability_DarkCarnival_FrogMystic_BubbleLob
+	network class
+
+CDOTA_Ability_DarkCarnival_FrogShaman_FishHex
+	network class
+
+CDOTA_Ability_DarkCarnival_FrogShaman_Swing
+	network class
+
+CDOTA_Ability_DarkCarnival_FrogSubmerge
+	network class
+
+CDOTA_Ability_DarkCarnival_FrogmenTendrils
+	network class
+
+CDOTA_Ability_DarkCarnival_Gaoler_MeleeSmash
+	network class
+
+CDOTA_Ability_DarkCarnival_Gaoler_Passive
+	network class
+
+CDOTA_Ability_DarkCarnival_Gaoler_Shock
+	network class
+
+CDOTA_Ability_DarkCarnival_HeroCannonball_Arena
+	network class
+
+CDOTA_Ability_DarkCarnival_HeroCannonball_Fire
+	network class
+
+CDOTA_Ability_DarkCarnival_Lich_DeadMansDrift
+	network class
+
+CDOTA_Ability_DarkCarnival_Lich_Hypothermia
+	network class
+
+CDOTA_Ability_DarkCarnival_Lich_Ice_Spire
+	network class
+
+CDOTA_Ability_DarkCarnival_Lich_Icicle
+	network class
+
+CDOTA_Ability_DarkCarnival_Lich_IcicleBomb
+	network class
+
+CDOTA_Ability_DarkCarnival_Lich_ImpendingGaze
+	network class
+
+CDOTA_Ability_DarkCarnival_Lich_LinearChainFrost
+	network class
+
+CDOTA_Ability_DarkCarnival_LifeStealerAutomaton_Infest
+	network class
+
+CDOTA_Ability_DarkCarnival_LifeStealerAutomaton_OpenWounds
+	network class
+
+CDOTA_Ability_DarkCarnival_LifeStealerAutomaton_Rage
+	network class
+
+CDOTA_Ability_DarkCarnival_LifeStealerAutomaton_Swipe
+	network class
+
+CDOTA_Ability_DarkCarnival_Lifestealer_Enraged_Pulse
+	network class
+
+CDOTA_Ability_DarkCarnival_MechaDonkey_Explosion
+	network class
+
+CDOTA_Ability_DarkCarnival_MonkeyKing_BoundlessStrike
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_AgiAdaptiveStrike
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_AgiWaveform
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_ArcWardenSparkWraith
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_AxeCullingBlade
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_CrystalMaidenFreezingField
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_DarkSeerIonShell
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_DazzlePoisonTouch
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_GyrocopterHomingMissile
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_HoodwinkSharpshooter
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_InvokerChaosMeteor
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_KeeperOfTheLightWillOWisp
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_KezRaptorDance
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_KunkkaGhostShip
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_LargoBullbellyBlitz
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_LegionCommanderPressTheAttack
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_LinaDragonSlave
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MarciDispose
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MiranaStarStorm
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_Modes
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_Morph
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphArcWardenSparkWraith
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphAxeCullingBlade
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphCrystalMaidenFreezingField
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphDarkSeerIonShell
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphDazzlePoisonTouch
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphGyrocopterHomingMissile
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphHoodwinkSharpshooter
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphInvokerChaosMeteor
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphKeeperOfTheLightWillOWisp
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphKezRaptorDance
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphKunkkaGhostShip
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphLargoAmphibianRhapsody
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphLegionCommanderPressTheAttack
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphLinaDragonSlave
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphMarciDispose
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphMiranaStarStorm
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphMuertaTheCalling
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphSnapfireScatterblast
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphSniperShrapnel
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphSpiritBreakerNetherStrike
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphTechiesBlastOff
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphTimbersawChakram
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphTrollWarlordFervor
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphUrsaEarthshock
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphVenomancerPlagueWard
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphVoidSpiritAetherRemnant
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_MuertaTheCalling
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_SnapfireScatterblast
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_SniperShrapnel
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_SpiritBreakerNetherStrike
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_StrAdaptiveStrike
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_StrWaveform
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_TechiesBlastOff
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_TimbersawChakram
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_TrollWarlordBerserkersRage
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_TrollWarlordFervor
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_UrsaEarthshock
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_VenomancerPlagueWard
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_VenomancerVenomousGale
+	network class
+
+CDOTA_Ability_DarkCarnival_MorphlingAutomaton_VoidSpiritAetherRemnant
+	network class
+
+CDOTA_Ability_DarkCarnival_MysteryBox_Arena
+	network class
+
+CDOTA_Ability_DarkCarnival_MysteryBox_Open
+	network class
+
+CDOTA_Ability_DarkCarnival_NyxAssassin_Impale
+	network class
+
+CDOTA_Ability_DarkCarnival_NyxAssassin_SpikedCarapace
+	network class
+
+CDOTA_Ability_DarkCarnival_NyxAssassin_SummonZealots
+	network class
+
 CDOTA_Ability_DarkCarnival_Pie
 	network class
 
+CDOTA_Ability_DarkCarnival_PlayerBattle_Arena
+	network class
+
+CDOTA_Ability_DarkCarnival_PrimalBeast_Boss_Onslaught
+	network class
+
+CDOTA_Ability_DarkCarnival_PrimalBeast_Pulverize
+	network class
+
+CDOTA_Ability_DarkCarnival_PrimalBeast_Trample
+	network class
+
+CDOTA_Ability_DarkCarnival_PrimalSpring
+	network class
+
+CDOTA_Ability_DarkCarnival_Primal_Beast_Uproar
+	network class
+
+CDOTA_Ability_DarkCarnival_PugnaAutomaton_Decrepify
+	network class
+
+CDOTA_Ability_DarkCarnival_PugnaAutomaton_LifeDrain
+	network class
+
+CDOTA_Ability_DarkCarnival_PugnaAutomaton_NetherBlast
+	network class
+
+CDOTA_Ability_DarkCarnival_PugnaAutomaton_NetherWardSwap
+	network class
+
+CDOTA_Ability_DarkCarnival_PugnaAutomaton_SummonWards
+	network class
+
+CDOTA_Ability_DarkCarnival_Relic_OyoMaltDraught
+	network class
+
+CDOTA_Ability_DarkCarnival_Relic_SideGunner
+	network class
+
+CDOTA_Ability_DarkCarnival_Respawn
+	network class
+
+CDOTA_Ability_DarkCarnival_RiftshadowClones
+	network class
+	CHandle< CDOTA_BaseNPC_Hero> m_hCloneOwner (sent as: ehandle)
+	int m_nCloneCount
+
+CDOTA_Ability_DarkCarnival_RollingGlobe_Arena
+	network class
+
+CDOTA_Ability_DarkCarnival_RollingGlobe_MadDash
+	network class
+
+CDOTA_Ability_DarkCarnival_Shrine
+	network class
+
+CDOTA_Ability_DarkCarnival_SlardarTwin_Crush_Base
+	network class
+
+CDOTA_Ability_DarkCarnival_Slark_DarkPact
+	network class
+
+CDOTA_Ability_DarkCarnival_Slark_EssenceShift
+	network class
+
+CDOTA_Ability_DarkCarnival_Slark_Pounce
+	network class
+
+CDOTA_Ability_DarkCarnival_Slark_SaltwaterShiv
+	network class
+
+CDOTA_Ability_DarkCarnival_Slark_ShadowDance
+	network class
+
+CDOTA_Ability_DarkCarnival_Smashy_Crush
+	network class
+
+CDOTA_Ability_DarkCarnival_Smashy_Passive
+	network class
+
+CDOTA_Ability_DarkCarnival_SplittingHorror_EldritchGrasp
+	network class
+
+CDOTA_Ability_DarkCarnival_SplittingHorror_Split
+	network class
+
+CDOTA_Ability_DarkCarnival_SplittingHorror_SplitLarge
+	network class
+
+CDOTA_Ability_DarkCarnival_SplittingHorror_SplitMedium
+	network class
+
+CDOTA_Ability_DarkCarnival_SvenAutomaton_CleaveWave
+	network class
+
+CDOTA_Ability_DarkCarnival_SvenAutomaton_GodsStrength
+	network class
+
+CDOTA_Ability_DarkCarnival_SvenAutomaton_StormHammer
+	network class
+
+CDOTA_Ability_DarkCarnival_SvenAutomaton_WarcryOrbit
+	network class
+
+CDOTA_Ability_DarkCarnival_TendrilOfBeyond_Strike
+	network class
+
+CDOTA_Ability_DarkCarnival_TideAutomaton_AnchorSmash
+	network class
+
+CDOTA_Ability_DarkCarnival_TideAutomaton_Gush
+	network class
+
+CDOTA_Ability_DarkCarnival_Tidehunter_Ravage
+	network class
+
+CDOTA_Ability_DarkCarnival_TightRope_DaggerThrower
+	network class
+
+CDOTA_Ability_DarkCarnival_TightRope_Jump
+	network class
+
+CDOTA_Ability_DarkCarnival_TightRope_Shield
+	network class
+
+CDOTA_Ability_DarkCarnival_TreeDance
+	network class
+
+CDOTA_Ability_DarkCarnival_UndeadOgreSeal_Flop
+	network class
+
+CDOTA_Ability_DarkCarnival_UndeadTusk_BoneBall
+	network class
+
+CDOTA_Ability_DarkCarnival_UndeadTusk_WalrusKick
+	network class
+
+CDOTA_Ability_DarkCarnival_UndyingClown_Decay
+	network class
+
+CDOTA_Ability_DarkCarnival_UndyingClown_Tombstone
+	network class
+
+CDOTA_Ability_DarkCarnival_UndyingClown_ZombieBite
+	network class
+
+CDOTA_Ability_DarkCarnival_UnicycleRace_Bananas
+	network class
+
+CDOTA_Ability_DarkCarnival_UnicycleRace_SlowDown
+	network class
+
+CDOTA_Ability_DarkCarnival_UnicycleRace_SpeedBoost
+	network class
+
+CDOTA_Ability_DarkCarnival_UnicycleRace_Track
+	network class
+
+CDOTA_Ability_DarkCarnival_WhoopieBlast
+	network class
+
+CDOTA_Ability_DarkSeer_Aggrandize_DC
+	network class
+
 CDOTA_Ability_DarkSeer_IonShell
+	network class
+
+CDOTA_Ability_DarkSeer_NormalPunch_DC
 	network class
 
 CDOTA_Ability_DarkSeer_Normal_Punch
@@ -2586,10 +3213,19 @@ CDOTA_Ability_DarkSeer_Normal_Punch
 CDOTA_Ability_DarkSeer_Surge
 	network class
 
+CDOTA_Ability_DarkSeer_Surge_DC
+	network class
+
 CDOTA_Ability_DarkSeer_Vacuum
 	network class
 
+CDOTA_Ability_DarkSeer_Vacuum_DC
+	network class
+
 CDOTA_Ability_DarkSeer_WallOfReplica
+	network class
+
+CDOTA_Ability_DarkSeer_WallOfReplica_DC
 	network class
 
 CDOTA_Ability_DarkTrollWarlord_Ensnare
@@ -2674,6 +3310,9 @@ CDOTA_Ability_Dazzle_NothlProjection
 CDOTA_Ability_Dazzle_NothlProjectionEnd
 	network class
 
+CDOTA_Ability_Dazzle_NothlProjection_DC
+	network class
+
 CDOTA_Ability_Dazzle_Poison_Touch
 	network class
 
@@ -2681,6 +3320,9 @@ CDOTA_Ability_Dazzle_Rain_Of_Vermin
 	network class
 
 CDOTA_Ability_Dazzle_ShadowWave
+	network class
+
+CDOTA_Ability_Dazzle_ShadowWave_DC
 	network class
 
 CDOTA_Ability_Dazzle_Shallow_Grave
@@ -3064,10 +3706,22 @@ CDOTA_Ability_Generic_Hidden
 CDOTA_Ability_Ghost_FrostAttack
 	network class
 
+CDOTA_Ability_GiantClown_MeleeSmash
+	network class
+
 CDOTA_Ability_GiantWolf_CriticalStrike
 	network class
 
 CDOTA_Ability_GiantWolf_Intimidate
+	network class
+
+CDOTA_Ability_GigaClown_EarthShock
+	network class
+
+CDOTA_Ability_GigaClown_JumpSmash
+	network class
+
+CDOTA_Ability_GigaFrog_RockThrow
 	network class
 
 CDOTA_Ability_GnollAssassin_EnvenomedWeapon
@@ -3169,10 +3823,16 @@ CDOTA_Ability_Gyrocopter_Chop_Shop
 CDOTA_Ability_Gyrocopter_Flak_Cannon
 	network class
 
+CDOTA_Ability_Gyrocopter_HomingMissile_DC
+	network class
+
 CDOTA_Ability_Gyrocopter_Homing_Missile
 	network class
 
 CDOTA_Ability_Gyrocopter_Mounting_Platform
+	network class
+
+CDOTA_Ability_Gyrocopter_RocketBarrage_DC
 	network class
 
 CDOTA_Ability_Gyrocopter_Rocket_Barrage
@@ -3182,6 +3842,9 @@ CDOTA_Ability_Gyrocopter_Side_Gunner
 	network class
 
 CDOTA_Ability_Gyrocopter_Side_Gunner_SpawnAbility
+	network class
+
+CDOTA_Ability_Gyrocopter_Side_Gunner_SpawnAbility_DC
 	network class
 
 CDOTA_Ability_HarpyScout_TakeOff
@@ -3272,10 +3935,16 @@ CDOTA_Ability_Invoker_ChaosMeteor
 CDOTA_Ability_Invoker_ChaosMeteor_AD
 	network class
 
+CDOTA_Ability_Invoker_ChaosMeteor_DC
+	network class
+
 CDOTA_Ability_Invoker_ColdSnap
 	network class
 
 CDOTA_Ability_Invoker_ColdSnap_AD
+	network class
+
+CDOTA_Ability_Invoker_ColdSnap_DC
 	network class
 
 CDOTA_Ability_Invoker_DeafeningBlast
@@ -3288,6 +3957,9 @@ CDOTA_Ability_Invoker_EMP
 	network class
 
 CDOTA_Ability_Invoker_EMP_AD
+	network class
+
+CDOTA_Ability_Invoker_EMP_DC
 	network class
 
 CDOTA_Ability_Invoker_Empty1
@@ -3341,10 +4013,16 @@ CDOTA_Ability_Invoker_SunStrike
 CDOTA_Ability_Invoker_SunStrike_AD
 	network class
 
+CDOTA_Ability_Invoker_SunStrike_DC
+	network class
+
 CDOTA_Ability_Invoker_Tornado
 	network class
 
 CDOTA_Ability_Invoker_Tornado_AD
+	network class
+
+CDOTA_Ability_Invoker_Tornado_DC
 	network class
 
 CDOTA_Ability_Invoker_Wex
@@ -3369,6 +4047,9 @@ CDOTA_Ability_Jakiro_Liquid_Ice
 	network class
 
 CDOTA_Ability_Jakiro_Macropyre
+	network class
+
+CDOTA_Ability_JesterArcher_SummonJackInTheBox
 	network class
 
 CDOTA_Ability_Juggernaut_BladeDance
@@ -3407,6 +4088,9 @@ CDOTA_Ability_Juggernaut_Vaulted_Strike
 CDOTA_Ability_KeeperOfTheLight_BlindingLight
 	network class
 
+CDOTA_Ability_KeeperOfTheLight_BrightSpeed_DC
+	network class
+
 CDOTA_Ability_KeeperOfTheLight_ChakraMagic
 	network class
 
@@ -3417,6 +4101,9 @@ CDOTA_Ability_KeeperOfTheLight_IlluminateEnd
 	network class
 
 CDOTA_Ability_KeeperOfTheLight_ManaLeak
+	network class
+
+CDOTA_Ability_KeeperOfTheLight_RadiantBind_DC
 	network class
 
 CDOTA_Ability_KeeperOfTheLight_Radiant_Bind
@@ -3492,6 +4179,9 @@ CDOTA_Ability_Kunkka_GhostShip
 CDOTA_Ability_Kunkka_Return
 	network class
 
+CDOTA_Ability_Kunkka_Return_DC
+	network class
+
 CDOTA_Ability_Kunkka_Tidal_Wave
 	network class
 
@@ -3505,6 +4195,9 @@ CDOTA_Ability_Kunkka_Torrent_Storm
 	network class
 
 CDOTA_Ability_Kunkka_XMarksTheSpot
+	network class
+
+CDOTA_Ability_Kunkka_XMarksTheSpot_DC
 	network class
 
 CDOTA_Ability_Lamp_Use
@@ -3536,6 +4229,9 @@ CDOTA_Ability_Largo_CatchyLick
 CDOTA_Ability_Largo_CroakOfGenius
 	network class
 
+CDOTA_Ability_Largo_DC_CatchyLick
+	network class
+
 CDOTA_Ability_Largo_Encore
 	network class
 
@@ -3545,7 +4241,16 @@ CDOTA_Ability_Largo_Frogstomp
 CDOTA_Ability_Launchpad
 	network class
 
+CDOTA_Ability_LegionCommander_GladiatorsUnite
+	network class
+
 CDOTA_Ability_LegionCommander_Intimidate
+	network class
+
+CDOTA_Ability_LegionCommander_MomentOfCourage_DC
+	network class
+
+CDOTA_Ability_LegionCommander_OverwhelmingOdds_DC
 	network class
 
 CDOTA_Ability_Legion_Commander_Duel
@@ -3655,6 +4360,9 @@ CDOTA_Ability_Lina_Combustion
 	network class
 
 CDOTA_Ability_Lina_DragonSlave
+	network class
+
+CDOTA_Ability_Lina_DragonSlave_DC
 	network class
 
 CDOTA_Ability_Lina_FierySoul
@@ -3801,6 +4509,9 @@ CDOTA_Ability_Lycan_SummonWolves_PermanentInvisibility
 CDOTA_Ability_Lycan_Wolf_Bite
 	network class
 
+CDOTA_Ability_MagicBarrier
+	network class
+
 CDOTA_Ability_Magnataur_Empower
 	network class
 
@@ -3828,10 +4539,22 @@ CDOTA_Ability_Magnus_Strength_Of_Joelrak
 CDOTA_Ability_Marci_Bodyguard
 	network class
 
+CDOTA_Ability_Marci_Bodyguard_DC
+	network class
+
 CDOTA_Ability_Marci_Companion_Run
 	network class
 
+CDOTA_Ability_Marci_Fetch
+	network class
+
 CDOTA_Ability_Marci_Grapple
+	network class
+
+CDOTA_Ability_Marci_Grapple_DC
+	network class
+
+CDOTA_Ability_Marci_Grapple_Throw_DC
 	network class
 
 CDOTA_Ability_Marci_Guardian
@@ -3846,19 +4569,34 @@ CDOTA_Ability_Marci_Unleash
 CDOTA_Ability_Mars_ArenaOfBlood
 	network class
 
+CDOTA_Ability_Mars_ArenaOfBlood_DC
+	network class
+
 CDOTA_Ability_Mars_Bulwark
+	network class
+
+CDOTA_Ability_Mars_Bulwark_DC
 	network class
 
 CDOTA_Ability_Mars_Dauntless
 	network class
 
+CDOTA_Ability_Mars_Dauntless_DC
+	network class
+
 CDOTA_Ability_Mars_GodsRebuke
+	network class
+
+CDOTA_Ability_Mars_GodsRebuke_DC
 	network class
 
 CDOTA_Ability_Mars_Immovable
 	network class
 
 CDOTA_Ability_Mars_Spear
+	network class
+
+CDOTA_Ability_Mars_Spear_DC
 	network class
 
 CDOTA_Ability_Medusa_Cold_Blooded
@@ -3955,6 +4693,9 @@ CDOTA_Ability_Mirana_Arrow
 CDOTA_Ability_Mirana_CelestialQuiver
 	network class
 
+CDOTA_Ability_Mirana_CelestialQuiver_DC
+	network class
+
 CDOTA_Ability_Mirana_Leap
 	network class
 
@@ -3971,6 +4712,9 @@ CDOTA_Ability_Mirana_SolarFlare
 	network class
 
 CDOTA_Ability_Mirana_Starfall
+	network class
+
+CDOTA_Ability_Mirana_Starfall_DC
 	network class
 
 CDOTA_Ability_MonkeyKing_Boundless_Strike
@@ -4074,10 +4818,16 @@ CDOTA_Ability_Muerta_PartingShot
 CDOTA_Ability_Muerta_PierceTheVeil
 	network class
 
+CDOTA_Ability_Muerta_SpectralBlast
+	network class
+
 CDOTA_Ability_Muerta_SpectralSlug
 	network class
 
 CDOTA_Ability_Muerta_Supernatural
+	network class
+
+CDOTA_Ability_Muerta_Supernatural_DC
 	network class
 
 CDOTA_Ability_Muerta_TheCalling
@@ -4381,13 +5131,25 @@ CDOTA_Ability_Oracle_Clairvoyant_Curse
 CDOTA_Ability_Oracle_DivinersDeck
 	network class
 
+CDOTA_Ability_Oracle_DivinersDeck_DC
+	network class
+
 CDOTA_Ability_Oracle_FalsePromise
+	network class
+
+CDOTA_Ability_Oracle_FalsePromise_DC
 	network class
 
 CDOTA_Ability_Oracle_FatesEdict
 	network class
 
+CDOTA_Ability_Oracle_FatesEdict_DC
+	network class
+
 CDOTA_Ability_Oracle_FortunesEnd
+	network class
+
+CDOTA_Ability_Oracle_FortunesEnd_DC
 	network class
 
 CDOTA_Ability_Oracle_Prognosticate
@@ -4396,7 +5158,13 @@ CDOTA_Ability_Oracle_Prognosticate
 CDOTA_Ability_Oracle_PurifyingFlames
 	network class
 
+CDOTA_Ability_Oracle_PurifyingFlames_DC
+	network class
+
 CDOTA_Ability_Oracle_RainOfDestiny
+	network class
+
+CDOTA_Ability_Oracle_RainOfDestiny_DC
 	network class
 
 CDOTA_Ability_Pangolier_Fortune_Favors_The_Bold
@@ -4487,6 +5255,9 @@ CDOTA_Ability_Phoenix_SunRayToggleMove
 	network class
 
 CDOTA_Ability_Phoenix_Supernova
+	network class
+
+CDOTA_Ability_PieCatapult_PieLaunch
 	network class
 
 CDOTA_Ability_PineCone_AcornShot
@@ -4617,6 +5388,9 @@ CDOTA_Ability_QueenOfPain_SonicWave
 	network class
 
 CDOTA_Ability_Radigull_Eggstremism
+	network class
+
+CDOTA_Ability_RangedClown_Attack
 	network class
 
 CDOTA_Ability_Rattletrap_Armor_Power
@@ -4969,6 +5743,9 @@ CDOTA_Ability_Shredder_Exposure_Therapy
 CDOTA_Ability_Shredder_Flamethrower
 	network class
 
+CDOTA_Ability_Shredder_ReactiveArmor_DC
+	network class
+
 CDOTA_Ability_Shredder_Reactive_Armor
 	network class
 
@@ -4980,10 +5757,16 @@ CDOTA_Ability_Shredder_ReturnChakramAlias_shredder_return_chakram_2
 CDOTA_Ability_Shredder_TimberChain
 	network class
 
+CDOTA_Ability_Shredder_TimberChain_DC
+	network class
+
 CDOTA_Ability_Shredder_TwistedChakram
 	network class
 
 CDOTA_Ability_Shredder_WhirlingDeath
+	network class
+
+CDOTA_Ability_Shredder_WhirlingDeath_DC
 	network class
 
 CDOTA_Ability_Silencer_BrainDrain
@@ -5091,6 +5874,9 @@ CDOTA_Ability_Slark_ShadowDance
 CDOTA_Ability_Slithereen_Riptide
 	network class
 
+CDOTA_Ability_SnailTrebuchet_RockCluster
+	network class
+
 CDOTA_Ability_Snapfire_Boomstick
 	network class
 
@@ -5118,10 +5904,16 @@ CDOTA_Ability_Snapfire_SpitCreep
 CDOTA_Ability_Sniper_Assassinate
 	network class
 
+CDOTA_Ability_Sniper_Assassinate_DC
+	network class
+
 CDOTA_Ability_Sniper_Concussive_Grenade
 	network class
 
 CDOTA_Ability_Sniper_Headshot
+	network class
+
+CDOTA_Ability_Sniper_Headshot_DC
 	network class
 
 CDOTA_Ability_Sniper_KeenScope
@@ -5134,6 +5926,9 @@ CDOTA_Ability_Sniper_TakeAim
 	network class
 
 CDOTA_Ability_Sniper_TakeAimStop
+	network class
+
+CDOTA_Ability_Sniper_TakeAim_DC
 	network class
 
 CDOTA_Ability_Spawnlord_Aura
@@ -6816,10 +7611,16 @@ CDOTA_Ability_SpiritBreaker_Bulldoze
 CDOTA_Ability_SpiritBreaker_ChargeOfDarkness
 	network class
 
+CDOTA_Ability_SpiritBreaker_ChargeOfDarkness_DC
+	network class
+
 CDOTA_Ability_SpiritBreaker_EmpoweringHaste
 	network class
 
 CDOTA_Ability_SpiritBreaker_GreaterBash
+	network class
+
+CDOTA_Ability_SpiritBreaker_GreaterBash_DC
 	network class
 
 CDOTA_Ability_SpiritBreaker_HerdMentality
@@ -6829,6 +7630,9 @@ CDOTA_Ability_SpiritBreaker_KnockbackAmplficiation
 	network class
 
 CDOTA_Ability_SpiritBreaker_NetherStrike
+	network class
+
+CDOTA_Ability_SpiritBreaker_NetherStrike_DC
 	network class
 
 CDOTA_Ability_SpiritBreaker_PlanarPocket
@@ -6860,6 +7664,9 @@ CDOTA_Ability_StormSpirit_StaticRemnant
 CDOTA_Ability_Storm_Spirit_Electric_Rave
 	network class
 
+CDOTA_Ability_SvenAutomaton_CleavingStrike
+	network class
+
 CDOTA_Ability_Sven_GodsStrength
 	network class
 
@@ -6887,6 +7694,9 @@ CDOTA_Ability_Techies_FocusedDetonate
 CDOTA_Ability_Techies_LandMines
 	network class
 
+CDOTA_Ability_Techies_MinefieldSign_DC
+	network class
+
 CDOTA_Ability_Techies_Minefield_Sign
 	network class
 
@@ -6896,7 +7706,13 @@ CDOTA_Ability_Techies_MutuallyAssuredDestruction
 CDOTA_Ability_Techies_ReactiveTazer
 	network class
 
+CDOTA_Ability_Techies_ReactiveTazer_DC
+	network class
+
 CDOTA_Ability_Techies_ReactiveTazer_Stop
+	network class
+
+CDOTA_Ability_Techies_ReactiveTazer_Stop_DC
 	network class
 
 CDOTA_Ability_Techies_RemoteMines
@@ -7203,6 +8019,9 @@ CDOTA_Ability_Ursa_Earthshock
 CDOTA_Ability_Ursa_Enrage
 	network class
 
+CDOTA_Ability_Ursa_FurySwipes_DC
+	network class
+
 CDOTA_Ability_Ursa_Fury_Swipes
 	network class
 
@@ -7250,6 +8069,9 @@ CDOTA_Ability_Venomancer_Sepsis
 	network class
 
 CDOTA_Ability_Venomancer_Snakebite
+	network class
+
+CDOTA_Ability_Venomancer_Snakekiss
 	network class
 
 CDOTA_Ability_Venomancer_VenomousGale
@@ -7309,6 +8131,9 @@ CDOTA_Ability_Visage_SummonFamiliars_StoneForm
 CDOTA_Ability_VoidSpirit_AetherRemnant
 	network class
 
+CDOTA_Ability_VoidSpirit_AetherRemnant_DC
+	network class
+
 CDOTA_Ability_VoidSpirit_AstralStep
 	network class
 
@@ -7318,7 +8143,13 @@ CDOTA_Ability_VoidSpirit_Dissimilate
 CDOTA_Ability_VoidSpirit_IntrinsicEdge
 	network class
 
+CDOTA_Ability_VoidSpirit_IntrinsicEdge_DC
+	network class
+
 CDOTA_Ability_VoidSpirit_ResonantPulse
+	network class
+
+CDOTA_Ability_VoidSpirit_ResonantPulse_DC
 	network class
 
 CDOTA_Ability_VoidSpirit_Variant_Equilibrium
@@ -7381,22 +8212,43 @@ CDOTA_Ability_Windrunner_EasyBreezy
 CDOTA_Ability_Windrunner_FocusFire
 	network class
 
+CDOTA_Ability_Windrunner_FocusFire_DC
+	network class
+
 CDOTA_Ability_Windrunner_FocusFire_End
+	network class
+
+CDOTA_Ability_Windrunner_FocusFire_End_DC
 	network class
 
 CDOTA_Ability_Windrunner_GaleForce
 	network class
 
+CDOTA_Ability_Windrunner_GaleForce_DC
+	network class
+
 CDOTA_Ability_Windrunner_Powershot
+	network class
+
+CDOTA_Ability_Windrunner_Powershot_DC
 	network class
 
 CDOTA_Ability_Windrunner_Shackleshot
 	network class
 
+CDOTA_Ability_Windrunner_Shackleshot_DC
+	network class
+
 CDOTA_Ability_Windrunner_Tailwind
 	network class
 
+CDOTA_Ability_Windrunner_Tailwind_DC
+	network class
+
 CDOTA_Ability_Windrunner_Windrun
+	network class
+
+CDOTA_Ability_Windrunner_Windrun_DC
 	network class
 
 CDOTA_Ability_Winter_Wyvern_Accelerated_Learning
@@ -7689,6 +8541,17 @@ CDOTA_BaseNPC_Creature
 	bool m_bIsCurrentlyChanneling
 	float m_flChannelCycle
 
+CDOTA_BaseNPC_CreatureDC
+	network class
+	bool m_bIsElite
+	int m_nEliteNameIndex
+	int m_nEliteSurnameIndex
+	uint32 m_nEliteTypeMask
+	int m_nOptionalObjectiveVIPIndex
+
+CDOTA_BaseNPC_CreatureDCBoss
+	network class
+
 CDOTA_BaseNPC_Creep
 	network class
 	float m_flAim
@@ -7891,6 +8754,253 @@ CDOTA_CombatLogQueryProgress
 	int m_nQueryID
 	int m_nQueryRank
 	int m_nMultiQueryID
+
+CDOTA_DarkCarnival_AffixManager
+	network class
+	DarkCarnivalAffixManagerItemState_t m_vecItemState (change callbacks: OnAffixItemStateChanged)
+	DarkCarnivalStashedItem_t m_vecStashedItems (change callbacks: OnAffixItemStateChanged)
+
+CDOTA_DarkCarnival_ChannelOutpost
+	network class
+	float m_flCaptureProgress
+	bool m_bCaptured
+
+CDOTA_DarkCarnival_FunhouseEventNPC
+	network class
+	DarkCarnivalPlayerEventOptions_t m_vecPlayerEventOptions
+
+CDOTA_DarkCarnival_FunhouseEventNPC_AugmentSmith
+	network class
+
+CDOTA_DarkCarnival_FunhouseEventNPC_AugmentTuner
+	network class
+
+CDOTA_DarkCarnival_FunhouseEventNPC_Bashy
+	network class
+
+CDOTA_DarkCarnival_FunhouseEventNPC_Ditto
+	network class
+
+CDOTA_DarkCarnival_FunhouseEventNPC_DoorPrize
+	network class
+
+CDOTA_DarkCarnival_FunhouseEventNPC_Doozy
+	network class
+
+CDOTA_DarkCarnival_FunhouseEventNPC_EggKeeper
+	network class
+
+CDOTA_DarkCarnival_FunhouseEventNPC_FunhouseShopkeeper
+	network class
+
+CDOTA_DarkCarnival_FunhouseEventNPC_LifeBroker
+	network class
+
+CDOTA_DarkCarnival_FunhouseEventNPC_OgreMagi
+	network class
+
+CDOTA_DarkCarnival_FunhouseEventNPC_OracleTarot
+	network class
+
+CDOTA_DarkCarnival_FunhouseEventNPC_Rubick
+	network class
+
+CDOTA_DarkCarnival_FunhouseEventNPC_Scrappy
+	network class
+
+CDOTA_DarkCarnival_FunhouseEventNPC_ScrollDealer
+	network class
+
+CDOTA_DarkCarnival_FunhouseEventNPC_SouvenirDealer
+	network class
+
+CDOTA_DarkCarnival_FunhouseEventNPC_Splashy
+	network class
+
+CDOTA_DarkCarnival_FunhouseEventNPC_Tonko
+	network class
+
+CDOTA_DarkCarnival_FunhouseEventNPC_Tubby
+	network class
+
+CDOTA_DarkCarnival_FunhouseEventNPC_Zappy
+	network class
+
+CDOTA_DarkCarnival_FunhouseEvent_BonusChickenSimple
+	network class
+
+CDOTA_DarkCarnival_FunhouseEvent_HeroCannonball
+	network class
+	int m_vecPlayerState
+	int m_vecPoints
+	int m_vecNormalTargetsHit
+	int m_vecGoldenTargetsHit
+	int m_vecRedTargetsHit
+
+CDOTA_DarkCarnival_FunhouseEvent_MysteryBox
+	network class
+	int m_nPhase
+	int m_nCoinsFound
+	int m_vecGoldFound
+
+CDOTA_DarkCarnival_FunhouseEvent_PlayerBattleArena
+	network class
+	int m_vecKills
+	int m_vecDeaths
+	int m_vecGoldDropped
+
+CDOTA_DarkCarnival_FunhouseEvent_RollingGlobe
+	network class
+	int m_vecRiderState
+	int m_vecCoinsCaught
+
+CDOTA_DarkCarnival_FunhouseEvent_TightRope
+	network class
+	DarkCarnivalTightRopeSegment_t m_vecRopes
+	int m_vecWalkerState
+	int m_vecWalkerLives
+	int m_vecCoinGold
+
+CDOTA_DarkCarnival_FunhouseEvent_UnicycleRace
+	network class
+	int m_vecRaceScore
+	int m_vecGoldEarned
+
+CDOTA_DarkCarnival_FunhouseLogicEntity
+	network class
+	DarkCarnivalPlayerStageObjectives_t m_vecPlayerStageObjectives
+
+CDOTA_DarkCarnival_FunhouseLogicEntityEventRound
+	network class
+
+CDOTA_DarkCarnival_GameMode
+	network class
+	SpawnGroupHandle_t m_vecLoadingSpawnGroups
+	int m_nCurrentRoundNumber
+	DarkCarnivalEncounterID_t m_nCurrentEncounterID
+	CUtlString m_sMinimapName
+	VectorWS m_vMinimapCenter
+	Vector2D m_vMinimapRoomSize
+	int m_nPhaseTimeLeft
+	int m_nNumEnemies
+	int m_nNumBreakables
+	int m_nXPRewarded
+	int m_nGoldRewarded
+	int m_nRoundScore
+	int m_nRoundMaxScore
+	int m_nEnemiesKilled
+	int m_nRandomSeed
+	float m_flCombatGoldRoundedUpExcess
+	float m_flCombatXPRoundedUpExcess
+	int m_nCombatGoldRollover
+	int m_nCombatXPRollover
+	int m_nCombatGoldRolledOverIntoRound
+	int m_nCombatXPRolledOverIntoRound
+	CHandle< CDOTA_BaseNPC > m_vecBosses (sent as: ehandle)
+	CHandle< CDOTA_BaseNPC > m_vecStolenItemCarriers (sent as: ehandle)
+	CHandle< CDOTA_BaseNPC > m_vecStaggeringUnits (sent as: ehandle)
+	CHandle< CDOTA_Item > m_vecStolenItems (sent as: ehandle)
+	DarkCarnivalEliteObjective_t m_vecEliteObjectives
+	DarkCarnivalRoundProgress_t m_vecRoundProgress
+	CHandle< CDOTA_BaseNPC> m_hBossIntroTarget (sent as: ehandle)
+	float m_flBossIntroCameraYaw
+	bool m_bBossIntroCameraYawOverride
+	float m_flBossIntroCameraBlendDuration
+	bool m_bBossCinematicShowBossBar
+	GameTime_t m_flBossIntroStartTime (sent as: float32)
+	VectorWS m_vIntroCameraPosition
+	EFunhouseGameState m_eCurrentGameState
+	DarkCarnivalPlayerData_t m_vecPlayerData
+	CHandle< CDOTA_DarkCarnival_FunhouseLogicEntity > m_vecLogicEntities (sent as: ehandle)
+	CHandle< CDOTA_DarkCarnival_AffixManager> m_hAffixManager (sent as: ehandle)
+	EHANDLE m_hOptionalObjectiveLogic (sent as: ehandle)
+	int m_nClientLoadingTimeout
+	uint32 m_bvBlockedTiles
+	uint32 m_bvPropWallTiles
+	Vector m_vecFakeGroundTiles
+	Vector m_vecFakeDoors
+	bool m_bHasNewPlayers
+
+CDOTA_DarkCarnival_HeroCannonballCannon
+	network class
+
+CDOTA_DarkCarnival_HeroCannonballTarget
+	network class
+	float m_flModelHeight
+
+CDOTA_DarkCarnival_Logic_Airlock
+	network class
+
+CDOTA_DarkCarnival_Logic_CombatArena
+	network class
+
+CDOTA_DarkCarnival_Logic_HiddenDoor
+	network class
+
+CDOTA_DarkCarnival_Logic_HoldoutStadium
+	network class
+
+CDOTA_DarkCarnival_Logic_StartingRoom
+	network class
+
+CDOTA_DarkCarnival_NavBlocker
+	network class
+
+CDOTA_DarkCarnival_OptionalObjectiveLogic
+	network class
+	EDarkCarnivalOptionalObjectiveState m_eObjectiveState
+	int m_nVIPIndex
+
+CDOTA_DarkCarnival_OptionalObjective_CapturePointLogic
+	network class
+	DarkCarnivalOptionalObjectiveDefend_t m_Defend
+
+CDOTA_DarkCarnival_OptionalObjective_ChannelLogic
+	network class
+	DarkCarnivalOptionalObjectiveChannel_t m_Channel
+
+CDOTA_DarkCarnival_OptionalObjective_EscortLogic
+	network class
+	DarkCarnivalOptionalObjectiveEscort_t m_Escort
+
+CDOTA_DarkCarnival_OptionalObjective_PressLogic
+	network class
+	DarkCarnivalOptionalObjectivePress_t m_Press
+
+CDOTA_DarkCarnival_OptionalObjective_RescueLogic
+	network class
+	DarkCarnivalOptionalObjectiveRescue_t m_Rescue
+
+CDOTA_DarkCarnival_OptionalObjective_RetrievalLogic
+	network class
+	DarkCarnivalOptionalObjectiveRetrieval_t m_Retrieval
+
+CDOTA_DarkCarnival_Pickup
+	network class
+
+CDOTA_DarkCarnival_PressurePlate
+
+CDOTA_DarkCarnival_RetrievalObject
+	network class
+	CHandle< CBaseEntity> m_hChainTarget (sent as: ehandle)
+
+CDOTA_DarkCarnival_RingmasterBox
+	network class
+	int m_nBoxState
+	bool m_bDoneShuffling
+
+CDOTA_DarkCarnival_RollingGlobeBall
+	network class
+	float m_flRadius
+	VectorWS m_vRestPosition
+	CHandle< CBaseEntity> m_hRider (sent as: ehandle)
+	Vector m_vTumbleVelocity
+	GameTime_t m_flTumbleStartTime (sent as: float32)
+	float m_flTumbleDuration
+	float m_flTumbleDepth
+
+CDOTA_DarkCarnival_SvenAutomaton_Warcry_Shield
+	network class
 
 CDOTA_DarkWillow_Creature
 	network class
@@ -8299,6 +9409,248 @@ CDOTA_Item_Crown
 CDOTA_Item_Cyclone
 	network class
 
+CDOTA_Item_DC_Acorn_Shot_Tome
+	network class
+
+CDOTA_Item_DC_AmbientSorcery
+	network class
+
+CDOTA_Item_DC_Ballista
+	network class
+
+CDOTA_Item_DC_Bandits_Arbalest
+	network class
+
+CDOTA_Item_DC_BearCloak
+	network class
+
+CDOTA_Item_DC_BogduggsBaldric
+	network class
+
+CDOTA_Item_DC_BogduggsCudgel
+	network class
+
+CDOTA_Item_DC_BogduggsLuckyFemur
+	network class
+
+CDOTA_Item_DC_Boots_Of_Bearing
+	network class
+
+CDOTA_Item_DC_Bronze_Legion_Gauntlets
+	network class
+
+CDOTA_Item_DC_Bushwhack_Tome
+	network class
+
+CDOTA_Item_DC_CarapaceOfQaldin
+	network class
+
+CDOTA_Item_DC_Cluster_Bomb
+	network class
+
+CDOTA_Item_DC_Conjurers_Catalyst
+	network class
+
+CDOTA_Item_DC_CreedOfOmniscience
+	network class
+
+CDOTA_Item_DC_Crusaders_Sabatons
+	network class
+
+CDOTA_Item_DC_Demolitionists_Boots
+	network class
+
+CDOTA_Item_DC_Devils_Will
+	network class
+
+CDOTA_Item_DC_Divine_Regalia
+	network class
+
+CDOTA_Item_DC_Divine_Regalia_Broken
+	network class
+
+CDOTA_Item_DC_ElvenTunic
+	network class
+
+CDOTA_Item_DC_Enchanted_Quiver
+	network class
+
+CDOTA_Item_DC_Explosive_Spring
+	network class
+
+CDOTA_Item_DC_Fairy_Trinket
+	network class
+
+CDOTA_Item_DC_Force_Boots
+	network class
+
+CDOTA_Item_DC_GiantsRing
+	network class
+
+CDOTA_Item_DC_GlimmerdarkShield
+	network class
+
+CDOTA_Item_DC_GravelFoot
+	network class
+
+CDOTA_Item_DC_Grove_Bow
+	network class
+
+CDOTA_Item_DC_GuardianShell
+	network class
+
+CDOTA_Item_DC_Havoc_Hammer
+	network class
+
+CDOTA_Item_DC_IceDragonMaw
+	network class
+
+CDOTA_Item_DC_Imp_Claw
+	network class
+
+CDOTA_Item_DC_Ironwood_Tree
+	network class
+
+CDOTA_Item_DC_Keen_Optic
+	network class
+
+CDOTA_Item_DC_Khanda
+	network class
+
+CDOTA_Item_DC_LongclawsAmulet
+	network class
+
+CDOTA_Item_DC_Minotaur_Horn
+	network class
+
+CDOTA_Item_DC_Mistwoods_Striders
+	network class
+
+CDOTA_Item_DC_Moment_Of_Courage_Tome
+	network class
+
+CDOTA_Item_DC_Necronomicon_4
+	network class
+
+CDOTA_Item_DC_OblivionsLocket
+	network class
+
+CDOTA_Item_DC_Ofrenda
+	network class
+
+CDOTA_Item_DC_OgreSealTotem
+	network class
+
+CDOTA_Item_DC_Overwhelming_Odds_Tome
+	network class
+
+CDOTA_Item_DC_Paladin_Sword
+	network class
+
+CDOTA_Item_DC_PawOfLucius
+	network class
+
+CDOTA_Item_DC_PeltOfTheOldWolf
+	network class
+
+CDOTA_Item_DC_Penta_Edged_Sword
+	network class
+
+CDOTA_Item_DC_PreciousEgg
+	network class
+
+CDOTA_Item_DC_PreservedSkull
+	network class
+
+CDOTA_Item_DC_Press_The_Attack_Tome
+	network class
+
+CDOTA_Item_DC_Princes_Knife
+	network class
+
+CDOTA_Item_DC_Proximity_Mine_Tome
+	network class
+
+CDOTA_Item_DC_Pyrebrand
+	network class
+
+CDOTA_Item_DC_Quickening_Charm
+	network class
+
+CDOTA_Item_DC_Reactive_Tazer_Tome
+	network class
+
+CDOTA_Item_DC_Revenants_Tome
+	network class
+
+CDOTA_Item_DC_Scurry_Tome
+	network class
+
+CDOTA_Item_DC_Sharpshooter_Tome
+	network class
+
+CDOTA_Item_DC_SignOfTheArachnid
+	network class
+
+CDOTA_Item_DC_SlippersOfTheAbyss
+	network class
+
+CDOTA_Item_DC_Spell_Prism
+	network class
+
+CDOTA_Item_DC_Sticky_Bomb_Tome
+	network class
+
+CDOTA_Item_DC_StoneworkPendant
+	network class
+
+CDOTA_Item_DC_StonyCoat
+	network class
+
+CDOTA_Item_DC_Stygian_Desolator
+	network class
+
+CDOTA_Item_DC_Telescope
+	network class
+
+CDOTA_Item_DC_Tesla_Coil
+	network class
+
+CDOTA_Item_DC_Timeless_Relic
+	network class
+
+CDOTA_Item_DC_Tomokan_Ballista
+	network class
+
+CDOTA_Item_DC_Tranquil_Boots
+	network class
+
+CDOTA_Item_DC_TreadsOfErmacor
+	network class
+	int m_iStat
+
+CDOTA_Item_DC_Trickster_Cloak
+	network class
+
+CDOTA_Item_DC_Trident
+	network class
+
+CDOTA_Item_DC_Unknown_Antique
+	network class
+
+CDOTA_Item_DC_Vambrace
+	network class
+	int m_iStat
+
+CDOTA_Item_DC_WandOfTheBrine
+	network class
+
+CDOTA_Item_DC_WatchersGaze
+	network class
+
+CDOTA_Item_DC_WinterEmbrace
+	network class
+
 CDOTA_Item_DaggerOfRistul
 	network class
 
@@ -8317,6 +9669,620 @@ CDOTA_Item_Dagon_Upgraded4
 CDOTA_Item_Dagon_Upgraded5
 
 CDOTA_Item_DandelionAmulet
+	network class
+
+CDOTA_Item_DarkCarnival_AdmiralsCutlass
+	network class
+
+CDOTA_Item_DarkCarnival_Affix
+	network class
+	int m_nExtraChargeCount
+	GameTime_t m_flExtraChargeReadyTime (sent as: float32)
+	float m_flExtraChargeRestoreLength
+	AbilityID_t m_nEldritchAffixID (sent as: int32)
+
+CDOTA_Item_DarkCarnival_AttributeTome_Pickup
+	network class
+
+CDOTA_Item_DarkCarnival_EnchantmentPaper
+	network class
+
+CDOTA_Item_DarkCarnival_FragileEgg
+	network class
+
+CDOTA_Item_DarkCarnival_HealthPotion
+	network class
+
+CDOTA_Item_DarkCarnival_HugeStuffedAnimal
+	network class
+
+CDOTA_Item_DarkCarnival_KazuraiKatana
+	network class
+
+CDOTA_Item_DarkCarnival_KrakenShellFish
+	network class
+
+CDOTA_Item_DarkCarnival_Life_Pickup
+	network class
+
+CDOTA_Item_DarkCarnival_ManaPotion
+	network class
+
+CDOTA_Item_DarkCarnival_RelicSatchel
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_AdeptsTalon
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_AetherEchoes
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_AggronsLuckyTibia
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_ArcaneBolt
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_ArcticCoat
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_AttunementCore
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_Autocannon
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_AviatorsRadio
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_BanditsNet
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_BarbedPlate
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_BearScoutsSash
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_BehemothsSinew
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_BerserkersBlood
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_BerserkersKit
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_BladeDance
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_BladedFletchettes
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_BlastfireWraith
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_BlockOfCheese
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_BloodyStew
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_BombasticOrdnance
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_BoneGuard
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_Boomstick
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_BottomlessGullet
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_BrightestCore
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_Bristleback
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_BronzeLegionEmblem
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_CaptainsWheel
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_CausticFinale
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_CelestialSaddle
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_ChaoticSacrifice
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_ChillingCane
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_CladdishCutlass
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_ClasuremeCloak
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_ClusterCharge
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_Colosseum
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_CommandersWarhorn
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_ConiferCaltrops
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_CounterHelix
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_Curiosity
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_DamathryxBelt
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_DancingDragon
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_DarkRiftScythe
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_DeadeyeFlintlocks
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_DeathWard
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_DeployTurrets
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_DezunCharm
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_DimensionalBlade
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_DirtyClaws
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_DoubleBubble
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_DragonShells
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_DrumMagazine
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_EldwurmsHeart
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_EmberfallGauntlets
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_EnchantressWisps
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_ExecutionersWhetstone
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_FalseProphetsManuscripts
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_FatalBonds
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_FatespinnersThreads
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_FireRemnant
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_FlakBombs
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_FluxRepulsor
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_FrenziedWhistle
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_FroglingFlippers
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_Froglings
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_FrostbiteSkull
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_FrostboundCompass
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_FrostyLocket
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_GatlingCore
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_GoblinsGreed
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_GorgonsGem
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_GravediggersCloak
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_GummyVitamin
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_HealingHammer
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_HealingWard
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_HeavyDice
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_HexbloomOrchid
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_HolyPersuasion
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_HypnoticSalts
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_ImperatorsRegalia
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_IshkafelsKaleidoscope
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_JawOfTheVile
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_Juxtapose
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_KazuraiKatana
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_KrakenShell
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_KrawsOldFaithful
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_LegionStandard
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_LifelineChain
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_LightningHands
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_Mark
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_MedicSpring
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_MeteoricLodestone
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_MiasmaFang
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_MiniatureIgloo
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_MonkeysPaw
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_MoonGlaive
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_MoonlitFletching
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_MoonstriderSaddle
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_NapalmArray
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_NestingUrn
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_NishaiTotem
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_NivanDice
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_NothlSigil
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_OblivionPendant
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_OctarineWand
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_OldPebble
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_Overload
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_PlaneshiftingGauntlets
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_PocketMirror
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_PortersGauntlets
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_PrayerBeads
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_ProximityMine
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_Purification
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_Pyrebrand
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_PyromancersFlint
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_QuantumKnuckles
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_RageBand
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_RagingRotor
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_RampagePaws
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_RedMistWarDrum
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_ResonantUchigatana
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_ResoundingGong
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_RestlessRound
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_RevenantCharm
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_ReverberatingGloves
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_RiftAidKit
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_RiftshadowCrystal
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_RocketRig
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_RoyalEscortSash
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_RunicInfusion
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_SanctifiedShroud
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_SawedOffBarrel
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_ScatteringPrism
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_SeaLegs
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_SeedRepeater
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_SerpentLocket
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_ShadowWave
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_ShadowhawksCharm
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_SharpShredders
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_ShopkeepersFavor
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_Shukuchi
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_SideGunner
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_SmolderingSoul
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_SolarMirror
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_SpareCoil
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_SpectralProwlers
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_Spellslinger
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_SpitebloodGland
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_SplinteredBolt
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_SpreadShooter
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_SpringstepBoots
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_SquirrelScope
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_StarcallersSight
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_StompingMetronome
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_StonehallGauntlet
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_StormcraftersArmor
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_StrygwyrsTooth
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_Sugarsnaps
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_SunBeam
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_SunbreezeTwine
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_SunburstQuiver
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_Supernova
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_SwanSongScore
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_TagTeam
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_Tailwind
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_TempestWraps
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_Tether
+	network class
+	CHandle< CBaseEntity> m_hTarget (sent as: ehandle)
+
+CDOTA_Item_DarkCarnival_Relic_TinyBoat
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_TotalRebuke
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_TrainingScope
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_TrampleHooves
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_TrickHatchets
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_Unicycle
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_VeilOfAvernus
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_VeilwalkersShroud
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_WarpedSaw
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_WheelOfFortune
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_WhirlingDeath
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_WhirlwindRig
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_WildRaptors
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_WingmansBadge
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_WispSpirits
+	network class
+
+CDOTA_Item_DarkCarnival_Relic_WizardsStaff
+	network class
+
+CDOTA_Item_DarkCarnival_ScrollOfAghanim
+	network class
+
+CDOTA_Item_DarkCarnival_SocketTool
+	network class
+
+CDOTA_Item_DarkCarnival_SocketTool_Duplicate
+	network class
+
+CDOTA_Item_DarkCarnival_SocketTool_Extract
+	network class
+
+CDOTA_Item_DarkCarnival_SocketTool_Upgrade
+	network class
+
+CDOTA_Item_DarkCarnival_SouvenirActivator
+	network class
+
+CDOTA_Item_DarkCarnival_TomeOfAghanim
+	network class
+
+CDOTA_Item_DarkCarnival_UnwaveringCondition
+	network class
+
+CDOTA_Item_DarkCarnival_XP_Pickup
 	network class
 
 CDOTA_Item_DataDriven
@@ -9186,6 +11152,144 @@ CDOTA_Item_Recipe_Crimson_Guard
 CDOTA_Item_Recipe_Cyclone
 	network class
 
+CDOTA_Item_Recipe_DC_Ballista
+	network class
+
+CDOTA_Item_Recipe_DC_Bandits_Arbalest
+	network class
+
+CDOTA_Item_Recipe_DC_Boots_Of_Bearing
+	network class
+
+CDOTA_Item_Recipe_DC_Bronze_Legion_Gauntlets
+	network class
+
+CDOTA_Item_Recipe_DC_Cluster_Bomb
+	network class
+
+CDOTA_Item_Recipe_DC_Conjurers_Catalyst
+	network class
+
+CDOTA_Item_Recipe_DC_Crusaders_Sabatons
+	network class
+
+CDOTA_Item_Recipe_DC_Demolitionists_Boots
+	network class
+
+CDOTA_Item_Recipe_DC_Devils_Will
+	network class
+
+CDOTA_Item_Recipe_DC_Divine_Regalia
+	network class
+
+CDOTA_Item_Recipe_DC_ElvenTunic
+	network class
+
+CDOTA_Item_Recipe_DC_Enchanted_Quiver
+	network class
+
+CDOTA_Item_Recipe_DC_Explosive_Spring
+	network class
+
+CDOTA_Item_Recipe_DC_Fairy_Trinket
+	network class
+
+CDOTA_Item_Recipe_DC_Force_Boots
+	network class
+
+CDOTA_Item_Recipe_DC_GiantsRing
+	network class
+
+CDOTA_Item_Recipe_DC_Grove_Bow
+	network class
+
+CDOTA_Item_Recipe_DC_Havoc_Hammer
+	network class
+
+CDOTA_Item_Recipe_DC_Imp_Claw
+	network class
+
+CDOTA_Item_Recipe_DC_Ironwood_Tree
+	network class
+
+CDOTA_Item_Recipe_DC_Keen_Optic
+	network class
+
+CDOTA_Item_Recipe_DC_Khanda
+	network class
+
+CDOTA_Item_Recipe_DC_Minotaur_Horn
+	network class
+
+CDOTA_Item_Recipe_DC_Mistwoods_Striders
+	network class
+
+CDOTA_Item_Recipe_DC_Necronomicon_4
+	network class
+
+CDOTA_Item_Recipe_DC_Ofrenda
+	network class
+
+CDOTA_Item_Recipe_DC_Paladin_Sword
+	network class
+
+CDOTA_Item_Recipe_DC_PeltOfTheOldWolf
+	network class
+
+CDOTA_Item_Recipe_DC_Penta_Edged_Sword
+	network class
+
+CDOTA_Item_Recipe_DC_Princes_Knife
+	network class
+
+CDOTA_Item_Recipe_DC_Pyrebrand
+	network class
+
+CDOTA_Item_Recipe_DC_Quickening_Charm
+	network class
+
+CDOTA_Item_Recipe_DC_SlippersOfTheAbyss
+	network class
+
+CDOTA_Item_Recipe_DC_Spell_Prism
+	network class
+
+CDOTA_Item_Recipe_DC_Stygian_Desolator
+	network class
+
+CDOTA_Item_Recipe_DC_Telescope
+	network class
+
+CDOTA_Item_Recipe_DC_Tesla_Coil
+	network class
+
+CDOTA_Item_Recipe_DC_Timeless_Relic
+	network class
+
+CDOTA_Item_Recipe_DC_Tomokan_Ballista
+	network class
+
+CDOTA_Item_Recipe_DC_Tranquil_Boots
+	network class
+
+CDOTA_Item_Recipe_DC_TreadsOfErmacor
+	network class
+
+CDOTA_Item_Recipe_DC_Trickster_Cloak
+	network class
+
+CDOTA_Item_Recipe_DC_Trident
+	network class
+
+CDOTA_Item_Recipe_DC_Vambrace
+	network class
+
+CDOTA_Item_Recipe_DC_WandOfTheBrine
+	network class
+
+CDOTA_Item_Recipe_DC_WatchersGaze
+	network class
+
 CDOTA_Item_Recipe_Dagon
 	network class
 
@@ -9196,6 +11300,9 @@ CDOTA_Item_Recipe_Dagon3
 CDOTA_Item_Recipe_Dagon4
 
 CDOTA_Item_Recipe_Dagon5
+
+CDOTA_Item_Recipe_DarkCarnival_KazuraiKatana
+	network class
 
 CDOTA_Item_Recipe_Demonicon
 	network class
@@ -9617,6 +11724,9 @@ CDOTA_Item_Recipe_Urn_Of_Shadows
 	network class
 
 CDOTA_Item_Recipe_Vambrace
+	network class
+
+CDOTA_Item_Recipe_Vampire_Fangs
 	network class
 
 CDOTA_Item_Recipe_Vanguard
@@ -10221,6 +12331,7 @@ CDOTA_SimpleObstruction
 	bool m_bEnabled
 	bool m_bBlockFoW
 	bool m_bBlockNav
+	int m_eTeamBlocked
 
 CDOTA_Stone_Of_Recall
 	network class
@@ -10243,6 +12354,9 @@ CDOTA_UnitInventory
 	bool m_bStashEnabled
 	EHANDLE m_hTransientCastItem (sent as: ehandle)
 
+CDOTA_Unit_Aghanim
+	network class
+
 CDOTA_Unit_AghsFort_Creature_Batrider
 	network class
 
@@ -10264,6 +12378,9 @@ CDOTA_Unit_Announcer
 CDOTA_Unit_Announcer_Killing_Spree
 	network class
 
+CDOTA_Unit_Axe_Automaton
+	network class
+
 CDOTA_Unit_Brewmaster_PrimalEarth
 	network class
 
@@ -10277,6 +12394,9 @@ CDOTA_Unit_Broodmother_Spiderling
 	network class
 
 CDOTA_Unit_Broodmother_Web
+	network class
+
+CDOTA_Unit_Cogliacci
 	network class
 
 CDOTA_Unit_Courier
@@ -10293,6 +12413,81 @@ CDOTA_Unit_CustomGameAnnouncer
 CDOTA_Unit_CustomGameAnnouncerAghanim
 	network class
 
+CDOTA_Unit_CustomGameAnnouncerCogliacci
+	network class
+
+CDOTA_Unit_DarkCarnival_Bashy
+	network class
+
+CDOTA_Unit_DarkCarnival_Broodmother
+	network class
+
+CDOTA_Unit_DarkCarnival_BubbleFrog
+	network class
+
+CDOTA_Unit_DarkCarnival_ClownSpawner
+	network class
+
+CDOTA_Unit_DarkCarnival_CosmicJelly
+	network class
+
+CDOTA_Unit_DarkCarnival_DeathProphet
+	network class
+
+CDOTA_Unit_DarkCarnival_FacelessVoid
+	network class
+
+CDOTA_Unit_DarkCarnival_FrogMystic
+	network class
+
+CDOTA_Unit_DarkCarnival_FrogShaman
+	network class
+
+CDOTA_Unit_DarkCarnival_Gaoler
+	network class
+
+CDOTA_Unit_DarkCarnival_MonkeyKing
+	network class
+
+CDOTA_Unit_DarkCarnival_NyxAssassin
+	network class
+
+CDOTA_Unit_DarkCarnival_PrimalBeast
+	network class
+
+CDOTA_Unit_DarkCarnival_Smashy
+	network class
+
+CDOTA_Unit_DarkCarnival_SplittingHorror
+	network class
+
+CDOTA_Unit_DarkCarnival_StunFrog
+	network class
+
+CDOTA_Unit_DarkCarnival_SubmergeFrog
+	network class
+
+CDOTA_Unit_DarkCarnival_TendrilOfBeyond
+	network class
+
+CDOTA_Unit_DarkCarnival_UndeadOgreSeal
+	network class
+
+CDOTA_Unit_DarkCarnival_UndeadTusk
+	network class
+
+CDOTA_Unit_DarkCarnival_UndyingClown
+	network class
+
+CDOTA_Unit_DarkCarnival_UndyingClownZombie
+	network class
+
+CDOTA_Unit_DarkCarnival_WhoopieClown
+	network class
+
+CDOTA_Unit_DarkCarnival_Zombie
+	network class
+
 CDOTA_Unit_Earth_Spirit_Stone
 	network class
 
@@ -10306,6 +12501,15 @@ CDOTA_Unit_Fountain
 	network class
 
 CDOTA_Unit_Frogling_Event
+	network class
+
+CDOTA_Unit_GiantMeleeClown
+	network class
+
+CDOTA_Unit_GigaMeleeClown
+	network class
+
+CDOTA_Unit_GigaMeleeFrog
 	network class
 
 CDOTA_Unit_Grimstroke_InkCreature
@@ -10729,10 +12933,23 @@ CDOTA_Unit_Hero_Zuus
 CDOTA_Unit_IngisFatuus
 	network class
 
+CDOTA_Unit_JesterArcher
+	network class
+
+CDOTA_Unit_Lich_Automaton
+	network class
+
+CDOTA_Unit_LifeStealer_Automaton
+	network class
+	bool m_bIsTeethy
+
 CDOTA_Unit_LoopingSound
 	network class
 	char m_pszNetworkedSoundLoop
 	int m_nLoopingSoundParity
+
+CDOTA_Unit_MechExplodingDonkey
+	network class
 
 CDOTA_Unit_Miniboss
 	network class
@@ -10741,12 +12958,28 @@ CDOTA_Unit_Miniboss
 CDOTA_Unit_Miniboss_Minion
 	network class
 
+CDOTA_Unit_Morphling_Automaton
+	network class
+	CHandle< CDOTA_BaseNPC_Hero> m_hReplicatingOtherHeroModel (sent as: ehandle)
+
 CDOTA_Unit_Nian
 	network class
 
 CDOTA_Unit_Nian_Attachment
 
+CDOTA_Unit_PieCatapult
+	network class
+
 CDOTA_Unit_Poogie
+	network class
+
+CDOTA_Unit_Pugna_Automaton
+	network class
+
+CDOTA_Unit_RangedClown
+	network class
+
+CDOTA_Unit_RangedClown_Flamethrower
 	network class
 
 CDOTA_Unit_Roshan
@@ -10766,10 +12999,16 @@ CDOTA_Unit_Scout
 CDOTA_Unit_Side_Gunner
 	network class
 
+CDOTA_Unit_SnailTrebuchet
+	network class
+
 CDOTA_Unit_SpiritBear
 	network class
 	bool m_bShouldRespawn
 	bool m_bStolen
+
+CDOTA_Unit_Sven_Automaton
+	network class
 
 CDOTA_Unit_TargetDummy
 	network class
@@ -10788,6 +13027,9 @@ CDOTA_Unit_Tidehunter_Anchor
 	network class
 	CHandle< CBaseEntity> m_hTarget (sent as: ehandle)
 	VectorWS m_vProjectilePosition
+
+CDOTA_Unit_Tidehunter_Automaton
+	network class
 
 CDOTA_Unit_Twin_Gate
 	network class
@@ -11396,10 +13638,6 @@ CInfoCourierSpawnRadiant5
 
 CInfoData
 
-CInfoDynamicShadowHint
-
-CInfoDynamicShadowHintBox
-
 CInfoFan
 	network class
 	float m_fFanForceMaxRadius
@@ -11685,7 +13923,6 @@ CLightComponent
 	float m_flSkyIntensity
 	Color m_SkyAmbientBounce
 	bool m_bUseSecondaryColor
-	bool m_bMixedShadows (change callbacks: MixedShadowsChanged)
 	GameTime_t m_flLightStyleStartTime (sent as: float32; change callbacks: LightRenderingChanged)
 	float m_flCapsuleLength
 	float m_flMinRoughness (change callbacks: LightRenderingChanged)
@@ -11695,7 +13932,7 @@ CLightDirectionalEntity
 
 CLightEntity
 	network class
-	CLightComponent::Storage_t m_CLightComponent (class: CLightComponent; alias: CLightComponent; type alias: CLightComponent; user groups: CLightComponent)
+	CLightComponent::Storage_t m_CLightComponent (class: CLightComponent; alias: CLightComponent; type alias: CLightComponent)
 
 CLightEnvironmentEntity
 	network class
@@ -11930,7 +14167,7 @@ CPathQueryUtil
 
 CPathSimple
 	network class
-	CPathQueryComponent::Storage_t m_CPathQueryComponent (class: CPathQueryComponent; alias: CPathQueryComponent; type alias: CPathQueryComponent; user groups: CPathQueryComponent)
+	CPathQueryComponent::Storage_t m_CPathQueryComponent (class: CPathQueryComponent; alias: CPathQueryComponent; type alias: CPathQueryComponent)
 	CUtlString m_pathString
 
 CPathTrack
@@ -12219,7 +14456,7 @@ CRagdollManager
 
 CRagdollProp
 	network class
-	CPropDataComponent::Storage_t m_CPropDataComponent (class: CPropDataComponent; alias: CPropDataComponent; type alias: CPropDataComponent; user groups: CPropDataComponent)
+	CPropDataComponent::Storage_t m_CPropDataComponent (class: CPropDataComponent; alias: CPropDataComponent; type alias: CPropDataComponent)
 	bool m_ragEnabled
 	Vector m_ragPos (encoder: coord)
 	QAngle m_ragAngles (encoder: qangle; bit count: 13)
@@ -12397,10 +14634,10 @@ CSoundOpvarSetBoxEntity
 CSoundOpvarSetDomeEntity
 	network class
 
-CSoundOpvarSetEnclosureEntity
-	network class
-
 CSoundOpvarSetEntity
+
+CSoundOpvarSetMeshEntity
+	network class
 
 CSoundOpvarSetOBBEntity
 	network class
@@ -12410,8 +14647,6 @@ CSoundOpvarSetOBBWindEntity
 
 CSoundOpvarSetPathCornerEntity
 	network class
-
-CSoundOpvarSetPathHelper
 
 CSoundOpvarSetPointBase
 	network class
@@ -12631,6 +14866,155 @@ DOTA_AssassinMinigameNetworkState
 	uint16 nAssassinState
 	HeroID_t nVictimHeroID (sent as: int32)
 
+DarkCarnivalAffixManagerItemState_t
+	EHANDLE m_hItem (sent as: ehandle)
+	DarkCarnivalItemSocketState_t m_vecSocketState
+
+DarkCarnivalEliteObjective_t
+	int m_nNameIndex
+	int m_nSurnameIndex
+	bool m_bDefeated
+
+DarkCarnivalEventOption_t
+	CUtlString m_sOptionName
+	CUtlString m_sOptionDesc
+	CUtlString m_sOptionSubDescription
+	AbilityID_t m_nAbilityID (sent as: int32)
+	AbilityID_t m_nAbilityID2 (sent as: int32)
+	int m_nAbilityLevel
+	DarkCarnivalGameModeModifierID_t m_unArcanaCardID
+	DarkCarnivalGameModeModifierID_t m_unEldritchModifierID
+	CUtlString m_sImageName
+	int m_nStock
+	int m_nGoldCost
+	int m_nGoldReward
+	int m_nTicketCost
+	bool m_bDismiss
+
+DarkCarnivalItemAffix_t
+	EHANDLE m_hItem (sent as: ehandle)
+	AbilityID_t m_nAffixID (sent as: int32)
+	int m_nAffixLevel
+
+DarkCarnivalItemSocketState_t
+	EHANDLE m_hAffix (sent as: ehandle)
+
+DarkCarnivalOptionalObjectiveChannel_t
+	float m_flFirstOutpostProgress
+	float m_flSecondOutpostProgress
+	uint32 m_unFirstOutpostChannelerMask
+	uint32 m_unSecondOutpostChannelerMask
+
+DarkCarnivalOptionalObjectiveDefend_t
+	float m_flProgress
+	int m_nHeroesInside
+	uint32 m_unHeroesInsidePlayerMask
+
+DarkCarnivalOptionalObjectiveEscort_t
+	float m_flProgress
+	int m_nWaypointsCompleted
+	int m_nWaypointsTotal
+	bool m_bWorkingAtWaypoint
+	int m_nLeaderPlayerID
+	uint32 m_unCrystalsMinedMask
+	int m_nMiningCrystal
+	float m_flMiningProgress
+
+DarkCarnivalOptionalObjectivePress_t
+	int m_nPressed
+	int m_nTotal
+
+DarkCarnivalOptionalObjectiveRescue_t
+	int m_nHealth
+	int m_nMaxHealth
+
+DarkCarnivalOptionalObjectiveRetrieval_t
+	uint32 m_unCarrierPlayerMask
+	int m_nDelivered
+	int m_nTotal
+
+DarkCarnivalPlayerData_t
+	DarkCarnivalShopItemTreeStatus_t m_vecShopItems (change callbacks: OnShopItemsChanged)
+	DarkCarnivalShopItemStatus_t m_vecEnchantmentScrollOffers (change callbacks: OnShopItemsChanged)
+	DarkCarnivalShopItemStatus_t m_vecLimitedTimeOffers (change callbacks: OnShopItemsChanged)
+	DarkCarnivalShopItemStatus_t m_vecRecipes (change callbacks: OnShopItemsChanged)
+	DarkCarnivalRelicStatus_t m_vecRelics
+	int m_nRespawnsLeft (change callbacks: OnShopItemsChanged)
+	int m_nRerollCost (change callbacks: OnShopItemsChanged)
+	int m_nFreeRerollsRemaining (change callbacks: OnShopItemsChanged)
+	bool m_bTomePurchasedThisRound (change callbacks: OnShopItemsChanged)
+	bool m_bLifePurchasedThisRound (change callbacks: OnShopItemsChanged)
+	int m_nAutoReviveGoldCharged
+	int m_nTomesPuchased (change callbacks: OnShopItemsChanged)
+	int m_nLivesPuchased (change callbacks: OnShopItemsChanged)
+	int m_nRerollsPurchased (change callbacks: OnShopItemsChanged)
+	int m_nGoldDebt (change callbacks: OnShopItemsChanged)
+	int m_nMaxRespawnsBonus (change callbacks: OnShopItemsChanged)
+	float m_flLifeCostReductionPct (change callbacks: OnShopItemsChanged)
+	AbilityID_t m_nSelectedSouvenir (sent as: int32)
+	int m_nCarnivalTickets
+	bool m_bReadyToAdvance
+	bool m_bReadyForStrategyTime
+	bool m_bShardPurchased (change callbacks: OnShopItemsChanged)
+	bool m_bScepterPurchased (change callbacks: OnShopItemsChanged)
+	uint32 m_nLockedShopItemMask (change callbacks: OnShopItemsChanged)
+	int m_nShopRollCount (change callbacks: OnShopItemsChanged)
+	bool m_bShopOpen (change callbacks: OnShopItemsChanged)
+	VectorWS m_vIntroDestination
+	CHandle< CDOTA_DarkCarnival_FunhouseEventNPC> m_hActiveEventNPC (sent as: ehandle)
+	CHandle< CBaseEntity> m_hAffixViewerItem (sent as: ehandle)
+	CUtlString m_sPlayerWarning
+	EHANDLE m_vecItemsInSellback (sent as: ehandle)
+	AbilityID_t m_vecItemPool (sent as: int32; change callbacks: OnShopItemsChanged)
+
+DarkCarnivalPlayerEventOptions_t
+	bool m_bInteracted
+	DarkCarnivalEventOption_t m_vecEventOptions
+
+DarkCarnivalPlayerStageObjectives_t
+	DarkCarnivalStageObjective_t m_vecObjectives
+
+DarkCarnivalRelicStatus_t
+	CHandle< CBaseEntity> m_hRelic (sent as: ehandle)
+	DarkCarnivalGameModeModifierID_t m_unEldritchModifierID
+
+DarkCarnivalRoundProgress_t
+	int m_nStarsEarned
+	int m_nMaxStars
+
+DarkCarnivalShopItemStatus_t
+	AbilityID_t m_nItemID (sent as: int32)
+	AbilityID_t m_nAffixID (sent as: int32)
+	int m_nAffixLevel
+	AbilityID_t m_nEldritchAffixID (sent as: int32)
+	DarkCarnivalItemRarityID_t m_nRarityID
+	float m_flPriceDiscount
+	bool m_bBought
+	bool m_bSouvenir
+	bool m_bLocked
+
+DarkCarnivalShopItemTreeStatus_t
+	AbilityID_t m_nItemID (sent as: int32)
+	AbilityID_t m_nRecipeID (sent as: int32)
+	bool m_bLocked
+	bool m_bBought
+	DarkCarnivalShopItemStatus_t m_vecComponents
+
+DarkCarnivalStageObjective_t
+	CUtlString m_sLocToken
+	CUtlString m_sLocTarget
+	bool m_bRequiresPrevious
+	bool m_bComplete
+	bool m_bFailed
+
+DarkCarnivalStashedItem_t
+	EHANDLE m_hOwner (sent as: ehandle)
+	EHANDLE m_hItem (sent as: ehandle)
+
+DarkCarnivalTightRopeSegment_t
+	VectorWS m_vStart
+	VectorWS m_vEnd
+
 DataTeamPlayer_t
 	replay compat fields: m_iHeroDamage OnHeroDamageChangedCompat, m_iTowerDamage OnTowerDamageChangedCompat, m_iDamageByTypeReceivedPreReduction OnDamageByTypeReceivedPreReductionChangedCompat, m_iDamageByTypeReceivedPostReduction OnDamageByTypeReceivedPostReductionChangedCompat, m_iOutgoingDamageByTypePreReduction OnOutgoingDamageByTypePreReductionChangedCompat, m_iOutgoingDamageByTypePostReduction OnOutgoingDamageByTypePostReductionChangedCompat
 	int m_iReliableGold (priority: 48)
@@ -12753,6 +15137,13 @@ IEconItemInterface
 IHasAttributes
 
 ISkeletonAnimationController
+
+InGamePredictionData_t
+	uint32 m_nID
+	uint32 m_nValue
+	uint32 m_nRawValue
+	uint8 m_nValueState
+	bool m_bValueIsMask
 
 InventoryQuickBuyState_t
 	QuickBuySlot_t m_vecItemSlots
@@ -13035,7 +15426,7 @@ fogparams_t
 	bool blend
 
 fogplayerparams_t
-	CHandle< CFogController> m_hCtrl (sent as: ehandle; user groups: PlayerFogController)
+	CHandle< CFogController> m_hCtrl (sent as: ehandle)
 
 sky3dparams_t
 	int16 scale

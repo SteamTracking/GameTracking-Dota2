@@ -1,0 +1,3 @@
+class CDOTA_Modifier_DarkCarnival_Zappy_MagicResistance : public CDOTA_Modifier_DarkCarnival_EventNPCAffix
+{
+};

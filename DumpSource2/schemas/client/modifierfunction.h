@@ -834,6 +834,10 @@ enum modifierfunction : uint32_t
 	MODIFIER_PROPERTY_HEALTH_DRAIN_PERCENTAGE = 415,
 	// MScriptDescription = "GetModifierHealthBarPipsFragile"
 	MODIFIER_PROPERTY_HEALTHBAR_PIPS_FRAGILE = 416,
-	MODIFIER_FUNCTION_LAST = 417,
+	// MScriptDescription = "GetModifierCannotBeMissed"
+	MODIFIER_PROPERTY_CANNOT_BE_MISSED = 417,
+	// MScriptDescription = "GetModifierMaxHealthCap"
+	MODIFIER_PROPERTY_MAX_HEALTH_CAP = 418,
+	MODIFIER_FUNCTION_LAST = 419,
 	MODIFIER_FUNCTION_INVALID = 65535,
 };

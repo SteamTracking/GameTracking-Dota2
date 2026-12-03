@@ -1,0 +1,4888 @@
+#base "npc_items_relics.txt"
+#base "npc_items_affixes.txt"
+#base "npc_items_souvenir_affixes.txt"
+#base "npc_items_affixes_event_npcs.txt"
+
+"DOTAAbilities"
+{
+	//=================================================================================================================
+	// Disable Recipe: Ring of Basilius
+	//=================================================================================================================
+	"item_recipe_ring_of_basilius"
+	{
+		"ItemRecipe"		"1"
+		"IsObsolete"		"1"
+	}
+
+	//=================================================================================================================
+	// Disable Recipe: Buckler
+	//=================================================================================================================
+	"item_recipe_buckler"
+	{
+		"ItemRecipe"		"1"
+		"IsObsolete"		"1"
+	}
+
+	//=================================================================================================================
+	// Disable Recipe: Headdress
+	//=================================================================================================================
+	"item_recipe_headdress"
+	{
+		"ItemRecipe"		"1"
+		"IsObsolete"		"1"
+	}
+
+	//=================================================================================================================
+	// DC - Souvenir Activator
+	//=================================================================================================================
+	"item_dark_carnival_souvenir_activator"
+	{
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dark_carnival_souvenir_activator"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
+
+		"ItemCost"						"0"
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"0"
+		"ItemDroppable"					"0"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemIsNeutralActiveDrop"		"1"
+		"ItemKillable"					"0"
+	}
+	//=================================================================================================================
+	// DC - Enchantment Paper
+	//=================================================================================================================
+	"item_dark_carnival_enchantment_paper"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dark_carnival_enchantment_paper"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+		"ItemSellable"					"1"
+		"ItemCanBeConsumed"				"1"
+		"ItemDisplayOwnership"			"1"
+
+		// Special	
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+		}
+	}
+
+	//=================================================================================================================
+	// DC - Socket Tool - Extract
+	//=================================================================================================================
+	"item_dark_carnival_socket_tool_extract"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"BaseClass"						"item_dark_carnival_socket_tool_extract"
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dark_carnival_socket_tool_extract"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"500"
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"1"
+		"ItemDroppable"					"1"
+		"ItemStackable"					"1"
+		"ItemInitialCharges"			"1"
+		"ItemRequiresCharges"			"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemQuality"					"consumable"
+	}
+
+	//=================================================================================================================
+	// DC - Socket Tool - Upgrade
+	//=================================================================================================================
+	"item_dark_carnival_socket_tool_upgrade"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"BaseClass"						"item_dark_carnival_socket_tool_upgrade"
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dark_carnival_socket_tool_upgrade"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1500"
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"1"
+		"ItemDroppable"					"1"
+		"ItemStackable"					"1"
+		"ItemInitialCharges"			"1"
+		"ItemRequiresCharges"			"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemQuality"					"consumable"
+	}
+
+	//=================================================================================================================
+	// DC - Socket Tool - Duplicate
+	//=================================================================================================================
+	"item_dark_carnival_socket_tool_duplicate"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"BaseClass"						"item_dark_carnival_socket_tool_duplicate"
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dark_carnival_socket_tool_duplicate"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"3125"
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"1"
+		"ItemDroppable"					"1"
+		"ItemStackable"					"1"
+		"ItemInitialCharges"			"1"
+		"ItemRequiresCharges"			"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemQuality"					"consumable"
+	}
+
+	//=================================================================================================================
+	// Bag of Gold
+	//=================================================================================================================
+	"item_bag_of_gold"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/bag_of_gold"
+		"AbilityName"					"item_bag_of_gold"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO"
+		"Model"							"models/props_gameplay/gold_bag.vmdl"
+		"ItemKillable"					"0"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastRange"				"100"
+		"AbilityCastPoint"				"0.0"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+		"ItemPurchasable"				"0"
+		"ItemShopTags"					"consumable"
+		"ItemQuality"					"consumable"
+		"ItemStackable"					"1"
+		"ItemShareability"				"ITEM_FULLY_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemInitialCharges"			"1"
+		"ItemKillable"					"0"
+
+		"DisplayOverheadAlertOnReceived" "0"
+	}
+
+	//=================================================================================================================
+	// Goblin's Greed Bag of Gold
+	//=================================================================================================================
+	"item_dark_carnival_goblins_greed_bag_of_gold"
+	{
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"BaseClass"						"item_bag_of_gold"	
+		"AbilityName"					"item_bag_of_gold"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO"
+		"Model"							"models/props_gameplay/gold_bag.vmdl"
+		
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastRange"				"100"
+		"AbilityCastPoint"				"0.0"
+		
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"99999"
+		"ItemPurchasable"				"0"
+		"ItemShopTags"					"consumable"
+		"ItemQuality"					"consumable"
+		"ItemStackable"					"1"
+		"ItemShareability"				"ITEM_FULLY_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemInitialCharges"			"1"
+		"ItemKillable"					"0"
+		"ItemRecipe"					"0"
+
+		"RewardAllHeroes"				"0"
+	}
+
+	//=================================================================================================================
+	// Kraken Shell Fish
+	//=================================================================================================================
+	"item_dark_carnival_kraken_shell_fish"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dark_carnival_kraken_shell_fish"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO"
+		"Model"							"models/heroes/tidehunter/tidehunter_fish_pickup.vmdl"
+		"ItemKillable"					"0"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+		"ItemPurchasable"				"0"
+		"ItemShopTags"					"consumable"
+		"ItemQuality"					"consumable"
+		"ItemStackable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemInitialCharges"			"1"
+		"ItemCastOnPickup"				"1"
+
+		"DisplayOverheadAlertOnReceived" "0"
+	}
+
+	//=================================================================================================================
+	// XP Pickup
+	//=================================================================================================================
+	"item_dark_carnival_xp_pickup"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dark_carnival_xp_pickup"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO"
+		"Model"							"models/props_gameplay/gold_coin001.vmdl"
+		"ItemKillable"					"0"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastRange"				"100"
+		"AbilityCastPoint"				"0.0"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+		"ItemPurchasable"				"0"
+		"ItemShopTags"					"consumable"
+		"ItemQuality"					"consumable"
+		"ItemStackable"					"1"
+		"ItemShareability"				"ITEM_FULLY_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemInitialCharges"			"1"
+		"ItemKillable"					"0"
+
+		"DisplayOverheadAlertOnReceived" "0"
+	}
+
+	
+
+	//=================================================================================================================
+	// Gold Bag Pickup
+	//=================================================================================================================
+	"item_dark_carnival_gold_bag_pickup"
+	{
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dark_carnival_gold_bag_pickup"
+		"BaseClass"						"item_dark_carnival_xp_pickup"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO"
+		"Model"							"models/props_gameplay/gold_bag.vmdl"
+		"ModelScale" 					"1.5"
+		"ItemKillable"					"0"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastRange"				"100"
+		"AbilityCastPoint"				"0.0"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+		"ItemPurchasable"				"0"
+		"ItemShopTags"					"consumable"
+		"ItemQuality"					"consumable"
+		"ItemStackable"					"1"
+		"ItemShareability"				"ITEM_FULLY_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemInitialCharges"			"1"
+
+		"DisplayOverheadAlertOnReceived" "0"
+	}
+
+	//=================================================================================================================
+	// Life Pickup
+	//=================================================================================================================
+	"item_dark_carnival_life_pickup"
+	{
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dark_carnival_life_pickup"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO"
+		"Model"							"models/props_gameplay/heart001.vmdl"
+		"ItemKillable"					"0"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+		"ItemPurchasable"				"0"
+		"ItemShopTags"					"consumable"
+		"ItemQuality"					"consumable"
+		"ItemStackable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemInitialCharges"			"1"
+		"ItemCastOnPickup"				"1"
+
+		"DisplayOverheadAlertOnReceived" "0"
+	}
+
+	//=================================================================================================================
+	// Attribute Tome Pickup
+	//=================================================================================================================
+	"item_dark_carnival_attribute_tome_pickup"
+	{
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dark_carnival_attribute_tome_pickup"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO"
+		"Model"							"models/gameplay/attrib_tome_xp.vmdl"
+		"ItemKillable"					"0"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+		"ItemPurchasable"				"0"
+		"ItemShopTags"					"consumable"
+		"ItemQuality"					"consumable"
+		"ItemStackable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemInitialCharges"			"1"
+		"ItemCastOnPickup"				"1"
+
+		"DisplayOverheadAlertOnReceived" "0"
+	}
+
+	//=================================================================================================================
+	// Health Potion
+	//=================================================================================================================
+	"item_dark_carnival_health_potion"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dark_carnival_health_potion"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO"
+		"Model"							"models/props_gameplay/bottle_rejuvenation.vmdl"
+		"ItemKillable"					"0"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastRange"				"100"
+		"AbilityCastPoint"				"0.0"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+		"ItemPurchasable"				"0"
+		"ItemShopTags"					"consumable"
+		"ItemQuality"					"consumable"
+		"ItemStackable"					"1"
+		"ItemShareability"				"ITEM_FULLY_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemInitialCharges"			"1"
+		"ItemKillable"					"0"
+		"ItemCastOnPickup"				"1"
+
+		"DisplayOverheadAlertOnReceived" "0"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"hp_restore"			"100"
+			"hp_restore_pct"		"5"
+		}
+	}
+
+	//=================================================================================================================
+	// Mana Potion
+	//=================================================================================================================
+	"item_dark_carnival_mana_potion"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dark_carnival_mana_potion"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO"
+		"Model"							"models/props_gameplay/bottle_mango001.vmdl"
+		"ItemKillable"					"0"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastRange"				"100"
+		"AbilityCastPoint"				"0.0"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+		"ItemPurchasable"				"0"
+		"ItemShopTags"					"consumable"
+		"ItemQuality"					"consumable"
+		"ItemStackable"					"1"
+		"ItemShareability"				"ITEM_FULLY_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemInitialCharges"			"1"
+		"ItemKillable"					"0"
+		"ItemCastOnPickup"				"1"
+
+		"DisplayOverheadAlertOnReceived" "0"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"mana_restore"		"50"
+			"mana_restore_pct"		"5"
+		}
+	}
+
+	//=================================================================================================================
+	// Fragile Egg
+	//=================================================================================================================
+	"item_dark_carnival_fragile_egg"
+	{
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"precious_egg"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"0"
+		"ItemKillable"					"0"
+		"ItemDroppable"					"0"
+		"AllowedInBackpack"				"0"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemDisassembleRule"			"DOTA_ITEM_DISASSEMBLE_NEVER"
+		"IsTempestDoubleClonable"		"0"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"heal_suppression_pct"			"25"
+		}
+	}
+
+	//=================================================================================================================
+	// Unwavering Condition
+	//=================================================================================================================
+	"item_dark_carnival_unwavering_condition"
+	{
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"unwavering_condition"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ExcludeInCraftables"			"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"max_health"					"1800"
+			"magic_resist"					"40"
+			"status_resist"					"30"
+			"bonus_all_stats"				"10"
+		}
+	}
+
+	//=================================================================================================================
+	// Tome of Aghanim
+	//=================================================================================================================
+	"item_dark_carnival_tome_of_aghanim"
+	{
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dark_carnival_tome_of_aghanim"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"0"
+		"ItemShopTags"					"consumable"
+		"ItemQuality"					"consumable"
+		"ItemStackable"					"0"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemInitialCharges"			"1"
+		"IsTempestDoubleClonable"		"0"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"rounds"				"3"
+		}
+	}
+
+	//=================================================================================================================
+	// Scroll of Aghanim
+	//=================================================================================================================
+	"item_dark_carnival_scroll_of_aghanim"
+	{
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dark_carnival_scroll_of_aghanim"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"0"
+		"ItemShopTags"					"consumable"
+		"ItemQuality"					"consumable"
+		"ItemStackable"					"0"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemInitialCharges"			"1"
+		"IsTempestDoubleClonable"		"0"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"rounds"				"3"
+		}
+	}
+
+	//=================================================================================================================
+	// Tombstone
+	//=================================================================================================================
+	"item_tombstone"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityName"					"item_tombstone"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_CHANNELLED | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK"
+		"Model"							"models/props_gameplay/tombstoneb01.vmdl"
+		"PingOverrideText"				"DOTA_Chat_Tombstone_Pinged"
+
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastRange"				"100"
+		"AbilityCastPoint"				"0.0"
+		"AbilityChannelTime"			"4.0"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+		"ItemPurchasable"				"0"
+		"ItemShopTags"					"consumable"
+		"ItemQuality"					"consumable"
+		"ItemStackable"					"1"
+		"ItemShareability"				"ITEM_FULLY_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemInitialCharges"			"1"
+		"ItemCastOnPickup"				"1"
+		"ItemKillable"					"0"
+	}
+	
+	//=================================================================================================================
+	// DC Huge Stuffed Animal
+	//=================================================================================================================
+	"item_dark_carnival_huge_stuffed_animal"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dark_carnival_huge_stuffed_animal"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		//"Model"							"models/props_consumables/balloons/donkey_2022/donkey_2022.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"500"
+		"ItemKillable"					"0"
+
+		// Special	
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_movement_speed"		"-20"
+		}
+	}
+
+	//=================================================================================================================
+	// Scurry Tome
+	//=================================================================================================================
+	"item_dc_scurry_tome"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"400"
+
+		// Put this here so we don't need an image
+		"ItemRecipe"					"0"
+		"DarkCarnivalTome"				"1"
+		"DarkCarnivalTomeLinkedAbility"	"hoodwink_scurry"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"redirect_chance_bonus"			"20"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Mistwoods Striders
+	//=================================================================================================================
+	"item_recipe_dc_mistwoods_striders"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1200"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_mistwoods_striders"
+		"ItemRequirements"
+		{
+			"01"						"item_arcane_boots;item_ancient_janggo"
+		}
+	}
+
+	//=================================================================================================================
+	// Mistwoods Striders
+	//=================================================================================================================
+	"item_dc_mistwoods_striders"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dc_mistwoods_striders"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCooldown"				"35.0"
+		"AbilityManaCost"				"0"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			// Mistwoods Striders
+			"redirect_chance_bonus"			"20"
+			"tree_distance"					"550"
+			"tree_duration"					"12"
+
+			// Arcane Boots
+			"bonus_movement"				"45"
+			"bonus_mana"					"300"
+			"mana_regen"					"0.25"
+			"replenish_amount"				"250"
+
+			// Drums of Endurance
+			"bonus_str"						"12"
+			"aura_movement_speed"			"20"
+			"aura_health_regen"				"3"
+			"radius"
+			{
+				"value"						"1200"
+				"affected_by_aoe_increase"	"1"
+			}
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Divine Regalia
+	//=================================================================================================================
+	"item_recipe_dc_divine_regalia"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+		
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"600"		
+		
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_divine_regalia"
+		"ItemRequirements"
+		{
+			"01"						"item_relic;item_diadem"
+		}
+	}
+	
+	//=================================================================================================================
+	// Divine Reglia
+	//=================================================================================================================
+	"item_dc_divine_regalia"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dc_divine_regalia"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"5000"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemSellable"					"0"
+		"ItemKillable"					"0"
+		"AllowedInBackpack"				"0"
+		"ItemDroppable"					"0"		
+		"ItemDisassembleRule"			"DOTA_ITEM_DISASSEMBLE_NEVER"
+		
+		// Special	
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_all_stats"			"10"
+			"bonus_damage"				"60"
+			"outgoing_damage"			"20"
+		}
+	}
+
+	//=================================================================================================================
+	// Divine Regalia (broken)
+	//=================================================================================================================
+	"item_dc_divine_regalia_broken"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dc_divine_regalia_broken"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"0"
+		"ItemKillable"					"0"
+		"AllowedInBackpack"				"0"
+		"ItemDroppable"					"0"		
+		"ItemDisassembleRule"			"DOTA_ITEM_DISASSEMBLE_NEVER"
+
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+
+		// Special	
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Stygian Desolator
+	//=================================================================================================================
+	"item_recipe_dc_stygian_desolator"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+		
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"			
+		
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_stygian_desolator"
+		"ItemRequirements"
+		{
+			"01"						"item_desolator;item_demon_edge"
+		}
+	}
+	
+	//=================================================================================================================
+	// Stygian Desolator
+	//=================================================================================================================
+	"item_dc_stygian_desolator"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dc_stygian_desolator"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"5700"
+		
+		// Special	
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_damage"				"100"
+			"corruption"				"12"
+			"duration"					"7"
+		}
+	}
+
+	//=================================================================================================================
+	// Press the Attack Tome
+	//=================================================================================================================
+	"item_dc_press_the_attack_tome"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1000"
+
+		// Put this here so we don't need an image
+		"ItemRecipe"					"0"
+		"DarkCarnivalTome"				"1"
+		"DarkCarnivalTomeLinkedAbility"	"legion_commander_press_the_attack"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"burn_radius"
+			{
+				"value"						"650"
+				"affected_by_aoe_increase"	"1"
+			}
+			"tick_interval"					"1"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Pyrebrand
+	//=================================================================================================================
+	"item_recipe_dc_pyrebrand"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1000"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_pyrebrand"
+		"ItemRequirements"
+		{
+			"01"						"item_radiance"
+		}
+	}
+
+	//=================================================================================================================
+	// Pyrebrand
+	//=================================================================================================================
+	"item_dc_pyrebrand"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dc_pyrebrand"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			// Press the Attack Tome
+			"burn_radius"
+			{
+				"value"						"650"
+				"affected_by_aoe_increase"	"1"
+			}
+			"tick_interval"					"1"
+
+			// Radiance
+			"bonus_damage"					"55"
+			"evasion"						"25"
+			"aura_damage"					"60"
+			"aura_damage_illusions"			"35"
+			"blind_pct"						"0"
+			"aura_radius"
+			{
+				"value"						"650"
+				"affected_by_aoe_increase"	"1"
+			}
+		}
+	}
+
+	//=================================================================================================================
+	// Overwhelming Odds Tome
+	//=================================================================================================================
+	"item_dc_overwhelming_odds_tome"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"800"
+		"ItemRecipe"					"0"
+		"DarkCarnivalTome"				"1"
+		"DarkCarnivalTomeLinkedAbility"	"legion_commander_overwhelming_odds_dc"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"health_portion_as_damage_pct"	"100"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Bronze Legion Gauntlets
+	//=================================================================================================================
+	"item_recipe_dc_bronze_legion_gauntlets"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1200"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_bronze_legion_gauntlets"
+		"ItemRequirements"
+		{
+			"01"						"item_armlet;item_bracer"
+		}
+	}
+
+	//=================================================================================================================
+	// Bronze Legion Gauntlets
+	//=================================================================================================================
+	"item_dc_bronze_legion_gauntlets"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dc_bronze_legion_gauntlets"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_TOGGLE | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			// Overwhelming Odds Tome
+			"health_portion_as_damage_pct"	"100"
+
+			// Armlet of Mordiggian
+			"bonus_damage"					"15"
+			"bonus_attack_speed"			"25"
+			"bonus_armor"					"6"
+			"unholy_bonus_damage"			"35"
+			"unholy_bonus_strength"			"25"
+			"unholy_bonus_armor"			"4"
+			"unholy_bonus_slow_resistance"	"0"
+			"unholy_health_drain_per_second"	"45"
+			"toggle_cooldown"				"0.036"
+
+			// Bracer
+			"bonus_strength"				"5"
+			"bonus_agility"					"2"
+			"bonus_intellect"				"2"
+			"bonus_health"					"50"
+
+			// Armlet + Bracer
+			"bonus_health_regen"			"5.75"		// 5 from Armlet, 0.75 from Bracer
+		}
+	}
+
+	//=================================================================================================================
+	// Moment of Courage Tome
+	//=================================================================================================================
+	"item_dc_moment_of_courage_tome"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"800"
+		"ItemRecipe"					"0"
+		"DarkCarnivalTome"				"1"
+		"DarkCarnivalTomeLinkedAbility"	"legion_commander_moment_of_courage_dc"
+	}
+
+	//=================================================================================================================
+	// Recipe: Crusader's Sabatons
+	//=================================================================================================================
+	"item_recipe_dc_crusaders_sabatons"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1200"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_crusaders_sabatons"
+		"ItemRequirements"
+		{
+			"01"						"item_phase_boots;item_vanguard"
+		}
+	}
+
+	//=================================================================================================================
+	// Crusader's Sabatons
+	//=================================================================================================================
+	"item_dc_crusaders_sabatons"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dc_crusaders_sabatons"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
+		"SpellDispellableType"			"SPELL_DISPELLABLE_NO"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCooldown"				"8.0"
+		"AbilityManaCost"				"0"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			// Phase Boots
+			"bonus_movement_speed"			"50"
+			"bonus_damage_melee"			"18"
+			"bonus_damage_range"			"12"
+			"bonus_attack_speed"			"0"
+			"bonus_armor"					"4"
+			"phase_movement_speed"			"20"
+			"phase_movement_speed_range"	"10"
+			"phase_duration"				"3.0"
+
+			// Vanguard
+			"bonus_health"					"250"
+			"bonus_health_regen"			"4.5"
+			"block_damage_melee"			"50"
+			"block_damage_ranged"			"25"
+			"block_chance"					"60"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Conjurer's Catalyst
+	//=================================================================================================================
+	"item_recipe_dc_conjurers_catalyst"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+		
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"200"		
+		
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_conjurers_catalyst"
+		"ItemRequirements"
+		{
+			"01"						"item_kaya;item_chasm_stone"
+		}
+	}
+	
+	//=================================================================================================================
+	// Conjurer's Catalyst
+	//=================================================================================================================
+	"item_dc_conjurers_catalyst"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dc_conjurers_catalyst"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"3100"
+		
+		// Special	
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"aoe_bonus"					"40"
+			"bonus_intellect"			"16"
+			"spell_amp"					"10"
+			"mana_regen_multiplier"		"30"
+			"duration"						"6"
+			"damage_threshold"				"100"
+
+			"damage_aoe"
+			{
+				"value"						"300"
+				"affected_by_aoe_increase"	"1"
+			}
+
+			"damage"						"25"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Trident
+	//=================================================================================================================
+	"item_recipe_dc_trident"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1000"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_trident"
+		"ItemRequirements"
+		{
+			"01"						"item_kaya;item_sange;item_yasha"
+			"02"						"item_kaya_and_sange;item_yasha"
+			"03"						"item_sange_and_yasha;item_kaya"
+			"04"						"item_yasha_and_kaya;item_sange"
+		}
+	}
+
+	//=================================================================================================================
+	// Trident
+	//=================================================================================================================
+	"item_dc_trident"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dc_trident"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"7000"
+		"ItemQuality"					"artifact"
+		"ItemDisassembleRule"			"DOTA_ITEM_DISASSEMBLE_ALWAYS"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"			"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_strength"				"30"
+			"bonus_agility"					"30"
+			"bonus_intellect"				"30"
+			"bonus_damage"					"30"
+			"status_resistance"				"30"
+			"slow_resistance"				"30"
+			"hp_regen_amp"					"30"
+			"bonus_attack_speed"			"30"
+			"movement_speed_percent_bonus"	"15"
+			"spell_amp"						"15"
+			"mana_regen_multiplier"			"30"
+			"manacost_reduction"			"0"
+			"cast_speed_pct"				"30"
+		}
+	}
+
+	//=================================================================================================================
+	// Acorn Shot Tome
+	//=================================================================================================================
+	"item_dc_acorn_shot_tome"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1000"
+
+		"ItemRecipe"					"0"
+		"DarkCarnivalTome"				"1"
+		"DarkCarnivalTomeLinkedAbility"	"hoodwink_acorn_shot"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"acorn_shot_chance_pct"		"25"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Bandit's Arbalest
+	//=================================================================================================================
+	"item_recipe_dc_bandits_arbalest"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1200"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_bandits_arbalest"
+		"ItemRequirements"
+		{
+			"01"						"item_maelstrom;item_blitz_knuckles"
+		}
+	}
+
+	//=================================================================================================================
+	// Bandit's Arbalest
+	//=================================================================================================================
+	"item_dc_bandits_arbalest"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dc_bandits_arbalest"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			// Bandit's Arbalest
+			"acorn_shot_chance_pct"			"25"
+
+			// Maelstrom
+			"bonus_damage"			"25"
+			"chain_chance"			"25"
+			"chain_damage"			"110"
+			"chain_strikes"			"4"
+			"chain_radius"			"650"
+			"chain_delay"			"0.25"
+			"chain_cooldown"		"0.2"
+
+			// Maelstrom + Blitz Knuckles
+			"bonus_attack_speed"			"60"		// 25 from Maelstrom, 35 from Blitz Knuckles
+		}
+	}
+
+	//=================================================================================================================
+	// Sharpshooter Tome
+	//=================================================================================================================
+	"item_dc_sharpshooter_tome"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"400"
+
+		// Put this here so we don't need an image
+		"ItemRecipe"					"0"
+		"DarkCarnivalTome"				"1"
+		"DarkCarnivalTomeLinkedAbility"	"hoodwink_sharpshooter"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"extra_projectiles"				"2"
+			"extra_projectile_delay"		"0.2"
+			"max_health_damage_pct"			"5"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Tomo'kan Ballista
+	//=================================================================================================================
+	"item_recipe_dc_tomokan_ballista"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1200"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_tomokan_ballista"
+		"ItemRequirements"
+		{
+			"01"						"item_specialists_array;item_falcon_blade"
+		}
+	}
+
+	//=================================================================================================================
+	// Tomo'kan Ballista
+	//=================================================================================================================
+	"item_dc_tomokan_ballista"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dc_tomokan_ballista"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			// Tomo'kan Ballista
+			"extra_projectiles"				"2"
+			"extra_projectile_delay"		"0.2"
+			"max_health_damage_pct"			"5"
+
+			// Specialist's Array
+			"agility"						"15"
+			"count"							"2"
+			"secondary_target_range_bonus"	"150"
+			"secondary_target_angle"		"120"
+			"proc_chance"					"30"
+			"base_proc_dmg"					"20"
+			"proc_dmg_pct"					"75"
+
+			// Falcon Blade
+			"bonus_health"					"200"
+			"bonus_mana_regen"				"1.8"
+
+			// Specialist's Array + Falcon Blade
+			"damage"						"34"		// 20 from Specialist's Array, 14 from Falcon Blade
+		}
+	}
+
+	//=================================================================================================================
+	// Bushwhack Tome
+	//=================================================================================================================
+	"item_dc_bushwhack_tome"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_POINT"
+
+		// Casting
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastRange"				"400"
+		"AbilityCastPoint"				"0.0"
+		"AbilityCooldown"				"6.0"
+		"AbilityManaCost"				"0"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"800"
+
+		"ItemRecipe"					"0"
+		"DarkCarnivalTome"				"1"
+		"DarkCarnivalTomeLinkedAbility"	"hoodwink_bushwhack"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"tree_duration"					"16"
+			"pulse_interval"				"4"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Ironwood Tree
+	//=================================================================================================================
+	"item_recipe_dc_ironwood_tree"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1200"
+
+		// Cost
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityManaCost"				"50"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_ironwood_tree"
+		"ItemRequirements"
+		{
+			"01"						"item_kaya;item_chasm_stone"
+		}
+	}
+
+	//=================================================================================================================
+	// Ironwood Tree
+	//=================================================================================================================
+	"item_dc_ironwood_tree"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dc_ironwood_tree"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_POINT"
+
+		// Casting
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastRange"				"400"
+		"AbilityCastPoint"				"0.0"
+		"AbilityCooldown"				"6.0"
+		"AbilityManaCost"				"0"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			// Ironwood Tree
+			"tree_duration"					"16"
+			"pulse_interval"				"4"
+
+			// Kaya
+			"bonus_intellect"				"16"
+			"spell_amp"						"10"
+			"mana_regen_multiplier"			"20"
+
+			// Chasm Stone
+			"aoe_bonus"						"40"
+		}
+	}
+
+	// Sticky Bomb Tome
+	//=================================================================================================================
+	"item_dc_sticky_bomb_tome"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"750"
+
+		// Put this here so we don't need an image
+		"ItemRecipe"					"0"
+		"DarkCarnivalTome"				"1"
+		"DarkCarnivalTomeLinkedAbility"	"techies_sticky_bomb"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"extra_bombs"					"1"
+			"search_radius"					"900"
+
+			// How far a bomb is lobbed when the chain has no legal victim left for it.
+			"attach_detect_radius"			"200"
+			"max_live_bombs"				"20"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Cluster Bomb
+	//=================================================================================================================
+	"item_recipe_dc_cluster_bomb"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1200"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_cluster_bomb"
+		"ItemRequirements"
+		{
+			"01"						"item_aether_lens;item_chasm_stone"
+		}
+	}
+
+	//=================================================================================================================
+	// Cluster Bombs
+	//=================================================================================================================
+	"item_dc_cluster_bomb"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+				"extra_bombs"					"2"
+				"search_radius"					"900"
+
+				// How far a bomb is lobbed when the chain has no legal victim left for it.
+				"attach_detect_radius"			"200"
+				"max_live_bombs"				"20"
+
+				// Aether Lens
+				"bonus_mana"					"300"
+				"bonus_mana_regen"				"2.5"
+				"cast_range_bonus"				"225"
+
+				// Chasm Stone
+				"aoe_bonus"						"40"
+		}
+	}
+
+	//=================================================================================================================
+	// Reactive Tazer Tome
+	//=================================================================================================================
+	"item_dc_reactive_tazer_tome"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE"
+
+		// Casting
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastRange"				"600"		// Matches techies_reactive_tazer's own cast range.
+		"AbilityCastPoint"				"0.1"
+
+		// Time
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCooldown"				"24"
+
+		// Cost
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityManaCost"				"75"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"700"
+
+		// Put this here so we don't need an image
+		"ItemRecipe"					"0"
+		"DarkCarnivalTome"				"1"
+		"DarkCarnivalTomeLinkedAbility"	"techies_reactive_tazer_dc"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"attack_rate"						"1.0"
+			"root_duration"			"0"
+
+			"zap_radius"
+			{
+				"value"						"400"
+				"affected_by_aoe_increase"	"1"
+			}
+			"search_interval"				"0.1"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Tesla Coil
+	//=================================================================================================================
+	"item_recipe_dc_tesla_coil"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1200"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_tesla_coil"
+		"ItemRequirements"
+		{
+			"01"						"item_rod_of_atos;item_null_talisman"
+		}
+	}
+
+	//=================================================================================================================
+	// Tesla Coil
+	//=================================================================================================================
+	"item_dc_tesla_coil"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE"
+
+		// Casting
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastRange"				"1100"
+		"AbilityCastPoint"				"0.1"
+
+		// Time
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCooldown"				"24"
+
+		// Cost
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityManaCost"				"100"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"attack_rate"						"1.0"
+
+			"root_duration"			"1.0"
+
+			"zap_radius"
+			{
+				"value"						"400"
+				"affected_by_aoe_increase"	"1"
+			}
+
+			// Rod of Atos
+			"bonus_hp"						"275"
+
+			// Null Talisman
+			"bonus_strength"				"2"
+			"bonus_agility"					"2"
+			"bonus_mana_regen"				"1.0"
+			"bonus_max_mana_percentage"		"3"
+
+			// Rod of Atos' 12 plus Null Talisman's 5 - both use this key, and KV can only hold it once.
+			"bonus_intellect"				"17"
+			"search_interval"				"0.1"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Explosive Spring
+	//=================================================================================================================
+	"item_recipe_dc_explosive_spring"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1200"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_explosive_spring"
+		"ItemRequirements"
+		{
+			"01"						"item_voodoo_mask;item_kaya"
+		}
+	}
+
+	//=================================================================================================================
+	// Explosive Spring
+	//=================================================================================================================
+	"item_dc_explosive_spring"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"FightRecapLevel"				"2"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"cast_speed_bonus"				"75"
+
+			"extra_hops"					"2"
+			"hop_distance"					"350"
+			"hop_damage_pct"				"50"
+
+			"hop_duration_pct"				"50"
+
+			"passenger_radius"				"350"
+
+			// Voodoo Mask
+			"spell_lifesteal"				"15"
+
+			// Kaya
+			"bonus_intellect"				"16"
+			"spell_amp"						"10"
+			"mana_regen_multiplier"			"20"
+		}
+	}
+
+	//=================================================================================================================
+	// Proximity Mine Tome
+	//=================================================================================================================
+	"item_dc_proximity_mine_tome"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"850"
+
+		// Put this here so we don't need an image
+		"ItemRecipe"					"0"
+		"DarkCarnivalTome"				"1"
+		"DarkCarnivalTomeLinkedAbility"	"techies_land_mines"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"distance_per_mine"				"700"
+
+			"max_live_mines"				"10"
+
+			"think_interval"				"0.1"
+
+			"max_step_distance"				"300"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Demolitionist's Boots
+	//=================================================================================================================
+	"item_recipe_dc_demolitionists_boots"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"600"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_demolitionists_boots"
+		"ItemRequirements"
+		{
+			"01"						"item_arcane_boots;item_octarine_core"
+		}
+	}
+
+	//=================================================================================================================
+	// Demolitionist's Boots
+	//=================================================================================================================
+	"item_dc_demolitionists_boots"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+
+		// Time
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCooldown"				"55.0"
+
+		// Cost
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityManaCost"				"0"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"distance_per_mine"				"600"
+
+			"max_live_mines"				"10"
+
+			"think_interval"				"0.1"
+
+			"max_step_distance"				"300"
+
+			"bonus_movement"				"45"
+			"aura_mana_regen"				"3"
+
+			"aura_radius"
+			{
+				"value"						"1200"
+				"affected_by_aoe_increase"	"1"
+			}
+
+			"replenish_amount"				"400"
+
+			"replenish_radius"
+			{
+				"value"						"1200"
+				"affected_by_aoe_increase"	"1"
+			}
+
+			// Octarine Core
+			"bonus_health"					"450"
+			"bonus_cooldown"				"25"
+
+			"bonus_mana"					"575"
+
+			"bonus_mana_regen"				"6.25"
+		}
+	}
+
+	//=================================================================================================================
+	// Revenant's Tome
+	//=================================================================================================================
+	"item_dc_revenants_tome"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1000"
+
+		// Put this here so we don't need an image
+		"ItemRecipe"					"0"
+		"DarkCarnivalTome"				"1"
+		"DarkCarnivalTomeLinkedAbility"	"muerta_the_calling"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Ofrenda
+	//=================================================================================================================
+	"item_recipe_dc_ofrenda"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"200"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_ofrenda"
+		"ItemRequirements"
+		{
+			"01"						"item_bloodstone;item_chasm_stone;item_dc_revenants_tome"
+		}
+	}
+
+	//=================================================================================================================
+	// Ofrenda
+	//=================================================================================================================
+	"item_dc_ofrenda"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dc_ofrenda"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+		"FightRecapLevel"				"2"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastPoint"				"0.0"
+		"AbilityCooldown"				"35.0"
+		"AbilityManaCost"				"0"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"6800"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			// Bloodstone
+			"bonus_health"					"625"
+			"bonus_mana"					"450"
+			"bonus_hp_regen"				"0"
+			"bonus_intellect"				"15"
+			"spell_lifesteal"				"20"
+			"spell_lifesteal_while_active"	"60"
+			"buff_duration"					"5"
+			"hp_cost"						"0"
+			"aura_spell_vulnerability"		"10"
+			"aura_radius"
+			{
+				"value"						"1200"
+				"affected_by_aoe_increase"	"1"
+			}
+
+			// Chasm Stone
+			"aoe_bonus"						"40"
+		}
+	}
+
+	//=================================================================================================================
+	// Oblivion's Locket
+	//=================================================================================================================
+	"item_oblivions_locket"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"oblivions_locket"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_CHANNELLED"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastRange"				"100"
+		"AbilityCastPoint"				"0.0"
+		"AbilityCooldown"				"10.0"
+		"AbilityChannelTime"			"1.0"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"600"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"extra_spell_damage_percent"	"50"
+			"bonus_all_stats"				"5"
+		}
+	}
+
+	//=================================================================================================================
+	// Precious Egg
+	//=================================================================================================================
+	"item_precious_egg"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"precious_egg"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"600"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_all_stats"				"6"
+			"chance_to_resist_death"		"33"
+		}
+	}
+
+	//=================================================================================================================
+	// Longclaw's Amulet
+	//=================================================================================================================
+	"item_longclaws_amulet"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"longclaws_amulet"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"750"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"spell_lifesteal_pct"			"4"
+			"cooldown_reduction_pct"		"8"
+			"mana_cost_reduction_pct"		"8"
+		}
+	}
+
+	//=================================================================================================================
+	// Bear Cloak
+	//=================================================================================================================
+	"item_bear_cloak"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"bear_cloak"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"750"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_magic_resist"			"15"
+			"aura_bonus_magic_resist"		"10"
+			"aura_radius"
+			{
+				"value"						"900"
+				"affected_by_aoe_increase"	"1"
+			}
+		}
+	}
+
+	//=================================================================================================================
+	// Winter's Embrace
+	//=================================================================================================================
+	"item_winter_embrace"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"winter_embrace"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"750"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_armor"					"3"
+			"bonus_intelligence"			"9"
+			"movespeed_slow"				"-30"
+			"attackspeed_slow"				"-30"
+			"slow_duration"					"3.0"
+		}
+	}
+
+	//=================================================================================================================
+	// Creed of Omniscience
+	//=================================================================================================================
+	"item_creed_of_omniscience"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"creed_of_omniscience"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"750"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_xp"						"18"
+		}
+	}
+
+	//=================================================================================================================
+	// Paw of Lucius
+	//=================================================================================================================
+	"item_paw_of_lucius"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"paw_of_lucius"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1250"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_strength"				"8"
+			"bonus_attack_speed"			"15"
+			"rupture_chance"				"20"
+			"rupture_duration"				"5.0"
+			"movement_damage_pct"			"25"
+			"hp_pct"						"0"
+			"knockback"						"0"
+			"knockback_duration"			"0"
+		}
+	}
+
+	//=================================================================================================================
+	// Bogdugg's Baldric
+	//=================================================================================================================
+	"item_bogduggs_baldric"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"bogduggs_baldric"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1250"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_armor"					"10"
+			"disable_resist_pct"			"50"
+			"move_speed_penalty"			"30"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Vampire Fangs
+	//=================================================================================================================
+	"item_recipe_vampire_fangs"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"300"
+		"ItemPurchasable"				"1"
+		"IsObsolete"					"0"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_vampire_fangs"
+		"ItemRequirements"
+		{
+			"01"						"item_lifesteal;item_voodoo_mask"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Paladin Sword
+	//=================================================================================================================
+	"item_recipe_dc_paladin_sword"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1000"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_paladin_sword"
+		"ItemRequirements"
+		{
+			"01"						"item_sange;item_vampire_fangs"
+		}
+	}
+
+	//=================================================================================================================
+	// Paladin Sword
+	//=================================================================================================================
+	"item_dc_paladin_sword"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dc_paladin_sword"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"4950"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_damage"					"45"
+			"bonus_strength"				"20"
+			"slow_resistance"				"30"
+			"hp_regen_amp"					"15"
+			"attack_lifesteal"				"20"
+			"spell_lifesteal"				"10"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Fairy's Trinket
+	//=================================================================================================================
+	"item_recipe_dc_fairy_trinket"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"460"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_fairy_trinket"
+		"ItemRequirements"
+		{
+			"01"						"item_fluffy_hat;item_mantle"
+		}
+	}
+
+	//=================================================================================================================
+	// Fairy's Trinket
+	//=================================================================================================================
+	"item_dc_fairy_trinket"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dc_fairy_trinket"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"850"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_health"					"175"
+			"bonus_intellect"				"5"
+			"spell_amp"						"5"
+			"manacost_reduction"			"5"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Quickening Charm
+	//=================================================================================================================
+	"item_recipe_dc_quickening_charm"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"600"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_quickening_charm"
+		"ItemRequirements"
+		{
+			"01"						"item_pers"
+		}
+	}
+
+	//=================================================================================================================
+	// Quickening Charm
+	//=================================================================================================================
+	"item_dc_quickening_charm"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dc_quickening_charm"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"2000"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_cooldown"				"12"
+			"bonus_health_regen"			"7.5"
+			"bonus_mana_regen"				"2.75"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Spell Prism
+	//=================================================================================================================
+	"item_recipe_dc_spell_prism"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"600"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_spell_prism"
+		"ItemRequirements"
+		{
+			"01"						"item_dc_quickening_charm;item_ultimate_orb"
+		}
+	}
+
+	//=================================================================================================================
+	// Spell Prism
+	//=================================================================================================================
+	"item_dc_spell_prism"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dc_spell_prism"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"5400"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_all_stats"				"15"
+			"bonus_cooldown"				"20"
+			"bonus_health_regen"			"8"
+			"bonus_mana_regen"				"4"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Timeless Relic
+	//=================================================================================================================
+	"item_recipe_dc_timeless_relic"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1000"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_timeless_relic"
+		"ItemRequirements"
+		{
+			"01"						"item_dc_fairy_trinket;item_mystic_staff"
+		}
+	}
+
+	//=================================================================================================================
+	// Timeless Relic
+	//=================================================================================================================
+	"item_dc_timeless_relic"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dc_timeless_relic"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"4650"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_health"					"225"
+			"bonus_intellect"				"35"
+			"spell_amp"						"15"
+			"debuff_amp"					"15"
+			"manacost_reduction"			"5"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Pelt of the Old Wolf
+	//=================================================================================================================
+	"item_recipe_pelt_of_the_old_wolf"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_pelt_of_the_old_wolf"
+		"ItemRequirements"
+		{
+			"01"						"item_wind_lace;item_ring_of_protection;item_talisman_of_evasion"
+		}
+	}
+
+	//=================================================================================================================
+	// Pelt of the Old Wolf
+	//=================================================================================================================
+	"item_pelt_of_the_old_wolf"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"pelt_of_the_old_wolf"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1700"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_armor"					"4.00000"
+			"bonus_move_speed"				"25"
+			"bonus_evasion"					"16"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Elven Tunic
+	//=================================================================================================================
+	"item_recipe_dc_elven_tunic"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"500"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_elven_tunic"
+		"ItemRequirements"
+		{
+			"01"						"item_pelt_of_the_old_wolf;item_hyperstone;item_talisman_of_evasion"
+		}
+	}
+
+	//=================================================================================================================
+	// Elven Tunic
+	//=================================================================================================================
+	"item_dc_elven_tunic"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dc_elven_tunic"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"5500"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_armor"					"6"
+			"bonus_move_speed"				"30"
+			"bonus_evasion"					"30"
+			"bonus_attack_speed"			"60"
+		}
+	}
+
+	//=================================================================================================================
+	// Ice Dragon Maw
+	//=================================================================================================================
+	"item_ice_dragon_maw"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"ice_dragon_maw"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1500"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_damage"					"12"
+			"bonus_attack_range"			"100"
+			"chance_to_freeze"				"17"
+			"freeze_duration"				"0.75"
+			"freeze_cooldown"				"5.0"
+		}
+	}
+
+	//=================================================================================================================
+	// Ambient Sorcery
+	//=================================================================================================================
+	"item_ambient_sorcery"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"ambient_sorcery"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1500"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_intelligence"			"10"
+			"aura_magic_reduction"			"-15"
+			"aura_magic_reduction_tooltip"	"15"
+			"radius"
+			{
+				"value"						"900"
+				"affected_by_aoe_increase"	"1"
+			}
+		}
+	}
+
+	//=================================================================================================================
+	// Sign of the Arachnid
+	//=================================================================================================================
+	"item_sign_of_the_arachnid"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"sign_of_the_arachnid"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"2500"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_agility"					"15"
+			"bonus_move_speed_pct"			"10"
+			"attack_speed"					"20"
+			"radius"
+			{
+				"value"						"900"
+				"affected_by_aoe_increase"	"1"
+			}
+		}
+	}
+
+	//=================================================================================================================
+	// Preserved Skull
+	//=================================================================================================================
+	"item_preserved_skull"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"preserved_skull"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"3000"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_intelligence"			"15"
+			"cooldown_reduction_pct"		"10"
+			"aura_mana_regen"				"5"
+			"radius"
+			{
+				"value"						"900"
+				"affected_by_aoe_increase"	"1"
+			}
+		}
+	}
+
+	//=================================================================================================================
+	// Gravel Foot
+	//=================================================================================================================
+	"item_gravel_foot"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"gravel_foot"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"3000"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_movement_speed"			"50"
+			"damage_block"					"25"
+			"bonus_all_stats"				"8"
+			"bonus_hp_regen"				"8"
+		}
+	}
+
+	//=================================================================================================================
+	// Bogdugg's Cudgel
+	//=================================================================================================================
+	"item_bogduggs_cudgel"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"bogduggs_cudgel"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"3000"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_strength"				"20"
+			"bonus_damage"					"20"
+			"attack_speed_penalty_pct"		"50"
+			"stun_duration"					"1.0"
+			"damage_radius"
+			{
+				"value"						"250"
+				"affected_by_aoe_increase"	"1"
+			}
+		}
+	}
+
+	//=================================================================================================================
+	// Stony Coat
+	//=================================================================================================================
+	"item_stony_coat"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"stony_coat"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"3250"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_strength"				"16"
+			"bonus_armor"					"8"
+			"boulder_chance"				"25"
+			"boulder_damage"				"125"
+			"boulder_stun_duration"			"0.6"
+			"boulder_speed"					"800"
+		}
+	}
+
+	//=================================================================================================================
+	// Bogdugg's Lucky Femur
+	//=================================================================================================================
+	"item_bogduggs_lucky_femur"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"bogduggs_lucky_femur"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"3250"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"max_mana_penalty"				"200"
+			"intelligence_penalty"			"5"
+			"mana_regen_sec"				"10"
+			"refresh_pct"					"25"
+		}
+	}
+
+	//=================================================================================================================
+	// Stonework Pendant
+	//=================================================================================================================
+	"item_stonework_pendant"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"stonework_pendant"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"3750"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"spell_lifesteal"				"10"
+			"hp_cost_multiplier"			"3.0"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Watcher's Gaze
+	//=================================================================================================================
+	"item_recipe_watchers_gaze"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1500"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_watchers_gaze"
+		"ItemRequirements"
+		{
+			"01"						"item_desolator;item_helm_of_iron_will"
+		}
+	}
+
+	//=================================================================================================================
+	// Watcher's Gaze
+	//=================================================================================================================
+	"item_watchers_gaze"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastRange"				"100"
+		"AbilityCastPoint"				"0.0"
+		"AbilityCooldown"				"45.0"
+		"AbilityManaCost"				"75"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"5975"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_damage"					"80"
+			"corruption_armor"				"-8"
+			"corruption_duration"			"7.0"
+			"bonus_damage_per_kill"			"2"
+			"bonus_damage_per_assist"		"1"
+			"max_damage"					"35"
+			"bonus_armor"					"8"
+			"bonus_regen"					"8"
+			"stone_duration"				"4.0"
+			"bonus_physical_damage"			"25"
+			"cone_angle"					"60"
+			"radius"
+			{
+				"value"						"800"
+				"affected_by_aoe_increase"	"1"
+			}
+		}
+	}
+
+	//=================================================================================================================
+	// Guardian Shell
+	//=================================================================================================================
+	"item_guardian_shell"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"guardian_shell"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"4250"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_armor"					"10"
+			"magic_resistance"				"25"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Wand of the Brine
+	//=================================================================================================================
+	"item_recipe_wand_of_the_brine"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"600"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_wand_of_the_brine"
+		"ItemRequirements"
+		{
+			"01"						"item_mystic_staff;item_kaya"
+		}
+	}
+
+	//=================================================================================================================
+	// Wand of the Brine
+	//=================================================================================================================
+	"item_wand_of_the_brine"
+	{
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"wand_of_the_brine"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastRange"				"700"
+		"AbilityManaCost"				"150"
+		"AbilityCooldown"				"20.0"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"5500"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"0"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_intellect"				"50"
+			"spell_amp"						"10"
+			"mana_regen_multiplier"			"20"
+			"bubble_duration"				"3.0"
+			"bubble_heal_per_tick"			"130"
+			"heal_tick_interval"			"1.0"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Treads of Ermacor
+	//=================================================================================================================
+	"item_recipe_treads_of_ermacor"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"2000"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_treads_of_ermacor"
+		"ItemRequirements"
+		{
+			"01"						"item_power_treads;item_dc_vambrace"
+		}
+	}
+
+	//=================================================================================================================
+	// Treads of Ermacor
+	//=================================================================================================================
+	"item_treads_of_ermacor"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"treads_of_ermacor"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"5400"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"0"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_movement_speed"			"70"
+			"bonus_attack_speed"			"30"
+			"bonus_all_stats"				"12"
+			"bonus_selected_stat"			"30"
+			"bonus_selected_health"			"275"
+			"bonus_selected_health_regen"	"5.000000"
+			"bonus_selected_max_mana_percentage"	"12"
+			"bonus_selected_mana_regen"		"5.000000"
+			"bonus_selected_armor"			"8.00000"
+			"bonus_selected_attack_speed"	"40"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Vambrace
+	//=================================================================================================================
+	"item_recipe_dc_vambrace"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"990"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_vambrace"
+		"ItemRequirements"
+		{
+			"01"						"item_bracer;item_bracer"
+			"02"						"item_null_talisman;item_null_talisman"
+			"03"						"item_wraith_band;item_wraith_band"
+		}
+	}
+
+	//=================================================================================================================
+	// Vambrace
+	//=================================================================================================================
+	"item_dc_vambrace"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"vambrace"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"2000"
+		"ItemShopTags"					"damage;int;agi;str"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_primary_stat"			"15"
+			"bonus_secondary_stat"			"10"
+			"bonus_health"					"175"
+			"bonus_health_regen"			"3"
+			"bonus_max_mana_percentage"		"10"
+			"bonus_mana_regen"				"3"
+			"bonus_armor"					"6"
+			"bonus_attack_speed"			"20"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Slippers of the Abyss
+	//=================================================================================================================
+	"item_recipe_slippers_of_the_abyss"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1150"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_slippers_of_the_abyss"
+		"ItemRequirements"
+		{
+			"01"						"item_phase_boots;item_mask_of_madness;item_talisman_of_evasion"
+		}
+	}
+
+	//=================================================================================================================
+	// Slippers of the Abyss
+	//=================================================================================================================
+	"item_slippers_of_the_abyss"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"slippers_of_the_abyss"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastRange"				"100"
+		"AbilityCastPoint"				"0.0"
+		"AbilityCooldown"				"8.0"
+		"AbilityManaCost"				"20"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"5800"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"0"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_movement_speed"			"65"
+			"bonus_damage_melee"			"50"
+			"bonus_damage_range"			"25"
+			"bonus_armor"					"6"
+			"lifesteal_percent"				"25"
+			"bonus_evasion"					"20"
+			"sprint_duration"				"4.0"
+			"phase_movement_speed"			"30"
+			"phase_movement_speed_range"	"15"
+			"berserk_bonus_attack_speed"	"110"
+			"berserk_slow_resist_melee"		"30"
+			"berserk_slow_resist"			"15"
+		}
+	}
+
+	//=================================================================================================================
+	// Glimmerdark Shield
+	//=================================================================================================================
+	"item_glimmerdark_shield"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"glimmerdark_shield"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastRange"				"700"
+		"AbilityCastPoint"				"0.0"
+		"AbilityCooldown"				"30.0"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"5500"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_strength"				"15"
+			"bonus_agility"					"15"
+			"bonus_intellect"				"15"
+			"bonus_health_regen"			"40"
+			"bonus_armor"					"20"
+			"prism_duration"				"5.0"
+			"prism_bonus_magic_dmg"			"-100"
+			"tooltip_prism_bonus_magic_dmg"	"100"
+		}
+	}
+
+	//=================================================================================================================
+	// Carapace of Qaldin
+	//=================================================================================================================
+	"item_carapace_of_qaldin"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"carapace_of_qaldin"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"6000"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_hp"						"500"
+			"bonus_mana"					"500"
+			"bonus_restore_pct"				"25"
+			"damage_return_pct"				"25"
+		}
+	}
+
+	//=================================================================================================================
+	// Ogre Seal Totem (Dark Carnival flop variant)
+	//=================================================================================================================
+	"item_dc_ogre_seal_totem"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"ogre_seal_totem"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastRange"				"1000"
+		"AbilityCastPoint"				"0.3"
+		"AbilityCooldown"				"40.0"
+		"AbilityManaCost"				"75"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1250"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_strength"				"8"
+			"bonus_hp"						"200"
+			"damage"						"250"
+			"stun_duration"					"1.0"
+			"arc_duration"					"1.0"
+			"radius"
+			{
+				"value"						"275"
+				"affected_by_aoe_increase"	"1"
+			}
+		}
+	}
+
+
+	//=================================================================================================================
+	// Recipe: Necronomicon 4
+	//=================================================================================================================
+	"item_recipe_necronomicon_4"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1250"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_necronomicon_4"
+		"ItemRequirements"
+		{
+			"01"						"item_necronomicon_3*"
+		}
+	}
+
+	//=================================================================================================================
+	// Necronomicon 4
+	//=================================================================================================================
+	"item_necronomicon_4"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"demonicon"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"FightRecapLevel"				"1"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastPoint"				"0.0"
+		"AbilityCooldown"				"30.0"
+		"AbilityManaCost"				"150"
+		"AbilitySharedCooldown"			"necronomicon"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"6450"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_strength"				"35"
+			"bonus_intellect"				"45"
+			"summon_count"					"2"
+			"summon_duration"				"65"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Broom Handle
+	//=================================================================================================================
+	"item_recipe_broom_handle"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"325"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_broom_handle"
+		"ItemRequirements"
+		{
+			"01"						"item_ring_of_protection;item_quelling_blade"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Imp Claw
+	//=================================================================================================================
+	"item_recipe_dc_imp_claw"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"500"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"IsObsolete"					"1"
+		"ItemResult"					"item_dc_imp_claw"
+		"ItemRequirements"
+		{
+			"01"						"item_claymore;item_blades_of_attack"
+		}
+	}
+
+	//=================================================================================================================
+	// Imp Claw
+	//=================================================================================================================
+	"item_dc_imp_claw"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"imp_claw"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCooldown"				"5.0"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"2300"
+		"ItemPurchasable"				"0"
+		"IsObsolete"					"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"crit_multiplier"				"185"
+			"bonus_damage"					"45"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Penta-Edged Sword
+	//=================================================================================================================
+	"item_recipe_dc_penta_edged_sword"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1500"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_penta_edged_sword"
+		"ItemRequirements"
+		{
+			"01"						"item_broom_handle;item_broadsword;item_relic"
+		}
+	}
+
+	//=================================================================================================================
+	// Penta-Edged Sword
+	//=================================================================================================================
+	"item_dc_penta_edged_sword"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"penta_edged_sword"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCooldown"				"5.0"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"6500"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"damage"						"87"
+			"bonus_armor"					"7"
+			"melee_attack_range"			"100"
+			"crit_multiplier"				"185"
+			"maim_slow_movement"			"40"
+			"maim_slow_attack"				"60"
+			"maim_duration"					"3"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Trickster Cloak
+	//=================================================================================================================
+	"item_recipe_dc_trickster_cloak"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1200"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_trickster_cloak"
+		"ItemRequirements"
+		{
+			"01"						"item_solar_crest;item_glimmer_cape*"
+		}
+	}
+
+	//=================================================================================================================
+	// Trickster Cloak
+	//=================================================================================================================
+	"item_dc_trickster_cloak"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"trickster_cloak"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_MOVEMENT"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"SpellDispellableType"			"SPELL_DISPELLABLE_YES"
+		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
+		"FightRecapLevel"				"1"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastRange"				"800"
+		"AbilityCooldown"				"16.0"
+		"AbilitySharedCooldown"			"pavise"
+		"AbilityManaCost"				"150"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"5925"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_armor"					"10"
+			"bonus_move_speed"				"35"
+			"bonus_magical_armor"			"25"
+			"bonus_health"					"225"
+			"bonus_mana"					"225"
+			"initial_fade_delay"			"0.5"
+			"secondary_fade_delay"			"0.5"
+			"active_movement_speed"			"20"
+			"target_armor"					"5.5"
+			"target_attack_speed"			"60"
+			"target_movement_speed"			"25"
+			"duration"						"7"
+			"barrier_block"					"550"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Havoc Hammer
+	//=================================================================================================================
+	"item_recipe_dc_havoc_hammer"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_havoc_hammer"
+		"ItemRequirements"
+		{
+			"01"						"item_reaver;item_chasm_stone;item_mithril_hammer"
+		}
+	}
+
+	//=================================================================================================================
+	// Havoc Hammer
+	//=================================================================================================================
+	"item_dc_havoc_hammer"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"havoc_hammer"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCooldown"				"10.0"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"5300"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_damage"					"35"
+			"bonus_strength"				"35"
+			"aoe_bonus"						"60"
+			"range"
+			{
+				"value"						"400"
+				"affected_by_aoe_increase"	"1"
+			}
+			"slow"							"55"
+			"slow_duration"					"3"
+			"angle"							"360"
+			"knockback_duration"			"0.2"
+			"pull_distance"					"100"
+			"nuke_base_dmg"					"195"
+			"nuke_str_dmg"					"1.65"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Keen Optic
+	//=================================================================================================================
+	"item_recipe_dc_keen_optic"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"200"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_keen_optic"
+		"ItemRequirements"
+		{
+			"01"						"item_sobi_mask;item_mantle"
+		}
+	}
+
+	//=================================================================================================================
+	// Keen Optic
+	//=================================================================================================================
+	"item_dc_keen_optic"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"keen_optic"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"600"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_mana_regen"				"1.4"
+			"bonus_intellect"				"5"
+			"cast_range_bonus"				"85"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Telescope
+	//=================================================================================================================
+	"item_recipe_dc_telescope"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_telescope"
+		"ItemRequirements"
+		{
+			"01"						"item_dc_keen_optic;item_aether_lens;item_ultimate_orb"
+		}
+	}
+
+	//=================================================================================================================
+	// Telescope
+	//=================================================================================================================
+	"item_dc_telescope"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"spy_gadget"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"5675"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_mana"					"325"
+			"bonus_mana_regen"				"4"
+			"bonus_intellect"				"20"
+			"bonus_agility"					"15"
+			"bonus_strength"				"15"
+			"self_cast_range"				"150"
+			"attack_range"					"150"
+			"cast_range"					"150"
+			"aura_range"
+			{
+				"value"						"1200"
+				"affected_by_aoe_increase"	"1"
+			}
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Grove Bow
+	//=================================================================================================================
+	"item_recipe_dc_grove_bow"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"375"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_grove_bow"
+		"ItemRequirements"
+		{
+			"01"						"item_blitz_knuckles;item_boots_of_elves;item_sobi_mask"
+		}
+	}
+
+	//=================================================================================================================
+	// Grove Bow
+	//=================================================================================================================
+	"item_dc_grove_bow"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"grove_bow"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"2000"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"attack_speed_bonus"			"55"
+			"attack_range_bonus"			"75"
+			"bonus_agility"					"6"
+			"bonus_mana_regen"				"0.7"
+			"magic_resistance_reduction"	"20"
+			"debuff_duration"				"6"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Enchanted Quiver
+	//=================================================================================================================
+	"item_recipe_dc_enchanted_quiver"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"700"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_enchanted_quiver"
+		"ItemRequirements"
+		{
+			"01"						"item_broadsword;item_staff_of_wizardry"
+		}
+	}
+
+	//=================================================================================================================
+	// Enchanted Quiver
+	//=================================================================================================================
+	"item_dc_enchanted_quiver"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dc_enchanted_quiver"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCooldown"				"4.0"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"2700"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_attack_damage"			"16"
+			"bonus_intellect"				"12"
+			"bonus_attack_range"			"85"
+			"bonus_damage"					"275"
+			"active_bonus_attack_range"		"385"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Ballista
+	//=================================================================================================================
+	"item_recipe_dc_ballista"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1800"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_ballista"
+		"ItemRequirements"
+		{
+			"01"						"item_dc_enchanted_quiver;item_dragon_lance"
+		}
+	}
+
+	//=================================================================================================================
+	// Ballista
+	//=================================================================================================================
+	"item_dc_ballista"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"ballista"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCooldown"				"4.0"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"6500"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_attack_damage"			"15"
+			"bonus_agility"					"15"
+			"bonus_strength"				"10"
+			"bonus_intellect"				"10"
+			"attack_range_bonus"			"400"
+			"active_bonus_attack_range"		"350"
+			"certain_strike_damage"			"250"
+			"knockback_distance"			"50"
+			"knockback_duration"			"0.2"
+			"bonus_damage"					"65"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Giant's Ring
+	//=================================================================================================================
+	"item_recipe_dc_giants_ring"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1200"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_giants_ring"
+		"ItemRequirements"
+		{
+			"01"						"item_ring_of_health;item_reaver;item_ogre_axe"
+		}
+	}
+
+	//=================================================================================================================
+	// Giant's Ring
+	//=================================================================================================================
+	"item_dc_giants_ring"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dc_giants_ring"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"5700"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_strength"				"40"
+			"bonus_health_regen"			"5"
+			"model_scale"					"70"
+			"pct_str_damage_per_second"	"100"
+			"damage_radius"
+			{
+				"value"						"100"
+				"affected_by_aoe_increase"	"1"
+			}
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Minotaur Horn
+	//=================================================================================================================
+	"item_recipe_dc_minotaur_horn"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_minotaur_horn"
+		"ItemRequirements"
+		{
+			"01"						"item_sange;item_vanguard;item_wind_lace"
+		}
+	}
+
+	//=================================================================================================================
+	// Minotaur Horn
+	//=================================================================================================================
+	"item_dc_minotaur_horn"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"minotaur_horn"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_DONT_ALERT_TARGET | DOTA_ABILITY_BEHAVIOR_ROOT_DISABLES"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"			"SPELL_DISPELLABLE_NO"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastPoint"				"0"
+		"AbilityCastRange"				"0"
+		"AbilityCooldown"				"16.0"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"3925"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_strength"				"20"
+			"slow_resistance"				"25"
+			"bonus_health"					"350"
+			"bonus_health_regen"			"6"
+			"bonus_movement_speed"			"25"
+			"movement_speed"				"900"
+			"stun_duration"					"1.5"
+			"knockback_distance"			"150"
+			"bash_radius"
+			{
+				"value"						"250"
+				"affected_by_aoe_increase"	"1"
+			}
+			"vision_radius"
+			{
+				"value"						"400"
+				"affected_by_aoe_increase"	"1"
+			}
+			"vision_duration"				"0.94"
+			"movement_speed_damage_multiplier"	"25"
+			"windup_time"					"0.5"
+			"min_movespeed_bonus_pct"		"25"
+			"debuff_immune_duration"		"3"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Force Boots
+	//=================================================================================================================
+	"item_recipe_dc_force_boots"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_force_boots"
+		"ItemRequirements"
+		{
+			"01"						"item_boots;item_force_staff;item_aether_lens"
+		}
+	}
+
+	//=================================================================================================================
+	// Force Boots
+	//=================================================================================================================
+	"item_dc_force_boots"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"force_boots"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_BOTH | DOTA_UNIT_TARGET_TEAM_CUSTOM"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC | DOTA_UNIT_TARGET_CUSTOM"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastRange"				"750"
+		"AbilityCastPoint"				"0.0"
+		"AbilityCooldown"				"8.0"
+		"AbilityManaCost"				"75"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"4800"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_movement_speed"			"115"
+			"hp_regen"						"30"
+			"bonus_health"					"175"
+			"bonus_intellect"				"10"
+			"bonus_mana"					"300"
+			"bonus_mana_regen"				"2.5"
+			"cast_range_bonus"				"200"
+			"push_length"					"750"
+			"push_duration"					"0.5"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Tranquil Boots
+	//=================================================================================================================
+	"item_recipe_dc_tranquil_boots"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_tranquil_boots"
+		"ItemRequirements"
+		{
+			"01"						"item_boots;item_wind_lace;item_ring_of_regen"
+		}
+	}
+
+	//=================================================================================================================
+	// Tranquil Boots
+	//=================================================================================================================
+	"item_dc_tranquil_boots"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_tranquil_boots"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_OPTIONAL_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastRange"				"650"
+		"AbilityCooldown"				"30.0"
+		"AbilityManaCost"				"0"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"900"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_movement_speed"			"65"
+			"bonus_health_regen"			"6"
+			"heal_amount"					"400"
+			"heal_duration"					"8"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Boots of Bearing
+	//=================================================================================================================
+	"item_recipe_dc_boots_of_bearing"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_boots_of_bearing"
+		"ItemRequirements"
+		{
+			"01"						"item_dc_tranquil_boots;item_ancient_janggo;item_ring_of_tarrasque"
+		}
+	}
+
+	//=================================================================================================================
+	// Boots of Bearing
+	//=================================================================================================================
+	"item_dc_boots_of_bearing"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_boots_of_bearing"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
+		"FightRecapLevel"				"1"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCooldown"				"30.0"
+		"AbilitySharedCooldown"			"janggo"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"4225"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"aura_movement_speed"			"15"
+			"aura_health_regen"				"2.5"
+			"bonus_str"						"8"
+			"bonus_int"						"0"
+			"bonus_attack_speed_pct"			"50"
+			"bonus_movement_speed_pct"		"15"
+			"duration"						"6"
+			"radius"
+			{
+				"value"					"1200"
+				"affected_by_aoe_increase"	"1"
+			}
+			"bonus_movement_speed"			"65"
+			"bonus_health_regen"			"18"
+			"bonus_ms_duration"				"1.5"
+			"heal_amount"					"400"
+			"heal_duration"					"8"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Khanda
+	//=================================================================================================================
+	"item_recipe_dc_khanda"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_khanda"
+		"ItemRequirements"
+		{
+			"01"						"item_phylactery;item_lesser_crit"
+		}
+	}
+
+	//=================================================================================================================
+	// Khanda
+	//=================================================================================================================
+	"item_dc_khanda"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"angels_demise"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCooldown"				"8.0"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"4600"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_all_stats"				"6"
+			"bonus_health_regen"			"5.5"
+			"bonus_mana_regen"				"2.25"
+			"bonus_damage"					"32"
+			"bonus_spell_damage"			"150"
+			"attack_damage_pct"				"60"
+			"crit_chance"					"30"
+			"crit_multiplier"				"200"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Prince's Knife
+	//=================================================================================================================
+	"item_recipe_dc_princes_knife"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"750"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_princes_knife"
+		"ItemRequirements"
+		{
+			"01"						"item_falcon_blade;item_mage_slayer"
+		}
+	}
+
+	//=================================================================================================================
+	// Prince's Knife
+	//=================================================================================================================
+	"item_dc_princes_knife"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"princes_knife"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCooldown"				"10.0"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"4700"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_health"					"200"
+			"bonus_magical_armor"			"18"
+			"bonus_health_regen"			"5.5"
+			"bonus_mana_regen"				"4.3"
+			"bonus_damage"					"26"
+			"hex_duration"					"1.5"
+			"movespeed"						"140"
+			"cc_immune_damage"				"200"
+			"burn_dps"						"35"
+			"burn_duration"					"3"
+			"burn_tick_interval"			"0.5"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Devil's Will
+	//=================================================================================================================
+	"item_recipe_dc_devils_will"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1100"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_devils_will"
+		"ItemRequirements"
+		{
+			"01"						"item_dagon_5"
+		}
+	}
+
+	//=================================================================================================================
+	// Devil's Will
+	// Base stats are a hypothetical Dagon level 6. Each Captain killed by its blast adds progress; leveling up only
+	// increases damage and cast range bonus. The current level is stored as the item's charges.
+	//=================================================================================================================
+	"item_dc_devils_will"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/devils_will"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
+		"FightRecapLevel"				"1"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastRange"				"640"
+		"AbilityCastPoint"				"0.0"
+		"AbilityCooldown"				"12"
+		"AbilitySharedCooldown"			"dagon"
+		"AbilityManaCost"				"220"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"8500"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"1"
+		"ItemKillable"					"0"
+		"ItemInitialCharges"			"1"
+		"ItemDisplayCharges"			"1"
+		"ItemRequiresCharges"			"0"
+		"ItemQuality"					"rare"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_all_stats"				"11"
+			"bonus_health"					"250"
+			"bonus_mana"					"475"
+			"damage"
+			{
+				"value"						"900"
+				"dynamic_value"				"true"
+			}
+			"cast_range_bonus"
+			{
+				"value"						"210"
+				"dynamic_value"				"true"
+			}
+			"mana_cost_tooltip"				"220"
+			"damage_per_level"				"100"
+			"cast_range_bonus_per_level"	"30"
+			"captain_kills_first_level"		"1"
+			"captain_kills_increase"		"1"
+			"current_level"
+			{
+				"value"						"1"
+				"dynamic_value"				"true"
+			}
+			"captain_kills_to_level"
+			{
+				"value"						"1"
+				"dynamic_value"				"true"
+			}
+		}
+	}
+
+	//=================================================================================================================
+    // Unknown Antique
+    //=================================================================================================================
+    "item_dc_unknown_antique"
+    {
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dc_unknown_antique"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+    }
+}

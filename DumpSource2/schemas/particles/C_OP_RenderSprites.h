@@ -109,7 +109,7 @@ class C_OP_RenderSprites : public CBaseRendererSource2
 	CParticleCollectionRendererFloatInput m_flLightingDirectionality;
 	// MPropertyFriendlyName = "Particle Shadows"
 	// MPropertySortPriority = 400
-	// MPropertySuppressExpr = "mod != csgo"
+	// MPropertySuppressExpr = "!gameinfofeature( 'ParticleSpritesCastShadows' )"
 	bool m_bParticleShadows;
 	// MPropertyFriendlyName = "Shadow Density"
 	// MPropertySortPriority = 400

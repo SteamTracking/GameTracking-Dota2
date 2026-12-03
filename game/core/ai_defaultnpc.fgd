@@ -501,6 +501,16 @@
     goal_success_radius(float) : "[Optional] Goal Success Radius" : "-1" : "Optional distance from the goal position within which the NPC is allowed to end the navigation. -1 means use the blocked success radius. WARNING: You probably want to be setting blocked success radius rather than this, since in general, you want NPCs to actually reach their goals."
 	path_end_distance_from_goal(float) : "Minimum End Distance From Goal" : "-1" : "Optional distance to goal at which to terminate the path.  Clips the goal to this distance away from the goal, along the path, so the NPC will never get closer than this to the goal."
     should_stop_at_goal(bool) : "Stop At Goal" : "1" : "Should we stop at goal with zero velocity or keep our speed."
+
+	arrival_direction_type(choices) : "Arrival Direction Type" : "eForwardDirectionOfTarget" : "Move to set the arrival direction to." =
+	[
+		"eForwardDirectionOfTarget"	: "Match Forward Direction of Target"
+		"eNone"						: "None"
+		"eFaceTarget"				: "Face Toward Target"
+	]
+	arrival_direction_target(target_destination) : "Arrival Direction Target" : : "Arrival direction target entity; ignored for 'none' style arrival directions. Leaving empty means the target entity is the arrival direction target"
+    arrival_direction_tolerance_angle(float) : "[Optional] Arrival Direction Tolerance Angle" : "-1" : "How closely must the NPC face the arrival direction?"
+	facing_target(target_destination) : "Facing Target" : : "Facing target entity"
 ]
 
 @PointClass base(Targetname, AIScriptedBase) tags( Choreo ) color(255 0 255) selected_line( 255 255 255, targetname, m_iszTarget ) selected_line( 255 255 255, targetname, m_iszNPC ) iconsprite("editor/aiscripted_schedule") = ai_scripted_abilityusage :

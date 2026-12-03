@@ -1,0 +1,5 @@
+class CDOTA_DarkCarnival_FunhouseLogicEntityEventRound : public CDOTA_DarkCarnival_FunhouseLogicEntity
+{
+	GameTime_t m_flEventRoundWindDownStartTime;
+	GameTime_t m_flEventRoundWindDownEndTime;
+};

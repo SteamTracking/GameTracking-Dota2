@@ -10,6 +10,8 @@ class CSceneEventInfo
 	float32 m_flLastCycle;
 	CStrongHandle< InfoForResourceTypeCNmClip > m_hAnimClip;
 	CGlobalSymbol m_sAnimClipSlot;
+	float32 m_flLoopingClipTime;
+	float32 m_flLoopingClipSceneTime;
 	bool m_bHasArrived;
 	bool m_bExternalGraphFinished;
 	int32 m_nType;

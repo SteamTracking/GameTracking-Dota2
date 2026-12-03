@@ -1,11 +1,458 @@
+  % 5d
+  found parent %s P#%u\n
+  looking for bus %04x:%02x:%02x.%01x below %s P#%u\n
+  marking node L#%u P#%u as %s (was %s)\n
+  node L#%u P#%u already marked as %s, not setting %s\n
+ % 5d
+ % 5lld
+ Distance matrix asymmetric ([%u,%u]=%llu != [%u,%u]=%llu), aborting\n
+ Distance to self not strictly minimal ([%u,%u]=%llu <= [%u,%u]=%llu), aborting\n
+ Found transitive graph with %u objects with minimal distance %llu accuracy %f\n
+ nodeset 
+%*s<%s
+%*s</%s>\n
+%04x [%04x:%04x] [%04x:%04x] %02x
+%04x:%02x:%02x.%01x
+%04x:[%02x-%02x]
+%08lx
+%d-%d
+%llu 
+%s (%s%s%s%s%scpuset %s%s%s)
+%s phase discovery in component %s...\n
+%s phase discovery...\n
+%s#%u %d: mask %d:%lx\n
+%s%lu%s
+%s%s(0x%x)
+%s%s=%s%s%s
+%s%u
+%s/pu%u
+%s: %s child must have length attribute\n
+%s: %s child needs content of length %d\n
+%s: %s missing some attributes\n
+%s: %s object not-supported, will be ignored\n
+%s: %s with less than %u indexes\n
+%s: %s with less than %u u64values\n
+%s: %s with missing colon after heterogeneous type %s\n
+%s: %s with more than %u indexes\n
+%s: %s with more than %u u64values\n
+%s: %s with unrecognized child %s\n
+%s: %s with unrecognized heterogeneous type %s\n
+%s: XML component discovery failed.\n
+%s: cannot import XML version %u.%u > 3.0\n
+%s: cpukind with unrecognized child %s\n
+%s: failed to allocate %s arrays for %u objects\n
+%s: failed to allocate v1distance matrix for %lu objects\n
+%s: failed to allocated memattr_value initiator cpuset\n
+%s: failed to identify memattr_value initiator object type %s\n
+%s: failed to identify memattr_value target object type %s\n
+%s: ignoring !PU or !NUMA %s without gp_indexing\n
+%s: ignoring %s with only %u objects\n
+%s: ignoring PU or NUMA %s without os_indexing\n
+%s: ignoring bridge_pci attribute for non-bridge object\n
+%s: ignoring bridge_type attribute for non-bridge object\n
+%s: ignoring cache_associativity attribute for non-cache object type\n
+%s: ignoring cache_linesize attribute for non-cache object type\n
+%s: ignoring cache_size attribute for non-cache object type\n
+%s: ignoring cache_type attribute for non-cache object type\n
+%s: ignoring cpukind without cpuset\n
+%s: ignoring depth attribute for object type without depth\n
+%s: ignoring dont_merge attribute for non-group object type\n
+%s: ignoring huge_page_free attribute for non-NUMAnode non-root object\n
+%s: ignoring huge_page_size_kB attribute for non-NUMAnode non-root object\n
+%s: ignoring invalid bridge_pci format string %s\n
+%s: ignoring invalid bridge_type format string %s\n
+%s: ignoring invalid cache_type attribute %lu\n
+%s: ignoring invalid distance matrix with only 1 object\n
+%s: ignoring invalid osdev_type format string %s\n
+%s: ignoring invalid pci_busid format string %s\n
+%s: ignoring invalid pci_type format string %s\n
+%s: ignoring kind attribute for non-group object type\n
+%s: ignoring local_memory attribute for non-NUMAnode non-root object\n
+%s: ignoring memattr_value without initiator attributes\n
+%s: ignoring memattr_value without target_obj_type.\n
+%s: ignoring memattr_value without value and target_obj_gp_index\n
+%s: ignoring memory_kB attribute for non-NUMAnode non-root object\n
+%s: ignoring osdev_type attribute for non-osdev object\n
+%s: ignoring pci_busid attribute for non-PCI object\n
+%s: ignoring pci_link_speed attribute for non-PCI object\n
+%s: ignoring pci_type attribute for non-PCI object\n
+%s: ignoring subkind attribute for non-group object type\n
+%s: ignoring unknown %s attribute %s\n
+%s: ignoring unknown cpukind attribute %s\n
+%s: ignoring unknown diff attribute %s\n
+%s: ignoring unknown memattr attribute %s\n
+%s: ignoring unknown memattr_value attribute %s\n
+%s: ignoring unknown object attribute %s\n
+%s: ignoring unknown support attribute %s\n
+%s: ignoring unknown tag `%s' after root object.\n
+%s: invalid NUMA node object P#%u without nodeset\n
+%s: invalid cache type %s with attribute depth %u and type %d\n
+%s: invalid non-NUMAnode object child %s\n
+%s: invalid normal object %s P#%u without cpuset\n
+%s: invalid object %s P#%u with cpuset while parent has none\n
+%s: invalid object %s P#%u with either cpuset or nodeset missing\n
+%s: invalid object %s P#%u with nodeset while parent has none\n
+%s: invalid object %s P#%u with some missing cpusets\n
+%s: invalid object %s P#%u with some missing nodesets\n
+%s: invalid root object with empty nodeset\n
+%s: invalid root object without cpuset\n
+%s: invalid root object without nodeset\n
+%s: invalid special object %s with cpuset\n
+%s: invalid special object child %s while looking for objects\n
+%s: invalid special object child %s\n
+%s: memattr with unrecognized child %s\n
+%s: missing mandatory obj attr generic attributes\n
+%s: missing mandatory obj attr info name attribute\n
+%s: missing mandatory obj attr value attributes\n
+%s: object attribute %s found before type\n
+%s: obsolete System object only allowed at root\n
+%s: unexpected id `%s' not-starting with `obj', ignoring\n
+%s: unexpected zero gp_index, topology may be invalid\n
+%s: unexpected zero id, topology may be invalid\n
+%s: unrecognized %s type %s\n
+%s: unrecognized object type string %s\n
+%s:%llu 
+%sfully-associative
+%sindexes=
+%slink=%.2fGB/s
+%slocal=%lu%s%stotal=%lu%s
+%smemory=%llu
+%smemorysidecachesize=%llu
+%ssize=%llu
+%ssize=%lu%s%slinesize=%u%s
+%stotal=%lu%s
+%sways=%d
+%u%s
+%u*%u%s
+%u-%u
+%u.%u.%u
+%x %x
+%x %x %x %x %x => %x %x %x %x
+%x [%04x:%04x] [%04x:%04x] %02x
+%x:%02x:%02x.%01x
+%x:%x %x
+%x:%x-%x %x
+%x:[%02x-%02x]
+(unknown version)
+*   What should I do when hwloc reports "operating system" warnings?\n
+* Failed with error: %s\n
+* Object %s cpuset %s complete %s\n
+* Otherwise please report this error message to the hwloc user's mailing list,\n
+* Please check that your input topology XML file is valid.\n
+* Set HWLOC_DEBUG_CHECK=1 in the environment to detect further issues.\n
+* The error occured in hwloc %s inside process `%s', while\n
+* The following FAQ entry in the hwloc documentation may help:\n
+* Trying to insert PCI object %04x:%02x:%02x.%01x at %04x:%02x:%02x.%01x\n
+* along with any relevant topology information from your platform.\n
+* coming from: %s\n
+* hwloc %s received invalid PCI information.\n
+* hwloc %s received invalid information from the operating system.\n
+* hwloc has encountered an out-of-order XML topology load.\n
+* hwloc will now ignore this invalid topology information and continue.\n
+* hwloc will now ignore this object and continue.\n
+* the input XML was generated by an unspecified ancient hwloc release.\n
+* the input XML was generated by hwloc %s inside process `%s'.\n
+* was inserted after object %s with %s and %s.\n
+* while inserting %s\n
+****************************************************************************\n
+*********************************************************\n
+,%d-%d
+,0x%08lx
+,0x0
+--- %s level
+/dev/stdin
+0123456789,
+0x%08lx
+0x%lx
+0xf...f
+2.11.2
+802.1a
+802.1b
+<!DOCTYPE 
+<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE topology SYSTEM "%s">\n
+<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE topologydiff SYSTEM "hwloc2-diff.dtd">\n
+<root>
+<topology version="%u.%u">
+<topology>
 ?_Xlength_error@std@@YAXPEBD@Z
+ACCESS
+ANNOTATE
+APIC ID 0x%02x legacy_max_log_proc %u\n
+Adding PCI locality %s P#%u for bus %04x:[%02x:%02x]\n
+Architecture
 Assertion %s failed (located in the %s function, line in file: %d)\n
-C:\temp\onetbb-ci\msvc_19.16_cxx14_64_md_relwithdebinfo\tbbbind.pdb
+AudioDevice
+Backend
+Bluetooth
+Bridge
+Broadband
+C:\Temp\onetbb-ci\msvc_19.16_cxx14_64_md_relwithdebinfo\tbbbind.pdb
+CANBUS
+CPUFamilyNumber
+CPUModel
+CPUModelNumber
+CPUStepping
+CPUVendor
+CUDA
+CXL-DRAM
+CXL-GPUMemory
+CXL-HBM
+CXL-NVM
+CXL-SPM
+CXLDevice
+CXLMem
+Cache
+Cache%s
+Cannot export to synthetic unless memory is attached symmetrically.\n
+Cannot export to synthetic unless topology is symmetric (root->symmetric_subtree must be set).\n
+Cannot export to synthetic v1 if memory is attached to parents at different depths.\n
+Cannot export to synthetic v1 if multiple memory children are attached to the same location.\n
+Capacity
+CardBusBridge
+Cluster
+Co-Processor
+CoProc
+CoProcType
+Communication
+Complex
+Compute Unit
+ConsumerIR
+Core
+CoreType
+DAXType
+DMIBoardName
+DMIBoardVendor
+DRAM
 Detailed description: %s\n
+DigitizerPen
 DisableThreadLibraryCalls
+Display
+DockingStation
+EISABridge
+Encryption
+Ethernet
+FDDI
+Fabric
+Failed to allocate synthetic index array of size %lu\n
+Failed to find level for synthetic index interleaving loop type '%s'\n
+Failed to parse XML input with the minimalistic parser. If it was not\ngenerated by hwloc, try enabling full XML support with libxml2.\n
+Failed to read synthetic index #%lu at '%s'\n
+Failed to read synthetic index interleaving loop '%s' without number before '*'\n
+Failed to read synthetic index interleaving loop '%s' without number between '*' and ':'\n
+Failed to read synthetic index interleaving loop type '%s'\n
+FibreChannel
+FireWire
+Flash
+Floppy
+Found %u active windows processor groups\n
+FrequencyBaseMHz
+FrequencyMaxMHz
+GLOBAL phase discovery with component %s...\n
+GPIB
+GPUMemory
+Gameport
+GetActiveProcessorCount
+GetActiveProcessorGroupCount
+GetNumaAvailableMemoryNode
+GetNumaAvailableMemoryNodeEx
+GetThreadGroupAffinity
+GetVersionExA
+Group%s
+HPE CRAY EX235A
+HTT bit not set in CPUID 0x01.edx, assuming legacy_max_log_proc = 1\n
+HWLOC_ALLOW
+HWLOC_ANNOTATE_GLOBAL_COMPONENTS
+HWLOC_COMPONENTS
+HWLOC_COMPONENTS_VERBOSE
+HWLOC_CPUID_PATH
+HWLOC_CPUKINDS_RANKING
+HWLOC_DEBUG_CHECK
+HWLOC_DEBUG_SORT_CHILDREN
+HWLOC_DONT_ADD_VERSION_INFO
+HWLOC_FSROOT
+HWLOC_GROUPING
+HWLOC_GROUPING_ACCURACY
+HWLOC_GROUPING_VERBOSE
+HWLOC_HIDE_ERRORS
+HWLOC_LIBXML
+HWLOC_LIBXML_EXPORT
+HWLOC_LIBXML_IMPORT
+HWLOC_MEMTIERS
+HWLOC_MEMTIERS_BANDWIDTH_THRESHOLD
+HWLOC_MEMTIERS_GUESS
+HWLOC_MEMTIERS_LATENCY_THRESHOLD
+HWLOC_MEMTIERS_REFRESH
+HWLOC_PCI_%04x_%02x_LOCALCPUS
+HWLOC_PCI_LOCALITY
+HWLOC_PCI_LOCALITY_QUIRK_FAKE
+HWLOC_SYNTHETIC
+HWLOC_SYNTHETIC_VERBOSE
+HWLOC_THISSYSTEM
+HWLOC_THISSYSTEM_ALLOWED_RESOURCES
+HWLOC_WINDOWS_PROCESSOR_GROUP_OBJS
+HWLOC_X86_TOPOEXT_NUMANODES
+HWLOC_XMLFILE
+HWLOC_XML_EXPORT_SUPPORT
+HWLOC_XML_USERDATA_NOT_DECODED
+HWLOC_XML_V1DIST_SCALE
+HWLOC_XML_VERBOSE
+HostBridge
+Hostname
+I/O object %s cannot be child of Misc parent\n
+I/O object %s cannot be child of non-normal-or-I/O parent %s\n
+IOMMU
+IPMI-SMIC
+IRDA
+ISABridge
+ISDN
+Ignoring non-first memory children at non-first level of memory hierarchy.\n
+Inclusive
+InfiniBand
+InfiniBandPCIHostBridge
+Inserting a NUMA level with a single object at depth 1\n
+Instrumentation
+IntelAtom
+IntelCore
+Intelligent
+Invalid duplicate interleaving loop type in synthetic index '%s'\n
+Invalid index interleaving generates duplicate index values\n
+Invalid index interleaving generates out-of-range index %u\n
+Invalid index interleaving total width %lu instead of %lu\n
+Invalid interleaving loop with number 0 at '%s'\n
+Invalid interleaving loop with step 0 at '%s'\n
+K32QueryWorkingSetEx
+Keyboard
+L%u%s%s
+L1Cache
+L1iCache
+L2Cache
+L2iCache
+L3Cache
+L3iCache
+L4Cache
+L5Cache
+Latency
+LevelZero
+Locality
+MCDRAM
+MEMORY
+MIPS
+MISC
 MSVCP140.dll
+Machine
+MemCache
+Memory object %s cannot be child of non-normal-or-memory parent %s\n
+MemoryTier
+MemoryTiersNr
+MicroChannelBridge
+Misc
+Misc object type disallowed in synthetic index interleaving loop type '%s'\n
+Missing attribute closing bracket in synthetic string doesn't have a number of objects at '%s'\n
+Missing comma after synthetic index #%lu at '%s'\n
+Missing parameter separator at '%s'\n
+Module
+Multimedia
+MultimediaAudio
+MultimediaVideo
+MultiportSerial
+NUMANode
+NUMAnodes with identical nodesets
+NVLinkBandwidth
+NVMExp
+NVML
+NVSwitch
+NubusBridge
+OSDev
+OSName
+OSRelease
+OSVersion
+OpenCL
+OpenFabrics
+Overriding PCI locality using %s in the environment\n
+Overwriting duplicate indexes attribute with last occurence\n
+P#%u 
+PCIBridge
+PCIDev
+PCIHotPlug
+PCMCIABridge
+PICMG
+Package
+Parallel
+Pentium
+PowerPC
+ProcessName
+ProcessingAccelerator
+Processor
+QueryWorkingSetEx
+RACEwayBridge
+RAID
+RSMI
+ReadBandwidth
+ReadLatency
+RtlGetVersion
+SATA
+SCSI
+SDHost
+SERCOS
+SMBus
+Satellite
+Scanern
+SemiTransparentPCIBridge
+Serial
+SerialBus
+SignalProcessing
+SmartCard
+Socket
+Socket%s
+Storage
+SwitchToThread
+Synthetic
+Synthetic string cannot have NUMA nodes both as a level and attached\n
+Synthetic string cannot have several NUMA node levels\n
+Synthetic string cannot have several PU levels\n
+Synthetic string cannot have several core levels\n
+Synthetic string cannot have several die levels\n
+Synthetic string cannot have several package levels\n
+Synthetic string cannot mix unspecified and specified types for levels\n
+Synthetic string cannot use non-PU type for last level\n
+Synthetic string doesn't have a `:' after object type at '%s'\n
+Synthetic string doesn't have a closing `]' after attached object type at '%s'\n
+Synthetic string doesn't have a number of objects at '%s'\n
+Synthetic string missing ending number of PUs\n
+Synthetic string with disallowed 0 number of objects at '%s'\n
+Synthetic string with disallowed attached object type at '%s'\n
+Synthetic string with disallowed object type at '%s'\n
+Synthetic string with unknown attached object type at '%s'\n
+Synthetic string with unknown object type at '%s'\n
+SyntheticDescription
+SystemPeripheral
 TBB Warning: %s\n
+TWEAK
+Telephony
+Thus max # of cores: %u\n
+Tile
+Timer
+TokenRing
+Too big arity, max %u\n
+Too many synthetic levels, max %d\n
+Trying to get core/thread IDs from 0x04...\n
+Trying to group %u %s objects according to physical distances with accuracy %f\n
+Trying to group objects using distance matrix:\n
+Using custom ranking strategy from HWLOC_CPUKINDS_RANKING=%s\n
 VCRUNTIME140.dll
+VirtualAllocExNuma
+VirtualFreeEx
+Vista
+Wireless
+WorldFip
+WriteBandwidth
+WriteLatency
+[hwloc/memtiers] empty forced tier nodeset `%s', aborting\n
+[hwloc/memtiers] failed to allocated forced tiers' nodeset\n
+[hwloc/memtiers] failed to allocated forced tiers\n
+[hwloc/memtiers] failed to duplicate HWLOC_MEMTIERS envvar\n
+[hwloc/memtiers] missing `=' before end of forced tier description at `%s'\n
+\n\n * CPU cpusets *\n\n
 _CxxThrowException
 _Thrd_yield
 __C_specific_handler
@@ -17,6 +464,7 @@ __TBB_internal_destroy_system_topology
 __TBB_internal_get_default_concurrency
 __TBB_internal_initialize_system_topology
 __TBB_internal_restore_affinity
+__TBB_internal_set_tbbbind_assertion_handler
 __acrt_iob_func
 __std_exception_copy
 __std_exception_destroy
@@ -24,50 +472,317 @@ __std_terminate
 __std_type_info_destroy_list
 __stdio_common_vfprintf
 __stdio_common_vsprintf
+__stdio_common_vsscanf
 _callnewh
 _cexit
+_close
 _configure_narrow_argv
 _crt_at_quick_exit
 _crt_atexit
+_errno
 _execute_onexit_table
+_fstat64i32
 _initialize_narrow_environment
 _initialize_onexit_table
 _initterm
 _initterm_e
 _invalid_parameter_noinfo_noreturn
+_open
+_read
 _register_onexit_function
 _seh_filter_dll
+_stat64i32
+_strdup
+_stricmp
+_strtoui64
+abcdefghijklmnopqrstuvwxyz1234567890_
+abcdefghijklmnopqrstuvwxyz_
 abort
+allowed_cpuset
+allowed_nodeset
+amp;
+and max # of threads: %u\n
+annotate
+anon
+api-ms-win-crt-convert-l1-1-0.dll
+api-ms-win-crt-environment-l1-1-0.dll
+api-ms-win-crt-filesystem-l1-1-0.dll
 api-ms-win-crt-heap-l1-1-0.dll
+api-ms-win-crt-math-l1-1-0.dll
 api-ms-win-crt-runtime-l1-1-0.dll
 api-ms-win-crt-stdio-l1-1-0.dll
+api-ms-win-crt-string-l1-1-0.dll
+api-ms-win-crt-utility-l1-1-0.dll
+atof
+atoi
+base64
+base64%c%s
+binding to CPU%u\n
+block
+bridge
+bridge_pci
+bridge_type
+buses=%04x:[%02x-%02x]
+busid=%04x:%02x:%02x.%01x%sid=%04x:%04x%sclass=%04x(%s)%s
+cache
+cache %u L%u%c t%u linesize %lu linepart %lu ways %lu sets %lu, size %luKB\n
+cache %u type %u\n
+cache L%u t%u linesize %u ways %d size %luKB\n
+cache_associativity
+cache_linesize
+cache_size
+cache_type
+calloc
+cannot detect core/thread IDs from 0x04 without a valid max of cores\n
+cannot detect core/thread IDs from 0x04 without a valid max of threads\n
+co-processor
+complete_cpuset
+complete_nodeset
+coproc
+core ID size: %u\n
+core:defaultnumanode
+core:pulevel
+coretype
+coretype+frequency
+coretype+frequency_strict
+could not bind to CPU%u: %s\n
+cpubind.get_proc_cpubind
+cpubind.get_proc_last_cpu_location
+cpubind.get_thisproc_cpubind
+cpubind.get_thisproc_last_cpu_location
+cpubind.get_thisthread_cpubind
+cpubind.get_thisthread_last_cpu_location
+cpubind.get_thread_cpubind
+cpubind.set_proc_cpubind
+cpubind.set_thisproc_cpubind
+cpubind.set_thisthread_cpubind
+cpubind.set_thread_cpubind
+cpukind
+cpuset
+custom.exported_support
+diff
+discovery.cpukind_efficiency
+discovery.disallowed_numa
+discovery.disallowed_pu
+discovery.numa
+discovery.numa_memory
+discovery.pu
+distances
+distances2
+distances2hetero
+distances:fromuser:group
+distances:group
+dmi_board_name
+dmi_board_vendor
+dont_merge
+failed to recognize forced tier type `%s'\n
+fclose
+ferror
 fflush
-hwloc_bitmap_alloc
-hwloc_bitmap_and
-hwloc_bitmap_clr
-hwloc_bitmap_copy
-hwloc_bitmap_dup
-hwloc_bitmap_fill
-hwloc_bitmap_first
-hwloc_bitmap_free
-hwloc_bitmap_intersects
-hwloc_bitmap_iszero
-hwloc_bitmap_next
-hwloc_bitmap_or
-hwloc_bitmap_set
-hwloc_bitmap_weight
-hwloc_bitmap_zero
-hwloc_get_cpubind
-hwloc_get_obj_by_depth
-hwloc_get_type_depth
-hwloc_set_cpubind
-hwloc_topology_destroy
-hwloc_topology_init
-hwloc_topology_load
-libhwloc-5.dll
+fgets
+fopen
+forced_efficiency
+found %lu windows processor groups\n
+found %u cores max\n
+found %u threads max\n
+fread
+frequency_base
+frequency_max
+from plugin 
+fseek
+fwrite
+getenv
+global
+gp_index
+group %u %d cpus mask %lx\n
+group %u with %u cpus mask 0x%llx\n
+groupkind %u-%u 
+highest cpuid %x, cpuid type %u\n
+highest extended cpuid %x\n
+hostbridge
+huge_page_free
+huge_page_size_kB
+hwloc.dtd
+hwloc/pci: Environment variable %s is deprecated, please use HWLOC_PCI_LOCALITY instead.\n
+hwloc/pci: Ignoring HWLOC_PCI_LOCALITY file `%s' too large (%lu bytes)\n
+hwloc/synthetic: Ignoring unknown attribute at '%s'\n
+hwloc/windows: multiple processor groups found on 32bits Windows, topology may be invalid/incomplete.\n
+hwloc/x86: Could not read dumped cpuid file %s, ignoring cpuiddump.\n
+hwloc/x86: Couldn't find %x,%x,%x,%x in dumped cpuid, returning 0s.\n
+hwloc/x86: Failed to allocate %u cpuiddump entries for PU #%u, ignoring cpuiddump.\n
+hwloc/x86: Failed to allocate cpuiddump for PU #%u, ignoring cpuiddump.\n
+hwloc/x86: Ignoring dumped cpuid directory.\n
+hwloc/xml/export/v1: failed to allocated logical_to_v2array\n
+hwloc/xml: Ignoring PCI device with non-16bit domain.\nPass --enable-32bits-pci-domain to configure to support such devices\n(warning: it would break the library ABI, don't enable unless really needed).\n
+hwloc/xml: Ignoring bridge to PCI with non-16bit domain.\nPass --enable-32bits-pci-domain to configure to support such devices\n(warning: it would break the library ABI, don't enable unless really needed).\n
+hwloc2.dtd
+hwloc: Blacklisting component `%s` phases 0x%x\n
+hwloc: Cannot enable  discovery component `%s' phases 0x%x twice\n
+hwloc: Cannot enable discovery component `%s' phases 0x%x with unknown flags %lx\n
+hwloc: Cannot find discovery component `%s'\n
+hwloc: Cannot register discovery component `%s' with invalid phases 0x%x\n
+hwloc: Cannot register discovery component with name `%s' containing reserved characters `%c,'\n
+hwloc: Cannot register discovery component with reserved name `stop'\n
+hwloc: Disabling discovery component `%s'\n
+hwloc: Dropping previously registered discovery component `%s', priority %u lower than new one %u\n
+hwloc: Enabling discovery component `%s' with phases 0x%x (among 0x%x)\n
+hwloc: Excluding blacklisted discovery component `%s' phases 0x%x\n
+hwloc: Excluding discovery component `%s' phases 0x%x, conflicts with excludes 0x%x\n
+hwloc: Failed to instantiate discovery component `%s'\n
+hwloc: Failed to recognize HWLOC_CPUKINDS_RANKING value %s\n
+hwloc: Final list of enabled discovery components: 
+hwloc: Ignoring new discovery component `%s', priority %u lower than previously registered one %u\n
+hwloc: Ignoring static component with invalid flags %lx\n
+hwloc: Ignoring static component, failed to initialize\n
+hwloc: Registered discovery component `%s' phases 0x%x with priority %u (%s%s)\n
+hwloc: Replacing deprecated component `%s' with `linux' IO phases in blacklisting\n
+hwloc: Replacing deprecated component `%s' with `linux' in envvar forcing\n
+hwloc: Topology became empty, aborting!\n
+hwloc: Topology does not contain any NUMA node, aborting!\n
+hwloc: Topology does not contain any PU, aborting!\n
+hwloc: Trying discovery component `%s' with phases 0x%x instead of 0x%x\n
+hwloc: failed to realloc level arrays to %u\n
+hwlocVersion
+i686
+ia64
+indexes
+indexes=
+indexing
+initiator_cpuset
+initiator_obj_gp_index
+initiator_obj_type
+intersection without inclusion
+isspace
+kind
+latency
+latency_base
+linuxio
+linuxpci
+local_memory
 malloc
+may merge levels #%u=%s and #%u=%s\n
+memattr
+memattr_value
+membind.alloc_membind
+membind.bind_membind
+membind.firsttouch_membind
+membind.get_area_membind
+membind.get_area_memlocation
+membind.get_proc_membind
+membind.get_thisproc_membind
+membind.get_thisthread_membind
+membind.interleave_membind
+membind.migrate_membind
+membind.nexttouch_membind
+membind.set_area_membind
+membind.set_proc_membind
+membind.set_thisproc_membind
+membind.set_thisthread_membind
+membind.weighted_interleave_membind
+memcache
+memcpy
 memmove
+memory-side cache
+memory=
+memory_kB
+memorysidecachesize=
 memset
+modff
+nbobjs
+no_forced_efficiency
+no_os
+node
+node0_is_dram
+nodeset
+normal object %s cannot be child of non-normal parent %s\n
+normal%c%s
+numanode
+obj_attr_index
+obj_attr_name
+obj_attr_newvalue
+obj_attr_oldvalue
+obj_attr_type
+obj_depth
+obj_index
+object
+online_cpuset
+openfabrics
+os_index
+os_level
+osdev
+osdev_type
+package
+page_type
+pci_busid
+pci_link_speed
+pci_type
+pcibridge
+pcidev
+phys %u legacy thread %u\n
+qsort
+querying windows processor groups\n
+quot;
+realloc
+refname
+relative_depth
+removed child level %s at depth %u\n
+removed parent level %s at depth %u\n
+size=
+socket
+spm_is_hbm
+statically build
+strchr
+strcmp
+strcspn
+strerror
+strncmp
+strrchr
+strspn
+strstr
+strtol
+strtoul
+subkind
+subtype
+subtype 
+support
+synthetic
+synthetic:attached
+synthetic:attached:mscache
+synthetic:mscache
+target_obj_gp_index
+target_obj_type
 tbbbind.dll
 terminate
+this is thread %u of core %u\n
+tolower
+topoext %08x, %u nodes, node %u, %u cores in unit %u\n
+topoext %08x, %u nodes, node %u, %u threads in core %u\n
+topology
+topology:io_parent
+topologydiff
+tweak
+u64values
+unknown relation %d\n
+userdata
+v1.x normal v1.x object %s cannot be child of special parent %s\n
 vector<T> too long
+warning: undefined nodes_per_proc value %u, assuming it means %u\n
+windows:GetLogicalProcessorInformationEx
+windows:GetLogicalProcessorInformationEx:ProcessorGroup
+windows:ProcessorGroup:pu
+windows:pu
+x2APIC %08x %u: nextshift %u nextnumber %2u type %u id %2u\n
+x2APIC %u: unknown type %u\n
+x2APIC remainder: %u\n
+x86 APIC IDs aren't unique, x86 discovery ignored.\n
+x86:cache
+x86:core
+x86:die
+x86:group
+x86:group:unknown
+x86:numa
+x86:package
+x86:pu
+xmlbuffer
+xmldiffbuffer
+xmlv1DistancesScale

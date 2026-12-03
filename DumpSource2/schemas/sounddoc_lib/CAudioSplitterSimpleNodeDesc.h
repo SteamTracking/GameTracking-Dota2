@@ -1,0 +1,3 @@
+class CAudioSplitterSimpleNodeDesc : public CAudioSplitterNodeDesc
+{
+};

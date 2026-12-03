@@ -1,0 +1,154 @@
+criterion "Issven_automaton" "classname" "npc_dota_sven_automaton" weight 5 required
+criterion "IsSvenAutomatonStormHammer" "ability_name" "dark_carnival_sven_automaton_storm_hammer" weight 5 required
+criterion "IsSvenAutomatonCleaveWave" "ability_name" "dark_carnival_sven_automaton_cleave_wave" weight 5 required
+criterion "IsSvenAutomatonWarcryOrbit" "ability_name" "dark_carnival_sven_automaton_warcry_orbit" weight 5 required
+criterion "IsSvenAutomatonCleavingStrike" "ability_name" "dark_carnival_sven_automaton_cleaving_strike" weight 5 required
+criterion "IsSvenAutomatonGodsStrength" "ability_name" "dark_carnival_sven_automaton_gods_strength" weight 5 required
+
+Response sven_automaton_CustomIsBossIntro
+{
+	speak "sven_auto_sven_spawn_01"
+	speak "sven_auto_sven_spawn_04"
+	speak "sven_auto_sven_spawn_07"
+	speak "sven_auto_sven_battlebegins_01"
+	speak "sven_auto_sven_battlebegins_02"
+}
+
+Rule sven_automaton_CustomIsBossIntro_Rule
+{
+	criteria Custom Issven_automaton IsBossIntro
+	response sven_automaton_CustomIsBossIntro
+}
+
+Response sven_automaton_CustomIsAbilityUseIsSvenAutomatonStormHammer
+{
+	speak "sven_auto_sven_ability_stormbolt_06" respeakdelay 20
+	speak "sven_auto_sven_ability_teleport_01" respeakdelay 20
+	speak "sven_auto_sven_ability_teleport_02" respeakdelay 20
+	speak "sven_auto_sven_ability_teleport_03" respeakdelay 20
+	speak "sven_auto_sven_rival_04" respeakdelay 20
+}
+
+Rule sven_automaton_CustomIsAbilityUseIsSvenAutomatonStormHammer_Rule
+{
+	criteria Custom Issven_automaton IsAbilityUse IsSvenAutomatonStormHammer
+	response sven_automaton_CustomIsAbilityUseIsSvenAutomatonStormHammer
+}
+
+Response sven_automaton_CustomIsAbilityUseIsSvenAutomatonCleaveWaveChance_35%
+{
+	speak "sven_auto_sven_attack_06" respeakdelay 20
+	speak "sven_auto_sven_attack_09" respeakdelay 20
+	speak "sven_auto_sven_attack_10" respeakdelay 20
+}
+
+Rule sven_automaton_CustomIsAbilityUseIsSvenAutomatonCleaveWaveChance_35%_Rule
+{
+	criteria Custom Issven_automaton IsAbilityUse IsSvenAutomatonCleaveWave Chance_35%
+	response sven_automaton_CustomIsAbilityUseIsSvenAutomatonCleaveWaveChance_35%
+}
+
+Response sven_automaton_CustomIsAbilityUseIsSvenAutomatonWarcryOrbit
+{
+	speak "sven_auto_sven_ability_warcry_01" respeakdelay 20
+	speak "sven_auto_sven_ability_warcry_03" respeakdelay 20
+	speak "sven_auto_sven_ability_warcry_04" respeakdelay 20
+	speak "sven_auto_sven_ability_warcry_06" respeakdelay 20
+}
+
+Rule sven_automaton_CustomIsAbilityUseIsSvenAutomatonWarcryOrbit_Rule
+{
+	criteria Custom Issven_automaton IsAbilityUse IsSvenAutomatonWarcryOrbit
+	response sven_automaton_CustomIsAbilityUseIsSvenAutomatonWarcryOrbit
+}
+
+Response sven_automaton_CustomIsAbilityUseIsSvenAutomatonCleavingStrikeChance_25%
+{
+	speak "sven_auto_sven_attack_05" respeakdelay 20
+	speak "sven_auto_sven_attack_07" respeakdelay 20
+	speak "sven_auto_sven_attack_11" respeakdelay 20
+	speak "sven_auto_sven_attack_12" respeakdelay 20
+}
+
+Rule sven_automaton_CustomIsAbilityUseIsSvenAutomatonCleavingStrikeChance_25%_Rule
+{
+	criteria Custom Issven_automaton IsAbilityUse IsSvenAutomatonCleavingStrike Chance_25%
+	response sven_automaton_CustomIsAbilityUseIsSvenAutomatonCleavingStrikeChance_25%
+}
+
+Response sven_automaton_CustomIsAbilityUseIsSvenAutomatonGodsStrength
+{
+	speak "sven_auto_sven_ability_godstrength_01"
+	speak "sven_auto_sven_ability_godstrength_02"
+	speak "sven_auto_sven_rival_05"
+}
+
+Rule sven_automaton_CustomIsAbilityUseIsSvenAutomatonGodsStrength_Rule
+{
+	criteria Custom Issven_automaton IsAbilityUse IsSvenAutomatonGodsStrength
+	response sven_automaton_CustomIsAbilityUseIsSvenAutomatonGodsStrength
+}
+
+Response sven_automaton_CustomIsLaugh
+{
+	speak "sven_auto_sven_laugh_01" respeakdelay 20
+	speak "sven_auto_sven_laugh_02" respeakdelay 20
+	speak "sven_auto_sven_laugh_03" respeakdelay 20
+	speak "sven_auto_sven_laugh_04" respeakdelay 20
+	speak "sven_auto_sven_laugh_05" respeakdelay 20
+	speak "sven_auto_sven_laugh_06" respeakdelay 20
+	speak "sven_auto_sven_laugh_07" respeakdelay 20
+	speak "sven_auto_sven_laugh_08" respeakdelay 20
+	speak "sven_auto_sven_laugh_09" respeakdelay 20
+	speak "sven_auto_sven_laugh_10" respeakdelay 20
+	speak "sven_auto_sven_laugh_11" respeakdelay 20
+	speak "sven_auto_sven_laugh_12" respeakdelay 20
+}
+
+Rule sven_automaton_CustomIsLaugh_Rule
+{
+	criteria Custom Issven_automaton IsLaugh
+	response sven_automaton_CustomIsLaugh
+}
+
+Response sven_automaton_CustomIsHeroKilled
+{
+	speak "sven_auto_sven_kill_01"
+	speak "sven_auto_sven_kill_02"
+	speak "sven_auto_sven_kill_03"
+	speak "sven_auto_sven_kill_04"
+	speak "sven_auto_sven_kill_05"
+	speak "sven_auto_sven_kill_06"
+	speak "sven_auto_sven_kill_07"
+	speak "sven_auto_sven_kill_08"
+	speak "sven_auto_sven_kill_09"
+	speak "sven_auto_sven_kill_10"
+	speak "sven_auto_sven_kill_11"
+	speak "sven_auto_sven_kill_12"
+}
+
+Rule sven_automaton_CustomIsHeroKilled_Rule
+{
+	criteria Custom Issven_automaton IsHeroKilled
+	response sven_automaton_CustomIsHeroKilled
+}
+
+Response sven_automaton_Death
+{
+	speak "sven_auto_sven_death_03"
+	speak "sven_auto_sven_death_04"
+	speak "sven_auto_sven_death_05"
+	speak "sven_auto_sven_death_06"
+	speak "sven_auto_sven_death_07"
+	speak "sven_auto_sven_death_08"
+	speak "sven_auto_sven_death_09"
+	speak "sven_auto_sven_death_10"
+	speak "sven_auto_sven_death_11"
+}
+
+Rule sven_automaton_Death_Rule
+{
+	criteria Issven_automaton Death
+	response sven_automaton_Death
+}
+
