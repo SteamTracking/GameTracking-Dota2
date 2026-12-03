@@ -7,4 +7,5 @@ class CDOTA_DarkCarnival_Logic_StartingRoom : public CDOTA_DarkCarnival_Funhouse
 	CHandle< C_BaseEntity > m_hIntroCameraPosition;
 	bool m_bCreatedDoorPrize;
 	bool m_bIntroCurtainsClosed;
+	bool m_bQueueAnnouncerFirstSaferoom;
 };
