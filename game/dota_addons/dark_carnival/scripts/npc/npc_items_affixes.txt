@@ -4420,6 +4420,7 @@
 			"snapfire_lil_shredder"
 			{
 				"buffed_attacks"			"1 2 3 4"
+				"armor_reduction_per_attack"	"0 0 0.5 1"
 			}
 		}
 	}
@@ -10359,7 +10360,7 @@
 	}
 
 	//=================================================================================================================
-	// DC Affix - Aether Remnant - Pull Duration
+	// DC Affix - Aether Remnant - Pull Duration/Watch Range/Watch Radius
 	//=================================================================================================================
 	"item_dark_carnival_affix_void_spirit_aether_remnant_dc_pull_duration"
 	{
@@ -10385,6 +10386,8 @@
 			"void_spirit_aether_remnant_dc"
 			{
 				"pull_duration"				"0.6 0.8 1.0 1.2"
+				"remnant_watch_distance"		"60 90 120 150"
+				"remnant_watch_radius"			"20 30 40 50"
 			}
 		}
 	}
@@ -10674,7 +10677,71 @@
 	}
 
 	//=================================================================================================================
-	// DC Affix - Astral Step - Range
+	// DC Affix - Resonant Pulse - Scepter Mark Strength
+	//=================================================================================================================
+	"item_dark_carnival_affix_void_spirit_resonant_pulse_dc_scepter_mark_pct"
+	{
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"item_dark_carnival_affix"
+
+		"_base"							"item_dark_carnival_enchantment_paper"
+		
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+		"ItemSellable"					"0"
+		"ItemRecipe"					"0"
+
+		"AffixModifierName"				"modifier_item_dark_carnival_affix_change_ability_value"
+		"AffixPool"						"Scepter"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"void_spirit_resonant_pulse_dc"
+			{
+				"scepter_mark_pct"			"5 10 15 20"
+			}
+		}
+	}
+
+	//=================================================================================================================
+	// DC Affix - Resonant Pulse - Scepter Charges
+	//=================================================================================================================
+	"item_dark_carnival_affix_void_spirit_resonant_pulse_dc_max_charges"
+	{
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"item_dark_carnival_affix"
+
+		"_base"							"item_dark_carnival_enchantment_paper"
+		
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+		"ItemSellable"					"0"
+		"ItemRecipe"					"0"
+
+		"AffixModifierName"				"modifier_item_dark_carnival_affix_change_ability_value"
+		"AffixPool"						"Scepter"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"void_spirit_resonant_pulse_dc"
+			{
+				"max_charges"				"0 0 0 1"
+			}
+		}
+	}
+
+	//=================================================================================================================
+	// DC Affix - Astral Step - Range/Item Potency
 	//=================================================================================================================
 	"item_dark_carnival_affix_void_spirit_astral_step_max_travel_distance"
 	{
@@ -10700,6 +10767,7 @@
 			"void_spirit_astral_step"
 			{
 				"max_travel_distance"		"100 150 200 250"
+				"bonus_potency"				"10 15 20 25"
 			}
 		}
 	}
@@ -13601,6 +13669,7 @@
 		"_base"							"item_dark_carnival_enchantment_paper"
 		
 		"AffixPool"						"Item"
+		"AffixRequiresActiveItem"		"1"
 
 		// Item Info
 		//-------------------------------------------------------------------------------------------------------------
@@ -13631,6 +13700,7 @@
 		"_base"							"item_dark_carnival_enchantment_paper"
 		
 		"AffixPool"						"Item"
+		"AffixRequiresActiveItem"		"1"
 
 		// Item Info
 		//-------------------------------------------------------------------------------------------------------------
