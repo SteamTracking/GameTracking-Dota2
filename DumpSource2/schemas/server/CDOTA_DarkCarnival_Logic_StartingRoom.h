@@ -8,6 +8,7 @@ class CDOTA_DarkCarnival_Logic_StartingRoom : public CDOTA_DarkCarnival_Funhouse
 	bool m_bCreatedDoorPrize;
 	bool m_bIntroCurtainsClosed;
 	bool m_bQueueAnnouncerFirstSaferoom;
+	CHandle< CTriggerMultiple > m_hInteriorVolume;
 	CHandle< CDOTA_DarkCarnival_FunhouseEventNPC > m_hDoorPrize;
 	int32 m_nDoorPrizeStageObjective;
 	int32 m_nPressurePlateStageObjective;

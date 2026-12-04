@@ -8,6 +8,7 @@ class CDOTA_Modifier_Item_DarkCarnival_Relic_SunBeam_Active : public CDOTA_Buff
 	float32 damage_per_second;
 	float32 str_damage_pct;
 	float32 heal_per_second;
+	float32 str_heal_pct;
 	float32 turn_rate_slow_pct;
 	float32 tick_interval;
 };

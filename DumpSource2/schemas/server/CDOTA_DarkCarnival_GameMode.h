@@ -100,6 +100,7 @@ class CDOTA_DarkCarnival_GameMode : public CDOTABaseGameMode
 	VectorWS m_vTeleportSource;
 	GameTime_t m_flNextTeleportTime;
 	CUtlVector< CHandle< CDOTA_BaseNPC > > m_vecUnitsToTeleport;
+	GameTime_t m_flPlayerIntroStartTime;
 	CHandle< CDOTA_Unit_CustomGameAnnouncerCogliacci > m_hAnnouncer;
 	GameTime_t m_flAnnouncerHeroPickStartTime;
 	int32 m_nAnnouncerEnemyAppearsRound;
