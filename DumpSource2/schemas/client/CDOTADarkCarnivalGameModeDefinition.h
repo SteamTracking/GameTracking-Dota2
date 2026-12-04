@@ -211,6 +211,10 @@ class CDOTADarkCarnivalGameModeDefinition
 	float32 m_flRoshanFinalMoveSpeedGrowthDelay;
 	// MPropertyDescription = "Multiplier on Roshan's move speed growth per second once m_flRoshanFinalMoveSpeedGrowthDelay has passed"
 	float32 m_flRoshanFinalMoveSpeedGrowthMultiplier; // = 1
+	// MPropertyDescription = "Seconds into the chase after which Roshan flies and his move speed growth per second is multiplied by m_flRoshanFlyingMoveSpeedGrowthMultiplier"
+	float32 m_flRoshanFlyingMoveSpeedGrowthDelay;
+	// MPropertyDescription = "Multiplier on Roshan's move speed growth per second once m_flRoshanFlyingMoveSpeedGrowthDelay has passed"
+	float32 m_flRoshanFlyingMoveSpeedGrowthMultiplier; // = 1
 	// MPropertyDescription = "Multiple of its reward weight an elite enemy drops as bonus XP pickups when a player kills it"
 	int32 m_nEliteRewardWeightMultiplier; // = 5
 	// MPropertyDescription = "Number of random affixes an elite enemy drops on death, each owned by one of the players and only usable by them"

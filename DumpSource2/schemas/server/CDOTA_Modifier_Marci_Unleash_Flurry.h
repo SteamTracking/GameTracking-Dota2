@@ -6,6 +6,7 @@ class CDOTA_Modifier_Marci_Unleash_Flurry : public CDOTA_Buff
 	float32 max_time_window_per_hit;
 	bool m_bBonusSpeed;
 	ParticleIndex_t m_nFXStackIndex;
+	bool m_bPVEOverheadNumbers;
 	bool m_bIsDoingFlurryAttack;
 	bool m_bIsDoingFlurryPulseAttack;
 	GameTime_t m_fLastAttackTime;

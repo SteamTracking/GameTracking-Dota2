@@ -175,6 +175,7 @@
  (via %s)
  (waited for it)
  ** Entrypoint For Method '%s'
+ **! Boss %s is speaking a line. Criteria:
  - "%s"  %s : %f (%f): interval %f\n
  - %s (%s)\n
  - (Additive)
@@ -7741,6 +7742,7 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_VoidSpirit_Dissimilate_Phase@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_VoidSpirit_IntrinsicEdge@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_VoidSpirit_IntrinsicEdge_DC@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_VoidSpirit_ResonantPulse_AstralMark_DC@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_VoidSpirit_ResonantPulse_PhysicalBuff@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_VoidSpirit_ResonantPulse_Ring@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_VoidSpirit_ResonantPulse_Ring_DC@@@@
@@ -7800,6 +7802,7 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Windrunner_Powershot_Slow_DC@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Windrunner_ShackleShot@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Windrunner_ShackleShot_DC@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Windrunner_ShackleShot_DamageAmp_DC@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Windrunner_ShackleShot_SelfDamageBuff@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Windrunner_ShackleShot_SelfDamageBuff_DC@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Windrunner_Tailwind@@@@
@@ -20790,6 +20793,7 @@
 .?AVCDOTA_Modifier_VoidSpirit_Dissimilate_Phase@@
 .?AVCDOTA_Modifier_VoidSpirit_IntrinsicEdge@@
 .?AVCDOTA_Modifier_VoidSpirit_IntrinsicEdge_DC@@
+.?AVCDOTA_Modifier_VoidSpirit_ResonantPulse_AstralMark_DC@@
 .?AVCDOTA_Modifier_VoidSpirit_ResonantPulse_PhysicalBuff@@
 .?AVCDOTA_Modifier_VoidSpirit_ResonantPulse_Ring@@
 .?AVCDOTA_Modifier_VoidSpirit_ResonantPulse_Ring_DC@@
@@ -20849,6 +20853,7 @@
 .?AVCDOTA_Modifier_Windrunner_Powershot_Slow_DC@@
 .?AVCDOTA_Modifier_Windrunner_ShackleShot@@
 .?AVCDOTA_Modifier_Windrunner_ShackleShot_DC@@
+.?AVCDOTA_Modifier_Windrunner_ShackleShot_DamageAmp_DC@@
 .?AVCDOTA_Modifier_Windrunner_ShackleShot_SelfDamageBuff@@
 .?AVCDOTA_Modifier_Windrunner_ShackleShot_SelfDamageBuff_DC@@
 .?AVCDOTA_Modifier_Windrunner_Tailwind@@
@@ -21210,6 +21215,7 @@
 .?AVCDOTA_Unit_ZeusCloud@@
 .?AVCDOTA_Wisp_Spirit@@
 .?AVCDarkCarnivalGameModeSchema@@
+.?AVCDarkCarnivalSpeechCallback@CDOTA_BaseNPC_CreatureDC@@
 .?AVCDeathEffectModifier@@
 .?AVCDebugHistory@@
 .?AVCDebugOverlayDamage@@
@@ -26997,7 +27003,6 @@ CDOTAGCServerSystem::UpdateRealtimeGameState
 CDOTAGameEvents_API
 CDOTAGameEvents_API::SetTimeOfDay
 CDOTAGameManager *
-CDOTAGameManager::InitAddOnSchema
 CDOTAGameManager::SetupUnitSchema took %f msecs\n
 CDOTAGameRules *
 CDOTAGameRules: updating team for disconnected player %s (playerid %d) to %d\n
@@ -31834,7 +31839,6 @@ DarkCarnivalGameMode - Scheduled airlock event NPC %s will not return after roun
 DarkCarnivalGameMode - Scheduled airlock event NPC %s will return in the airlock after round %d\n
 DarkCarnivalGameMode - Skipping guaranteed elites in boss encounter %s\n
 DarkCarnivalGameMode - Skipping the elite roll in boss encounter %s\n
-DarkCarnivalGameModeStartup
 DarkCarnivalTome
 DarkCarnivalTrashRatio
 DarkCarnival_AirlockLightning
@@ -50652,6 +50656,7 @@ launchHeight
 launch_command
 launch_daggers_count
 launch_daggers_range
+launch_delay
 launch_event
 launch_global
 launch_missiles
@@ -50713,6 +50718,7 @@ lick_dispel_enemy
 life_break_heal_pct
 life_break_heal_radius
 life_count
+life_fall_speed_multiplier
 life_model_scale
 life_stealer_automaton
 lifespan
@@ -55931,6 +55937,7 @@ modifier_void_spirit_dissimilate_phase
 modifier_void_spirit_dissimilate_stun
 modifier_void_spirit_intrinsic_edge
 modifier_void_spirit_intrinsic_edge_dc
+modifier_void_spirit_resonant_pulse_astral_mark_dc
 modifier_void_spirit_resonant_pulse_physical_buff
 modifier_void_spirit_resonant_pulse_ring
 modifier_void_spirit_resonant_pulse_ring_dc
@@ -55991,6 +55998,7 @@ modifier_windrunner_powershot_slow
 modifier_windrunner_powershot_slow_dc
 modifier_windrunner_shackle_shot
 modifier_windrunner_shackle_shot_dc
+modifier_windrunner_shackleshot_damage_amp_dc
 modifier_windrunner_shackleshot_self_damage_buff
 modifier_windrunner_shackleshot_self_damage_buff_dc
 modifier_windrunner_tailwind
@@ -57659,6 +57667,7 @@ particles/events/crownfall/survivors/imperia_portal_projectile.vpcf
 particles/events/dark_carnival/channel_outpost/dark_carnival_channel_outpost_link.vpcf
 particles/events/dark_carnival/event_npc_arrow.vpcf
 particles/events/dark_carnival/exit_threshold.vpcf
+particles/events/dark_carnival_pve/overhead_numbers_pve.vpcf
 particles/events/frostivus/frostivus_hat_steal/frostivus_hat_steal_channelled_spell.vpcf
 particles/events/monster_hunter/hunt_complete_fail.vpcf
 particles/events/monster_hunter/hunt_complete_victory.vpcf
@@ -60044,6 +60053,14 @@ particles/units/heroes/hero_void_spirit/aether_remnant/void_spirit_aether_remnan
 particles/units/heroes/hero_void_spirit/aether_remnant/void_spirit_aether_remnant_run_ad.vpcf
 particles/units/heroes/hero_void_spirit/aether_remnant/void_spirit_aether_remnant_watch.vpcf
 particles/units/heroes/hero_void_spirit/aether_remnant/void_spirit_aether_remnant_watch_ad.vpcf
+particles/units/heroes/hero_void_spirit/aether_remnant/void_spirit_aether_remnant_watch_beam.vpcf
+particles/units/heroes/hero_void_spirit/aether_remnant/void_spirit_aether_remnant_watch_core.vpcf
+particles/units/heroes/hero_void_spirit/aether_remnant/void_spirit_aether_remnant_watch_ember.vpcf
+particles/units/heroes/hero_void_spirit/aether_remnant/void_spirit_aether_remnant_watch_ray_beam.vpcf
+particles/units/heroes/hero_void_spirit/aether_remnant/void_spirit_aether_remnant_watch_speckle.vpcf
+particles/units/heroes/hero_void_spirit/aether_remnant/void_spirit_aether_remnant_watch_trail.vpcf
+particles/units/heroes/hero_void_spirit/aether_remnant/void_spirit_aether_remnant_watch_trail_b.vpcf
+particles/units/heroes/hero_void_spirit/aether_remnant/void_spirit_aether_remnant_watch_wisp.vpcf
 particles/units/heroes/hero_void_spirit/astral_step/void_spirit_astral_step.vpcf
 particles/units/heroes/hero_void_spirit/astral_step/void_spirit_astral_step_debuff.vpcf
 particles/units/heroes/hero_void_spirit/astral_step/void_spirit_astral_step_dmg.vpcf
@@ -61612,6 +61629,7 @@ scepter_magic_immune_per_hero
 scepter_mana
 scepter_mana_cost
 scepter_manacost_reduction
+scepter_mark_pct
 scepter_max_charges
 scepter_max_entangle_duration
 scepter_meta_duration
@@ -62448,7 +62466,6 @@ soundevents/game_sounds_roshan_halloween.vsndevts
 soundevents/game_sounds_ui_imported.vsndevts
 soundevents/soundevents_dark_carnival.vsndevts
 soundevents/soundevents_frostivus.vsndevts
-soundevents/voscripts/game_sounds_vo_aghanim.vsndevts
 soundevents/voscripts/game_sounds_vo_announcer.vsndevts
 soundevents/voscripts/game_sounds_vo_announcer_diretide_2012.vsndevts
 soundevents/voscripts/game_sounds_vo_announcer_killing_spree.vsndevts
@@ -62943,6 +62960,7 @@ struct
 struct %s, fields: %s\n
 structure_damage_mod
 stump
+stun_damage_amp_duration
 stun_on_explosion
 stunned
 stuns
@@ -64222,6 +64240,7 @@ whip_interval
 whip_units_hit
 whips_per_phase
 whirlpool
+whirlwind_duration_multiplier
 whitelist_enable
 whoopee_cloud_duration
 wicked_sick
@@ -64253,6 +64272,8 @@ win_turbo_matches
 wind_duration
 wind_interval_max
 wind_interval_min
+wind_scale_max
+wind_scale_min
 wind_speed
 windrun
 windwalk

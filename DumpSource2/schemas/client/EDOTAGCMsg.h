@@ -158,6 +158,7 @@ enum EDOTAGCMsg : uint32_t
 	k_EMsgGCToServerEvaluateToxicChat = 7418,
 	k_EMsgServerToGCEvaluateToxicChat = 7419,
 	k_EMsgServerToGCEvaluateToxicChatResponse = 7420,
+	k_EMsgGCToGCUpdateMatchManagementStatsInternal = 7421,
 	k_EMsgGCToGCProcessMatchLeaver = 7426,
 	k_EMsgGCNotificationsRequest = 7427,
 	k_EMsgGCNotificationsResponse = 7428,

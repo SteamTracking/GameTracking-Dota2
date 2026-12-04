@@ -11514,6 +11514,7 @@ CDOTA_Modifier_VoidSpirit_Dissimilate_Invis
 CDOTA_Modifier_VoidSpirit_Dissimilate_Phase
 CDOTA_Modifier_VoidSpirit_IntrinsicEdge
 CDOTA_Modifier_VoidSpirit_IntrinsicEdge_DC
+CDOTA_Modifier_VoidSpirit_ResonantPulse_AstralMark_DC
 CDOTA_Modifier_VoidSpirit_ResonantPulse_PhysicalBuff
 CDOTA_Modifier_VoidSpirit_ResonantPulse_Ring
 CDOTA_Modifier_VoidSpirit_ResonantPulse_Ring_DC
@@ -11573,6 +11574,7 @@ CDOTA_Modifier_Windrunner_Powershot_Slow
 CDOTA_Modifier_Windrunner_Powershot_Slow_DC
 CDOTA_Modifier_Windrunner_ShackleShot
 CDOTA_Modifier_Windrunner_ShackleShot_DC
+CDOTA_Modifier_Windrunner_ShackleShot_DamageAmp_DC
 CDOTA_Modifier_Windrunner_ShackleShot_SelfDamageBuff
 CDOTA_Modifier_Windrunner_ShackleShot_SelfDamageBuff_DC
 CDOTA_Modifier_Windrunner_Tailwind
@@ -26300,6 +26302,7 @@ Multiplier applied to the attack range bonus while the owner is a melee attacker
 Multiplier for falling back to cheaper effects under load.
 Multiplier for flick velocity off of actual measured velocity
 Multiplier on Roshan's move speed growth per second once m_flRoshanFinalMoveSpeedGrowthDelay has passed
+Multiplier on Roshan's move speed growth per second once m_flRoshanFlyingMoveSpeedGrowthDelay has passed
 Multiplier on Roshan's move speed growth per second once m_flRoshanLateMoveSpeedGrowthDelay has passed
 Multiplier on direction
 Multiplier on direction, used for broadcasters only.
@@ -30323,6 +30326,7 @@ Seconds between each graph update and tranmission.
 Seconds between full frame embeddeds
 Seconds between inventory snapshots
 Seconds into a combat round before its optional objective spawns
+Seconds into the chase after which Roshan flies and his move speed growth per second is multiplied by m_flRoshanFlyingMoveSpeedGrowthMultiplier
 Seconds into the chase after which Roshan's move speed growth per second is multiplied by m_flRoshanFinalMoveSpeedGrowthMultiplier
 Seconds into the chase after which Roshan's move speed growth per second is multiplied by m_flRoshanLateMoveSpeedGrowthMultiplier
 Seconds into the holdout each heavy enemy spawns. Each picks a heavy type seen this run, avoiding repeats until every type has been used
@@ -35403,6 +35407,7 @@ bonus_duration
 bonus_duration_per_creep_killed
 bonus_duration_per_hero_killed
 bonus_evasion
+bonus_explosion_radius
 bonus_factor
 bonus_gold
 bonus_gold_cap
@@ -41796,6 +41801,7 @@ expire_damage
 explicit_image_layout
 explode
 explode_delay
+explode_on_expire
 explode_radius
 explodeonspawn
 explodevector
@@ -46502,6 +46508,7 @@ k_EMsgGCToGCSubtractEventPointsFromUser
 k_EMsgGCToGCUpdateAccountChatBan
 k_EMsgGCToGCUpdateAccountInfo
 k_EMsgGCToGCUpdateMatchManagementStats
+k_EMsgGCToGCUpdateMatchManagementStatsInternal
 k_EMsgGCToGCUpdateMatchmakingStats
 k_EMsgGCToGCUpdatePlayerPennantCounts
 k_EMsgGCToGCUpdatePlayerPredictions
@@ -47778,6 +47785,7 @@ latitude
 launch_distance
 launch_duration
 launch_height
+launch_interval
 launch_speed
 launchable_dll_1
 launched_attack
@@ -50991,6 +50999,7 @@ m_bFloodFillAttribute
 m_bFlutter
 m_bFlying
 m_bFlyingCourier
+m_bFlyingRoared
 m_bFocusFireProcessProcs
 m_bFog
 m_bFogEnable
@@ -52114,6 +52123,7 @@ m_bOwesLifeForRevive
 m_bOwnerModelChanged
 m_bOwnerRestricted
 m_bOwnsCamera
+m_bPVEOverheadNumbers
 m_bPadding
 m_bPadding2
 m_bPanning
@@ -52277,6 +52287,7 @@ m_bProximityFuse
 m_bPseudoQueueOrders
 m_bPullComplete
 m_bPullFailure
+m_bPulling
 m_bPurchasable
 m_bPurchaseInFlight
 m_bPurchasedWhileDead
@@ -56697,6 +56708,7 @@ m_flPropagationScale
 m_flProxyRadius
 m_flProxyRandomValue
 m_flPullAlarmTime
+m_flPullEndTime
 m_flPullSpeed
 m_flPulseBonusIntensity
 m_flPulseDamage
@@ -56890,6 +56902,8 @@ m_flRootMotionBlend
 m_flRopeForceScale
 m_flRoshanFinalMoveSpeedGrowthDelay
 m_flRoshanFinalMoveSpeedGrowthMultiplier
+m_flRoshanFlyingMoveSpeedGrowthDelay
+m_flRoshanFlyingMoveSpeedGrowthMultiplier
 m_flRoshanLateMoveSpeedGrowthDelay
 m_flRoshanLateMoveSpeedGrowthMultiplier
 m_flRoshanMoveSpeedGrowthPerSecond
@@ -57427,6 +57441,7 @@ m_flTormentorPhaseEndTime
 m_flTormentorPhaseStartTime
 m_flTorqueScale
 m_flTorrentStartTime
+m_flTossDuration
 m_flTotalAppliedDamage
 m_flTotalAttributes
 m_flTotalBonusTime
@@ -57635,6 +57650,7 @@ m_flWindMapMin
 m_flWindMax
 m_flWindMin
 m_flWindMult
+m_flWindScale
 m_flWindSpeed
 m_flWindStartTime
 m_flWindage
@@ -57915,6 +57931,7 @@ m_hCarriedItem
 m_hCarrier
 m_hCart
 m_hCaster
+m_hCaughtUnits
 m_hCenter
 m_hChainTarget
 m_hChakram
@@ -60183,6 +60200,7 @@ m_nChannelElements
 m_nChannelFX
 m_nChannelFXIndex
 m_nChannelFXIndex2
+m_nChannelFigureFXIndex
 m_nChannelParticle
 m_nChannelSet
 m_nChannellingParticle
@@ -65122,6 +65140,7 @@ m_vProjectileLocation
 m_vProjectilePosition
 m_vProjectileVelocity
 m_vPull
+m_vPullCatchCenter
 m_vPullLoc
 m_vPullLocation
 m_vPullPosition
@@ -66029,6 +66048,7 @@ m_vecTransitionHistory
 m_vecTransmission
 m_vecTreeCircleCenter
 m_vecTreeFires
+m_vecTriggeredBeamFX
 m_vecTriggers
 m_vecTrinketChoices
 m_vecTurretActivationTimes
@@ -73098,6 +73118,7 @@ strong_illusion
 struckEntities
 stun_chance
 stun_damage
+stun_damage_amp_pct
 stun_delay
 stun_duration
 stun_duration_bonus

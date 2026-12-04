@@ -3,6 +3,7 @@ class CDOTA_Modifier_DarkCarnival_RollingGlobe_Thinker : public CDOTA_Buff
 	CHandle< CBaseEntity > m_hArena;
 	bool m_bRetired;
 	float32 m_flFallSpeed;
+	float32 m_flWindScale;
 	float32 m_flModelScale;
 	float32 m_flFallOffStartZ;
 	Vector m_vFallOffVelocity;

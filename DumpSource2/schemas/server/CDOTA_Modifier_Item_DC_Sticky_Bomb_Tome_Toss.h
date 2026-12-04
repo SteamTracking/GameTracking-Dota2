@@ -8,6 +8,8 @@ class CDOTA_Modifier_Item_DC_Sticky_Bomb_Tome_Toss : public CDOTA_Buff
 	float32 m_flPredictedTotalTime;
 	float32 m_flCurrentTimeHoriz;
 	float32 m_flCurrentTimeVert;
+	float32 m_flTossDuration;
 	bool m_bHorizontalMotionInterrupted;
+	bool m_bLaunched;
 	bool m_bLanded;
 };

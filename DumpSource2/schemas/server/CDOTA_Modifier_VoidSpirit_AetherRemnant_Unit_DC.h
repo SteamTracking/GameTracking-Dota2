@@ -5,6 +5,8 @@ class CDOTA_Modifier_VoidSpirit_AetherRemnant_Unit_DC : public CDOTA_Buff
 	CUtlVector< CHandle< CBaseEntity > > m_hShardWatchPathThinkers;
 	ParticleIndex_t m_nBeamFXIndex;
 	ParticleIndex_t m_nShardBeamFXIndex;
+	ParticleIndex_t m_nChannelFigureFXIndex;
+	CUtlVector< ParticleIndex_t > m_vecTriggeredBeamFX;
 	ParticleIndex_t m_nHeroFXIndex;
 	CUtlVector< int32 > m_nViewerIDs;
 	int32 m_nViewerTeam;
@@ -19,6 +21,10 @@ class CDOTA_Modifier_VoidSpirit_AetherRemnant_Unit_DC : public CDOTA_Buff
 	bool m_bWatchPathSpent;
 	bool m_bShardWatchPathSpent;
 	CUtlVector< CHandle< CBaseEntity > > m_hPulledUnits;
+	CUtlVector< CHandle< CBaseEntity > > m_hCaughtUnits;
+	bool m_bPulling;
+	GameTime_t m_flPullEndTime;
+	VectorWS m_vPullCatchCenter;
 	bool bIsArtifice;
 	float32 artifice_duration_override;
 	float32 artifice_pct_effectiveness;
