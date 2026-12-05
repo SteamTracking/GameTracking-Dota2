@@ -25,4 +25,6 @@ enum EOverworldFortuneReward : uint32_t
 	k_eOverworldFortuneReward_CandyworksReroll = 22,
 	k_eOverworldFortuneReward_BlessingsCurrencySmall = 23,
 	k_eOverworldFortuneReward_BlessingsCurrencyLarge = 24,
+	k_eOverworldFortuneReward_BlessingsCurrencyAct1Small = 25,
+	k_eOverworldFortuneReward_BlessingsCurrencyAct1Large = 26,
 };
