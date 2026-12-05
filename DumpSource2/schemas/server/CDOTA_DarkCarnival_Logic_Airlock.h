@@ -20,4 +20,5 @@ class CDOTA_DarkCarnival_Logic_Airlock : public CDOTA_DarkCarnival_FunhouseLogic
 	bool m_bAcceptingHeroes;
 	bool m_bSentButtonTimerWarning;
 	bool m_bRoomExitBlockerActive;
+	int32 m_nLootCount;
 };
