@@ -62,6 +62,7 @@ class CDOTA_DarkCarnival_GameMode : public CDOTABaseGameMode
 	int32 m_nRoundsPlayedThisGame;
 	bool m_bFirstFormTicketsGranted;
 	bool m_bSecondFormTicketsGranted;
+	bool m_bAscensionLevelTicketBonusGranted;
 	bool m_bAscensionUnlockTicketsGranted;
 	bool m_bHeroAvailabilityHasEventData;
 	bool m_bCogliacciFirstFormDefeated;

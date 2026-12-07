@@ -241,6 +241,7 @@ class CDOTA_BaseNPC : public NextBotCombatCharacter
 	uint32 m_nScepterUpgradeID;
 	uint32 m_nShardUpgradeID;
 	bool m_bHasConsideredNPCController;
+	bool m_bDeleteNPCControllerAfterUpdate;
 	CUtlString m_strLastKillerAbility;
 	int32 m_anglediff;
 	int32 m_NetworkActivity;

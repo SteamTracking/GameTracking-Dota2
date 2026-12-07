@@ -65,6 +65,8 @@ class CDOTADarkCarnivalGameModeDefinition
 	int32 m_nCarnivalTicketsForFirstForm;
 	// MPropertyDescription = "Carnival tickets awarded for defeating Cogliacci's second form"
 	int32 m_nCarnivalTicketsForSecondForm;
+	// MPropertyDescription = "Percent bonus to carnival tickets per ascension level, applied after the Cogliacci rewards and before the ascension unlock reward"
+	float32 m_flCarnivalTicketsBonusPctPerAscensionLevel;
 	// MPropertyDescription = "Carnival tickets awarded to each player unlocking an ascension level for the first time"
 	int32 m_nCarnivalTicketsForAscensionUnlock;
 	// MPropertyDescription = "Carnival tickets awarded for each star earned in a round"
