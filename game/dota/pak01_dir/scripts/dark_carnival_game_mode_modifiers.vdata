@@ -229,7 +229,6 @@
 		m_unGameModeModifierID = 24
 		m_eModifierType = "ModifierTypeElite"
 		m_eEliteType = "EEnemyEliteType_ExtraFast"
-		m_bAllowedOnBosses = true
 		m_sTitleLocToken = "DarkCarnival_EliteTitle_ExtraFast"
 		m_bHidden = true
 		m_mapModifierFunctions = 
@@ -250,7 +249,6 @@
 		m_eModifierType = "ModifierTypeElite"
 		m_eEliteType = "EEnemyEliteType_Shock"
 		m_bAllowedOnTrash = true
-		m_bAllowedOnBosses = true
 		m_sTitleLocToken = "DarkCarnival_EliteTitle_Shock"
 		m_bHidden = true
 		m_sExtraModifierName = "modifier_dark_carnival_elite_shock"
@@ -323,7 +321,6 @@
 		m_eModifierType = "ModifierTypeElite"
 		m_eEliteType = "EEnemyEliteType_Burning"
 		m_bAllowedOnTrash = true
-		m_bAllowedOnBosses = true
 		m_sTitleLocToken = "DarkCarnival_EliteTitle_Burning"
 		m_bHidden = true
 		m_sExtraModifierName = "modifier_dark_carnival_elite_burning"
@@ -388,7 +385,6 @@
 		m_eModifierType = "ModifierTypeElite"
 		m_eEliteType = "EEnemyEliteType_Freezing"
 		m_bAllowedOnTrash = true
-		m_bAllowedOnBosses = true
 		m_sTitleLocToken = "DarkCarnival_EliteTitle_Freezing"
 		m_bHidden = true
 		m_sExtraModifierName = "modifier_dark_carnival_elite_freezing"
@@ -440,7 +436,6 @@
 		m_unGameModeModifierID = 41
 		m_eModifierType = "ModifierTypeElite"
 		m_eEliteType = "EEnemyEliteType_Meteoric"
-		m_bAllowedOnBosses = true
 		m_sTitleLocToken = "DarkCarnival_EliteTitle_Meteoric"
 		m_bHidden = true
 		m_sExtraModifierName = "modifier_dark_carnival_elite_meteoric"
@@ -474,7 +469,7 @@
 				},
 				{
 					m_sName = "impact_damage_pct"
-					m_flValue = 25.0
+					m_flValue = 50.0
 				},
 			]
 		}
@@ -484,7 +479,6 @@
 		m_unGameModeModifierID = 42
 		m_eModifierType = "ModifierTypeElite"
 		m_eEliteType = "EEnemyEliteType_Flicker"
-		m_bAllowedOnBosses = true
 		m_sTitleLocToken = "DarkCarnival_EliteTitle_Flicker"
 		m_bHidden = true
 		m_sExtraModifierName = "modifier_dark_carnival_elite_flicker"
@@ -608,6 +602,368 @@
 				{
 					m_sName = "copy_stat_pct"
 					m_flValue = 25.0
+				},
+			]
+		}
+	}
+	elite_disable = 
+	{
+		m_unGameModeModifierID = 109
+		m_eModifierType = "ModifierTypeElite"
+		m_eEliteType = "EEnemyEliteType_Disable"
+		m_nEliteRequiredAscension = 4
+		m_sTitleLocToken = "DarkCarnival_EliteTitle_Disable"
+		m_bHidden = true
+		m_sExtraModifierName = "modifier_dark_carnival_elite_disable"
+		m_ExtraModifierParams = 
+		{
+			m_vecValues = 
+			[
+				{
+					m_sName = "interval"
+					m_flValue = 4.0
+				},
+				{
+					m_sName = "search_radius"
+					m_flValue = 700.0
+				},
+				{
+					m_sName = "wave_speed"
+					m_flValue = 1100.0
+				},
+				{
+					m_sName = "wave_distance"
+					m_flValue = 1000.0
+				},
+				{
+					m_sName = "wave_radius"
+					m_flValue = 175.0
+				},
+				{
+					m_sName = "disable_duration"
+					m_flValue = 3.0
+				},
+				{
+					m_sName = "damage_pct"
+					m_flValue = 25.0
+				},
+			]
+		}
+	}
+	elite_frenzy = 
+	{
+		m_unGameModeModifierID = 110
+		m_eModifierType = "ModifierTypeElite"
+		m_eEliteType = "EEnemyEliteType_Frenzy"
+		m_nEliteRequiredAscension = 4
+		m_sTitleLocToken = "DarkCarnival_EliteTitle_Frenzy"
+		m_bHidden = true
+		m_sExtraModifierName = "modifier_dark_carnival_elite_frenzy"
+		m_ExtraModifierParams = 
+		{
+			m_vecValues = 
+			[
+				{
+					m_sName = "aura_radius"
+					m_flValue = 600.0
+				},
+				{
+					m_sName = "attack_speed"
+					m_flValue = 60.0
+				},
+				{
+					m_sName = "move_speed_pct"
+					m_flValue = 20.0
+				},
+				{
+					m_sName = "lifesteal_pct"
+					m_flValue = 30.0
+				},
+			]
+		}
+	}
+	elite_revival = 
+	{
+		m_unGameModeModifierID = 111
+		m_eModifierType = "ModifierTypeElite"
+		m_eEliteType = "EEnemyEliteType_Revival"
+		m_nEliteRequiredAscension = 4
+		m_sTitleLocToken = "DarkCarnival_EliteTitle_Revival"
+		m_bHidden = true
+		m_sExtraModifierName = "modifier_dark_carnival_elite_revival"
+		m_ExtraModifierParams = 
+		{
+			m_vecValues = 
+			[
+				{
+					m_sName = "revive_time"
+					m_flValue = 3.0
+				},
+				{
+					m_sName = "skeleton_count"
+					m_flValue = 8.0
+				},
+				{
+					m_sName = "skeleton_count_per_ascension"
+					m_flValue = 2.0
+				},
+				{
+					m_sName = "skeleton_base_ascension"
+					m_flValue = 4.0
+				},
+				{
+					m_sName = "skeleton_radius"
+					m_flValue = 300.0
+				},
+				{
+					m_sName = "skeleton_health_pct"
+					m_flValue = 10.0
+				},
+				{
+					m_sName = "skeleton_damage_pct"
+					m_flValue = 30.0
+				},
+			]
+		}
+	}
+	elite_decay = 
+	{
+		m_unGameModeModifierID = 112
+		m_eModifierType = "ModifierTypeElite"
+		m_eEliteType = "EEnemyEliteType_Decay"
+		m_nEliteRequiredAscension = 4
+		m_sTitleLocToken = "DarkCarnival_EliteTitle_Decay"
+		m_bHidden = true
+		m_sExtraModifierName = "modifier_dark_carnival_elite_decay"
+		m_ExtraModifierParams = 
+		{
+			m_vecValues = 
+			[
+				{
+					m_sName = "aura_radius"
+					m_flValue = 600.0
+				},
+				{
+					m_sName = "strength_drain_per_second"
+					m_flValue = 10.0
+				},
+				{
+					m_sName = "min_strength_pct"
+					m_flValue = 40.0
+				},
+				{
+					m_sName = "strength_recovery_per_second"
+					m_flValue = 20.0
+				},
+			]
+		}
+	}
+	elite_glimmer = 
+	{
+		m_unGameModeModifierID = 113
+		m_eModifierType = "ModifierTypeElite"
+		m_eEliteType = "EEnemyEliteType_Glimmer"
+		m_nEliteRequiredAscension = 4
+		m_sTitleLocToken = "DarkCarnival_EliteTitle_Glimmer"
+		m_bHidden = true
+		m_sExtraModifierName = "modifier_dark_carnival_elite_glimmer"
+		m_ExtraModifierParams = 
+		{
+			m_vecValues = 
+			[
+				{
+					m_sName = "interval"
+					m_flValue = 8.0
+				},
+				{
+					m_sName = "invis_duration"
+					m_flValue = 3.0
+				},
+				{
+					m_sName = "fade_time"
+					m_flValue = 0.5
+				},
+			]
+		}
+	}
+	elite_clumsy = 
+	{
+		m_unGameModeModifierID = 114
+		m_eModifierType = "ModifierTypeElite"
+		m_eEliteType = "EEnemyEliteType_Clumsy"
+		m_nEliteRequiredAscension = 4
+		m_sTitleLocToken = "DarkCarnival_EliteTitle_Clumsy"
+		m_bHidden = true
+		m_sExtraModifierName = "modifier_dark_carnival_elite_clumsy"
+		m_ExtraModifierParams = 
+		{
+			m_vecValues = 
+			[
+				{
+					m_sName = "interval"
+					m_flValue = 4.0
+				},
+				{
+					m_sName = "radius"
+					m_flValue = 600.0
+				},
+				{
+					m_sName = "net_speed"
+					m_flValue = 900.0
+				},
+				{
+					m_sName = "root_duration"
+					m_flValue = 2.0
+				},
+				{
+					m_sName = "damage_pct"
+					m_flValue = 50.0
+				},
+			]
+		}
+	}
+	elite_explosive = 
+	{
+		m_unGameModeModifierID = 115
+		m_eModifierType = "ModifierTypeElite"
+		m_eEliteType = "EEnemyEliteType_Explosive"
+		m_nEliteRequiredAscension = 4
+		m_sTitleLocToken = "DarkCarnival_EliteTitle_Explosive"
+		m_bHidden = true
+		m_sExtraModifierName = "modifier_dark_carnival_elite_explosive"
+		m_ExtraModifierParams = 
+		{
+			m_vecValues = 
+			[
+				{
+					m_sName = "splash_radius"
+					m_flValue = 250.0
+				},
+				{
+					m_sName = "splash_damage_pct"
+					m_flValue = 50.0
+				},
+				{
+					m_sName = "death_delay"
+					m_flValue = 1.5
+				},
+				{
+					m_sName = "death_radius"
+					m_flValue = 400.0
+				},
+				{
+					m_sName = "death_damage_pct"
+					m_flValue = 40.0
+				},
+			]
+		}
+	}
+	elite_drunk = 
+	{
+		m_unGameModeModifierID = 116
+		m_eModifierType = "ModifierTypeElite"
+		m_eEliteType = "EEnemyEliteType_Drunk"
+		m_nEliteRequiredAscension = 4
+		m_sTitleLocToken = "DarkCarnival_EliteTitle_Drunk"
+		m_bHidden = true
+		m_mapModifierFunctions = 
+		{
+			MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE = 50.0
+			MODIFIER_PROPERTY_EVASION_CONSTANT = 40.0
+		}
+	}
+	elite_stone = 
+	{
+		m_unGameModeModifierID = 117
+		m_eModifierType = "ModifierTypeElite"
+		m_eEliteType = "EEnemyEliteType_Stone"
+		m_nEliteRequiredAscension = 4
+		m_sTitleLocToken = "DarkCarnival_EliteTitle_Stone"
+		m_bHidden = true
+		m_sExtraModifierName = "modifier_dark_carnival_elite_stone"
+		m_ExtraModifierParams = 
+		{
+			m_vecValues = 
+			[
+				{
+					m_sName = "interval"
+					m_flValue = 10.0
+				},
+				{
+					m_sName = "initial_cooldown"
+					m_flValue = 2.0
+				},
+				{
+					m_sName = "trigger_radius"
+					m_flValue = 400.0
+				},
+				{
+					m_sName = "gaze_duration"
+					m_flValue = 4.0
+				},
+				{
+					m_sName = "gaze_radius"
+					m_flValue = 1200.0
+				},
+				{
+					m_sName = "vision_cone"
+					m_flValue = 0.08715
+				},
+				{
+					m_sName = "face_duration"
+					m_flValue = 1.5
+				},
+				{
+					m_sName = "stone_duration"
+					m_flValue = 3.0
+				},
+				{
+					m_sName = "bonus_physical_damage"
+					m_flValue = 30.0
+				},
+			]
+		}
+	}
+	elite_unstable = 
+	{
+		m_unGameModeModifierID = 118
+		m_eModifierType = "ModifierTypeElite"
+		m_eEliteType = "EEnemyEliteType_Unstable"
+		m_nEliteRequiredAscension = 4
+		m_sTitleLocToken = "DarkCarnival_EliteTitle_Unstable"
+		m_bHidden = true
+		m_sExtraModifierName = "modifier_dark_carnival_elite_unstable"
+		m_ExtraModifierParams = 
+		{
+			m_vecValues = 
+			[
+				{
+					m_sName = "initial_delay"
+					m_flValue = 3.0
+				},
+				{
+					m_sName = "interval"
+					m_flValue = 8.0
+				},
+				{
+					m_sName = "trigger_radius"
+					m_flValue = 400.0
+				},
+				{
+					m_sName = "fuse_time"
+					m_flValue = 5.5
+				},
+				{
+					m_sName = "radius"
+					m_flValue = 300.0
+				},
+				{
+					m_sName = "stun_duration"
+					m_flValue = 2.5
+				},
+				{
+					m_sName = "damage_pct"
+					m_flValue = 200.0
 				},
 			]
 		}
@@ -1098,7 +1454,7 @@
 		}
 		m_mapModifierFunctionsPerAscension = 
 		{
-			MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE = -0.5
+			MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE = 0.0
 		}
 	}
 	eldritch_attack_damage = 
@@ -1113,7 +1469,7 @@
 		}
 		m_mapModifierFunctionsPerAscension = 
 		{
-			MODIFIER_PROPERTY_BASEDAMAGEOUTGOING_PERCENTAGE = -1.0
+			MODIFIER_PROPERTY_BASEDAMAGEOUTGOING_PERCENTAGE = 0.0
 		}
 	}
 	eldritch_spell_amplification = 
@@ -1128,7 +1484,7 @@
 		}
 		m_mapModifierFunctionsPerAscension = 
 		{
-			MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE = -0.5
+			MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE = 0.0
 		}
 	}
 	eldritch_attack_speed = 
@@ -1143,7 +1499,7 @@
 		}
 		m_mapModifierFunctionsPerAscension = 
 		{
-			MODIFIER_PROPERTY_ATTACKSPEED_PERCENTAGE = -1.0
+			MODIFIER_PROPERTY_ATTACKSPEED_PERCENTAGE = 0.0
 		}
 	}
 	eldritch_max_health = 
@@ -1158,7 +1514,7 @@
 		}
 		m_mapModifierFunctionsPerAscension = 
 		{
-			MODIFIER_PROPERTY_EXTRA_HEALTH_PERCENTAGE = -0.5
+			MODIFIER_PROPERTY_EXTRA_HEALTH_PERCENTAGE = 0.0
 		}
 	}
 	eldritch_max_mana = 
@@ -1173,7 +1529,7 @@
 		}
 		m_mapModifierFunctionsPerAscension = 
 		{
-			MODIFIER_PROPERTY_EXTRA_MANA_PERCENTAGE = -0.5
+			MODIFIER_PROPERTY_EXTRA_MANA_PERCENTAGE = 0.0
 		}
 	}
 	eldritch_item_gold_cost = 
@@ -1184,11 +1540,11 @@
 		m_nRequiredAscension = 2
 		m_mapGameModeAttributes = 
 		{
-			EDarkCarnivalGameModeAttribute_ItemCostIncrease = 4.0
+			EDarkCarnivalGameModeAttribute_ItemCostIncrease = 3.0
 		}
 		m_mapGameModeAttributesPerAscension = 
 		{
-			EDarkCarnivalGameModeAttribute_ItemCostIncrease = 0.5
+			EDarkCarnivalGameModeAttribute_ItemCostIncrease = 0.0
 		}
 	}
 	eldritch_augment_move_speed = 
@@ -1315,7 +1671,7 @@
 		}
 		m_mapModifierFunctionsPerAscension = 
 		{
-			MODIFIER_PROPERTY_STATS_STRENGTH_BONUS = -2.0
+			MODIFIER_PROPERTY_STATS_STRENGTH_BONUS = 0.0
 		}
 	}
 	eldritch_agility = 
@@ -1330,7 +1686,7 @@
 		}
 		m_mapModifierFunctionsPerAscension = 
 		{
-			MODIFIER_PROPERTY_STATS_AGILITY_BONUS = -2.0
+			MODIFIER_PROPERTY_STATS_AGILITY_BONUS = 0.0
 		}
 	}
 	eldritch_intellect = 
@@ -1345,7 +1701,7 @@
 		}
 		m_mapModifierFunctionsPerAscension = 
 		{
-			MODIFIER_PROPERTY_STATS_INTELLECT_BONUS = -2.0
+			MODIFIER_PROPERTY_STATS_INTELLECT_BONUS = 0.0
 		}
 	}
 	eldritch_all_stats = 
@@ -1362,9 +1718,9 @@
 		}
 		m_mapModifierFunctionsPerAscension = 
 		{
-			MODIFIER_PROPERTY_STATS_STRENGTH_BONUS = -1.0
-			MODIFIER_PROPERTY_STATS_AGILITY_BONUS = -1.0
-			MODIFIER_PROPERTY_STATS_INTELLECT_BONUS = -1.0
+			MODIFIER_PROPERTY_STATS_STRENGTH_BONUS = 0.0
+			MODIFIER_PROPERTY_STATS_AGILITY_BONUS = 0.0
+			MODIFIER_PROPERTY_STATS_INTELLECT_BONUS = 0.0
 		}
 	}
 	eldritch_augment_strength = 

@@ -9,4 +9,6 @@ enum EDarkCarnivalAchievementCondition : uint32_t
 	EDarkCarnivalAchievementCondition_ReachAbilityLevel = 8,
 	EDarkCarnivalAchievementCondition_WinEggKeeperDoubleOrNothing = 9,
 	EDarkCarnivalAchievementCondition_LastStandingInBigTopBrawl = 10,
+	EDarkCarnivalAchievementCondition_BeatAghanim = 11,
+	EDarkCarnivalAchievementCondition_ReachAghanim = 12,
 };

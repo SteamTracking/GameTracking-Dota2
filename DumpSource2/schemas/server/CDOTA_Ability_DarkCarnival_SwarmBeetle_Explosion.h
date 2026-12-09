@@ -1,0 +1,3 @@
+class CDOTA_Ability_DarkCarnival_SwarmBeetle_Explosion : public CDOTA_Ability_DarkCarnival_MechaDonkey_Explosion
+{
+};

@@ -1065,6 +1065,8 @@
 		//----------------------------------------------------------------
 		"VisionDaytimeRange"		"800"		// Range of vision during day light.
 		"VisionNighttimeRange"		"800"		// Range of vision at night time.
+		
+		"PathfindingSearchDepthScale"	"0.1"
 	}
 	
 	"npc_dota_side_gunner_dc"
@@ -1226,6 +1228,8 @@
 		"VisionDaytimeRange"		"2500"		// Range of vision during day light.
 		"VisionNighttimeRange"		"2500"		// Range of vision at night time.
 
+		"PathfindingSearchDepthScale"	"0.1"
+
 		// Creature Data
 		//----------------------------------------------------------------------------------------------------------------------
 		"Creature"
@@ -1319,6 +1323,8 @@
 		//----------------------------------------------------------------
 		"VisionDaytimeRange"		"2500"		// Range of vision during day light.
 		"VisionNighttimeRange"		"2500"		// Range of vision at night time.
+
+		"PathfindingSearchDepthScale"	"0.1"
 
 		// Creature Data
 		//----------------------------------------------------------------------------------------------------------------------
@@ -1698,13 +1704,33 @@
 			{
 				"Wearable1"
 				{
-					"ItemDef"			"36192" // weapon: Crescent Bow
+					"ItemDef"			"36192"
+				}
+				"Wearable2"
+				{
+					"ItemDef"			"876"
+				}
+				"Wearable3"
+				{
+					"ItemDef"			"877"
+				}
+				"Wearable4"
+				{
+					"ItemDef"			"879"
+				}
+				"Wearable5"
+				{
+					"ItemDef"			"900"
+				}
+				"Wearable6"
+				{
+					"ItemDef"			"906"
 				}
 			}
 
 			"HPGain"			"3500"
 			"ArmorGain"			"1"
-			"MagicResistGain"	"2"
+			"MagicResistGain"	"3"
 		}
 		
 	}
@@ -1812,11 +1838,23 @@
 				{
 					"ItemDef"			"837" // weapon: Tidehunter's Dark Carnival Weapon
 				}
+				"Wearable3"
+				{
+					"ItemDef"			"881"
+				}
+				"Wearable4"
+				{
+					"ItemDef"			"894"
+				}
+				"Wearable4"
+				{
+					"ItemDef"			"31356"
+				}
 			}
 
 			"HPGain"			"1500"
 			"ArmorGain"			"1"
-			"MagicResistGain"	"2"
+			"MagicResistGain"	"3"
 		}
 	}
 
@@ -1894,6 +1932,7 @@
 		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
 
 		"DisableDamageDisplay"		"1"
+		"PathfindingSearchDepthScale"		"0.1"
 	}
 
 	//=================================================================================
@@ -2125,7 +2164,73 @@
 		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
 	}
 
-	
+	"npc_dota_cogliacci_howling_mass"
+	{
+		// General
+		//----------------------------------------------------------------
+		"BaseClass"					"npc_dota_cogliacci_howling_mass"
+		"Model"						"models/heroes/bex/bex_ultimate.vmdl"
+		"SoundSet"					"0"
+		"Level"						"1"
+		"ModelScale" 				"1.75"
+
+		// Armor
+		//----------------------------------------------------------------
+		"ArmorPhysical"				"0"
+		"MagicalResistance"			"0"
+
+		// Attack
+		//----------------------------------------------------------------
+		"AttackCapabilities"		"DOTA_UNIT_CAP_NO_ATTACK"
+		"AttackDamageMin"			"0"
+		"AttackDamageMax"			"0"
+		"AttackRate"				"0"
+		"AttackAnimationPoint"		"0"
+		"AttackAcquisitionRange"	"0"
+		"AttackRange"				"0"
+		"ProjectileModel"			""
+		"ProjectileSpeed"			"0"
+
+		// Bounds
+		//----------------------------------------------------------------
+		"BoundsHullName"			"DOTA_HULL_SIZE_HERO"
+		"RingRadius"				"100"
+		"HealthBarOffset"			"300"
+
+		// Bounty
+		//----------------------------------------------------------------
+		"BountyXP"					"0"
+		"BountyGoldMin"				"0"
+		"BountyGoldMax"				"0"
+		"RewardWeight"				"0"
+
+		// Movement
+		//----------------------------------------------------------------
+		"MovementCapabilities"		"DOTA_UNIT_CAP_MOVE_GROUND"
+		"MovementSpeed"				"650"
+		"MovementTurnRate"			"1.0"
+
+		// Status
+		//----------------------------------------------------------------
+		"StatusHealth"				"1000"
+		"StatusHealthRegen"			"0"
+		"StatusMana"				"1000"
+		"StatusStartingMana"		"1000"
+		"StatusManaRegen"			"0"
+
+		// Vision
+		//----------------------------------------------------------------
+		"VisionDaytimeRange"		"400"
+		"VisionNighttimeRange"		"400"
+
+		// Team
+		//----------------------------------------------------------------
+		"TeamName"					"DOTA_TEAM_GOODGUYS"
+		"CombatClassAttack"			"DOTA_COMBAT_CLASS_ATTACK_BASIC"
+		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_BASIC"
+		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
+	}
+
 	//=================================================================================
 	// Cogliacci
 	//=================================================================================
@@ -2249,7 +2354,7 @@
 			"BossIntroCameraHeight"		"200"
 			"BossIntroCameraBlendDuration"	"1.5"
 			"BossIntroMatchVoiceLine"	"1"
-			"MagicResistGain"	"5"
+			"MagicResistGain"	"6"
 			"ArmorGain"			"2"
 		}
 	}
@@ -2351,11 +2456,23 @@
 				{
 					"ItemDef"			"33972" // misc: Pugna Dark Carnival Gears
 				}
+				"Wearable3"
+				{
+					"ItemDef"			"911"
+				}
+				"Wearable4"
+				{
+					"ItemDef"			"912"
+				}
+				"Wearable5"
+				{
+					"ItemDef"			"33977"
+				}
 			}
 
 			"HPGain"			"1250"
 			"ArmorGain"			"1"
-			"MagicResistGain"	"2"
+			"MagicResistGain"	"3"
 		}
 	}
 
@@ -2386,6 +2503,7 @@
 		"Ability3"					"dark_carnival_morphling_automaton_modes"
 		"Ability4"					"absolute_no_cc"
 		"Ability5"					"no_health_bar"
+		"Ability6"					"dark_carnival_morphling_automaton_tidal_wave"
 
 		// Armor
 		//----------------------------------------------------------------
@@ -2452,13 +2570,21 @@
 			{
 				"Wearable1"
 				{
-					"ItemDef"			"870" // neck: Morphling Persona Neck (gears)
+					"ItemDef"			"870"
+				}
+				"Wearable2"
+				{
+					"ItemDef"			"868"
+				}
+				"Wearable3"
+				{
+					"ItemDef"			"36193"
 				}
 			}
 
 			"HPGain"			"3000"
 			"ArmorGain"			"1"
-			"MagicResistGain"	"2"
+			"MagicResistGain"	"3"
 		}
 	}
 
@@ -2639,6 +2765,79 @@
 	}
 
 	//=================================================================================
+	// Morphling Automaton: Mars Soldier
+	//=================================================================================
+	"npc_dota_dark_carnival_morphling_mars_soldier"
+	{
+		// General
+		//----------------------------------------------------------------
+		"BaseClass"					"npc_dota_creature"
+		"Model"						"models/heroes/mars/mars_soldier.vmdl"
+		"SoundSet"					"Hero_Mars"
+		"Level"						"1"
+		"ModelScale" 				"1"
+		"IgnoreAddSummonedToSelection"	"1"
+
+		// Abilities
+		//----------------------------------------------------------------
+		"Ability1"					"dark_carnival_morphling_automaton_mars_soldier_spear"
+
+		// Armor
+		//----------------------------------------------------------------
+		"ArmorPhysical"				"0"
+		"MagicalResistance"			"0"
+
+		// Attack
+		//----------------------------------------------------------------
+		"AttackCapabilities"		"DOTA_UNIT_CAP_NO_ATTACK"
+		"AttackDamageMin"			"0"
+		"AttackDamageMax"			"0"
+		"AttackRate"				"1"
+		"AttackAnimationPoint"		"0"
+		"AttackAcquisitionRange"	"0"
+		"AttackRange"				"0"
+		"ProjectileModel"			""
+		"ProjectileSpeed"			"0"
+
+		// Bounds
+		//----------------------------------------------------------------
+		"BoundsHullName"			"DOTA_HULL_SIZE_HERO"
+		"HealthBarOffset"			"170"
+
+		// Movement
+		//----------------------------------------------------------------
+		"MovementCapabilities"		"DOTA_UNIT_CAP_MOVE_NONE"
+		"MovementSpeed"				"0"
+		"MovementTurnRate"			"0.5"
+
+		// Bounty
+		//----------------------------------------------------------------
+		"BountyXP"					"0"
+		"BountyGoldMin"				"0"
+		"BountyGoldMax"				"0"
+
+		// Status
+		//----------------------------------------------------------------
+		"StatusHealth"				"1"
+		"StatusHealthRegen"			"0"
+		"StatusMana"				"0"
+		"StatusManaRegen"			"0"
+
+		// Team
+		//----------------------------------------------------------------
+		"TeamName"					"DOTA_TEAM_BADGUYS"
+		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
+
+		// Vision
+		//----------------------------------------------------------------
+		"VisionDaytimeRange"		"0"
+		"VisionNighttimeRange"		"0"
+
+		//Inventory
+		"HasInventory"				"0"
+	}
+
+	//=================================================================================
 	// Axe Automaton
 	//=================================================================================
 	"npc_dota_axe_automaton"
@@ -2740,7 +2939,7 @@
 
 			"HPGain"			"4000"
 			"ArmorGain"			"1"
-			"MagicResistGain"	"2"
+			"MagicResistGain"	"3"
 		}
 	}
 
@@ -2787,6 +2986,7 @@
 		"AttackAnimationPoint"			"0.6"
 		"AttackAcquisitionRange"		"2500"
 		"AttackRange"					"1"
+		"AutoAttacksByDefault"			"0"
 		"ProjectileModel"				""
 		"ProjectileSpeed"				""
 
@@ -2868,7 +3068,7 @@
 
 			"HPGain"			"3300"
 			"ArmorGain"			"1"
-			"MagicResistGain"	"2"
+			"MagicResistGain"	"3"
 		}
 	}
 
@@ -3039,11 +3239,19 @@
 				{
 					"ItemDef"			"840" // arms: Lifestealer Dark Carnival Claws
 				}
+				"Wearable3"
+				{
+					"ItemDef"			"907"
+				}
+				"Wearable4"
+				{
+					"ItemDef"			"31136"
+				}
 			}
 
 			"HPGain"			"850"
 			"ArmorGain"			"1"
-			"MagicResistGain"	"2"
+			"MagicResistGain"	"3"
 		}
 	}
 
@@ -3123,6 +3331,8 @@
 		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
 
 		"HasInventory"			"1"
+
+		"PathfindingSearchDepthScale"		"0.1"
 
 		// Creature Data
 		//----------------------------------------------------------------------------------------------------------------------
@@ -3250,6 +3460,7 @@
 
 		//Inventory
 		"HasInventory"				"0"
+		"PathfindingSearchDepthScale"		"0.1"
 	}
 
 	"npc_dota_exploding_mech_donkey"
@@ -3353,6 +3564,111 @@
 			"DamageGain"		"8"
 			"ArmorGain"			"0"
 			"MoveSpeedGain"		"2"
+		}
+	}
+
+	"npc_dota_exploding_swarm_beetle"
+	{
+		"DarkCarnivalCannotBeElite"	"1"
+		// General
+		//
+		"BaseClass"					"npc_dota_exploding_mech_donkey"	// Class of entity of link to.
+		"Model"						"models/heroes/weaver/weaver_bug.vmdl"	// Model.
+		"SoundSet"					"Creep_Good_Melee"					// Name of sound set.
+		"Level"						"1"
+		"ModelScale"				"3.4"
+		"IsSummoned"				"0"
+		"CanBeDominated"			"0"
+
+		
+		// Abilities
+		//----------------------------------------------------------------
+		
+		"Ability1"					"dark_carnival_swarm_beetle_explosion"			// Ability 1.
+		"Ability2"					""			// Ability 2.
+		"Ability3"					""			// Ability 3.
+		"Ability4"					""			// Ability 4.
+		"Ability5"					""			// Ability 5.
+		"Ability6"					""			// Ability 6 - Extra.
+		"Ability7"					""			// Ability 7 - Extra.
+		"Ability8"					""			// Ability 8 - Extra.
+
+		// Armor
+		//----------------------------------------------------------------
+		"ArmorPhysical"				"0"			// Physical protection.
+		"MagicalResistance"				"100"		// Magical protection.
+
+		// Attack
+		//----------------------------------------------------------------
+		"AttackCapabilities"		"DOTA_UNIT_CAP_NO_ATTACK"
+		"BaseAttackSpeed"			"0"
+		"AttackDamageMin"			"350"		// Damage range min.
+		"AttackDamageMax"			"350"		// Damage range max.
+		"AttackDamageType"			"DAMAGE_TYPE_ArmorPhysical"
+		"AttackRate"				"1.5"		// Speed of attack.
+		"AttackAnimationPoint"		"0.56"		// Normalized time in animation cycle to attack.
+		"AttackAcquisitionRange"	"500"		// Range within a target can be acquired.
+		"AttackRange"				"100"		// Range within a target can be attacked.
+		"ProjectileModel"			""			// Particle system model for projectile.
+		"ProjectileSpeed"			""			// Speed of projectile.
+
+		// Attributes
+		//----------------------------------------------------------------
+		"AttributePrimary"			"DOTA_ATTRIBUTE_STRENGTH"
+		"AttributeBaseStrength"		"0"			// Base strength
+		"AttributeStrengthGain"		"0"			// Strength bonus per level.
+		"AttributeBaseIntelligence"	"0"			// Base intelligence
+		"AttributeIntelligenceGain"	"0"			// Intelligence bonus per level.
+		"AttributeBaseAgility"		"0"			// Base agility
+		"AttributeAgilityGain"		"0"			// Agility bonus per level.
+
+		// Bounds
+		//----------------------------------------------------------------
+		"RingRadius"				"40"
+		"HealthBarOffset"			"150"
+
+		// Bounty
+		//----------------------------------------------------------------
+		"BountyXP"					"10"		// Experience earn.
+		"BountyGoldMin"				"1"		// Gold earned min.
+		"BountyGoldMax"				"1"		// Gold earned max.
+
+		// Bounds
+		//----------------------------------------------------------------
+		"BoundsHullName"			"DOTA_HULL_SIZE_REGULAR"			// Hull type used for navigation/locomotion.
+
+		// Movement
+		//----------------------------------------------------------------
+		"MovementCapabilities"		"DOTA_UNIT_CAP_MOVE_GROUND"			// Type of locomotion - ground, air
+		"MovementSpeed"				"250"		// Speed
+		"MovementTurnRate"			"0.5"		// Turning rate.
+
+		// Status
+		//----------------------------------------------------------------
+		"StatusHealth"				"4"		// Base health.
+		"StatusHealthRegen"			"0"			// Health regeneration rate.
+		"StatusMana"				"0"			// Base mana.
+		"StatusManaRegen"			"0"			// Mana regeneration rate.
+
+		// Team
+		//----------------------------------------------------------------
+		"TeamName"					"DOTA_TEAM_GOODGUYS"			// Team name.
+		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
+		
+		// Vision
+		//----------------------------------------------------------------
+		"VisionDaytimeRange"		"1300"		// Range of vision during day light.
+		"VisionNighttimeRange"		"800"		// Range of vision at night time.
+
+
+		"PathfindingSearchDepthScale"			"0.1"
+
+		"Creature"
+		{
+			"HPGain"			"0"
+			"DamageGain"		"105"
+			"ArmorGain"			"0"
+			"MoveSpeedGain"		"5"
 		}
 	}
 
@@ -3723,6 +4039,8 @@
 		{
 			"party_hat_effect_0"			"particles/econ/events/anniversary_10th/anniversary_10th_hat_ambient_npc_dota_hero_axe.vpcf"
 		}
+		
+		"PathfindingSearchDepthScale"		"0.1"
 	}	
 
 	//=================================================================================
@@ -3800,6 +4118,8 @@
 		"CombatClassAttack"			"DOTA_COMBAT_CLASS_ATTACK_BASIC"
 		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_BASIC"
 		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
+
+		"PathfindingSearchDepthScale"		"0.1"
 
 		// Creature Data
 		//----------------------------------------------------------------------------------------------------------------------
@@ -4210,8 +4530,8 @@
 		// Attack
 		//----------------------------------------------------------------
 		"AttackCapabilities"		"DOTA_UNIT_CAP_NO_ATTACK"
-		"AttackDamageMin"			"185"
-		"AttackDamageMax"			"185"
+		"AttackDamageMin"			"175"
+		"AttackDamageMax"			"175"
 		"AttackRate"				"1.35"
 		"AttackAnimationPoint"		"0.33"
 		"AttackAcquisitionRange"	"600"
@@ -4255,6 +4575,8 @@
 		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_BASIC"
 		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
 
+
+		"PathfindingSearchDepthScale"		"0.2"
 
 		// Creature Data
 		//----------------------------------------------------------------
@@ -4342,6 +4664,8 @@
 		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_BASIC"
 		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
 
+
+		"PathfindingSearchDepthScale"		"0.2"
 
 		// Creature Data
 		//----------------------------------------------------------------
@@ -5829,7 +6153,7 @@
 
 		// Abilities
 		//----------------------------------------------------------------
-		"Ability1"					""
+		"Ability1"					"dark_carnival_event_npc_rubick_portal"
 		"Ability2"					""
 		"Ability3"					""
 
@@ -6360,7 +6684,7 @@
 	//=================================================================================
 	"npc_dota_bug_melee_creep"
 	{
-		"DarkCarnivalTrashRatio"	"0.8"
+		"DarkCarnivalTrashRatio"	"0.4444"
 		// General
 		//
 		"BaseClass"					"npc_dota_creature_dc"	// Class of entity of link to.
@@ -6458,6 +6782,114 @@
 		{
 			"HPGain"			"72"
 			"DamageGain"		"27"
+			"ArmorGain"			"0"
+			"MoveSpeedGain"		"3"
+		}
+	}	
+	
+	//=================================================================================
+	// Bug Melee Creep Giant
+	//=================================================================================
+	"npc_dota_bug_melee_creep_giant"
+	{
+		// General
+		//
+		"BaseClass"					"npc_dota_creature_dc"	// Class of entity of link to.
+		"Model"						"models/creeps/lane_creeps/frogs_and_bugs_dire/frogs_and_bugs_dire_melee_mega.vmdl"	// Model.
+		"SoundSet"					"Creep_Bad_Melee"					// Name of sound set.
+		"Level"						"1"
+		"ModelScale"				"2.2"
+		"IsSummoned"				"0"
+		"CanBeDominated"			"0"
+
+		
+		// Abilities
+		//----------------------------------------------------------------
+		
+		"Ability1"					""			// Ability 1.
+		"Ability2"					""			// Ability 2.
+		"Ability3"					""			// Ability 3.
+		"Ability4"					""			// Ability 4.
+		"Ability5"					""			// Ability 5.
+		"Ability6"					""			// Ability 6 - Extra.
+		"Ability7"					""			// Ability 7 - Extra.
+		"Ability8"					""			// Ability 8 - Extra.
+
+		// Armor
+		//----------------------------------------------------------------
+		"ArmorPhysical"				"0"			// Physical protection.
+		"MagicalResistance"				"0"		// Magical protection.
+
+		// Attack
+		//----------------------------------------------------------------
+		"AttackCapabilities"		"DOTA_UNIT_CAP_MELEE_ATTACK"
+		"BaseAttackSpeed"			"100"
+		"AttackDamageMin"			"90"		// Damage range min.
+		"AttackDamageMax"			"95"		// Damage range max.
+		"AttackDamageType"			"DAMAGE_TYPE_ArmorPhysical"
+		"AttackRate"				"1.5"		// Speed of attack.
+		"AttackAnimationPoint"		"0.56"		// Normalized time in animation cycle to attack.
+		"AttackAcquisitionRange"	"800"		// Range within a target can be acquired.
+		"AttackRange"				"175"		// Range within a target can be attacked.
+		"ProjectileModel"			""			// Particle system model for projectile.
+		"ProjectileSpeed"			""			// Speed of projectile.
+
+		// Attributes
+		//----------------------------------------------------------------
+		"AttributePrimary"			"DOTA_ATTRIBUTE_STRENGTH"
+		"AttributeBaseStrength"		"0"			// Base strength
+		"AttributeStrengthGain"		"0"			// Strength bonus per level.
+		"AttributeBaseIntelligence"	"0"			// Base intelligence
+		"AttributeIntelligenceGain"	"0"			// Intelligence bonus per level.
+		"AttributeBaseAgility"		"0"			// Base agility
+		"AttributeAgilityGain"		"0"			// Agility bonus per level.
+
+		// Bounds
+		//----------------------------------------------------------------
+		"RingRadius"				"70"
+		"HealthBarOffset"			"250"
+
+		// Bounty
+		//----------------------------------------------------------------
+		"BountyXP"					"10"		// Experience earn.
+		"BountyGoldMin"				"1"		// Gold earned min.
+		"BountyGoldMax"				"1"		// Gold earned max.
+		"RewardWeight"				"7"
+
+		// Bounds
+		//----------------------------------------------------------------
+		"BoundsHullName"			"DOTA_HULL_SIZE_REGULAR"			// Hull type used for navigation/locomotion.
+
+		// Movement
+		//----------------------------------------------------------------
+		"MovementCapabilities"		"DOTA_UNIT_CAP_MOVE_GROUND"			// Type of locomotion - ground, air
+		"MovementSpeed"				"175"		// Speed
+		"MovementTurnRate"			"0.5"		// Turning rate.
+
+		// Status
+		//----------------------------------------------------------------
+		"StatusHealth"				"380"		// Base health.
+		"StatusHealthRegen"			"0"			// Health regeneration rate.
+		"StatusMana"				"0"			// Base mana.
+		"StatusManaRegen"			"0"			// Mana regeneration rate.
+
+		// Team
+		//----------------------------------------------------------------
+		"TeamName"					"DOTA_TEAM_GOODGUYS"			// Team name.
+		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
+		
+		// Vision
+		//----------------------------------------------------------------
+		"VisionDaytimeRange"		"1300"		// Range of vision during day light.
+		"VisionNighttimeRange"		"800"		// Range of vision at night time.
+
+
+		"PathfindingSearchDepthScale"			"0.1"
+
+		"Creature"
+		{
+			"HPGain"			"325"
+			"DamageGain"		"60"
 			"ArmorGain"			"0"
 			"MoveSpeedGain"		"3"
 		}
@@ -6766,6 +7198,185 @@
 	}
 
 	//=================================================================================
+	// Slime Launcher
+	//=================================================================================
+	"npc_dota_slime_launcher"
+	{
+		// General
+		//----------------------------------------------------------------
+		"BaseClass"					"npc_dota_slime_launcher"
+		"Model"						"models/creeps/lane_creeps/frogs_and_bugs_dire/frogs_and_bugs_dire_ranged.vmdl"	// Model.
+		"SoundSet"					"Creep_Bad_Range"
+		"Level"						"1"
+		"ModelScale" 				"1.6"
+		"ConsideredHero"			"1"
+
+		// Abilities
+		//----------------------------------------------------------------
+		"Ability1"					"slime_launcher_area_ignite"
+		"Ability2"					""
+		"Ability3"					""
+		"Ability4"					""
+
+		// Armor
+		//----------------------------------------------------------------
+		"ArmorPhysical"				"0"
+		"MagicalResistance"			"25"
+
+		// Attack
+		//----------------------------------------------------------------
+		"AttackCapabilities"		"DOTA_UNIT_CAP_NO_ATTACK"
+		"AttackDamageMin"			"250"
+		"AttackDamageMax"			"275"
+		"AttackRate"				"1.35"
+		"AttackAnimationPoint"		"0.33"
+		"AttackAcquisitionRange"	"600"
+		"AttackRange"				"600"
+		"ProjectileModel"			""
+		"ProjectileSpeed"			"1200"
+
+		// Bounds
+		//----------------------------------------------------------------
+		"RingRadius"				"70"
+		"HealthBarOffset"			"160"
+
+		// Bounty
+		//----------------------------------------------------------------
+		"BountyXP"					"35"
+		"BountyGoldMin"				"20"
+		"BountyGoldMax"				"24"
+		"RewardWeight"				"9"
+
+		// Movement
+		//----------------------------------------------------------------
+		"MovementCapabilities"		"DOTA_UNIT_CAP_MOVE_GROUND"
+		"MovementSpeed"				"200"
+
+		// Status
+		//----------------------------------------------------------------
+		"StatusHealth"				"300"
+		"StatusHealthRegen"			"0.5"
+		"StatusMana"				"350"
+		"StatusManaRegen"			"1"
+		
+		// Vision
+		//----------------------------------------------------------------
+		"VisionDaytimeRange"		"800"
+		"VisionNighttimeRange"		"800"
+
+		// Team
+		//----------------------------------------------------------------
+		"TeamName"					"DOTA_TEAM_BADGUYS"
+		"CombatClassAttack"			"DOTA_COMBAT_CLASS_ATTACK_BASIC"
+		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_BASIC"
+		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
+
+		"PathfindingSearchDepthScale"		"0.1"
+
+		// Creature Data
+		//----------------------------------------------------------------
+		"Creature"
+		{
+			"HPGain"			"240"
+			"DamageGain"		"55"
+			"MoveSpeedGain"		"2"
+		}
+	}
+
+	//=================================================================================
+	// Sandstinger
+	//=================================================================================
+	"npc_dota_sandstinger"
+	{
+		// General
+		//----------------------------------------------------------------
+		"BaseClass"					"npc_dota_sandstinger"
+		"Model"						"models/creeps/sandking_boss/sand_king_boss.vmdl"
+		"SoundSet"					"Sandstinger"
+		"Level"						"12"
+		"ModelScale" 				"2.0"
+		"ConsideredHero"			"1"
+		"IsAncient"					"1"
+
+		"MinimapIcon"				"minimap_enemyicon"
+		"MinimapIconSize"			"275"
+
+		// Abilities
+		//----------------------------------------------------------------
+		"Ability1"					"sandstinger_burrowstrike"
+		"Ability2"					"absolute_no_cc"
+		"Ability3"					"sandstinger_burrow"
+		"Ability4"					"sandstinger_tail_slam"
+		"Ability5"					"sandstinger_stinger"
+
+		// Armor
+		//----------------------------------------------------------------
+		"ArmorPhysical"				"14"
+		"MagicalResistance"			"25"
+
+		// Attack
+		//----------------------------------------------------------------
+		"AttackCapabilities"		"DOTA_UNIT_CAP_NO_ATTACK"
+		"AttackDamageMin"			"1900"
+		"AttackDamageMax"			"2100"
+		"AttackRate"				"2.4"
+		"AttackAnimationPoint"		"0.53"
+		"AttackAcquisitionRange"	"1500"
+		"AttackRange"				"250"
+		"ProjectileModel"			""
+		"ProjectileSpeed"			"0"
+
+		// Bounds
+		//----------------------------------------------------------------
+		"BoundsHullName"			"DOTA_HULL_SIZE_REGULAR"
+		"RingRadius"				"200"
+		"HealthBarOffset"			"400"
+
+		// Bounty
+		//----------------------------------------------------------------
+		"BountyXP"					"0"
+		"BountyGoldMin"				"0"
+		"BountyGoldMax"				"0"
+		"RewardWeight"				"180"
+
+		// Movement
+		//----------------------------------------------------------------
+		"MovementCapabilities"		"DOTA_UNIT_CAP_MOVE_GROUND"
+		"MovementSpeed"				"310"
+		"MovementTurnRate"			"0.5"
+
+		// Status
+		//----------------------------------------------------------------
+		"StatusHealth"				"66000"
+		"StatusHealthRegen"			"0"
+		"StatusMana"				"500"
+		"StatusManaRegen"			"5"
+
+		// Vision
+		//----------------------------------------------------------------
+		"VisionDaytimeRange"		"800"
+		"VisionNighttimeRange"		"800"
+
+		// Team
+		//----------------------------------------------------------------
+		"TeamName"					"DOTA_TEAM_BADGUYS"
+		"CombatClassAttack"			"DOTA_COMBAT_CLASS_ATTACK_BASIC"
+		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_BASIC"
+		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
+
+		"PathfindingSearchDepthScale"		"0.1"
+
+		// Creature Data
+		//----------------------------------------------------------------
+		"Creature"
+		{
+			"HPGain"					"4000"
+			"DamageGain"				"288"
+			"MoveSpeedGain"			"2"
+		}
+	}
+
+	//=================================================================================
 	// Cosmic Horror
 	//=================================================================================
 	"npc_dota_dark_carnival_cosmic_horror"
@@ -6871,6 +7482,7 @@
 			"DamageGain"		"23"
 			"ArmorGain"			"0"
 			"MoveSpeedGain"		"3"
+			"MaterialGroup"		"2"
 		}
 	}
 
@@ -7127,8 +7739,8 @@
 		// Attack
 		//----------------------------------------------------------------
 		"AttackCapabilities"		"DOTA_UNIT_CAP_MELEE_ATTACK"
-		"AttackDamageMin"			"550"
-		"AttackDamageMax"			"575"
+		"AttackDamageMin"			"525"
+		"AttackDamageMax"			"550"
 		"AttackRate"				"1.7"
 		"AttackAnimationPoint"		"0.5714"
 		"AttackAcquisitionRange"	"600"
@@ -7222,8 +7834,8 @@
 		// Attack
 		//----------------------------------------------------------------
 		"AttackCapabilities"		"DOTA_UNIT_CAP_MELEE_ATTACK"
-		"AttackDamageMin"			"475"
-		"AttackDamageMax"			"500"
+		"AttackDamageMin"			"400"
+		"AttackDamageMax"			"425"
 		"AttackRate"				"1.25"
 		"AttackAnimationPoint"		"0.56"
 		"AttackAcquisitionRange"	"600"
@@ -7276,7 +7888,7 @@
 		"Creature"
 		{
 			"HPGain"					"1000"
-			"DamageGain"				"85"
+			"DamageGain"				"75"
 			"ArmorGain"					"0"
 			"MoveSpeedGain"				"2"
 		}
@@ -7317,8 +7929,8 @@
 		// Attack
 		//----------------------------------------------------------------
 		"AttackCapabilities"		"DOTA_UNIT_CAP_MELEE_ATTACK"
-		"AttackDamageMin"			"900"
-		"AttackDamageMax"			"1000"
+		"AttackDamageMin"			"925"
+		"AttackDamageMax"			"1025"
 		"AttackRate"				"1.4"
 		"AttackAnimationPoint"		"0.5"
 		"AttackAcquisitionRange"	"600"
@@ -7347,7 +7959,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"20000"
+		"StatusHealth"				"18500"
 		"StatusHealthRegen"			"0"
 		"StatusMana"				"0"
 		"StatusManaRegen"			"0"
@@ -7586,6 +8198,8 @@
 		//----------------------------------------------------------------
 		"TeamName"					"DOTA_TEAM_NEUTRALS"							// Team name.
 		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
+
+		"PathfindingSearchDepthScale"		"0.1"
 
 		// Creature Data
 		//----------------------------------------------------------------
@@ -7851,7 +8465,7 @@
 			"BossIntroCameraBlendDuration"	"1.5"
 			"BossIntroMatchVoiceLine"	"1"
 			"ArmorGain"			"2"
-			"MagicResistGain"	"5"
+			"MagicResistGain"	"6"
 		}
 	}
 
@@ -8125,8 +8739,8 @@
 		// Attack
 		//----------------------------------------------------------------
 		"AttackCapabilities"		"DOTA_UNIT_CAP_MELEE_ATTACK"
-		"AttackDamageMin"			"425"
-		"AttackDamageMax"			"450"
+		"AttackDamageMin"			"400"
+		"AttackDamageMax"			"425"
 		"AttackRate"				"1.5"
 		"AttackAnimationPoint"		"0.6"
 		"AttackAcquisitionRange"	"2500"
@@ -8289,6 +8903,8 @@
 		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_BASIC"
 		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
 
+		"PathfindingSearchDepthScale"	"0.2"
+
 		// Creature Data
 		//----------------------------------------------------------------
 		"Creature"
@@ -8380,6 +8996,8 @@
 		"CombatClassAttack"			"DOTA_COMBAT_CLASS_ATTACK_BASIC"
 		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_BASIC"
 		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
+
+		"PathfindingSearchDepthScale"		"0.2"
 
 		// Creature Data
 		//----------------------------------------------------------------
@@ -8494,6 +9112,8 @@
 		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_BASIC"
 		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
 
+		"PathfindingSearchDepthScale"		"0.2"
+
 		// Creature Data
 		//----------------------------------------------------------------
 		"Creature"
@@ -8603,6 +9223,8 @@
 		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_BASIC"
 		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
 
+		"PathfindingSearchDepthScale"	"0.1"
+
 		// Creature Data
 		//----------------------------------------------------------------
 		"Creature"
@@ -8627,6 +9249,117 @@
 				"Wearable4"
 				{
 					"ItemDef"			"8795" // belt: Sleeves of the Merqueen
+				}
+			}
+		}
+	}
+
+	//=================================================================================
+	// Naga Siren
+	//=================================================================================
+	"npc_dota_dark_carnival_naga_siren"
+	{
+		// General
+		//----------------------------------------------------------------
+		"BaseClass"					"npc_dota_dark_carnival_naga_siren"
+		"Model"						"models/heroes/siren/siren.vmdl"
+		"SoundSet"					"DarkCarnival.NagaSiren"
+		"Level"						"12"
+		"ModelScale" 				"1.1"
+		"ConsideredHero"			"1"
+
+		"MinimapIcon"				"minimap_enemyicon"
+		"MinimapIconSize"			"150"
+
+		// Abilities
+		//----------------------------------------------------------------
+		"Ability1"					"dark_carnival_naga_siren_ensnare"
+
+		// Armor
+		//----------------------------------------------------------------
+		"ArmorPhysical"				"0"
+		"MagicalResistance"			"0"
+
+		// Attack
+		//----------------------------------------------------------------
+		"AttackCapabilities"		"DOTA_UNIT_CAP_MELEE_ATTACK"
+		"AttackDamageMin"			"350"
+		"AttackDamageMax"			"355"
+		"AttackRate"				"1.5"
+		"AttackAnimationPoint"		"0.5"
+		"AttackAcquisitionRange"	"800"
+		"AttackRange"				"150"
+		"ProjectileModel"			""
+		"ProjectileSpeed"			"0"
+
+		// Bounds
+		//----------------------------------------------------------------
+		"BoundsHullName"			"DOTA_HULL_SIZE_REGULAR"
+		"RingRadius"				"50"
+		"HealthBarOffset"			"200"
+
+		// Bounty
+		//----------------------------------------------------------------
+		"BountyXP"					"0"
+		"BountyGoldMin"				"0"
+		"BountyGoldMax"				"0"
+		"RewardWeight"				"4"
+
+		// Movement
+		//----------------------------------------------------------------
+		"MovementCapabilities"		"DOTA_UNIT_CAP_MOVE_GROUND"
+		"MovementSpeed"				"175"
+		"MovementTurnRate"			"0.5"
+
+		// Status
+		//----------------------------------------------------------------
+		"StatusHealth"				"2175"
+		"StatusHealthRegen"			"0"
+		"StatusMana"				"0"
+		"StatusManaRegen"			"0"
+
+		// Vision
+		//----------------------------------------------------------------
+		"VisionDaytimeRange"		"800"
+		"VisionNighttimeRange"		"800"
+
+		// Team
+		//----------------------------------------------------------------
+		"TeamName"					"DOTA_TEAM_BADGUYS"
+		"CombatClassAttack"			"DOTA_COMBAT_CLASS_ATTACK_BASIC"
+		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_BASIC"
+		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
+
+		"PathfindingSearchDepthScale"		"0.1"
+
+		// Creature Data
+		//----------------------------------------------------------------
+		"Creature"
+		{
+			"HPGain"					"175"
+			"DamageGain"				"25"
+			"MoveSpeedGain"				"2"
+			"AttachWearables"
+			{
+				"Wearable1"
+				{
+					"ItemDef"			"17946" // armor: The Leech Queen Armor
+				}
+				"Wearable2"
+				{
+					"ItemDef"			"17947" // head: The Leech Queen Head
+				}
+				"Wearable3"
+				{
+					"ItemDef"			"17948" // offhand: The Leech Queen Off-Hand
+				}
+				"Wearable4"
+				{
+					"ItemDef"			"17949" // legs: The Leech Queen Legs
+				}
+				"Wearable5"
+				{
+					"ItemDef"			"17950" // weapon: The Leech Queen Weapon
 				}
 			}
 		}
@@ -8709,6 +9442,8 @@
 		"CombatClassAttack"			"DOTA_COMBAT_CLASS_ATTACK_BASIC"
 		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_BASIC"
 		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
+
+		"PathfindingSearchDepthScale"	"0.1"
 
 		// Creature Data
 		//----------------------------------------------------------------
@@ -8816,6 +9551,8 @@
 		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_BASIC"
 		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
 
+		"PathfindingSearchDepthScale"	"0.1"
+
 		// Creature Data
 		//----------------------------------------------------------------
 		"Creature"
@@ -8898,6 +9635,8 @@
 		"CombatClassAttack"			"DOTA_COMBAT_CLASS_ATTACK_BASIC"
 		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_BASIC"
 		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
+
+		"PathfindingSearchDepthScale"	"0.1"
 
 		// Creature Data
 		//----------------------------------------------------------------
@@ -9106,7 +9845,7 @@
 		"Model"						"models/creeps/darkreef/gaoler/darkreef_gaoler.vmdl"
 		"SoundSet"					"Hero_Ogre"
 		"GameSoundsFile"			"soundevents/game_sounds_creeps.vsndevts"
-		"Level"						"1"
+		"Level"						"12"
 		"ModelScale" 				"1.5"
 		"ConsideredHero"			"1"
 		"IsAncient"					"1"
@@ -9119,19 +9858,19 @@
 		//----------------------------------------------------------------
 		"Ability1"					"dark_carnival_gaoler_melee_smash"
 		"Ability2"					"dark_carnival_gaoler_shock"
-		"Ability3"					"dark_carnival_gaoler_passive"
+		"Ability3"					""
 		"Ability4"					"absolute_no_cc"
 
 		// Armor
 		//----------------------------------------------------------------
-		"ArmorPhysical"				"35"
+		"ArmorPhysical"				"12"
 		"MagicalResistance"			"0"
 
 		// Attack
 		//----------------------------------------------------------------
 		"AttackCapabilities"		"DOTA_UNIT_CAP_NO_ATTACK"
-		"AttackDamageMin"			"150"
-		"AttackDamageMax"			"200"
+		"AttackDamageMin"			"2750"
+		"AttackDamageMax"			"3000"
 		"AttackRate"				"1.5"
 		"AttackAnimationPoint"		"0.3"
 		"AttackAcquisitionRange"	"900"
@@ -9150,7 +9889,7 @@
 		"BountyXP"					"0"
 		"BountyGoldMin"				"0"
 		"BountyGoldMax"				"0"
-		"RewardWeight"				"50"
+		"RewardWeight"				"36"
 
 		// Movement
 		//----------------------------------------------------------------
@@ -9160,7 +9899,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"4500"
+		"StatusHealth"				"13250"
 		"StatusHealthRegen"			"0"
 		"StatusMana"				"2500"
 		"StatusManaRegen"			"5"
@@ -9183,8 +9922,8 @@
 		//----------------------------------------------------------------
 		"Creature"
 		{
-			"HPGain"					"1350"
-			"DamageGain"				"55"
+			"HPGain"					"762"
+			"DamageGain"				"212"
 			"MoveSpeedGain"				"2"
 		}
 	}
@@ -9266,6 +10005,7 @@
 		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
 
 		"DisableDamageDisplay"		"1"
+		"PathfindingSearchDepthScale"	"0.1"
 	}
 
 	//=================================================================================
@@ -9459,6 +10199,8 @@
 		"CombatClassAttack"			"DOTA_COMBAT_CLASS_ATTACK_BASIC"
 		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_BASIC"
 		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
+		
+		"PathfindingSearchDepthScale"	"0.1"
 	}
 
 	//=================================================================================
@@ -9722,12 +10464,12 @@
 		// Movement
 		//----------------------------------------------------------------
 		"MovementCapabilities"		"DOTA_UNIT_CAP_MOVE_GROUND"
-		"MovementSpeed"				"350"
+		"MovementSpeed"				"330"
 		"MovementTurnRate"			"0.5"
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"4200"
+		"StatusHealth"				"3850"
 		"StatusHealthRegen"			"0"
 		"StatusMana"				"0"
 		"StatusManaRegen"			"0"
@@ -9941,6 +10683,8 @@
 		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_BASIC"
 		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
 
+		"PathfindingSearchDepthScale"		"0.1"
+
 		// Creature Data
 		//----------------------------------------------------------------
 		"Creature"
@@ -9984,8 +10728,8 @@
 		// Attack
 		//----------------------------------------------------------------
 		"AttackCapabilities"		"DOTA_UNIT_CAP_NO_ATTACK"
-		"AttackDamageMin"			"375"
-		"AttackDamageMax"			"450"
+		"AttackDamageMin"			"350"
+		"AttackDamageMax"			"425"
 		"AttackRate"				"1.7"
 		"AttackAnimationPoint"		"0.4"
 		"AttackAcquisitionRange"	"1000"
@@ -10222,6 +10966,8 @@
 		//----------------------------------------------------------------
 		"VisionDaytimeRange"		"800"
 		"VisionNighttimeRange"		"600"
+		
+		"PathfindingSearchDepthScale"		"0.1"
 	}
 
 	"npc_dota_dark_carnival_relic_proximity_mine"
@@ -10339,6 +11085,8 @@
 		//----------------------------------------------------------------
 		"VisionDaytimeRange"		"800"
 		"VisionNighttimeRange"		"600"
+		
+		"PathfindingSearchDepthScale"		"0.1"
 	}
 
 	"npc_dota_clinkz_skeleton_archer_dc"
@@ -10408,6 +11156,7 @@
 		"VisionNighttimeRange"		"800"
 
 		"HasInventory"				"0"
+		"PathfindingSearchDepthScale"		"0.1"
 	}
 
 	//=================================================================================================================
@@ -10455,6 +11204,7 @@
 		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_BASIC"
 		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
 		"HasInventory"				"0"
+		"PathfindingSearchDepthScale"	"0.1"
 	}
 
 	//=================================================================================================================
@@ -10493,6 +11243,7 @@
 		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_BASIC"
 		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_WARD"
 		"HasInventory"				"0"
+		"PathfindingSearchDepthScale"	"0.1"
 	}
 	"npc_dota_dc_gyrocopter_wingman"
 	{
@@ -10521,13 +11272,15 @@
 		"StatusHealthRegen"			"0"
 		"StatusMana"				"0"
 		"StatusManaRegen"			"0"
-		"VisionDaytimeRange"		"900"
-		"VisionNighttimeRange"		"900"
+		"VisionDaytimeRange"		"0"
+		"VisionNighttimeRange"		"0"
 		"TeamName"					"DOTA_TEAM_GOODGUYS"
 		"CombatClassAttack"			"DOTA_COMBAT_CLASS_ATTACK_BASIC"
 		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_BASIC"
 		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_WARD"
 		"HasInventory"				"0"
+		"PathfindingSearchDepthScale"	"0.1"
+
 		"Creature"
 		{
 			"AttachWearables"
@@ -10590,6 +11343,7 @@
 		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_BASIC"
 		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
 		"HasInventory"				"0"
+		"PathfindingSearchDepthScale"		"0.1"
 	}
 
 	//=================================================================================================================
@@ -10625,6 +11379,7 @@
 		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_BASIC"
 		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_WARD"
 		"HasInventory"				"0"
+		"PathfindingSearchDepthScale"		"0.1"
 	}
 
 	//=================================================================================================================
@@ -10660,6 +11415,7 @@
 		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_BASIC"
 		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_WARD"
 		"HasInventory"				"0"
+		"PathfindingSearchDepthScale"		"0.1"
 	}
 
 	"npc_dota_dc_ursa_cub"
@@ -10702,6 +11458,8 @@
 		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_BASIC"
 		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
 		"HasInventory"				"0"
+		"PathfindingSearchDepthScale"		"0.1"
+
 		"Creature"
 		{
 		}
@@ -10796,9 +11554,10 @@
 		
 		// Vision
 		//----------------------------------------------------------------
-		"VisionDaytimeRange"		"5000"
-		"VisionNighttimeRange"		"5000"
+		"VisionDaytimeRange"		"0"
+		"VisionNighttimeRange"		"0"
 
 		"DisableDamageDisplay"		"1"
+		"PathfindingSearchDepthScale"		"0.1"
 	}
 }

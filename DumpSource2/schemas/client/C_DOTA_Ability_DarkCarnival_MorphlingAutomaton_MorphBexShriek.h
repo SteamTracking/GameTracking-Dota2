@@ -1,0 +1,3 @@
+class C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphBexShriek : public C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_Morph
+{
+};

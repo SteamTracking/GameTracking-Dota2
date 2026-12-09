@@ -23,6 +23,7 @@ class CDOTA_DarkCarnival_GameMode : public CDOTABaseGameMode
 	int32 m_nCombatXPRolledOverIntoRound;
 	CNetworkUtlVectorBase< CHandle< CDOTA_BaseNPC > > m_vecBosses;
 	CNetworkUtlVectorBase< CHandle< CDOTA_BaseNPC > > m_vecStolenItemCarriers;
+	CNetworkUtlVectorBase< CHandle< CDOTA_BaseNPC > > m_vecPointerEventNPCs;
 	CNetworkUtlVectorBase< CHandle< CDOTA_BaseNPC > > m_vecStaggeringUnits;
 	CNetworkUtlVectorBase< CHandle< CDOTA_Item > > m_vecStolenItems;
 	CUtlVectorEmbeddedNetworkVar< DarkCarnivalEliteObjective_t > m_vecEliteObjectives;
@@ -31,6 +32,7 @@ class CDOTA_DarkCarnival_GameMode : public CDOTABaseGameMode
 	float32 m_flBossIntroCameraYaw;
 	bool m_bBossIntroCameraYawOverride;
 	float32 m_flBossIntroCameraBlendDuration;
+	bool m_bBossIntroCameraHeld;
 	bool m_bBossCinematicShowBossBar;
 	GameTime_t m_flBossIntroStartTime;
 	VectorWS m_vIntroCameraPosition;
@@ -51,6 +53,7 @@ class CDOTA_DarkCarnival_GameMode : public CDOTABaseGameMode
 	bool m_bPostGameReportValid;
 	bool m_bPostGameVictory;
 	bool m_bPostGameFirstFormVictory;
+	bool m_bPostGameReachedAghanim;
 	int32 m_nPostGameRoundsPlayed;
 	int32 m_nPostGameAscensionLevel;
 	int32 m_nEnemiesKilledThisGame;

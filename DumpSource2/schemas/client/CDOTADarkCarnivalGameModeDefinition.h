@@ -130,6 +130,8 @@ class CDOTADarkCarnivalGameModeDefinition
 	DarkCarnivalItemPool_t m_LimitedTimeOfferItems;
 	// MPropertyDescription = "Augment tools that Limited Time Offers roll from"
 	DarkCarnivalItemPool_t m_LimitedTimeOfferAugmentTools;
+	// MPropertyDescription = "Buying a Limited Time Offer item when neither it nor any of its upgrades are in the hero's item pool adds one upgrade to that pool. Items with multiple upgrades choose it from here, keyed by item name"
+	CUtlOrderedMap< CUtlString, DarkCarnivalLimitedTimeOfferUpgrades_t > m_mapLimitedTimeOfferUpgrades;
 	CUtlOrderedMap< EDarkCarnivalLimitedTimeSlotType, float32 > m_mapLimitedTimeSlotTypeToWeight;
 	// MPropertyDescription = "Price discount percent applied to Limited Time Offers"
 	float32 m_flLimitedTimeOfferPriceDiscount;
@@ -144,6 +146,12 @@ class CDOTADarkCarnivalGameModeDefinition
 	// MPropertyDescription = "Minimum base item cost for Limited Time Offer pool items after m_nLimitedTimeOfferLateRoundStart"
 	int32 m_nLimitedTimeOfferLateRoundMinItemCost; // = 1000
 	int32 m_nAirlockTimeLimit; // = 60
+	// MPropertyDescription = "Icon shown in the overhead pointer above an event NPC the player has not talked to yet, keyed by unit name"
+	CUtlOrderedMap< CUtlString, CPanoramaImageName > m_mapEventNPCPointerIcons;
+	// MPropertyDescription = "Particle shown in the overhead pointer above an event NPC the player has not talked to yet"
+	CResourceNameTyped< CWeakHandle< InfoForResourceTypeIParticleSystemDefinition > > m_EventNPCPointerParticle;
+	// MPropertyDescription = "Replaces m_EventNPCPointerParticle on the event NPC rewarded for completing an optional objective"
+	CResourceNameTyped< CWeakHandle< InfoForResourceTypeIParticleSystemDefinition > > m_EventNPCPointerObjectiveRewardParticle;
 	CUtlVector< CUtlString > m_vecRoundNameLocTokens;
 	float32 m_flPreviousAirlockZapGracePeriod; // = 10
 	float32 m_flPreviousAirlockZapInterval; // = 1
@@ -152,6 +160,34 @@ class CDOTADarkCarnivalGameModeDefinition
 	CUtlVector< float32 > m_vecAirlockButtonTimerDurations;
 	// MPropertyDescription = "Seconds left on the airlock button timer when players not on the button are warned, once per airlock"
 	int32 m_nAirlockButtonTimerWarningSeconds; // = 10
+	// MPropertyDescription = "Creature levels enemies spawned by an airlock flood gain on top of their normal round level"
+	int32 m_nAirlockFloodBonusLevels; // = 1
+	// MPropertyDescription = "Seconds between airlock flood spawns"
+	float32 m_flAirlockFloodSpawnInterval; // = 5
+	// MPropertyDescription = "Ascension 0: base move speed for Roshan"
+	float32 m_flAscensionZeroRoshanBaseMoveSpeed; // = 200
+	// MPropertyDescription = "Ascension 0: rounds before this one remove m_nAirlockFloodBonusLevels from airlock flood enemies and add m_flAscensionZeroAirlockFloodBonusSpawnInterval to the flood spawn interval"
+	int32 m_nAscensionZeroNoAirlockFloodLevelUpEncounters; // = 3
+	// MPropertyDescription = "Ascension 0: seconds added to m_flAirlockFloodSpawnInterval during the first m_nAscensionZeroNoAirlockFloodLevelUpEncounters rounds"
+	float32 m_flAscensionZeroAirlockFloodBonusSpawnInterval; // = 5
+	// MPropertyDescription = "Ascension 0: number of combat rounds, from the first, that get m_flAscensionZeroEnemyCountPct"
+	int32 m_nAscensionZeroReducedEnemyCombatRounds; // = 3
+	// MPropertyDescription = "Ascension 0: enemy count percentage change for the first m_nAscensionZeroReducedEnemyCombatRounds combat rounds"
+	float32 m_flAscensionZeroEnemyCountPct; // = -10
+	// MPropertyDescription = "Seconds an event round waits for players before forcing its setup to start"
+	float32 m_flEventRoundSetupTimeout; // = 45
+	// MPropertyDescription = "Seconds after an event round completes before heroes are pushed toward the airlock"
+	float32 m_flEventRoundCompleteTimeout; // = 15
+	// MPropertyDescription = "Seconds after m_flEventRoundCompleteTimeout runs out before heroes are forced into the airlock"
+	float32 m_flEventRoundCompleteForceTeleportDelay; // = 3
+	// MPropertyDescription = "Minimum speed of the leap that throws heroes into the airlock"
+	float32 m_flAirlockLeapMinSpeed; // = 2000
+	// MPropertyDescription = "Longest the airlock leap may take. Longer leaps go faster than m_flAirlockLeapMinSpeed to fit"
+	float32 m_flAirlockLeapMaxDuration; // = 1.5
+	// MPropertyDescription = "Acceleration of the airlock leap"
+	float32 m_flAirlockLeapAcceleration; // = 8000
+	// MPropertyDescription = "Seconds after a boss round's setup starts, or its hidden door opens, before the boss fight starts on its own"
+	float32 m_flBossStartTimeout; // = 10
 	int32 m_nMaxEnemiesAlive;
 	// MPropertyDescription = "Clown-equivalent trash the holdout keeps alive. Split evenly across the trash types seen this run, each share scaled by the unit's DarkCarnivalTrashRatio. A type is refilled when it drops below half its share"
 	int32 m_nHoldoutTrashAliveTarget;
@@ -243,6 +279,8 @@ class CDOTADarkCarnivalGameModeDefinition
 	int32 m_nBossRewardThresholdCount; // = 3
 	// MPropertyDescription = "Health percent at which a boss in a round with m_bBossesBecomeElite gains its elite type"
 	int32 m_nBossEliteHealthPct; // = 50
+	// MPropertyDescription = "Elite types each boss can roll when it becomes elite, keyed by boss unit name. Bosses not listed never become elite"
+	CUtlOrderedMap< CUtlString, DarkCarnivalBossEliteTypes_t > m_mapBossEliteTypes;
 	// MPropertyDescription = ""
 	float32 m_flIncreasedWeightForAbilityAffixPerAffix; // = 1
 	// MPropertyDescription = ""
@@ -298,8 +336,6 @@ class CDOTADarkCarnivalGameModeDefinition
 	int32 m_nInnateMeleeDamageBlockPerLevel; // = 2
 	// MPropertyDescription = "Added to the innate melee damage block per hero level for every ascension level"
 	int32 m_nInnateMeleeDamageBlockPerLevelPerAscension; // = 1
-	// MPropertyDescription = "Cost of the first paid shop re-roll"
-	int32 m_nRerollStartingCost;
 	// MPropertyDescription = "Added to the re-roll cost for every paid re-roll made this game"
 	int32 m_nRerollEscalatingCost;
 	// MPropertyDescription = "Multiplied by the square of the paid re-rolls made this game and added to the re-roll cost"

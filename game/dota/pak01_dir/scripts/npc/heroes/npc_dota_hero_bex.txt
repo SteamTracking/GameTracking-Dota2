@@ -1,0 +1,870 @@
+"DOTAHeroes"
+{
+	"npc_dota_hero_bex"
+	{
+		"Model"				"models/heroes/bex/bex_base.vmdl"
+		"IdleExpression"		"scenes/bex_bogg/bex_bogg_exp_idle_01.vcd"
+		"SoundSet"			"Hero_Bex"
+		"PickSound"			"bex_spawn_03"
+		"BanSound"			"bex_bogg_bex_anger_11"
+		"Enabled"			"1"
+		"ExperimentalEnabled"	"1"
+		"HeroPool1"			"1"
+		"HeroPool2"			"1"
+		"HeroUnlockOrder"	"0"
+		"Role"				"Support,Disabler,Initiator,Pusher,Durable"
+		"Rolelevels"		"2,2,2,1,1"
+		"Complexity"		"2"
+		"Team"				"Good"
+		"HeroID"			"150"
+		"HeroOrderID"		"128"
+		"BotImplemented"		"0"
+		"ModelScale"			"1.0"
+		"VersusScale"			"1.0"
+		"LoadoutScale"			"1.0"
+		"SpectatorLoadoutScale" "1"
+		"HeroGlowColor"			"0 50 247"
+		"CMEnabled"				"0"
+		"workshop_guide_name"		"Bex"
+		"new_player_enable"			"0"
+		"LastHitChallengeRival"		"npc_dota_hero_bounty_hunter"
+		"HeroSelectSoundEffect"		"Hero_Bex.Pick"
+		"GibType"		"default"
+		"Ability1"		"bex_cosmic_horrors"
+		"Ability2"		"bex_eldritch_grasp"
+		"Ability3"		"bex_shriek"
+		"Ability4"		"bex_tendril"
+		"Ability5"		"bex_shriek_stop"
+		"Ability6"		"bex_howling_mass"
+		"Ability7"		"bex_engorge"
+		"Ability8"		"bex_madness"
+		"Ability9"		"generic_hidden"
+
+		"AbilityDraftAbilities"
+		{
+			"Ability1"		"bex_cosmic_horrors"
+			"Ability2"		"bex_eldritch_grasp"
+			"Ability3"		"bex_shriek"
+			"Ability4"		"bex_howling_mass"
+		}
+		
+		"Ability10"		"special_bonus_unique_bex_cosmic_horrors_cooldown"
+		"Ability11"		"special_bonus_unique_bex_eldritch_grasp_radius"
+		"Ability12"		"special_bonus_unique_bex_cosmic_horrors_health"
+		"Ability13"		"special_bonus_unique_bex_howling_mass_cooldown"
+		"Ability14"		"special_bonus_unique_bex_madness_magic_resist_debuff_per_stack"
+		"Ability15"		"special_bonus_unique_bex_engorge_shield_per_hero"
+		"Ability16"		"special_bonus_unique_bex_horror_haste"
+		"Ability17"		"special_bonus_unique_bex_madness_debuff_duration"
+
+		"ArmorPhysical"		"-1"
+		"StatusHealthRegen"		"1"
+		"AttackCapabilities"		"DOTA_UNIT_CAP_RANGED_ATTACK"
+		"AttackDamageMin"		"21"
+		"AttackDamageMax"		"25"
+		"BaseAttackSpeed"		"100"
+		"AttackRate"		"1.700000"
+		"AttackAnimationPoint"		"0.45"
+		"AttackAcquisitionRange"	"800"
+		"AttackRange"				"600"
+		"HasAggressiveStance"		"1"
+		"ProjectileModel"			"particles/units/heroes/hero_bex/bex_attack.vpcf"
+		"ProjectileSpeed"			"900"
+		"AttributePrimary"			"DOTA_ATTRIBUTE_INTELLECT"
+		"AttributeBaseStrength"		"20"
+		"AttributeStrengthGain"		"2.4"
+		"AttributeBaseAgility"		"18"
+		"AttributeAgilityGain"		"2.2"
+		"AttributeBaseIntelligence"	"26"
+		"AttributeIntelligenceGain"	"3.6"
+		"MovementSpeed"			"295"
+		"BoundsHullName"		"DOTA_HULL_SIZE_HERO"
+		"RenderablePortrait"
+		{
+		}
+		"MovementSpeedActivityModifiers"
+		{
+			"walk"		"0"
+			"run"		"320"
+			"run_fast"	"345"
+		}
+		"animation_transitions"
+		{
+			"ACT_DOTA_RUN"
+			{
+				"regular"		"0.600000"
+				"aggressive"		"0.6"
+			}
+			"ACT_DOTA_IDLE"
+			{
+				"regular"		"0.80000"
+				"aggressive"		"0.8"
+			}
+		}
+		"AttackSpeedActivityModifiers"
+		{
+			"fast"		"200"
+		}
+		"particle_folder"		"particles/units/heroes/hero_bex"
+		"precache"
+		{
+			"model_folder"			"models/heroes/bex"
+		}
+		"GameSoundsFile"		"soundevents/game_sounds_heroes/game_sounds_bex.vsndevts"
+		"VoiceFile"				"soundevents/voscripts/game_sounds_vo_bex_bogg.vsndevts"
+		"ItemSlots"
+		{
+			"0"
+			{
+				"SlotIndex"		"0"
+				"SlotName"		"ambient_effects"
+				"SlotText"		"#LoadoutSlot_Ambient_Effects"
+				"DisplayInLoadout"		"0"
+			}
+			"9"
+			{
+				"SlotIndex"		"9"
+				"SlotName"		"hero_effigy"
+				"SlotText"		"#LoadoutSlot_HeroEffigy"
+			}
+		}
+
+		"AbilityDefinitions"
+		{
+			//=================================================================================================================
+			// Ability: Bex Shriek
+			//=================================================================================================================
+			"bex_shriek"
+			{
+				// General
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_MOVEMENT | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK"
+				"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
+				"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+				"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
+				//"AbilitySound"					"Hero_Snapfire.MortimerBlob.Launch"
+				"LinkedAbility"					"bex_shriek_stop"
+				"TooltipSummaryProperties"		"AbilityDuration;projectile_count;damage;madness"
+
+				// Casting
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityCastRange"				"1100"
+				"AbilityCastPoint"				"0.3"
+				"AbilityCastAnimation"			"ACT_DOTA_CHANNEL_ABILITY_3"
+
+				// Damage
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
+
+				// Time		
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityDuration"				"4.0"
+				"AbilityChannelTime"			"4.0"
+
+				// Cost
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityManaCost"				"100 110 120 130"
+
+				// Special
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityValues"
+				{
+					"AbilityCooldown"
+					{
+						"value"					"21 18 15 12"
+					}
+
+					"projectile_count"					"20"
+					"projectile_speed"					"1500"
+					"projectile_width_start"
+					{
+						"value"	"80"
+					}
+					"projectile_width_end"
+					{
+						"value"	"300"
+						"affected_by_aoe_increase"	"1"
+					}
+					"damage"
+					{
+						"value"				"10 20 30 40"	// NOTE: update tooltip value below
+						"special_bonus_unique_bex_shriek_damage"	"+8"
+					}
+					"damage_per_second_tooltip"		"50 100 150 200"
+					"madness"
+					{
+						"value"				"4.0"			// NOTE: update tooltip value below
+						//"special_bonus_unique_bex_shriek_madness"	"+2"
+					}
+					"madness_per_second_tooltip"	"20"
+
+					"projectile_vision"		"200"
+					"turn_rate"				"70"
+
+					"permanent_radial_shriek"
+					{
+						"value"														"0"
+						//"special_bonus_unique_bex_shriek_permanent_radial_shriek"	"+1"
+					}
+					"radial_blast_penalty"
+					{
+						"value"					"0"
+						"display_type"			"kDebuffPercentage"
+					}
+					"radial_blast_speed"				"750"
+					"radial_blast_radius"
+					{
+						"value"							"550"
+						"affected_by_aoe_increase"	"1"
+					}
+					"radial_blast_wave_thickness"		"150"
+
+					"shuffle_parameter_blend_per_second"	"3"
+				}
+			}
+
+			//=================================================================================================================
+			// Bex: Shriek Stop
+			//=================================================================================================================
+			"bex_shriek_stop"
+			{
+				// General
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+				"LinkedAbility"					"bex_shriek"
+		
+				// Casting
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityCastPoint"				"0.0 0.0 0.0 0.0"
+				"AbilityCastAnimation"			"ACT_INVALID"
+
+				// Time		
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityCooldown"				"0.5"
+			}
+
+			//=================================================================================================================
+			// Bex: The Howling Mass
+			//=================================================================================================================
+			"bex_howling_mass"
+			{
+				// General
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+				"AbilityType"					"ABILITY_TYPE_ULTIMATE"
+				//"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
+				"SpellDispellableType"			"SPELL_DISPELLABLE_NO"
+				"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
+				"FightRecapLevel"				"2"
+				//"AbilitySound"					"Hero_Lycan.Shapeshift.Cast"
+				"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_4"
+				//"TooltipSummaryProperties"		"duration;shield_base;damage_radius;damage_per_second;madness_per_second"
+				"HasShardUpgrade"				"1"
+
+				"SubAbilityNames"				"bex_engorge"
+
+				"AbilityDraftExtraAbilities"
+				{
+					"bex_tendril"	"scepter"
+				}
+
+				// Cost
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityManaCost"				"200 275 350"		
+
+				// Casting
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityCastPoint"				"1.0"
+
+				// Time		
+				//-------------------------------------------------------------------------------------------------------------
+
+				// Special
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityValues"
+				{
+					"AbilityCooldown"
+					{	
+						"value"															"110 100 90"
+						"special_bonus_unique_bex_howling_mass_cooldown"				"-15"
+					}
+			
+					"transform_duration"										"0.5"
+
+					"duration"
+					{
+						"value"													"12 13 14"
+						"special_bonus_unique_bex_howling_mass_duration"			"+3"
+					}
+
+					"shield_base"
+					{
+						"value"					"600 1200 1800"
+						"special_bonus_unique_bex_howling_mass_shield_base"		"+550"
+					}
+					"status_resistance"
+					{
+						"value"				"0"
+						"special_bonus_unique_bex_howling_mass_status_resistance"	"+20"
+					}
+					"slow_resistance"		"100"
+
+					"max_velocity"						"550.0"
+					"constant_movement_force"			"500"
+					"tentacle_cooldown"					"0.3"
+					"tentacle_min_distance"				"300.0"
+					"tentacle_max_distance"				"800.0"
+					"tentacle_duration"					"3.0"
+					"tentacle_pull_delay"				"0.2"
+					"tentacle_strength_ramp_time"		"0.4"
+					"tentacle_spring_k"					"5.0"
+					"tentacle_initial_rest_length_mult"	"0.25"
+					"resistance_coefficient"					"0.0100"
+					"resistance_coefficient_while_engorging"	"0.0800"
+					"resistance_power"					"2.0"
+					"mass_while_engorging"				"8.0"
+			
+					"break_distance"					"425"
+
+					"horror_release_interval"
+					{
+						"value"						"0"
+						"special_bonus_shard"		"0.05"
+					}
+					"horror_release_threshold"
+					{
+						"value"						"0"
+						"special_bonus_shard"		"300"
+					}
+
+					"knockback_self_duration"			"0.3"
+					"knockback_self_distance"			"200"
+					"knockback_self_height"				"0"
+
+					"damage_tick_rate"					"0.25"
+					"damage_per_second"					"100 140 180"
+					"damage_radius"
+					{
+						"value"							"250"
+						"affected_by_aoe_increase"		"1"
+					}
+					"madness_per_second"				"18 20 22"
+
+					"tree_destroy_radius"				"250"
+
+					"permanent_radial_shriek"
+					{
+						"value"														"0"
+						//"special_bonus_unique_bex_shriek_permanent_radial_shriek"	"+1"
+					}
+
+					"model_scale_animate_time"			"0.2"
+				}
+			}
+
+			//=================================================================================================================
+			// Bex: Engorge
+			//=================================================================================================================
+			"bex_engorge"
+			{
+				// General
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_SHOW_IN_GUIDES"
+				"AbilityType"					"ABILITY_TYPE_ULTIMATE"
+				"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
+				"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+				"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"		
+				"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
+				"SpellDispellableType"			"SPELL_DISPELLABLE_NO"
+				"FightRecapLevel"				"2"
+				"TooltipSummaryProperties"		"engorge_duration;radius;engorge_damage;engorge_madness"
+
+				// Stats
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityCastPoint"				"0.3"
+				"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_3"
+
+				"AbilityManaCost"				"100"
+				"AbilityCooldown"				"13 9 5"
+
+				// Special
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityValues"
+				{
+					"radius"
+					{
+						"value"							"350"
+						"affected_by_aoe_increase"		"1"
+					}
+
+					"engorge_duration"					"2.0"
+					"engorge_damage"
+					{
+
+						"value"							"150 225 300"
+						"DamageTypeTooltip"				"DAMAGE_TYPE_MAGICAL"
+					}
+					
+					"engorge_madness"					"25"
+
+					"knockback_reduction"
+					{
+						"value"							"40"
+						"display_type"					"kBuffPercentage"
+					}
+
+					"knockback_enemy_angle_variance"	"60"
+					"knockback_enemy_duration"			"0.5"
+					"knockback_enemy_distance"			"250"
+					"knockback_enemy_height"			"300"
+					"knockback_magnitude_variance"		"0.6"
+
+					"modelscale"						"30"
+
+					"break_distance"					"425"
+
+					"shield_per_hero"
+					{
+						"value"												"0"
+						"special_bonus_unique_bex_engorge_shield_per_hero"	"350"
+					}
+				}
+			}
+
+			//=================================================================================================================
+			// Ability: Bex Cosmic Horrors
+			//=================================================================================================================
+			"bex_cosmic_horrors"
+			{
+				// General
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE"
+				"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"	
+				"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
+				"SpellDispellableType"			"SPELL_DISPELLABLE_YES"
+				"FightRecapLevel"				"1"
+				//"AbilitySound"					"Hero_VengefulSpirit.MagicMissile"
+				"TooltipSummaryProperties"		"impact_damage;root_duration;horror_health;horror_damage_tooltip;madness_on_hit"
+		        "HasShardUpgrade"               "1"
+
+				"SubAbilityNames"				"bex_cosmic_horrors_unit"
+
+				// Casting
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_1"
+				"AbilityCastRange"				"900"
+				"AbilityCastPoint"				"0.3"
+		
+				// Cost
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityManaCost"				"90 110 130 150"
+
+				// Special
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityValues"
+				{
+					"AbilityCooldown"
+					{
+						"value"					"16"
+						"special_bonus_unique_bex_cosmic_horrors_cooldown"	"-2"
+					}
+
+					"projectile_width"			"0"
+					"min_range"					"200"
+					"projectile_travel_time"	"0.75"
+					"secondary_projectile_time_min"	"0.3"
+					"secondary_projectile_time_max"	"0.7"
+					"horror_split_range_min"	"150"
+					"horror_split_range_max"	"250"
+					"horror_eject_range_min"	"250"
+					"horror_eject_range_max"	"400"
+					"horror_overshoot_range"	"150"
+					"projectile_vision"			"400"
+
+					"impact_radius"
+					{
+						"value"					"275"
+						"affected_by_aoe_increase"	"1"
+					}
+					"impact_damage"				"50 75 100 125"
+					"impact_madness"			"8"
+					"root_duration"				"1.0 1.5 2.0 2.5"
+
+					"horrors_per_hero"
+					{
+						"value"															"1"
+						"special_bonus_unique_bex_cosmic_horrors_horrors_per_hero"		"+1"
+					}
+
+					"horror_split_on_death"
+					{
+						"value"						"0"
+						"special_bonus_shard"		"+1"
+					}
+					"horror_health"
+					{
+						"value"						"110 160 210 260"
+						"special_bonus_unique_bex_cosmic_horrors_health"	"+175"
+					}
+					"horror_lesser_health_percent"
+					{
+						"value"						"0"
+						"special_bonus_shard"		"+50"
+					}
+					"horror_resistance_share_percent"	"50"
+			
+					"horror_damage_tooltip"
+					{
+						"value"						"18 24 30 36"
+						"special_bonus_unique_bex_horror_damage"	"+20"
+						"DamageTypeTooltip"			"DAMAGE_TYPE_MAGICAL"
+					}
+					"horror_damage_min"
+					{
+						"value"						"16 22 28 34"
+						"special_bonus_unique_bex_horror_damage"	"+20"
+					}
+					"horror_damage_max"
+					{
+						"value"						"20 26 32 38"
+						"special_bonus_unique_bex_horror_damage"	"+20"
+					}
+					"horror_lesser_damage_percent"
+					{
+						"value"						"0"
+						"special_bonus_shard"		"+50"
+					}
+
+			
+					"horror_xp_bounty"				"5"
+					"horror_gold_bounty_min"		"8"
+					"horror_gold_bounty_max"		"10"
+					"horror_lesser_bounty_percent"
+					{
+						"value"						"0"
+						"special_bonus_shard"		"+50"
+					}
+					"horror_speed"
+					{
+						"value"						"350 360 370 380"
+						"special_bonus_unique_bex_horror_haste"	"+100"
+					}
+					"horror_attack_speed"
+					{
+						"value"						"0"
+						"special_bonus_unique_bex_horror_haste"	"+100"
+					}
+					"horror_lifetime"
+					{
+						"value"						"14"
+						"special_bonus_unique_bex_horror_lifetime"	"+5"
+						"special_bonus_shard"		"+5"
+					}
+					"horror_search_radius"			"2000"
+
+					"madness_on_hit"					"4"
+					"horror_lesser_madness_on_hit"		"2"
+
+					"building_damage_multiplier"		"25"
+				}
+			}
+
+			//=================================================================================================================
+			// Bex: Cosmic Horror Unit
+			//=================================================================================================================
+			"bex_cosmic_horrors_unit"
+			{
+				"BaseClass"						"generic_hidden"
+				"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+				"AbilityTextureName"			"bex_cosmic_horrors"
+				"MaxLevel"						"0"
+				"AbilityManaCost"				"0"
+			}
+
+			//=================================================================================================================
+			// Bex: Eldritch Grasp
+			//=================================================================================================================
+			"bex_eldritch_grasp"
+			{
+				// General
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_AOE"
+				"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"	
+				"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+				"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC | DOTA_UNIT_TARGET_BUILDING | DOTA_UNIT_TARGET_OTHER"
+				"AbilityUnitTargetFlags"		"DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
+				"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
+				"SpellDispellableType"			"SPELL_DISPELLABLE_NO"
+				"FightRecapLevel"				"1"
+				"AbilitySound"					"Hero_Warlock.ShadowWordCastGood"
+				//"TooltipSummaryProperties"		"duration;pull_damage;move_slow_max_pct;madness_per_second"
+				//"HasScepterUpgrade"				"1"
+
+				// Casting
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityCastPoint"				"0.0"
+				"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_2"
+				"AbilityCastGestureSlot"		"DEFAULT"
+
+				// Cost
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityManaCost"				"80 90 100 110"		
+		
+				// Cast Range
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityCastRange"				"700"
+
+				// Stats
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityModifierSupportValue"	"0.0"	// Modifier just does damage/healing
+		
+				// Special
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityValues"
+				{
+					"AbilityCooldown"
+					{
+						"value"					"26 22 18 14"
+						"special_bonus_unique_bex_eldritch_grasp_cooldown"	"-4"
+					}
+
+					"think_interval"					"0.1"
+					"duration"							"3.0"
+					"tentacle_range"
+					{
+						"value"						"425 475 525 575"
+						"special_bonus_unique_bex_eldritch_grasp_radius"	"+50"
+						"affected_by_aoe_increase"	"1"
+					}
+					"latch_range"
+					{
+						"value"						"650 700 750 800"
+						"special_bonus_unique_bex_eldritch_grasp_radius"	"+50"
+						"affected_by_aoe_increase"	"1"		
+					}
+					"damage_per_second"					"10 15 20 25"
+					"madness_per_second"				"4"
+					"latch_first_tick_delay"			"0.25"
+					"latch_tick_count"				"6"
+					"tentacle_pull_to_range"			"150"
+					"pull_speed"						"1800"
+					"pull_damage"						"60 90 120 150"
+					"pull_madness"						"14"
+					"max_pull_time"						"2.0"
+					"stun_duration"
+					{
+						"value"												"0.0"
+						//"special_bonus_unique_blob_pseudopod_curse_stun"	"+1.0"
+					}		
+					"attackspeed_slow"
+					{
+						"value"													"0"
+						"special_bonus_unique_bex_eldritch_grasp_attack_slow"	"90"
+					}
+
+					"slow_pct"						"25 30 35 40"
+
+					"pull_break_distance"			"425"
+
+					//"leash"
+					//{
+					//	"value"						"0"
+					//	"special_bonus_scepter"		"+1"
+					//}
+				}
+			}	
+
+			//=================================================================================================================
+			// Bex: Madness
+			//=================================================================================================================
+			"bex_madness"
+			{
+				"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN"
+				"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
+				"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
+				"SpellDispellableType"			"SPELL_DISPELLABLE_YES_STRONG"
+				"MaxLevel"						"1"
+				"Innate"						"1"
+				"IsBreakable"					"1"
+				//"HasScepterUpgrade"				"1"
+
+				// Special
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityValues"
+				{
+					"max_madness"						"100"
+					"debuff_duration"
+					{
+						"value"							"2.5"
+						//"special_bonus_scepter"			"+0.5"
+						"special_bonus_unique_bex_madness_debuff_duration"	"+1.0"
+					}
+
+					"madness_recovery_delay"			"6.0"
+					"madness_recovery_rate"				"20.0"
+					"madness_on_hit"
+					{
+						"value"						"5"
+						"hero_levelup"				"+1"
+						"levelup_interval"			"3"
+					}
+					"victim_madness_on_hit"			"10"
+
+					"force_attack_buffer"				"200"
+
+					"attack_speed"
+					{
+						"value"							"150"
+						//"hero_levelup"					"+5"
+						//"levelup_interval"				"1"
+					}
+					"attack_range_bonus"				"150"
+					"attack_damage_pct"					"35"
+					"attack_range_min"					"600"
+					"bonus_magic_damage"
+					{
+						"value"							"20"
+						"hero_levelup"					"+8"
+						"levelup_interval"				"1"
+						//"special_bonus_scepter"			"+50"
+					}
+			
+					"movement_speed_pct"
+					{
+						"value"						"35"
+					}
+
+					"tick_interval"						"0.05"
+
+					"magic_resist_debuff_per_stack"
+					{
+						"value"																"0"
+						"special_bonus_unique_bex_madness_magic_resist_debuff_per_stack"	"0.2"
+					}
+
+					"fake_self_attack_lifetime"		"0.8"
+
+					"ability_draft_spell_damage_madness"	"3"
+
+					"display_overhead_numbers"		"1"
+					"display_health_bar_fx"			"1"
+				}
+			}
+
+			//=================================================================================================================
+			// Bex: Tendril
+			//=================================================================================================================
+			"bex_tendril"
+			{
+				// General
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_SHOW_IN_GUIDES | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+				"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
+				"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
+				"AbilitySound"					"Hero_Pugna.NetherWard"
+				"MaxLevel"						"1"
+				"IsGrantedByScepter"			"1"
+
+				// Casting
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityCastPoint"				"0.3"
+
+				// Time		
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityCooldown"				"60"
+				"AbilityDuration"				"22"
+
+				// Cost
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityManaCost"				"250"
+				"AbilityCastRange"				"900"
+				"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_5"
+
+				// Special
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityValues"
+				{
+					"tentacle_health"				"60"
+					"hits_to_destroy_tooltip"		"15"
+					"initial_cooldown"				"1.5"
+					"attack_rate_tooltip"			"1.5"
+					"damage"						"350"
+					"attack_range"					"800"
+					"madness_on_hit"				"15"
+					"slow_duration"					"0.25"
+					"slow_pct"						"-100"
+					"spawn_projectile_speed"		"2000"
+				}
+			}
+
+			//=================================================================================================================
+			// Bex: Tendril Strike
+			//=================================================================================================================
+			"bex_tendril_strike"
+			{
+				// General
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_POINT"
+				"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
+				"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+				"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
+				"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
+				"MaxLevel"						"1"
+				"AbilityTextureName"			"bex_tendril"
+
+				// Casting
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityCastAnimation"			"ACT_DOTA_ATTACK"
+				"AbilityCastGestureSlot"		"DEFAULT"
+				"AbilityCastPoint"				"0.36"
+				"AnimationIgnoresModelScale"    "1"
+
+				// Cost
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityManaCost"				"0"
+				"AbilityCastRange"				"800"
+				"AbilityCooldown"				"1.5"
+
+				// Special
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityValues"
+				{
+					"strike_radius"
+					{
+						"value"						"150"
+						"affected_by_aoe_increase"	"1"
+					}
+					
+					"strike_cast_range"				"800"
+				}
+			}
+
+			"special_bonus_unique_bex_howling_mass_cooldown"
+			{
+				// General
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+				"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+				"BaseClass"						"special_bonus_base"
+			}
+
+			"special_bonus_unique_bex_horror_damage"
+			{
+				// General
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+				"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+				"BaseClass"						"special_bonus_base"
+			}
+
+			"special_bonus_unique_bex_horror_haste"
+			{
+				// General
+				//-------------------------------------------------------------------------------------------------------------
+				"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+				"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+				"BaseClass"						"special_bonus_base"
+			}
+		}
+	}
+}

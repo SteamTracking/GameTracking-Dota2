@@ -48,12 +48,12 @@ class DarkCarnivalGameModeModifier_t
 	DarkCarnivalExtraModifierParams_t m_ExtraModifierParams;
 	// MPropertyGroupName = "Elite"
 	// MPropertySuppressExpr = "m_eModifierType != ModifierTypeElite"
-	// MPropertyDescription = "Bosses in rounds with m_bBossesBecomeElite can roll this elite type when they become elite"
-	bool m_bAllowedOnBosses;
-	// MPropertyGroupName = "Elite"
-	// MPropertySuppressExpr = "m_eModifierType != ModifierTypeElite"
 	// MPropertyDescription = "Trash enemies (DarkCarnivalTrashRatio > 0) can roll this elite type when they become elite. Trash elites only roll types with this set"
 	bool m_bAllowedOnTrash;
+	// MPropertyGroupName = "Elite"
+	// MPropertySuppressExpr = "m_eModifierType != ModifierTypeElite"
+	// MPropertyDescription = "Lowest ascension level this elite type can be rolled. Ascension 0 is difficulty 1"
+	int32 m_nEliteRequiredAscension;
 	// MPropertyGroupName = "Eldritch"
 	// MPropertySuppressExpr = "m_eModifierType != ModifierTypeEldritch"
 	// MPropertyDescription = "Which offers this modifier can be rolled onto: door prize and Crumpy souvenirs, or shop augments"

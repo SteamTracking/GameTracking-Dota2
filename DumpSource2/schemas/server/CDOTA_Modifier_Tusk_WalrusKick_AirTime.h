@@ -6,6 +6,7 @@ class CDOTA_Modifier_Tusk_WalrusKick_AirTime : public CDOTA_Buff
 	float32 m_flOldPitch;
 	QAngle m_qRotation;
 	int32 m_nRotations;
+	bool m_bMotionInterrupted;
 	Vector m_vDirection;
 	float32 m_flEndTime;
 	float32 push_length;

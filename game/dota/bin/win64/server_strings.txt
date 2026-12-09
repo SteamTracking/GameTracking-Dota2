@@ -532,6 +532,7 @@
 #DOTA_Tutorial_TaskFailed
 #DOTA_VoiceTextBanned_Reports
 #DOTA_VoiceTextBanned_Reports_Avoid_Overflow
+#DarkCarnival_AghanimReviveCrystal
 #DarkCarnival_AttributeTome
 #DarkCarnival_AttributeTomeForTeam
 #DarkCarnival_AttributeTomeUniversal
@@ -553,14 +554,18 @@
 #DarkCarnival_FinalBlowEliteNoSurname
 #DarkCarnival_GainedLife
 #DarkCarnival_KilledByCreature
+#DarkCarnival_KilledByCreatureNoLives
 #DarkCarnival_KilledByElite
+#DarkCarnival_KilledByEliteNoLives
 #DarkCarnival_KilledByEliteNoSurname
+#DarkCarnival_KilledByEliteNoSurnameNoLives
 #DarkCarnival_LifeForTeam
 #DarkCarnival_MysteryBox_BoxBusy
 #DarkCarnival_MysteryBox_GoldForTeam
 #DarkCarnival_MysteryBox_NoTriesLeft
 #DarkCarnival_ReceivedRandomAffix
 #DarkCarnival_ReceivedSouvenir
+#DarkCarnival_RubickTrade
 #DarkCarnival_StageObjective_ClaimDoorPrize
 #DarkCarnival_StageObjective_DefeatBoss
 #DarkCarnival_StageObjective_GetBackstage
@@ -607,6 +612,7 @@
 #dota_hud_error_cant_cast_on_ally
 #dota_hud_error_cant_cast_on_ancient
 #dota_hud_error_cant_cast_on_considered_hero
+#dota_hud_error_cant_cast_on_courier
 #dota_hud_error_cant_cast_on_creep
 #dota_hud_error_cant_cast_on_creep_not_player_controlled
 #dota_hud_error_cant_cast_on_enemy
@@ -751,9 +757,12 @@
 #npc_dota_dark_carnival_funhouse_event_npc_ogre_magi_random_gold
 #npc_dota_dark_carnival_funhouse_event_npc_ogre_magi_random_gold_Description
 #npc_dota_dark_carnival_funhouse_event_npc_rubick_buy_%s
+#npc_dota_dark_carnival_funhouse_event_npc_rubick_give_item
 #npc_dota_dark_carnival_funhouse_event_npc_scrappy_scrap
 #npc_dota_dark_carnival_funhouse_event_npc_scrappy_scrap_Description
 #npc_dota_dark_carnival_funhouse_event_npc_scroll_dealer
+#npc_dota_dark_carnival_funhouse_event_npc_scroll_dealer_cleanse_tool
+#npc_dota_dark_carnival_funhouse_event_npc_scroll_dealer_cleanse_tool_description
 #npc_dota_dark_carnival_funhouse_event_npc_scroll_dealer_random_affix
 #npc_dota_dark_carnival_funhouse_event_npc_scroll_dealer_random_affix_description
 #npc_dota_dark_carnival_funhouse_event_npc_scroll_dealer_upgrade_tool
@@ -1122,6 +1131,10 @@
 %s landmarks offset (%.2f %2.f %.2f) ang (%.2f %.2f %.2f)\n
 %s limited time offer augment tools
 %s limited time offer items
+%s limited time offer upgrades: %s for hero %s is not an upgrade of %s
+%s limited time offer upgrades: hero %s for item %s is not valid
+%s limited time offer upgrades: item %s is not in m_LimitedTimeOfferItems
+%s limited time offer upgrades: item %s is not valid
 %s missing AbilityDraftAbilities\n
 %s missing from scenes.vcdlist_c\n
 %s overrides identical base gameevent in '%s'\n
@@ -1429,12 +1442,15 @@
 %s: invalid Collision Group attribute %s\n
 %s: invalid Interacts As attribute %s\n
 %s: invalid Interacts With attribute %s\n
+%s: no Dark Carnival enemies found in the encounter definitions\n
+%s: no airlock overflow spot for round %d\n
 %s: no living enemy Dark Carnival creature under the cursor\n
 %s: non-conforming:  cl(%s) -> sv(%s)\n
 %s: removed %d offsets from array\n
 %s: removed change %s, %s %s\n
 %s: requires a comma-separated list of hero names\n
 %s: resources loaded in %.3f sec\n
+%s: spawned %s\n
 %s: summary:\n
 %s: unexpected parameter format for InputSetBodyGroup. Had %s, expected <bodygroupname,partnumber>\n
 %s: unexpected parameter type %s, expected a CString\n
@@ -3015,6 +3031,7 @@
 .?AV?$CEntitySpawner@VCDOTA_DarkCarnival_HeroCannonballTarget@@@@
 .?AV?$CEntitySpawner@VCDOTA_DarkCarnival_OptionalObjectiveLogic@@@@
 .?AV?$CEntitySpawner@VCDOTA_DarkCarnival_Pickup@@@@
+.?AV?$CEntitySpawner@VCDOTA_DarkCarnival_PressurePlate@@@@
 .?AV?$CEntitySpawner@VCDOTA_DarkCarnival_RollingGlobeBall@@@@
 .?AV?$CEntitySpawner@VCDOTA_DeathProphet_Exorcism_Spirit@@@@
 .?AV?$CEntitySpawner@VCDOTA_Hero_Recorder@@@@
@@ -3089,6 +3106,7 @@
 .?AV?$CEntitySpawnerBase@VCDOTA_DarkCarnival_HeroCannonballTarget@@@@
 .?AV?$CEntitySpawnerBase@VCDOTA_DarkCarnival_OptionalObjectiveLogic@@@@
 .?AV?$CEntitySpawnerBase@VCDOTA_DarkCarnival_Pickup@@@@
+.?AV?$CEntitySpawnerBase@VCDOTA_DarkCarnival_PressurePlate@@@@
 .?AV?$CEntitySpawnerBase@VCDOTA_DarkCarnival_RollingGlobeBall@@@@
 .?AV?$CEntitySpawnerBase@VCDOTA_DeathProphet_Exorcism_Spirit@@@@
 .?AV?$CEntitySpawnerBase@VCDOTA_Hero_Recorder@@@@
@@ -3763,6 +3781,29 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Beastmaster_WildAxes@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Beastmaster_WildAxes_Intrinsic@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_BerserkerTroll_Break@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Bex_CosmicHorrorBehavior@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Bex_CosmicHorrors_Rooted@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Bex_EldritchGrasp@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Bex_EldritchGrasp_Latch@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Bex_EldritchGrasp_Pull@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Bex_Engorge@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Bex_Engorge_Victim@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Bex_HowlingMass@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Bex_HowlingMass_Ejection_Knockback@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Bex_HowlingMass_HorrorRetaliate_Tracker@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Bex_HowlingMass_Transform@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Bex_Howling_Mass_ForceUltDeathAnim@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Bex_Madness_Debuff@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Bex_Madness_Debuff_Attack_Logic@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Bex_Madness_Debuff_ProjectileOverride@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Bex_Madness_Intrinsic@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Bex_Madness_Tracker@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Bex_Shriek@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Bex_Shriek_Radial@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Bex_TendrilBehavior@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Bex_TendrilDeath@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Bex_TendrilSlow@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Bex_UnstoppableMadness_DC@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_BigThunderLizard_Frenzy@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_BigThunderLizard_Slam@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_BigThunderLizard_Slam_Thinker@@@@
@@ -4046,11 +4087,14 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DC_Trickster_Cloak_Fade@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DaggerOfRistul_Buff@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Dagon@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_AbilityAttackDamage@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Aghanim_CrystalAttack_Active@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Aghanim_CrystalAttack_Debuff@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Aghanim_DefeatUnkillable@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Aghanim_Passive@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Aghanim_PortalSpawnEffect@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Aghanim_ReviveCrystal@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Aghanim_ReviveCrystal_Prisoner@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Aghanim_SpellSwap@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Aghanim_SpellSwap_Crystal@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Aghanim_StaffBeams_Debuff@@@@
@@ -4088,11 +4132,16 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_ChannelOutpost_Channeling@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Cogliacci_BorrowedTimeFX@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Cogliacci_BounceBall@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Cogliacci_BounceBurnThinker@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Cogliacci_BounceBurnTick@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Cogliacci_BoxChase@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Cogliacci_BoxPrisoner@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Cogliacci_BoxSlide@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Cogliacci_ClownVictoryPose@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Cogliacci_Defeat@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Cogliacci_EldritchDeath@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Cogliacci_EndingUnkillable@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Cogliacci_HowlingMass@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Cogliacci_ImpalementDagger@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Cogliacci_Passive@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Cogliacci_RespawnBox@@@@
@@ -4105,6 +4154,7 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Cogliacci_StolenItems@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Cogliacci_SummonBox@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Cogliacci_SummonBoxThrow@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Cogliacci_Transformation@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Cogliacci_TransformationHeal@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Cogliacci_UnicycleEscalation@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Cogliacci_UnicycleMove@@@@
@@ -4135,21 +4185,45 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Burning@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Burning_Aura@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Burning_Burn@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Clumsy@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Clumsy_Net@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Clumsy_Net_Incoming@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Decay@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Decay_Aura@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Decay_Recovery@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Disable@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Disable_Debuff@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Disable_Wave@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Explosive@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Explosive_Thinker@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Flicker@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Freezing@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Freezing_Frostbite@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Freezing_Slow@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Frenzy@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Frenzy_Aura@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Glimmer@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Glimmer_Invisible@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Meteoric@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Meteoric_Land@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Meteoric_Thinker@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Revival@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Revival_Reviving@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Revival_Skeleton@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Shell@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Shell_Counterspell@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Shock@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Shock_Bolt_Thinker@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Shock_Slow@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Shock_Thinker@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Stone@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Stone_Facing@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Stone_Gaze@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Stone_Stone@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Swarm@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Swarm_Copy@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Unstable@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Elite_Unstable_Fuse@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_EnableMotionControl@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Escort_CrystalMined@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Escort_Waypoint@@@@
@@ -4212,6 +4286,7 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_AgiMode@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_BerserkersRage@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_BerserkersRageMaim@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_BexShriek@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_BlastOffLeap@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_BullbellyBlitz@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_ChakramSpiral@@@@
@@ -4231,12 +4306,22 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_EarthshockThinker@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_Fervor@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_FervorForm@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_FocusFire@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_FocusFireShot@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_FortunesEndRoot@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_FreezingField@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_FreezingFieldSlow@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_GhostShipWake@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_GhostShipWakeSlow@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_HomingMissile@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_IonShellZone@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_MadnessAttackLogic@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_MadnessDebuff@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_MadnessProjectileOverride@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_MadnessTimeout@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_MadnessTracker@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_MarsSoldier@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_MarsSpearVolley@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_Morph@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_MorphHoodwinkSharpshooterAim@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_MorphSnapfireScatterblastAim@@@@
@@ -4258,11 +4343,13 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_SparkWraithThinker@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_SpellTargetWatch@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_StarStormThinker@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_Starbreaker@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_StrAdaptiveStrikeThinker@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_StrMode@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_TheCallingSilence@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_TheCallingSlow@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_TheCallingThinker@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_TidalWavePush@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_UrsaOverpower@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_VenomousGalePoison@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_WaveformInvulnerable@@@@
@@ -4274,6 +4361,8 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MysteryBox_Silence@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MysteryBox_Tries@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_MysteryBox_Watching@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_NagaSiren_EnsnareRoot@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_NagaSiren_EnsnareThinker@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_NyxAssassin_Impale@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_NyxAssassin_ImpaleTargeted@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_NyxAssassin_SpikedCarapace@@@@
@@ -4321,6 +4410,7 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_RollingGlobe_OnBall@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_RollingGlobe_Thinker@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_Roshan_Moving@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_RubickPortalTravel@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_RunActivityModifier@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_ScrollOfAghanim@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_ShopDiscount@@@@
@@ -4355,6 +4445,7 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_SvenAutomaton_Stormbolt_Hide@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_SvenAutomaton_WarcryOrbit@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_SvenAutomaton_WarcryOrbit_Shield_DamageModel@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_SwarmBeetle_Explosion@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_TelportThenDelete@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_TendrilOfBeyond_Death@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DarkCarnival_TendrilOfBeyond_Passive@@@@
@@ -4445,6 +4536,7 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Dark_Willow_Pixie_Dust@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_DataDriven@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Dawnbreaker_BreakOfDawn@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Dawnbreaker_BreakOfDawn_DC@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Dawnbreaker_Celestial_Hammer_Caster@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Dawnbreaker_Celestial_Hammer_Movement@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Dawnbreaker_Celestial_Hammer_Thinker@@@@
@@ -5077,8 +5169,12 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_Crown@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_Cyclone@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_Acorn_Shot_Tome@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_AghanimScepter@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_AmbientSorcery@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_AmbientSorcery_Effect@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_Apex@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_Arcanists_Armor@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_Arcanists_Armor_Barrier@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_Ballista@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_Bandits_Arbalest@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_BearCloak@@@@
@@ -5095,6 +5191,7 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_Crusaders_Sabatons@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_Demolitionists_Boots@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_Devils_Will@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_Devils_Will_Mark@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_ElvenTunic@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_Enchanted_Quiver@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_Explosive_Spring@@@@
@@ -5164,6 +5261,11 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_Trickster_Cloak@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_Trident@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_Vambrace@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_Vermillion_Robe@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_Vermillion_Robe_Armor_Aura@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_Vermillion_Robe_Flames@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_Vindicators_Axe@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_Vindicators_Axe_Berserk@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_WandOfTheBrine@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_WandOfTheBrine_Bubble@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DC_WatchersGaze@@@@
@@ -5199,6 +5301,8 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_BladeDance_SwiftSlash_Invulnerability@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_BladedFletchettes@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_BlastfireWraith@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_BloatedBilesac@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_BloatedBilesac_Slow@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_BlockOfCheese@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_BloodyStew@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_BombasticOrdnance@@@@
@@ -5219,6 +5323,7 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_CausticFinale@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_CausticFinale_Venom@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_CelestialSaddle@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_CelestialSaddle_Haste@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_ChaoticSacrifice@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_ChillingCane@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_CladdishCutlass@@@@
@@ -5235,9 +5340,12 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_Curiosity@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_Curiosity_Counter@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_Curiosity_Temporary@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_CurseWhistle@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_CurseWhistle_Lifesteal@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_DamathryxBelt@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_DamathryxBelt_Heal@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_DancingDragon@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_DancingDragon_Strike@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_DarkRiftScythe@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_DeadeyeFlintlocks@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_DeathWard@@@@
@@ -5261,13 +5369,16 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_EmberfallGauntlets_Burn@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_EnchantressWisp@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_EnchantressWisps@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_EngorgersOrb@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_ExecutionersWhetstone@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_FalseProphetsManuscripts@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_FalseProphetsManuscripts_Buff@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_FatalBonds@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_FatalBonds_Bond@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_FatespinnersThreads@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_FertileWraps@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_FireRemnant@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_FireRemnant_Immolation@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_FireRemnant_Remnant@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_FireRemnant_Travel@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_FlakBombs@@@@
@@ -5283,7 +5394,9 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_FrostboundCompass@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_FrostyLocket@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_GatlingCore@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_GleamingHammer@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_GoblinsGreed@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_GoblinsGreed_Gold@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_GorgonsGem@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_GravediggersCloak@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_GummyVitamin@@@@
@@ -5355,6 +5468,8 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_ProximityMine@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_ProximityMine_Debuff@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_ProximityMine_Mine@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_PulsarExplosion@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_PulsarExplosion_Hammer@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_Purification@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_Purification_Burn@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_Purification_Glow@@@@
@@ -5371,6 +5486,7 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_RedMistWarDrum_Call@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_ResonantUchigatana@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_ResoundingGong@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_ResoundingGong_Madness@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_RestlessRound@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_RestlessRound_Thinker@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_RevenantCharm@@@@
@@ -5391,7 +5507,7 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_RunicInfusion_Next_Regen@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_RunicInfusion_Next_Shield@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_SanctifiedShroud@@@@
-.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_SanctifiedShroud_Evasion@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_SanctifiedShroud_Barrier@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_SawedOffBarrel@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_ScatteringPrism@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_SeaLegs@@@@
@@ -5407,6 +5523,8 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_Shukuchi_Cooldown@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_SideGunner@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_SmolderingSoul@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_SolarBattery@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_SolarBattery_Active@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_SolarMirror@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_SolarMirror_BurnZone@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_SolarMirror_Chill@@@@
@@ -5438,12 +5556,15 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_SunbreezeTwine@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_SunburstQuiver@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_SunburstQuiver_Ally@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_SunwardArmor@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_Supernova@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_Supernova_Egg@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_Supernova_Hiding@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_SwanSongScore@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_TagTeam@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_TagTeam_Debuff@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_TagTeam_Launch@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_TagTeam_PunchVisual@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_TagTeam_Sigil@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_Tailwind@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_Tailwind_Counter@@@@
@@ -5465,6 +5586,7 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_WarpedSaw@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_WheelOfFortune@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_WhirlingDeath@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_WhirlingDeath_Armor@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_WhirlwindRig@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_WildRaptors@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_WildRaptors_SummonRaptor@@@@
@@ -5473,7 +5595,8 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_WingmansBadge_Wingman@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_WispSpirits@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_WizardsStaff@@@@
-.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_WizardsStaff_Aura@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_WizardsStaff_Burn@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_Relic_WizardsStaff_Empower@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DarkCarnival_UnwaveringCondition@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DefiantShell_Attack@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Item_DemonEdge@@@@
@@ -6642,6 +6765,8 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Ogre_Magi_Ignite@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Ogre_Magi_Ignite_Multicast@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Ogre_Magi_Item_Multicast@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Ogre_Magi_Multicast_AbilityDraft@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Ogre_Magi_Multicast_AbilityDraft_Casts@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Ogre_Magi_School@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Ogre_Magi_Smash_Buff@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Omniknight_Angelic_Flight@@@@
@@ -7026,6 +7151,13 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Sand_King_Scorpion_Strike_Attack_Bonus@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Sand_King_Scorpion_Strike_Slow@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Sand_King_Shard@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Sandstinger_BurrowStrike@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Sandstinger_BurrowStrikeEmerge@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Sandstinger_BurrowStrikeTelegraph@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Sandstinger_Burrowed@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Sandstinger_CausticSlow@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Sandstinger_TailSlam@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Sandstinger_Unburrowing@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_SatyrHellcaller_UnholyAura@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_SatyrHellcaller_UnholyAura_Bonus@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_SatyrSoulstealer_ManaBurn@@@@
@@ -7206,6 +7338,8 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Slark_ShadowDance_Passive@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Slark_ShadowDance_PassiveRegen@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Slark_ShadowDance_Visual@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_SlimeLauncher_AreaIgniteBurn@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_SlimeLauncher_AreaIgniteThinker@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Smoke_Of_Deceit@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Smoke_Of_Deceit_Secondary_Application_Cooldown@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_SnailTrebuchet_RockVolley@@@@
@@ -7804,7 +7938,6 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Windrunner_Powershot_Slow_DC@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Windrunner_ShackleShot@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Windrunner_ShackleShot_DC@@@@
-.?AV?$CModifierFactory@VCDOTA_Modifier_Windrunner_ShackleShot_DamageAmp_DC@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Windrunner_ShackleShot_SelfDamageBuff@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Windrunner_ShackleShot_SelfDamageBuff_DC@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Windrunner_Tailwind@@@@
@@ -8626,6 +8759,7 @@
 .?AV?$CNetworkUtlVectorBase@V?$CHandle@VCBasePlayerWeapon@@@@VNetworkVar_m_hMyWeapons@CPlayer_WeaponServices@@$0?0H@@
 .?AV?$CNetworkUtlVectorBase@V?$CHandle@VCDOTA_BaseNPC@@@@VNetworkVar_m_vecBigHealthBarUnits@CDOTABaseGameMode@@$0?0H@@
 .?AV?$CNetworkUtlVectorBase@V?$CHandle@VCDOTA_BaseNPC@@@@VNetworkVar_m_vecBosses@CDOTA_DarkCarnival_GameMode@@$0?0H@@
+.?AV?$CNetworkUtlVectorBase@V?$CHandle@VCDOTA_BaseNPC@@@@VNetworkVar_m_vecPointerEventNPCs@CDOTA_DarkCarnival_GameMode@@$0?0H@@
 .?AV?$CNetworkUtlVectorBase@V?$CHandle@VCDOTA_BaseNPC@@@@VNetworkVar_m_vecStaggeringUnits@CDOTA_DarkCarnival_GameMode@@$0?0H@@
 .?AV?$CNetworkUtlVectorBase@V?$CHandle@VCDOTA_BaseNPC@@@@VNetworkVar_m_vecStolenItemCarriers@CDOTA_DarkCarnival_GameMode@@$0?0H@@
 .?AV?$CNetworkUtlVectorBase@V?$CHandle@VCDOTA_DarkCarnival_FunhouseLogicEntity@@@@VNetworkVar_m_vecLogicEntities@CDOTA_DarkCarnival_GameMode@@$0?0H@@
@@ -8916,6 +9050,7 @@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_iStackableMax@CDOTA_Item@@@@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_iStartingPosition@DataTeamPlayer_t@@@@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_iStartingTeam@CDOTAGameRules@@@@
+.?AV?$CNetworkVarBase@HVNetworkVar_m_iStat@CDOTA_Item_DC_Apex@@@@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_iStat@CDOTA_Item_DC_TreadsOfErmacor@@@@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_iStat@CDOTA_Item_DC_Vambrace@@@@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_iStat@CDOTA_Item_PowerTreads@@@@
@@ -9933,6 +10068,7 @@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flEnableTime@CDOTA_Item@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flEnterTime@CDOTACustomGameHeroPickRules@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flExtraChargeReadyTime@CDOTA_Item_DarkCarnival_Affix@@@@
+.?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flFrustrationGestureStartTime@CDOTA_Unit_Cogliacci@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flGGEndsAtTime@CDOTAGameRules@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flGameEndTime@CDOTAGameRules@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flGameStartTime@CDOTAGameRules@@@@
@@ -10190,6 +10326,7 @@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bBlockFoW@CDOTA_SimpleObstruction@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bBlockNav@CDOTA_SimpleObstruction@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bBossCinematicShowBossBar@CDOTA_DarkCarnival_GameMode@@@@
+.?AV?$CNetworkVarBase@_NVNetworkVar_m_bBossIntroCameraHeld@CDOTA_DarkCarnival_GameMode@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bBossIntroCameraYawOverride@CDOTA_DarkCarnival_GameMode@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bBotThinkingEnabled@CDOTABaseGameMode@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bBought@DarkCarnivalShopItemStatus_t@@@@
@@ -10417,6 +10554,7 @@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bOnlyPlayerHeroPickup@CDOTA_Item@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bOnlyRenderToTexture@CPointClientUIWorldPanel@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bOpaque@CPointClientUIWorldPanel@@@@
+.?AV?$CNetworkVarBase@_NVNetworkVar_m_bOptionalObjectiveReward@CDOTA_DarkCarnival_FunhouseEventNPC@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bOverrideIndirectLightStrength@CEnvVolumetricFogVolume@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bOverrideNoiseStrength@CEnvVolumetricFogVolume@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bOverrideSunLightStrength@CEnvVolumetricFogVolume@@@@
@@ -10468,6 +10606,7 @@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bShouldUpdateTransformations@CBaseAnimGraph@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bShowDroppedItemTooltip@CDOTA_Item@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bShowOnMinimap@CDOTA_Item@@@@
+.?AV?$CNetworkVarBase@_NVNetworkVar_m_bShowPointer@DarkCarnivalPlayerEventOptions_t@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bShowProgressBar@CDotaSubquestBase@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bSouvenir@DarkCarnivalShopItemStatus_t@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bStackable@CDOTA_Item@@@@
@@ -10500,6 +10639,7 @@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bTopBarTeamValuesVisible@CDOTABaseGameMode@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bTowerBackdoorProtectionEnabled@CDOTABaseGameMode@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bTransferred@CDOTABaseAbility@@@@
+.?AV?$CNetworkVarBase@_NVNetworkVar_m_bTransformed@CDOTA_Unit_Cogliacci@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bTurnedOff@CBeam@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bUpdateOnClient@CPointValueRemapper@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bUpgradeRecommended@CDOTABaseAbility@@@@
@@ -12636,6 +12776,16 @@
 .?AVCDOTA_Ability_Beastmaster_ThunderhideDrum@@
 .?AVCDOTA_Ability_Beastmaster_WildAxes@@
 .?AVCDOTA_Ability_BerserkerTroll_Break@@
+.?AVCDOTA_Ability_Bex_CosmicHorrors@@
+.?AVCDOTA_Ability_Bex_EldritchGrasp@@
+.?AVCDOTA_Ability_Bex_Engorge@@
+.?AVCDOTA_Ability_Bex_HowlingMass@@
+.?AVCDOTA_Ability_Bex_Madness@@
+.?AVCDOTA_Ability_Bex_Shriek@@
+.?AVCDOTA_Ability_Bex_ShriekStop@@
+.?AVCDOTA_Ability_Bex_Tendril@@
+.?AVCDOTA_Ability_Bex_Tendril_Strike@@
+.?AVCDOTA_Ability_Bex_UnstoppableMadness_DC@@
 .?AVCDOTA_Ability_BigThunderLizard_Frenzy@@
 .?AVCDOTA_Ability_BigThunderLizard_Slam@@
 .?AVCDOTA_Ability_BigThunderLizard_Wardrums@@
@@ -13077,6 +13227,7 @@
 .?AVCDOTA_Ability_DarkCarnival_CosmicRoshan_GrabAndThrow@@
 .?AVCDOTA_Ability_DarkCarnival_CosmicRoshan_Roar@@
 .?AVCDOTA_Ability_DarkCarnival_DeathProphet_SpiritSiphon@@
+.?AVCDOTA_Ability_DarkCarnival_EventNPC_RubickPortal@@
 .?AVCDOTA_Ability_DarkCarnival_FacelessVoid_TimeWalk@@
 .?AVCDOTA_Ability_DarkCarnival_FacelessVoid_TimeZoneBolt@@
 .?AVCDOTA_Ability_DarkCarnival_Firework@@
@@ -13111,8 +13262,10 @@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_AgiWaveform@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_ArcWardenSparkWraith@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_AxeCullingBlade@@
+.?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_BexShriek@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_CrystalMaidenFreezingField@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_DarkSeerIonShell@@
+.?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_DawnbreakerStarbreaker@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_DazzlePoisonTouch@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_GyrocopterHomingMissile@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_HoodwinkSharpshooter@@
@@ -13124,13 +13277,17 @@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_LegionCommanderPressTheAttack@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_LinaDragonSlave@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MarciDispose@@
+.?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MarsSoldierSpear@@
+.?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MarsSpear@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MiranaStarStorm@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_Modes@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_Morph@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphArcWardenSparkWraith@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphAxeCullingBlade@@
+.?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphBexShriek@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphCrystalMaidenFreezingField@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphDarkSeerIonShell@@
+.?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphDawnbreakerStarbreaker@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphDazzlePoisonTouch@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphGyrocopterHomingMissile@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphHoodwinkSharpshooter@@
@@ -13142,8 +13299,10 @@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphLegionCommanderPressTheAttack@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphLinaDragonSlave@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphMarciDispose@@
+.?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphMarsSpear@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphMiranaStarStorm@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphMuertaTheCalling@@
+.?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphOracleFortunesEnd@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphSnapfireScatterblast@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphSniperShrapnel@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphSpiritBreakerNetherStrike@@
@@ -13153,13 +13312,16 @@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphUrsaEarthshock@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphVenomancerPlagueWard@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphVoidSpiritAetherRemnant@@
+.?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphWindrunnerFocusFire@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_MuertaTheCalling@@
+.?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_OracleFortunesEnd@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_SnapfireScatterblast@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_SniperShrapnel@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_SpiritBreakerNetherStrike@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_StrAdaptiveStrike@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_StrWaveform@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_TechiesBlastOff@@
+.?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_TidalWave@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_TimbersawChakram@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_TrollWarlordBerserkersRage@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_TrollWarlordFervor@@
@@ -13167,8 +13329,10 @@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_VenomancerPlagueWard@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_VenomancerVenomousGale@@
 .?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_VoidSpiritAetherRemnant@@
+.?AVCDOTA_Ability_DarkCarnival_MorphlingAutomaton_WindrunnerFocusFire@@
 .?AVCDOTA_Ability_DarkCarnival_MysteryBox_Arena@@
 .?AVCDOTA_Ability_DarkCarnival_MysteryBox_Open@@
+.?AVCDOTA_Ability_DarkCarnival_NagaSiren_Ensnare@@
 .?AVCDOTA_Ability_DarkCarnival_NyxAssassin_Impale@@
 .?AVCDOTA_Ability_DarkCarnival_NyxAssassin_SpikedCarapace@@
 .?AVCDOTA_Ability_DarkCarnival_NyxAssassin_SummonZealots@@
@@ -13207,6 +13371,7 @@
 .?AVCDOTA_Ability_DarkCarnival_SvenAutomaton_GodsStrength@@
 .?AVCDOTA_Ability_DarkCarnival_SvenAutomaton_StormHammer@@
 .?AVCDOTA_Ability_DarkCarnival_SvenAutomaton_WarcryOrbit@@
+.?AVCDOTA_Ability_DarkCarnival_SwarmBeetle_Explosion@@
 .?AVCDOTA_Ability_DarkCarnival_TendrilOfBeyond_Strike@@
 .?AVCDOTA_Ability_DarkCarnival_TideAutomaton_AnchorSmash@@
 .?AVCDOTA_Ability_DarkCarnival_TideAutomaton_Gush@@
@@ -13250,11 +13415,13 @@
 .?AVCDOTA_Ability_Dark_Willow_Pixie_Dust@@
 .?AVCDOTA_Ability_DataDriven@@
 .?AVCDOTA_Ability_Dawnbreaker_BreakOfDawn@@
+.?AVCDOTA_Ability_Dawnbreaker_BreakOfDawn_DC@@
 .?AVCDOTA_Ability_Dawnbreaker_Celestial_Hammer@@
 .?AVCDOTA_Ability_Dawnbreaker_Converge@@
 .?AVCDOTA_Ability_Dawnbreaker_Fire_Wreath@@
 .?AVCDOTA_Ability_Dawnbreaker_Land@@
 .?AVCDOTA_Ability_Dawnbreaker_Luminosity@@
+.?AVCDOTA_Ability_Dawnbreaker_Luminosity_DC@@
 .?AVCDOTA_Ability_Dawnbreaker_Solar_Guardian@@
 .?AVCDOTA_Ability_Dawnbreaker_Unbreakable@@
 .?AVCDOTA_Ability_Dazzle_Bad_Juju@@
@@ -14012,6 +14179,10 @@
 .?AVCDOTA_Ability_SandKing_Epicenter@@
 .?AVCDOTA_Ability_SandKing_SandStorm@@
 .?AVCDOTA_Ability_Sand_King_Scorpion_Strike@@
+.?AVCDOTA_Ability_Sandstinger_Burrow@@
+.?AVCDOTA_Ability_Sandstinger_BurrowStrike@@
+.?AVCDOTA_Ability_Sandstinger_Stinger@@
+.?AVCDOTA_Ability_Sandstinger_TailSlam@@
 .?AVCDOTA_Ability_SatyrHellcaller_Shockwave@@
 .?AVCDOTA_Ability_SatyrHellcaller_UnholyAura@@
 .?AVCDOTA_Ability_SatyrSoulstealer_ManaBurn@@
@@ -14107,6 +14278,7 @@
 .?AVCDOTA_Ability_Slark_Pounce@@
 .?AVCDOTA_Ability_Slark_SaltwaterShiv@@
 .?AVCDOTA_Ability_Slark_ShadowDance@@
+.?AVCDOTA_Ability_SlimeLauncher_AreaIgnite@@
 .?AVCDOTA_Ability_Slithereen_Riptide@@
 .?AVCDOTA_Ability_SnailTrebuchet_RockCluster@@
 .?AVCDOTA_Ability_Snapfire_Boomstick@@
@@ -14729,6 +14901,7 @@
 .?AVCDOTA_Ability_Techies_StasisTrap@@
 .?AVCDOTA_Ability_Techies_StickyBomb@@
 .?AVCDOTA_Ability_Techies_Suicide@@
+.?AVCDOTA_Ability_Techies_Suicide_Launch_DC@@
 .?AVCDOTA_Ability_TemplarAssassin_InnerPeace@@
 .?AVCDOTA_Ability_TemplarAssassin_Meld@@
 .?AVCDOTA_Ability_TemplarAssassin_PsiBlades@@
@@ -15583,7 +15756,10 @@
 .?AVCDOTA_Item_Crown@@
 .?AVCDOTA_Item_Cyclone@@
 .?AVCDOTA_Item_DC_Acorn_Shot_Tome@@
+.?AVCDOTA_Item_DC_AghanimScepter@@
 .?AVCDOTA_Item_DC_AmbientSorcery@@
+.?AVCDOTA_Item_DC_Apex@@
+.?AVCDOTA_Item_DC_Arcanists_Armor@@
 .?AVCDOTA_Item_DC_Ballista@@
 .?AVCDOTA_Item_DC_Bandits_Arbalest@@
 .?AVCDOTA_Item_DC_BearCloak@@
@@ -15659,6 +15835,8 @@
 .?AVCDOTA_Item_DC_Trident@@
 .?AVCDOTA_Item_DC_Unknown_Antique@@
 .?AVCDOTA_Item_DC_Vambrace@@
+.?AVCDOTA_Item_DC_Vermillion_Robe@@
+.?AVCDOTA_Item_DC_Vindicators_Axe@@
 .?AVCDOTA_Item_DC_WandOfTheBrine@@
 .?AVCDOTA_Item_DC_WatchersGaze@@
 .?AVCDOTA_Item_DC_WinterEmbrace@@
@@ -15675,6 +15853,7 @@
 .?AVCDOTA_Item_DarkCarnival_AttributeTome_Pickup@@
 .?AVCDOTA_Item_DarkCarnival_EnchantmentPaper@@
 .?AVCDOTA_Item_DarkCarnival_FragileEgg@@
+.?AVCDOTA_Item_DarkCarnival_GoblinsGreed_BagOfGold@@
 .?AVCDOTA_Item_DarkCarnival_HealthPotion@@
 .?AVCDOTA_Item_DarkCarnival_HugeStuffedAnimal@@
 .?AVCDOTA_Item_DarkCarnival_KazuraiKatana@@
@@ -15699,6 +15878,7 @@
 .?AVCDOTA_Item_DarkCarnival_Relic_BladeDance@@
 .?AVCDOTA_Item_DarkCarnival_Relic_BladedFletchettes@@
 .?AVCDOTA_Item_DarkCarnival_Relic_BlastfireWraith@@
+.?AVCDOTA_Item_DarkCarnival_Relic_BloatedBilesac@@
 .?AVCDOTA_Item_DarkCarnival_Relic_BlockOfCheese@@
 .?AVCDOTA_Item_DarkCarnival_Relic_BloodyStew@@
 .?AVCDOTA_Item_DarkCarnival_Relic_BombasticOrdnance@@
@@ -15721,6 +15901,7 @@
 .?AVCDOTA_Item_DarkCarnival_Relic_ConiferCaltrops@@
 .?AVCDOTA_Item_DarkCarnival_Relic_CounterHelix@@
 .?AVCDOTA_Item_DarkCarnival_Relic_Curiosity@@
+.?AVCDOTA_Item_DarkCarnival_Relic_CurseWhistle@@
 .?AVCDOTA_Item_DarkCarnival_Relic_DamathryxBelt@@
 .?AVCDOTA_Item_DarkCarnival_Relic_DancingDragon@@
 .?AVCDOTA_Item_DarkCarnival_Relic_DarkRiftScythe@@
@@ -15736,10 +15917,12 @@
 .?AVCDOTA_Item_DarkCarnival_Relic_EldwurmsHeart@@
 .?AVCDOTA_Item_DarkCarnival_Relic_EmberfallGauntlets@@
 .?AVCDOTA_Item_DarkCarnival_Relic_EnchantressWisps@@
+.?AVCDOTA_Item_DarkCarnival_Relic_EngorgersOrb@@
 .?AVCDOTA_Item_DarkCarnival_Relic_ExecutionersWhetstone@@
 .?AVCDOTA_Item_DarkCarnival_Relic_FalseProphetsManuscripts@@
 .?AVCDOTA_Item_DarkCarnival_Relic_FatalBonds@@
 .?AVCDOTA_Item_DarkCarnival_Relic_FatespinnersThreads@@
+.?AVCDOTA_Item_DarkCarnival_Relic_FertileWraps@@
 .?AVCDOTA_Item_DarkCarnival_Relic_FireRemnant@@
 .?AVCDOTA_Item_DarkCarnival_Relic_FlakBombs@@
 .?AVCDOTA_Item_DarkCarnival_Relic_FluxRepulsor@@
@@ -15750,6 +15933,7 @@
 .?AVCDOTA_Item_DarkCarnival_Relic_FrostboundCompass@@
 .?AVCDOTA_Item_DarkCarnival_Relic_FrostyLocket@@
 .?AVCDOTA_Item_DarkCarnival_Relic_GatlingCore@@
+.?AVCDOTA_Item_DarkCarnival_Relic_GleamingHammer@@
 .?AVCDOTA_Item_DarkCarnival_Relic_GoblinsGreed@@
 .?AVCDOTA_Item_DarkCarnival_Relic_GorgonsGem@@
 .?AVCDOTA_Item_DarkCarnival_Relic_GravediggersCloak@@
@@ -15793,6 +15977,7 @@
 .?AVCDOTA_Item_DarkCarnival_Relic_PortersGauntlets@@
 .?AVCDOTA_Item_DarkCarnival_Relic_PrayerBeads@@
 .?AVCDOTA_Item_DarkCarnival_Relic_ProximityMine@@
+.?AVCDOTA_Item_DarkCarnival_Relic_PulsarExplosion@@
 .?AVCDOTA_Item_DarkCarnival_Relic_Purification@@
 .?AVCDOTA_Item_DarkCarnival_Relic_Pyrebrand@@
 .?AVCDOTA_Item_DarkCarnival_Relic_PyromancersFlint@@
@@ -15824,6 +16009,7 @@
 .?AVCDOTA_Item_DarkCarnival_Relic_Shukuchi@@
 .?AVCDOTA_Item_DarkCarnival_Relic_SideGunner@@
 .?AVCDOTA_Item_DarkCarnival_Relic_SmolderingSoul@@
+.?AVCDOTA_Item_DarkCarnival_Relic_SolarBattery@@
 .?AVCDOTA_Item_DarkCarnival_Relic_SolarMirror@@
 .?AVCDOTA_Item_DarkCarnival_Relic_SpareCoil@@
 .?AVCDOTA_Item_DarkCarnival_Relic_SpectralProwlers@@
@@ -15842,6 +16028,7 @@
 .?AVCDOTA_Item_DarkCarnival_Relic_SunBeam@@
 .?AVCDOTA_Item_DarkCarnival_Relic_SunbreezeTwine@@
 .?AVCDOTA_Item_DarkCarnival_Relic_SunburstQuiver@@
+.?AVCDOTA_Item_DarkCarnival_Relic_SunwardArmor@@
 .?AVCDOTA_Item_DarkCarnival_Relic_Supernova@@
 .?AVCDOTA_Item_DarkCarnival_Relic_SwanSongScore@@
 .?AVCDOTA_Item_DarkCarnival_Relic_TagTeam@@
@@ -15866,6 +16053,7 @@
 .?AVCDOTA_Item_DarkCarnival_Relic_WizardsStaff@@
 .?AVCDOTA_Item_DarkCarnival_ScrollOfAghanim@@
 .?AVCDOTA_Item_DarkCarnival_SocketTool@@
+.?AVCDOTA_Item_DarkCarnival_SocketTool_Cleanse@@
 .?AVCDOTA_Item_DarkCarnival_SocketTool_Duplicate@@
 .?AVCDOTA_Item_DarkCarnival_SocketTool_Extract@@
 .?AVCDOTA_Item_DarkCarnival_SocketTool_Upgrade@@
@@ -16160,6 +16348,8 @@
 .?AVCDOTA_Item_Recipe_Crellas_Crozier@@
 .?AVCDOTA_Item_Recipe_Crimson_Guard@@
 .?AVCDOTA_Item_Recipe_Cyclone@@
+.?AVCDOTA_Item_Recipe_DC_Apex@@
+.?AVCDOTA_Item_Recipe_DC_Arcanists_Armor@@
 .?AVCDOTA_Item_Recipe_DC_Ballista@@
 .?AVCDOTA_Item_Recipe_DC_Bandits_Arbalest@@
 .?AVCDOTA_Item_Recipe_DC_Boots_Of_Bearing@@
@@ -16204,6 +16394,8 @@
 .?AVCDOTA_Item_Recipe_DC_Trickster_Cloak@@
 .?AVCDOTA_Item_Recipe_DC_Trident@@
 .?AVCDOTA_Item_Recipe_DC_Vambrace@@
+.?AVCDOTA_Item_Recipe_DC_Vermillion_Robe@@
+.?AVCDOTA_Item_Recipe_DC_Vindicators_Axe@@
 .?AVCDOTA_Item_Recipe_DC_WandOfTheBrine@@
 .?AVCDOTA_Item_Recipe_DC_WatchersGaze@@
 .?AVCDOTA_Item_Recipe_Dagon2@@
@@ -16807,6 +16999,29 @@
 .?AVCDOTA_Modifier_Beastmaster_WildAxes@@
 .?AVCDOTA_Modifier_Beastmaster_WildAxes_Intrinsic@@
 .?AVCDOTA_Modifier_BerserkerTroll_Break@@
+.?AVCDOTA_Modifier_Bex_CosmicHorrorBehavior@@
+.?AVCDOTA_Modifier_Bex_CosmicHorrors_Rooted@@
+.?AVCDOTA_Modifier_Bex_EldritchGrasp@@
+.?AVCDOTA_Modifier_Bex_EldritchGrasp_Latch@@
+.?AVCDOTA_Modifier_Bex_EldritchGrasp_Pull@@
+.?AVCDOTA_Modifier_Bex_Engorge@@
+.?AVCDOTA_Modifier_Bex_Engorge_Victim@@
+.?AVCDOTA_Modifier_Bex_HowlingMass@@
+.?AVCDOTA_Modifier_Bex_HowlingMass_Ejection_Knockback@@
+.?AVCDOTA_Modifier_Bex_HowlingMass_HorrorRetaliate_Tracker@@
+.?AVCDOTA_Modifier_Bex_HowlingMass_Transform@@
+.?AVCDOTA_Modifier_Bex_Howling_Mass_ForceUltDeathAnim@@
+.?AVCDOTA_Modifier_Bex_Madness_Debuff@@
+.?AVCDOTA_Modifier_Bex_Madness_Debuff_Attack_Logic@@
+.?AVCDOTA_Modifier_Bex_Madness_Debuff_ProjectileOverride@@
+.?AVCDOTA_Modifier_Bex_Madness_Intrinsic@@
+.?AVCDOTA_Modifier_Bex_Madness_Tracker@@
+.?AVCDOTA_Modifier_Bex_Shriek@@
+.?AVCDOTA_Modifier_Bex_Shriek_Radial@@
+.?AVCDOTA_Modifier_Bex_TendrilBehavior@@
+.?AVCDOTA_Modifier_Bex_TendrilDeath@@
+.?AVCDOTA_Modifier_Bex_TendrilSlow@@
+.?AVCDOTA_Modifier_Bex_UnstoppableMadness_DC@@
 .?AVCDOTA_Modifier_BigThunderLizard_Frenzy@@
 .?AVCDOTA_Modifier_BigThunderLizard_Slam@@
 .?AVCDOTA_Modifier_BigThunderLizard_Slam_Thinker@@
@@ -17091,11 +17306,14 @@
 .?AVCDOTA_Modifier_DC_Trickster_Cloak_Fade@@
 .?AVCDOTA_Modifier_DaggerOfRistul_Buff@@
 .?AVCDOTA_Modifier_Dagon@@
+.?AVCDOTA_Modifier_DarkCarnival_AbilityAttackDamage@@
 .?AVCDOTA_Modifier_DarkCarnival_Aghanim_CrystalAttack_Active@@
 .?AVCDOTA_Modifier_DarkCarnival_Aghanim_CrystalAttack_Debuff@@
 .?AVCDOTA_Modifier_DarkCarnival_Aghanim_DefeatUnkillable@@
 .?AVCDOTA_Modifier_DarkCarnival_Aghanim_Passive@@
 .?AVCDOTA_Modifier_DarkCarnival_Aghanim_PortalSpawnEffect@@
+.?AVCDOTA_Modifier_DarkCarnival_Aghanim_ReviveCrystal@@
+.?AVCDOTA_Modifier_DarkCarnival_Aghanim_ReviveCrystal_Prisoner@@
 .?AVCDOTA_Modifier_DarkCarnival_Aghanim_SpellSwap@@
 .?AVCDOTA_Modifier_DarkCarnival_Aghanim_SpellSwap_Crystal@@
 .?AVCDOTA_Modifier_DarkCarnival_Aghanim_StaffBeams_Debuff@@
@@ -17133,11 +17351,16 @@
 .?AVCDOTA_Modifier_DarkCarnival_ChannelOutpost_Channeling@@
 .?AVCDOTA_Modifier_DarkCarnival_Cogliacci_BorrowedTimeFX@@
 .?AVCDOTA_Modifier_DarkCarnival_Cogliacci_BounceBall@@
+.?AVCDOTA_Modifier_DarkCarnival_Cogliacci_BounceBurnThinker@@
+.?AVCDOTA_Modifier_DarkCarnival_Cogliacci_BounceBurnTick@@
 .?AVCDOTA_Modifier_DarkCarnival_Cogliacci_BoxChase@@
 .?AVCDOTA_Modifier_DarkCarnival_Cogliacci_BoxPrisoner@@
 .?AVCDOTA_Modifier_DarkCarnival_Cogliacci_BoxSlide@@
 .?AVCDOTA_Modifier_DarkCarnival_Cogliacci_ClownVictoryPose@@
+.?AVCDOTA_Modifier_DarkCarnival_Cogliacci_Defeat@@
+.?AVCDOTA_Modifier_DarkCarnival_Cogliacci_EldritchDeath@@
 .?AVCDOTA_Modifier_DarkCarnival_Cogliacci_EndingUnkillable@@
+.?AVCDOTA_Modifier_DarkCarnival_Cogliacci_HowlingMass@@
 .?AVCDOTA_Modifier_DarkCarnival_Cogliacci_ImpalementDagger@@
 .?AVCDOTA_Modifier_DarkCarnival_Cogliacci_Passive@@
 .?AVCDOTA_Modifier_DarkCarnival_Cogliacci_RespawnBox@@
@@ -17150,6 +17373,7 @@
 .?AVCDOTA_Modifier_DarkCarnival_Cogliacci_StolenItems@@
 .?AVCDOTA_Modifier_DarkCarnival_Cogliacci_SummonBox@@
 .?AVCDOTA_Modifier_DarkCarnival_Cogliacci_SummonBoxThrow@@
+.?AVCDOTA_Modifier_DarkCarnival_Cogliacci_Transformation@@
 .?AVCDOTA_Modifier_DarkCarnival_Cogliacci_TransformationHeal@@
 .?AVCDOTA_Modifier_DarkCarnival_Cogliacci_UnicycleEscalation@@
 .?AVCDOTA_Modifier_DarkCarnival_Cogliacci_UnicycleMove@@
@@ -17180,21 +17404,45 @@
 .?AVCDOTA_Modifier_DarkCarnival_Elite_Burning@@
 .?AVCDOTA_Modifier_DarkCarnival_Elite_Burning_Aura@@
 .?AVCDOTA_Modifier_DarkCarnival_Elite_Burning_Burn@@
+.?AVCDOTA_Modifier_DarkCarnival_Elite_Clumsy@@
+.?AVCDOTA_Modifier_DarkCarnival_Elite_Clumsy_Net@@
+.?AVCDOTA_Modifier_DarkCarnival_Elite_Clumsy_Net_Incoming@@
+.?AVCDOTA_Modifier_DarkCarnival_Elite_Decay@@
+.?AVCDOTA_Modifier_DarkCarnival_Elite_Decay_Aura@@
+.?AVCDOTA_Modifier_DarkCarnival_Elite_Decay_Recovery@@
+.?AVCDOTA_Modifier_DarkCarnival_Elite_Disable@@
+.?AVCDOTA_Modifier_DarkCarnival_Elite_Disable_Debuff@@
+.?AVCDOTA_Modifier_DarkCarnival_Elite_Disable_Wave@@
+.?AVCDOTA_Modifier_DarkCarnival_Elite_Explosive@@
+.?AVCDOTA_Modifier_DarkCarnival_Elite_Explosive_Thinker@@
 .?AVCDOTA_Modifier_DarkCarnival_Elite_Flicker@@
 .?AVCDOTA_Modifier_DarkCarnival_Elite_Freezing@@
 .?AVCDOTA_Modifier_DarkCarnival_Elite_Freezing_Frostbite@@
 .?AVCDOTA_Modifier_DarkCarnival_Elite_Freezing_Slow@@
+.?AVCDOTA_Modifier_DarkCarnival_Elite_Frenzy@@
+.?AVCDOTA_Modifier_DarkCarnival_Elite_Frenzy_Aura@@
+.?AVCDOTA_Modifier_DarkCarnival_Elite_Glimmer@@
+.?AVCDOTA_Modifier_DarkCarnival_Elite_Glimmer_Invisible@@
 .?AVCDOTA_Modifier_DarkCarnival_Elite_Meteoric@@
 .?AVCDOTA_Modifier_DarkCarnival_Elite_Meteoric_Land@@
 .?AVCDOTA_Modifier_DarkCarnival_Elite_Meteoric_Thinker@@
+.?AVCDOTA_Modifier_DarkCarnival_Elite_Revival@@
+.?AVCDOTA_Modifier_DarkCarnival_Elite_Revival_Reviving@@
+.?AVCDOTA_Modifier_DarkCarnival_Elite_Revival_Skeleton@@
 .?AVCDOTA_Modifier_DarkCarnival_Elite_Shell@@
 .?AVCDOTA_Modifier_DarkCarnival_Elite_Shell_Counterspell@@
 .?AVCDOTA_Modifier_DarkCarnival_Elite_Shock@@
 .?AVCDOTA_Modifier_DarkCarnival_Elite_Shock_Bolt_Thinker@@
 .?AVCDOTA_Modifier_DarkCarnival_Elite_Shock_Slow@@
 .?AVCDOTA_Modifier_DarkCarnival_Elite_Shock_Thinker@@
+.?AVCDOTA_Modifier_DarkCarnival_Elite_Stone@@
+.?AVCDOTA_Modifier_DarkCarnival_Elite_Stone_Facing@@
+.?AVCDOTA_Modifier_DarkCarnival_Elite_Stone_Gaze@@
+.?AVCDOTA_Modifier_DarkCarnival_Elite_Stone_Stone@@
 .?AVCDOTA_Modifier_DarkCarnival_Elite_Swarm@@
 .?AVCDOTA_Modifier_DarkCarnival_Elite_Swarm_Copy@@
+.?AVCDOTA_Modifier_DarkCarnival_Elite_Unstable@@
+.?AVCDOTA_Modifier_DarkCarnival_Elite_Unstable_Fuse@@
 .?AVCDOTA_Modifier_DarkCarnival_EnableMotionControl@@
 .?AVCDOTA_Modifier_DarkCarnival_Escort_CrystalMined@@
 .?AVCDOTA_Modifier_DarkCarnival_Escort_Waypoint@@
@@ -17258,6 +17506,7 @@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_AgiMode@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_BerserkersRage@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_BerserkersRageMaim@@
+.?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_BexShriek@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_BlastOffLeap@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_BullbellyBlitz@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_ChakramSpiral@@
@@ -17277,12 +17526,22 @@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_EarthshockThinker@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_Fervor@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_FervorForm@@
+.?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_FocusFire@@
+.?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_FocusFireShot@@
+.?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_FortunesEndRoot@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_FreezingField@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_FreezingFieldSlow@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_GhostShipWake@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_GhostShipWakeSlow@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_HomingMissile@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_IonShellZone@@
+.?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_MadnessAttackLogic@@
+.?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_MadnessDebuff@@
+.?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_MadnessProjectileOverride@@
+.?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_MadnessTimeout@@
+.?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_MadnessTracker@@
+.?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_MarsSoldier@@
+.?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_MarsSpearVolley@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_Morph@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_MorphHoodwinkSharpshooterAim@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_MorphSnapfireScatterblastAim@@
@@ -17304,11 +17563,13 @@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_SparkWraithThinker@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_SpellTargetWatch@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_StarStormThinker@@
+.?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_Starbreaker@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_StrAdaptiveStrikeThinker@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_StrMode@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_TheCallingSilence@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_TheCallingSlow@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_TheCallingThinker@@
+.?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_TidalWavePush@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_UrsaOverpower@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_VenomousGalePoison@@
 .?AVCDOTA_Modifier_DarkCarnival_MorphlingAutomaton_WaveformInvulnerable@@
@@ -17320,6 +17581,8 @@
 .?AVCDOTA_Modifier_DarkCarnival_MysteryBox_Silence@@
 .?AVCDOTA_Modifier_DarkCarnival_MysteryBox_Tries@@
 .?AVCDOTA_Modifier_DarkCarnival_MysteryBox_Watching@@
+.?AVCDOTA_Modifier_DarkCarnival_NagaSiren_EnsnareRoot@@
+.?AVCDOTA_Modifier_DarkCarnival_NagaSiren_EnsnareThinker@@
 .?AVCDOTA_Modifier_DarkCarnival_NyxAssassin_Impale@@
 .?AVCDOTA_Modifier_DarkCarnival_NyxAssassin_ImpaleTargeted@@
 .?AVCDOTA_Modifier_DarkCarnival_NyxAssassin_SpikedCarapace@@
@@ -17367,6 +17630,7 @@
 .?AVCDOTA_Modifier_DarkCarnival_RollingGlobe_OnBall@@
 .?AVCDOTA_Modifier_DarkCarnival_RollingGlobe_Thinker@@
 .?AVCDOTA_Modifier_DarkCarnival_Roshan_Moving@@
+.?AVCDOTA_Modifier_DarkCarnival_RubickPortalTravel@@
 .?AVCDOTA_Modifier_DarkCarnival_RunActivityModifier@@
 .?AVCDOTA_Modifier_DarkCarnival_ScrollOfAghanim@@
 .?AVCDOTA_Modifier_DarkCarnival_ShopDiscount@@
@@ -17402,6 +17666,7 @@
 .?AVCDOTA_Modifier_DarkCarnival_SvenAutomaton_Stormbolt_Hide@@
 .?AVCDOTA_Modifier_DarkCarnival_SvenAutomaton_WarcryOrbit@@
 .?AVCDOTA_Modifier_DarkCarnival_SvenAutomaton_WarcryOrbit_Shield_DamageModel@@
+.?AVCDOTA_Modifier_DarkCarnival_SwarmBeetle_Explosion@@
 .?AVCDOTA_Modifier_DarkCarnival_TelportThenDelete@@
 .?AVCDOTA_Modifier_DarkCarnival_TemporaryAghanimUpgrade@@
 .?AVCDOTA_Modifier_DarkCarnival_TendrilOfBeyond_Death@@
@@ -17493,6 +17758,7 @@
 .?AVCDOTA_Modifier_Dark_Willow_Pixie_Dust@@
 .?AVCDOTA_Modifier_DataDriven@@
 .?AVCDOTA_Modifier_Dawnbreaker_BreakOfDawn@@
+.?AVCDOTA_Modifier_Dawnbreaker_BreakOfDawn_DC@@
 .?AVCDOTA_Modifier_Dawnbreaker_Celestial_Hammer_Caster@@
 .?AVCDOTA_Modifier_Dawnbreaker_Celestial_Hammer_Movement@@
 .?AVCDOTA_Modifier_Dawnbreaker_Celestial_Hammer_Thinker@@
@@ -18126,8 +18392,12 @@
 .?AVCDOTA_Modifier_Item_Crown@@
 .?AVCDOTA_Modifier_Item_Cyclone@@
 .?AVCDOTA_Modifier_Item_DC_Acorn_Shot_Tome@@
+.?AVCDOTA_Modifier_Item_DC_AghanimScepter@@
 .?AVCDOTA_Modifier_Item_DC_AmbientSorcery@@
 .?AVCDOTA_Modifier_Item_DC_AmbientSorcery_Effect@@
+.?AVCDOTA_Modifier_Item_DC_Apex@@
+.?AVCDOTA_Modifier_Item_DC_Arcanists_Armor@@
+.?AVCDOTA_Modifier_Item_DC_Arcanists_Armor_Barrier@@
 .?AVCDOTA_Modifier_Item_DC_Ballista@@
 .?AVCDOTA_Modifier_Item_DC_Bandits_Arbalest@@
 .?AVCDOTA_Modifier_Item_DC_BearCloak@@
@@ -18144,6 +18414,7 @@
 .?AVCDOTA_Modifier_Item_DC_Crusaders_Sabatons@@
 .?AVCDOTA_Modifier_Item_DC_Demolitionists_Boots@@
 .?AVCDOTA_Modifier_Item_DC_Devils_Will@@
+.?AVCDOTA_Modifier_Item_DC_Devils_Will_Mark@@
 .?AVCDOTA_Modifier_Item_DC_ElvenTunic@@
 .?AVCDOTA_Modifier_Item_DC_Enchanted_Quiver@@
 .?AVCDOTA_Modifier_Item_DC_Explosive_Spring@@
@@ -18213,6 +18484,11 @@
 .?AVCDOTA_Modifier_Item_DC_Trickster_Cloak@@
 .?AVCDOTA_Modifier_Item_DC_Trident@@
 .?AVCDOTA_Modifier_Item_DC_Vambrace@@
+.?AVCDOTA_Modifier_Item_DC_Vermillion_Robe@@
+.?AVCDOTA_Modifier_Item_DC_Vermillion_Robe_Armor_Aura@@
+.?AVCDOTA_Modifier_Item_DC_Vermillion_Robe_Flames@@
+.?AVCDOTA_Modifier_Item_DC_Vindicators_Axe@@
+.?AVCDOTA_Modifier_Item_DC_Vindicators_Axe_Berserk@@
 .?AVCDOTA_Modifier_Item_DC_WandOfTheBrine@@
 .?AVCDOTA_Modifier_Item_DC_WandOfTheBrine_Bubble@@
 .?AVCDOTA_Modifier_Item_DC_WatchersGaze@@
@@ -18248,6 +18524,8 @@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_BladeDance_SwiftSlash_Invulnerability@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_BladedFletchettes@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_BlastfireWraith@@
+.?AVCDOTA_Modifier_Item_DarkCarnival_Relic_BloatedBilesac@@
+.?AVCDOTA_Modifier_Item_DarkCarnival_Relic_BloatedBilesac_Slow@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_BlockOfCheese@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_BloodyStew@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_BombasticOrdnance@@
@@ -18268,6 +18546,7 @@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_CausticFinale@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_CausticFinale_Venom@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_CelestialSaddle@@
+.?AVCDOTA_Modifier_Item_DarkCarnival_Relic_CelestialSaddle_Haste@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_ChaoticSacrifice@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_ChillingCane@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_CladdishCutlass@@
@@ -18284,9 +18563,12 @@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_Curiosity@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_Curiosity_Counter@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_Curiosity_Temporary@@
+.?AVCDOTA_Modifier_Item_DarkCarnival_Relic_CurseWhistle@@
+.?AVCDOTA_Modifier_Item_DarkCarnival_Relic_CurseWhistle_Lifesteal@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_DamathryxBelt@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_DamathryxBelt_Heal@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_DancingDragon@@
+.?AVCDOTA_Modifier_Item_DarkCarnival_Relic_DancingDragon_Strike@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_DarkRiftScythe@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_DeadeyeFlintlocks@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_DeathWard@@
@@ -18310,13 +18592,16 @@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_EmberfallGauntlets_Burn@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_EnchantressWisp@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_EnchantressWisps@@
+.?AVCDOTA_Modifier_Item_DarkCarnival_Relic_EngorgersOrb@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_ExecutionersWhetstone@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_FalseProphetsManuscripts@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_FalseProphetsManuscripts_Buff@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_FatalBonds@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_FatalBonds_Bond@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_FatespinnersThreads@@
+.?AVCDOTA_Modifier_Item_DarkCarnival_Relic_FertileWraps@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_FireRemnant@@
+.?AVCDOTA_Modifier_Item_DarkCarnival_Relic_FireRemnant_Immolation@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_FireRemnant_Remnant@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_FireRemnant_Travel@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_FlakBombs@@
@@ -18332,7 +18617,9 @@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_FrostboundCompass@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_FrostyLocket@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_GatlingCore@@
+.?AVCDOTA_Modifier_Item_DarkCarnival_Relic_GleamingHammer@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_GoblinsGreed@@
+.?AVCDOTA_Modifier_Item_DarkCarnival_Relic_GoblinsGreed_Gold@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_GorgonsGem@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_GravediggersCloak@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_GummyVitamin@@
@@ -18404,6 +18691,8 @@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_ProximityMine@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_ProximityMine_Debuff@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_ProximityMine_Mine@@
+.?AVCDOTA_Modifier_Item_DarkCarnival_Relic_PulsarExplosion@@
+.?AVCDOTA_Modifier_Item_DarkCarnival_Relic_PulsarExplosion_Hammer@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_Purification@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_Purification_Burn@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_Purification_Glow@@
@@ -18420,6 +18709,7 @@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_RedMistWarDrum_Call@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_ResonantUchigatana@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_ResoundingGong@@
+.?AVCDOTA_Modifier_Item_DarkCarnival_Relic_ResoundingGong_Madness@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_RestlessRound@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_RestlessRound_Thinker@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_RevenantCharm@@
@@ -18441,7 +18731,7 @@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_RunicInfusion_Next_Regen@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_RunicInfusion_Next_Shield@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_SanctifiedShroud@@
-.?AVCDOTA_Modifier_Item_DarkCarnival_Relic_SanctifiedShroud_Evasion@@
+.?AVCDOTA_Modifier_Item_DarkCarnival_Relic_SanctifiedShroud_Barrier@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_SawedOffBarrel@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_ScatteringPrism@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_SeaLegs@@
@@ -18457,6 +18747,8 @@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_Shukuchi_Cooldown@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_SideGunner@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_SmolderingSoul@@
+.?AVCDOTA_Modifier_Item_DarkCarnival_Relic_SolarBattery@@
+.?AVCDOTA_Modifier_Item_DarkCarnival_Relic_SolarBattery_Active@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_SolarMirror@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_SolarMirror_BurnZone@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_SolarMirror_Chill@@
@@ -18488,12 +18780,15 @@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_SunbreezeTwine@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_SunburstQuiver@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_SunburstQuiver_Ally@@
+.?AVCDOTA_Modifier_Item_DarkCarnival_Relic_SunwardArmor@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_Supernova@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_Supernova_Egg@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_Supernova_Hiding@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_SwanSongScore@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_TagTeam@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_TagTeam_Debuff@@
+.?AVCDOTA_Modifier_Item_DarkCarnival_Relic_TagTeam_Launch@@
+.?AVCDOTA_Modifier_Item_DarkCarnival_Relic_TagTeam_PunchVisual@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_TagTeam_Sigil@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_Tailwind@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_Tailwind_Counter@@
@@ -18515,6 +18810,7 @@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_WarpedSaw@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_WheelOfFortune@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_WhirlingDeath@@
+.?AVCDOTA_Modifier_Item_DarkCarnival_Relic_WhirlingDeath_Armor@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_WhirlwindRig@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_WildRaptors@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_WildRaptors_SummonRaptor@@
@@ -18523,7 +18819,8 @@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_WingmansBadge_Wingman@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_WispSpirits@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_Relic_WizardsStaff@@
-.?AVCDOTA_Modifier_Item_DarkCarnival_Relic_WizardsStaff_Aura@@
+.?AVCDOTA_Modifier_Item_DarkCarnival_Relic_WizardsStaff_Burn@@
+.?AVCDOTA_Modifier_Item_DarkCarnival_Relic_WizardsStaff_Empower@@
 .?AVCDOTA_Modifier_Item_DarkCarnival_UnwaveringCondition@@
 .?AVCDOTA_Modifier_Item_DefiantShell_Attack@@
 .?AVCDOTA_Modifier_Item_DemonEdge@@
@@ -19693,6 +19990,8 @@
 .?AVCDOTA_Modifier_Ogre_Magi_Ignite@@
 .?AVCDOTA_Modifier_Ogre_Magi_Ignite_Multicast@@
 .?AVCDOTA_Modifier_Ogre_Magi_Item_Multicast@@
+.?AVCDOTA_Modifier_Ogre_Magi_Multicast_AbilityDraft@@
+.?AVCDOTA_Modifier_Ogre_Magi_Multicast_AbilityDraft_Casts@@
 .?AVCDOTA_Modifier_Ogre_Magi_School@@
 .?AVCDOTA_Modifier_Ogre_Magi_Smash_Buff@@
 .?AVCDOTA_Modifier_Omniknight_Angelic_Flight@@
@@ -20077,6 +20376,13 @@
 .?AVCDOTA_Modifier_Sand_King_Scorpion_Strike_Attack_Bonus@@
 .?AVCDOTA_Modifier_Sand_King_Scorpion_Strike_Slow@@
 .?AVCDOTA_Modifier_Sand_King_Shard@@
+.?AVCDOTA_Modifier_Sandstinger_BurrowStrike@@
+.?AVCDOTA_Modifier_Sandstinger_BurrowStrikeEmerge@@
+.?AVCDOTA_Modifier_Sandstinger_BurrowStrikeTelegraph@@
+.?AVCDOTA_Modifier_Sandstinger_Burrowed@@
+.?AVCDOTA_Modifier_Sandstinger_CausticSlow@@
+.?AVCDOTA_Modifier_Sandstinger_TailSlam@@
+.?AVCDOTA_Modifier_Sandstinger_Unburrowing@@
 .?AVCDOTA_Modifier_SatyrHellcaller_UnholyAura@@
 .?AVCDOTA_Modifier_SatyrHellcaller_UnholyAura_Bonus@@
 .?AVCDOTA_Modifier_SatyrSoulstealer_ManaBurn@@
@@ -20257,6 +20563,8 @@
 .?AVCDOTA_Modifier_Slark_ShadowDance_Passive@@
 .?AVCDOTA_Modifier_Slark_ShadowDance_PassiveRegen@@
 .?AVCDOTA_Modifier_Slark_ShadowDance_Visual@@
+.?AVCDOTA_Modifier_SlimeLauncher_AreaIgniteBurn@@
+.?AVCDOTA_Modifier_SlimeLauncher_AreaIgniteThinker@@
 .?AVCDOTA_Modifier_Smoke_Of_Deceit@@
 .?AVCDOTA_Modifier_Smoke_Of_Deceit_Secondary_Application_Cooldown@@
 .?AVCDOTA_Modifier_SnailTrebuchet_RockVolley@@
@@ -20858,7 +21166,6 @@
 .?AVCDOTA_Modifier_Windrunner_Powershot_Slow_DC@@
 .?AVCDOTA_Modifier_Windrunner_ShackleShot@@
 .?AVCDOTA_Modifier_Windrunner_ShackleShot_DC@@
-.?AVCDOTA_Modifier_Windrunner_ShackleShot_DamageAmp_DC@@
 .?AVCDOTA_Modifier_Windrunner_ShackleShot_SelfDamageBuff@@
 .?AVCDOTA_Modifier_Windrunner_ShackleShot_SelfDamageBuff_DC@@
 .?AVCDOTA_Modifier_Windrunner_Tailwind@@
@@ -21010,12 +21317,14 @@
 .?AVCDOTA_Unit_Announcer@@
 .?AVCDOTA_Unit_Announcer_Killing_Spree@@
 .?AVCDOTA_Unit_Axe_Automaton@@
+.?AVCDOTA_Unit_Bex_CosmicHorror@@
 .?AVCDOTA_Unit_Brewmaster_PrimalEarth@@
 .?AVCDOTA_Unit_Brewmaster_PrimalFire@@
 .?AVCDOTA_Unit_Brewmaster_PrimalStorm@@
 .?AVCDOTA_Unit_Broodmother_Spiderling@@
 .?AVCDOTA_Unit_Broodmother_Web@@
 .?AVCDOTA_Unit_Cogliacci@@
+.?AVCDOTA_Unit_Cogliacci_HowlingMass@@
 .?AVCDOTA_Unit_Courier@@
 .?AVCDOTA_Unit_CustomGameAnnouncer@@
 .?AVCDOTA_Unit_CustomGameAnnouncerAghanim@@
@@ -21031,6 +21340,7 @@
 .?AVCDOTA_Unit_DarkCarnival_FrogShaman@@
 .?AVCDOTA_Unit_DarkCarnival_Gaoler@@
 .?AVCDOTA_Unit_DarkCarnival_MonkeyKing@@
+.?AVCDOTA_Unit_DarkCarnival_NagaSiren@@
 .?AVCDOTA_Unit_DarkCarnival_NyxAssassin@@
 .?AVCDOTA_Unit_DarkCarnival_PrimalBeast@@
 .?AVCDOTA_Unit_DarkCarnival_Smashy@@
@@ -21067,6 +21377,7 @@
 .?AVCDOTA_Unit_Hero_Beastmaster_Boar@@
 .?AVCDOTA_Unit_Hero_Beastmaster_Hawk@@
 .?AVCDOTA_Unit_Hero_Beastmaster_Thunderhide@@
+.?AVCDOTA_Unit_Hero_Bex@@
 .?AVCDOTA_Unit_Hero_Bloodseeker@@
 .?AVCDOTA_Unit_Hero_BountyHunter@@
 .?AVCDOTA_Unit_Hero_Brewmaster@@
@@ -21202,8 +21513,10 @@
 .?AVCDOTA_Unit_RangedClown_Flamethrower@@
 .?AVCDOTA_Unit_Roshan@@
 .?AVCDOTA_Unit_Roshans_Banner@@
+.?AVCDOTA_Unit_Sandstinger@@
 .?AVCDOTA_Unit_Scout@@
 .?AVCDOTA_Unit_Side_Gunner@@
+.?AVCDOTA_Unit_SlimeLauncher@@
 .?AVCDOTA_Unit_SnailTrebuchet@@
 .?AVCDOTA_Unit_SpiritBear@@
 .?AVCDOTA_Unit_Sven_Automaton@@
@@ -22184,6 +22497,8 @@
 .?AVCMsgDOTATriviaQuestion@@
 .?AVCMsgDOTATriviaQuestionAnswersSummary@@
 .?AVCMsgDarkCarnivalActiveBlessings@@
+.?AVCMsgDarkCarnivalRewards@@
+.?AVCMsgDarkCarnivalRewards_Player@@
 .?AVCMsgDeleteItem@@
 .?AVCMsgDevModifyCodexAction@@
 .?AVCMsgDevNewItemRequest@@
@@ -24452,7 +24767,6 @@
 2_mid
 2_top
 2ndry
-333?ff
 33s?
 33s@
 3DES
@@ -24465,7 +24779,7 @@
 4_bot
 4_top
 666666666666666666666666666666666666666666666666\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\.\ssl\s3_enc.c
-6666666666666666m_nOptionNumber
+6666666666666666CDOTA_Modifier_Aghsfort_Aziyog_Underlord_Firestorm_Thinker
 731_teaser_sfx
 735723999.vpk
 7qp9
@@ -24792,6 +25106,7 @@ AG2_ParamValue
 AG2_Parameters
 AG2_ProcessPendingGraphReload - %s - %s entity %d (%s) to recreate the graph instance\n
 AG2_TimingInfo
+AGI strikes cast
 AI_DEFAULT_SAVE_RESTORE_VERSION
 ALG_MODULE_INIT
 ALL:!EXPORT:!LOW:!aNULL:!eNULL:!SSLv2
@@ -25183,6 +25498,9 @@ Actor or anchor to warp to. If left empty, warps to the target of the last move-
 ActorName
 Actual Target
 Actually dude, we didn't seem to be expecting anything here, or at least\n
+Adaptive Strike - target
+Adaptive Strike - target distance
+Adaptive Strike - target in range?
 Add Anim Clip Event
 Add Attribute
 Add CSS Class
@@ -25694,6 +26012,7 @@ BAD INTEGER
 BAD RECURSION DEPTH\n
 BAD-TYPE
 BADFUNCTIONPOINTER
+BALL SPEED = %f, RESISTANCE FORCE MAGNITUDE = %f\n
 BARRACKS_BOT_MELEE
 BARRACKS_BOT_RANGED
 BARRACKS_MID_MELEE
@@ -27943,6 +28262,7 @@ CEntitySpawner<class CDOTA_DarkCarnival_HeroCannonballCannon>::Spawn
 CEntitySpawner<class CDOTA_DarkCarnival_HeroCannonballTarget>::Spawn
 CEntitySpawner<class CDOTA_DarkCarnival_OptionalObjectiveLogic>::Spawn
 CEntitySpawner<class CDOTA_DarkCarnival_Pickup>::Spawn
+CEntitySpawner<class CDOTA_DarkCarnival_PressurePlate>::Spawn
 CEntitySpawner<class CDOTA_DarkCarnival_RollingGlobeBall>::Spawn
 CEntitySpawner<class CDOTA_DeathProphet_Exorcism_Spirit>::Spawn
 CEntitySpawner<class CDOTA_Hero_Recorder>::Spawn
@@ -28944,6 +29264,7 @@ CNetworkUtlVectorBase< CHandle< CBasePlayerPawn >, NetworkVar_m_aPlayers , -1, i
 CNetworkUtlVectorBase< CHandle< CBasePlayerWeapon >, NetworkVar_m_hMyWeapons , -1, int >
 CNetworkUtlVectorBase< CHandle< CDOTA_BaseNPC >, NetworkVar_m_vecBigHealthBarUnits , -1, int >
 CNetworkUtlVectorBase< CHandle< CDOTA_BaseNPC >, NetworkVar_m_vecBosses , -1, int >
+CNetworkUtlVectorBase< CHandle< CDOTA_BaseNPC >, NetworkVar_m_vecPointerEventNPCs , -1, int >
 CNetworkUtlVectorBase< CHandle< CDOTA_BaseNPC >, NetworkVar_m_vecStaggeringUnits , -1, int >
 CNetworkUtlVectorBase< CHandle< CDOTA_BaseNPC >, NetworkVar_m_vecStolenItemCarriers , -1, int >
 CNetworkUtlVectorBase< CHandle< CDOTA_DarkCarnival_FunhouseLogicEntity >, NetworkVar_m_vecLogicEntities , -1, int >
@@ -30553,6 +30874,7 @@ Certificate:\n
 Cessation Of Operation
 Chain Lookat
 Chain Lookat Task - Trying to perform a chain lookat on top of an additive pose, this is not allowed!
+Chain frost - HP low enough?
 Challenge %s (id %u) could not find a challenge instance named '%s'\n
 Challenge %s (id %u) has an unknown completion action type - %s\n
 Challenge %s (id %u) has an unknown prerequisite type - %s\n
@@ -30734,10 +31056,20 @@ Cofactor:
 Cogliacci.BounceAttack.Impact
 Cogliacci.BounceAttack.ImpactEarth
 Cogliacci.BoxSwap.Mirror
+Cogliacci.EldritchDeath
+Cogliacci.EldritchDeath.Burst
+Cogliacci.HowlingMass.End
+Cogliacci.HowlingMass.Engorged
+Cogliacci.HowlingMass.Loop
+Cogliacci.HowlingMass.Madness
+Cogliacci.HowlingMass.SpellStart
+Cogliacci.HowlingMass.Tentacle.Launch
 Cogliacci.SpotlightHook.Extend
 Cogliacci.SpotlightHook.Impact
 Cogliacci.SpotlightHook.Retract
 Cogliacci.SpotlightHook.RetractStop
+Cogliacci.WheelOfWonder.Destroy
+Cogliacci.WheelOfWonder.DestroyHalf
 Cogliacci.WheelOfWonder.Loop
 ColViz
 Collapse To Force Point
@@ -31707,17 +32039,31 @@ DarkCarnival.Elite.Spawn
 DarkCarnival.EliteBulwark.Block
 DarkCarnival.EliteBulwark.BlockSmall
 DarkCarnival.EliteBurning.Loop
+DarkCarnival.EliteClumsy.Cast
+DarkCarnival.EliteClumsy.Target
+DarkCarnival.EliteDisable.Blast
+DarkCarnival.EliteExplosive.Explode
+DarkCarnival.EliteExplosive.Plant
+DarkCarnival.EliteExplosive.Priming
+DarkCarnival.EliteExplosive.Splash
 DarkCarnival.EliteFlicker.Blink
 DarkCarnival.EliteFreezing.Explode
 DarkCarnival.EliteMeteoric.Cast
 DarkCarnival.EliteMeteoric.Channel
 DarkCarnival.EliteMeteoric.Impact
+DarkCarnival.EliteRevival.Skeleton
 DarkCarnival.EliteShock.Bolt
 DarkCarnival.EliteShock.Impact
 DarkCarnival.EliteShock.Ring
+DarkCarnival.EliteStone.Gaze
+DarkCarnival.EliteStone.Stun
+DarkCarnival.EliteStone.Target
+DarkCarnival.EliteUnstable.Fuse
+DarkCarnival.EliteUnstable.Stun
 DarkCarnival.FacelessVoid.TimeWalk
 DarkCarnival.FacelessVoid.TimeZone.Create
 DarkCarnival.FacelessVoid.TimeZoneBolt.Cast
+DarkCarnival.FinalDeath
 DarkCarnival.FrogShamanHex
 DarkCarnival.FrogShamanHex.Cast
 DarkCarnival.FrogShamanHex.Target
@@ -31737,6 +32083,8 @@ DarkCarnival.Item.OgreSmash.Lesser
 DarkCarnival.Item.SlippersOfTheAbyss.Sprint
 DarkCarnival.Item.Techies.StasisTrap.Cast
 DarkCarnival.Item.Techies.TeslaCoil.Shock
+DarkCarnival.Item.VermillionRobe.Cast
+DarkCarnival.Item.VermillionRobe.Damage
 DarkCarnival.Item.WandOfTheBrine.Cast
 DarkCarnival.Item.WandOfTheBrine.End
 DarkCarnival.Item.WatchersGaze.Target
@@ -31748,6 +32096,8 @@ DarkCarnival.LifeStealer.OpenWounds.PreJump
 DarkCarnival.Lifestealer.Enraged.Activate
 DarkCarnival.MoonGlaive.Impact
 DarkCarnival.MorphlingAutomaton.BullbellyBlitz.Song
+DarkCarnival.NagaSiren.Ensnare.Cast
+DarkCarnival.NagaSiren.Ensnare.Target
 DarkCarnival.NyxAssassin.Burrow.Out
 DarkCarnival.NyxAssassin.Impale
 DarkCarnival.NyxAssassin.Impale.Target
@@ -31824,6 +32174,7 @@ DarkCarnival.UndeadTusk.WalrusKick.Target
 DarkCarnival.UndyingClown.ZombieBite.Cast
 DarkCarnival.UndyingClown.ZombieBite.Target
 DarkCarnival.UnicycleAirlift
+DarkCarnivalCannotBeElite
 DarkCarnivalGameMode - Act %d elite %d/%d this round (%d left in act); promoting a %s at %.1fs into the round\n
 DarkCarnivalGameMode - Act %d expects %.2f elites; rolled %d\n
 DarkCarnivalGameMode - Elite chest has no reward to roll; check m_mapEliteChestRewardWeights\n
@@ -31831,16 +32182,17 @@ DarkCarnivalGameMode - Elite rolled but encounter %s has no non-boss enemy to pr
 DarkCarnivalGameMode - Encounter %s has no non-boss enemy to promote to elite\n
 DarkCarnivalGameMode - Guaranteed elite %d/%d in %s; promoting a %s at %.1fs into the round\n
 DarkCarnivalGameMode - Holdout keeps %d %s alive, expecting %.0f kills\n
+DarkCarnivalGameMode - No camp space for scheduled airlock event NPC %s after round %d, spawning it on the airlock path\n
 DarkCarnivalGameMode - No elite in the first combat\n
 DarkCarnivalGameMode - No elite this round; act %d has %d elites left over %d combats\n
 DarkCarnivalGameMode - No elite this round; act %d has no elites left\n
-DarkCarnivalGameMode - No room for scheduled airlock event NPC %s after round %d\n
 DarkCarnivalGameMode - Planned optional objective %s for round %d, reward %s\n
 DarkCarnivalGameMode - Player %d (%s) blessings activated: %d\n
 DarkCarnivalGameMode - Scheduled airlock event NPC %s forced to appear in the airlock after round %d\n
 DarkCarnivalGameMode - Scheduled airlock event NPC %s has no airlock with room after round %d for its return visit\n
 DarkCarnivalGameMode - Scheduled airlock event NPC %s has no round with room for it\n
 DarkCarnivalGameMode - Scheduled airlock event NPC %s will appear in the airlock after round %d\n
+DarkCarnivalGameMode - Scheduled airlock event NPC %s will not appear because the hidden room was not generated\n
 DarkCarnivalGameMode - Scheduled airlock event NPC %s will not appear this game\n
 DarkCarnivalGameMode - Scheduled airlock event NPC %s will not return after round %d because no player holds %s\n
 DarkCarnivalGameMode - Scheduled airlock event NPC %s will not return after round %d because no player left an item with it\n
@@ -31853,6 +32205,7 @@ DarkCarnival_AirlockLightning
 DarkCarnival_MysteryBoxLandmine
 DarkCarnival_RollingGlobeBomb
 DarkCarnival_RollingGlobeFall
+DarkCarnival_RubickTrade_Augment_%d
 DarkCarnival_Tarot_%s
 DarkCarnival_TightRopeFall
 Data Encipherment
@@ -31864,6 +32217,10 @@ Data_Branch1zBranch2x
 Data_Branch2yz
 Dead
 Dead end link: %s\n
+Dead man's drift
+Dead man's drift - target far enough?
+Dead man's drift - teleport target far enough?
+Dead man's drift target
 Death Destroy Time
 Death Event found! id: %ld - time %f - priority: %d\n
 Debuff
@@ -32793,6 +33150,7 @@ Energy scale <= 0
 Engine2/LightmapUVQuery
 Engine2/NetworkEncoderOverrides
 EnrageTimer.Enrage.Target
+Enraged?
 EnsureCapacity
 Ent %5d: class %s name "%s"\n
 Ent %d: %s (%s)
@@ -32927,6 +33285,7 @@ EventPointKV
 EventQueue
 EventSeasonID_t
 Events in this list are not repeated when the requirement loops, and are ignored as part of its conditions
+Excessive numbers(%d) of in flight attacks for bex madness!\n
 Excessive numbers(%d) of in flight attacks for winter's curse!\n
 ExcludeFlags
 ExcludeInCraftables
@@ -33582,6 +33941,8 @@ Game code
 Game event "%s", Tick %i:\n
 Game is Paused
 Game is paused but no pause start tick?\n
+Game mode %s boss %s has no elite types
+Game mode %s boss %s lists elite type %d, which has no elite game mode modifier
 Game mode modifier %s has an invalid modifier type
 GameConfigServerV001
 GameDebugVisualizer
@@ -35216,6 +35577,38 @@ Hero_Beastmaster.Primal_Roar
 Hero_Beastmaster.Summon.Thunderhide
 Hero_Beastmaster.Wild_Axes
 Hero_Beastmaster.Wild_Axes_Damage
+Hero_Bex.CosmicHorrors.Cast
+Hero_Bex.CosmicHorrors.Impact
+Hero_Bex.CosmicHorrors.Spawn
+Hero_Bex.CosmicHorrors.Split
+Hero_Bex.EldritchGrasp.Cast
+Hero_Bex.EldritchGrasp.Pull
+Hero_Bex.EldritchGrasp.PullImpact
+Hero_Bex.EldritchGrasp.Release
+Hero_Bex.EldritchGrasp.Target
+Hero_Bex.Engorge.Cast
+Hero_Bex.Engorge.Eject
+Hero_Bex.Engorge.SpellStart
+Hero_Bex.Engorge.Victim
+Hero_Bex.HowlingMass.Cast
+Hero_Bex.HowlingMass.Damage
+Hero_Bex.HowlingMass.End
+Hero_Bex.HowlingMass.Loop
+Hero_Bex.HowlingMass.SpellStart
+Hero_Bex.HowlingMass.Tentacle.Launch
+Hero_Bex.Madness.Attack
+Hero_Bex.Madness.Target
+Hero_Bex.Madness.Trigger
+Hero_Bex.Madness.Trigger.FP
+Hero_Bex.Madness.Warning
+Hero_Bex.Shriek.Cast
+Hero_Bex.Shriek.End
+Hero_Bex.Shriek.Impact
+Hero_Bex.Tendril.Cast
+Hero_Bex.Tendril.Impact.EndPos
+Hero_Bex.Tendril.Spawn
+Hero_Bex.Tendril.Windup
+Hero_Bex.TheBlob
 Hero_Bloodseeker.BloodRite.Cast
 Hero_Bloodseeker.Thirst.Cast
 Hero_Bloodseeker.bloodRage
@@ -36506,9 +36899,11 @@ Hero_Weaver.Swarm.Projectile
 Hero_Weaver.SwarmAttach
 Hero_Weaver.TimeLapse
 Hero_WindRunner.ArcanaGesture
+Hero_Windrunner.Attack
 Hero_Windrunner.Focusfire.Arcana.Layer
 Hero_Windrunner.GaleForce
 Hero_Windrunner.PowershotDamage
+Hero_Windrunner.ProjectileImpact
 Hero_Windrunner.ShackleshotBind
 Hero_Windrunner.ShackleshotCast
 Hero_Windrunner.ShackleshotStun
@@ -36611,6 +37006,8 @@ However, we did find a player for playerID %d with steamID %s.\n
 Hull
 HullParams
 Hulls are convex point clouds in body space
+Hypothermia - reward threshold pending?
+Hypothermia gloat
 I am the other object's physics attacker
 I could not work out what I was expecting, like so many of us these days!\n
 I died
@@ -36708,7 +37105,13 @@ ITEM_SLOT_TYPE_STASH
 ITU-T
 ITestScriptMgr
 IV block
+Ice spire - below max spires?
+Ice spire target
 Icewrack_Pup.Pant
+Icicle bomb - between two heroes?
+Icicle bomb location
+Icicle bomb target
+Icicle target
 Icon
 Id\tMoving\tDormant\tExternal\n
 Idle
@@ -36808,6 +37211,12 @@ Inferred Pushing %s Lane
 Inferred Retreating
 Inferred Roshan - (%2.2f %2.2f)
 InferredRoaming towards lane %s - target %s
+Infest - HP low enough?
+Infest - raging?
+Infest Ally - HP low enough?
+Infest Ally - partner
+Infest Ally - partner healthier?
+Infest Ally - raging?
 Infinite time value
 Inflictor
 Inflictor is the entity that is dealing the damage.\nIt can be the attacker itself or a summoned unit, a projectile entity of some sort.\nIt is *MOST DEFINITELY NOT* the weapon or ability. Use Set/GetAbility for that.
@@ -36859,6 +37268,7 @@ Inputs: startpos, endpos, mask, ignore  -- outputs: pos, fraction, hit, enthit, 
 Inputs: startpos, endpos, min, max, mask, ignore  -- outputs: pos, fraction, hit, enthit, startsolid
 Insert 'element' in the given index in 'a', increasing its count by one and moving the elements after index.
 InsertCommandsBeforeCheckpoint
+Inside a host?
 InsideTransition
 Install a callback for whenever Roshan is killed.
 Install a callback for whenever a courier is killed.
@@ -37598,6 +38008,7 @@ LagCompensationManager
 Landmark %d[%s] spawngrouphandle %u\n
 LaneSupport
 Lang
+Laning
 LaningInfo
 Lantern.Channel
 Lantern.Off
@@ -38126,6 +38537,8 @@ Module32First
 Module32Next
 Modulus:
 MoonlightShadowStatusEffect
+Morph
+Morphs this cycle
 Motor is OFF
 Motor is ON
 MovableMesh: Unable to parse mesh id string '%s'. This movable mesh will probably not work.\n
@@ -38781,6 +39194,7 @@ Only wrote %d (of %d) values when saving map!
 OnlyPlayerHeroPickup
 Opaque
 Open VData
+Open Wounds Targets
 OpenMutexA
 OpenSSL 1.0.2j  26 Sep 2016
 OpenSSL CMAC method
@@ -39224,6 +39638,7 @@ PersistentCaller
 Persona
 Pet NPC Script Override:
 Pet failed to pickup item because there was no attachment name specified.\n
+Phase
 PhysDisableEntityCollisions
 PhysEnableEntityCollisions
 PhysEntityCollisionsAreDisabled called on entities in two different scene worlds (%s - %u vs %s - %u)\n
@@ -39344,6 +39759,7 @@ Players on a valid team (radiant, dire, or custom*) who haven't abandoned the ga
 Playing back: %s
 Playing sound event with no duration: '%s'\nThe vsndevts file may have disabled duration calculations,\nor the vsnd may be missing?
 Playing sound on non-networked entity %s
+Playing transform taunt?
 Plays a sound from this entity.
 Plays/modifies a sound from this entity. changes sound if nPitch and/or flVol or flSoundTime is > 0.
 PlaysDefaultAnimWhenStolen
@@ -39769,6 +40185,7 @@ Ragdoll PreSolve
 Ragdoll magnet adding %f inches/sec to %s\n
 RagdollGameSystem
 Ragdoll_Prop with %d bones != %d shapes (%s)\n
+Rage - meter full?
 RampCountChanged
 Ran out of %snetworkable entities! (See console spew for entity list summary)\n
 Ran out of bot pathfinding node queues!\n
@@ -40312,6 +40729,7 @@ Rubick Removing Own Ability %s, at game time %f.\n
 Rubick Setting ability by index %d, overriding existing ability %s, at game time %f.\n
 Rubick arcana file refers to unknown hero '%s'.
 Rubick arcana is missing an ability name
+Rubick has no tier %d roll %d outcome to give player %d for %s\n
 Run Script Code
 Run Script File
 Run all associated destroy functions, then remove the modifier.
@@ -40565,6 +40983,8 @@ STICKYNAPALM
 STIFLINGDAGGER
 STOP
 STORMBOLT
+STR Waveform - heading
+STR step
 STRENGTH
 STRING_CHAR
 STR_COPY
@@ -40641,6 +41061,12 @@ Safe
 SafeLane
 Salt Length: 0x
 Sample
+Sandstinger.Burrow.In
+Sandstinger.Burrow.Out
+Sandstinger.BurrowStrike
+Sandstinger.Emerge.Slam
+Sandstinger.Stinger
+Sandstinger.TailSlam
 Saturate
 Saturate (clamps float between 0 and 1)
 Save Dangerous
@@ -42662,6 +43088,9 @@ Skipped logging of report activity markers\n
 Skipping save of procedural resource handle %s\n
 Skirmish
 SkyboxSlot
+SlimeLauncher.Ignite.Cast
+SlimeLauncher.Ignite.Damage
+SlimeLauncher.Ignite.Target
 Slot ID
 SlotName
 SlotText
@@ -43054,6 +43483,7 @@ Strange
 Strange Type:
 StreamedOutLevel
 StreamedOutLevels
+Strength = %f\n
 Strength: %f - Agility: %f - Intellect: %f\n
 Stress: %.2f (%.2f / %.2f)
 Strike Once
@@ -43103,6 +43533,7 @@ SwapAbilities
 SwapItems
 Swapped round %d to arena map %s so its optional objective group has one\n
 Swaps the slots of the two passed abilities and sets them enabled/disabled.
+SwarmBeetle.Explode
 SweptBox
 Swipe r=%.0f angle=%.0f
 Switches visible econ item group.
@@ -43143,6 +43574,8 @@ TELEPORTSCROLL
 TELETEXSTRING
 TELargeFunnel_GameEvent_t
 TEMuzzleFlash_GameEvent_t
+TENTACLE DELETED: Time Remaining: %f\n
+TENTACLE REST LEGNTH = %f, CURRENT LENGTH = %f, FORCE = %f\n
 TEPhysicsProp_GameEvent_t
 TESmoke_GameEvent_t
 TESparks_GameEvent_t
@@ -43461,6 +43894,7 @@ ThreeTwoMergeFindHAndE
 ThundergodsWrath
 Tick / sequence
 Ticks: %d (%d)
+Tidal Wave pending?
 Tile Boundaries
 Tile boundaries
 Time Stamp signing
@@ -43565,6 +43999,7 @@ TransformPointWorldToEntity
 TransformRecastNonZup
 Transformed Loadout Scale:
 TransformedLoadoutScale
+TransformedWearables
 Transition To Path
 Transition To Path Node
 Transition To Path Node Start Forward
@@ -44004,6 +44439,7 @@ Usage:  setpos x y <z optional> <drop to ground range optional> <prediction sync
 Usage:  setpos_exact x y <z optional> <prediction sync ticks optional>\n
 Usage:  setpos_player player_index x y <z optional> <drop to ground range optional> <prediction sync ticks optional>\n
 Usage: %s <attribute>\n
+Usage: %s <elite type>\n
 Usage: %s <item_name>\n
 Usage: %s <markup_group name>\n
 Usage: %s <npc name, e.g. door_prize or rubick>\n
@@ -44182,6 +44618,7 @@ Visage_Familar.StoneForm.Stun
 VisbibleInPortraitOnly
 Visibility = %d\n
 VisibilityMonitor
+Visible enemy heroes
 Visible: %s\n
 VisibleCount:%d / %d
 VisionRadius
@@ -44252,6 +44689,7 @@ WakeRecvMsg
 Wall fence model
 Wall fill model
 Wall post model
+Wander destination
 Wants Handshake
 Warcry Orbit - HP low enough?
 Warding
@@ -44780,6 +45218,7 @@ aaControls
 abilities
 ability_base
 ability_draft
+ability_draft_spell_damage_madness
 ability_icon
 ability_index
 ability_list
@@ -44793,6 +45232,7 @@ abilityentity
 abilitylevel
 abilityname
 absolute
+absolute_no_cc_damage
 absorb
 absorb_bonus_per_interval
 absorb_per_damage_pct
@@ -44828,6 +45268,7 @@ achievement_stats
 achievements_trophy
 acorn_bounce_pct
 acorn_range
+act_one_boss_defeated
 action_id
 action_id_range
 action_lists
@@ -44961,6 +45402,8 @@ affixes: OnItemCreated: %s (%d sockets)\n
 affixes: OnItemEquipped: %s\n
 affixes: OnItemUnequipped: %s\n
 affixes: OnItemsGained: %s; purchased = %d, combined = %d\n
+affixes: cleansed %s out of %s socket %d\n
+affixes: cleansed the eldritch bond from %s in %s socket %d\n
 affixes: created %s (level %d) in %s socket %d\n
 affixes: created loose %s (level %d) in slot %d\n
 affixes: created loose %s (level %d) in the stash\n
@@ -44996,11 +45439,16 @@ aghsfort_ascension_level_selected
 aghsfort_mars_bulwark_soldier
 aghsfort_path_selected
 agility_bonus
+ai_acquire_radius
 ai_attack_order_timeout
+ai_cast_order_timeout
 ai_chase_radius
+ai_min_distance
 ai_network
 ai_order_timeout
+ai_retreat_distance
 ai_search_buffer
+ai_search_radius
 ai_target_switch_margin
 ai_trigger_radius
 ai_wait_after_cast
@@ -45189,12 +45637,12 @@ arena_blocker
 arena_bounds
 arena_herokill
 arena_herolives
-arena_kill_buff_duration
 arena_of_blood
 arg%d
 arg2 lt arg3
 argument is not a number
 armageddon_charge
+armor_aura_radius
 arrival_delay
 arrival_options
 arrival_options_are_external
@@ -45249,6 +45697,7 @@ attach_attack4
 attach_batAss_2
 attach_batAss_4
 attach_body
+attach_bog_mouth
 attach_bot
 attach_cast4_primal_roar
 attach_chain_lf
@@ -45369,6 +45818,7 @@ attack_is_ultimate_ability
 attack_land_sound
 attack_projectile_attachment
 attack_rate_pct
+attack_rate_tooltip
 attack_speed_duration
 attack_target_entindex
 attack_targets
@@ -45395,6 +45845,7 @@ attribute %d: %d, %d\n
 attribute_amount
 attribute_class
 attribute_controlled_attached_particles
+attribute_penalty
 attribute_per_unit
 attribute_tome_all_stats
 attribute_tome_chance
@@ -45408,6 +45859,10 @@ audio
 audit_action
 audit_data
 augment
+augment_ancient_sell_value
+augment_legendary_sell_value
+augment_rare_sell_value
+augment_uncommon_sell_value
 aura
 auraOwner
 aura_apply_modifier
@@ -45786,6 +46241,8 @@ berserker_targets
 berserkers_blood
 bested
 between %s and %s
+bex_madness;bex_engorge
+bex_shriek_stop;bex_madness
 beyond_godlike
 bezier
 bf-cbc
@@ -45816,7 +46273,7 @@ blade_02
 blade_03
 blade_04
 blade_05
-bladed_fletchettes_ally_radius
+bladed_fletchettes_global_aura
 bladeform_stacks_granted
 blademail
 blast_agility_multiplier
@@ -45877,6 +46334,9 @@ bodygroup_visibility
 bodygroupchoices
 bodyque
 bolt
+bolt_fx_index
+bolt_range
+bolt_width
 bomb_chance
 bomb_model_scale
 bomb_radius
@@ -45911,6 +46371,7 @@ bonus_knockback_multiplier
 bonus_max_attack_count
 bonus_mine_damage_pct
 bonus_pct
+bonus_radius
 bonus_stack_damages
 bonus_stack_limit
 bonus_stacks_per_rune_pickup
@@ -46008,6 +46469,7 @@ break_disable_collisions_with_player
 break_disable_impact_damage
 break_fade_emissive
 break_flip_pieces
+break_of_dawn_duration
 break_prop
 break_radius
 break_twist_pieces
@@ -46071,6 +46533,7 @@ burn_tickrate
 burn_time_max
 burrow
 burrow_aoe
+burrowed
 burst_offset_cp
 burst_params_cp
 bushwhack_count
@@ -46078,6 +46541,7 @@ bushwhack_miss
 businessCategory
 buy_
 buy_%s
+buy_cleanse_tool
 buy_second
 buyback
 buyer
@@ -46243,6 +46707,7 @@ capture_enemy_outpost_time
 capture_progress_0_to_1
 captured
 carapace_radius
+card_bonus_pct
 card_count
 carnival_tickets
 carried by the player
@@ -46294,6 +46759,7 @@ caustic_damage_pct
 caustic_finale_damage_flat
 caustic_finale_damage_pct
 caustic_finale_radius
+caustic_slow_duration
 causticfinale
 cave_in
 cavern/icon_cc_%s.png
@@ -46421,6 +46887,10 @@ chemical_rage
 chemical_rage_cooldown_reduction_pct
 chicken_spawn
 child_piece
+chill_dps
+chill_duration
+chill_interval
+chill_slow
 choice_count
 choice_group
 choices
@@ -46469,6 +46939,9 @@ clear_group
 clear_storage_per_query
 clear_storage_per_trigger_or_pre_test_pass
 clearance
+clearing_wave_knockback_duration
+clearing_wave_knockback_height
+clearing_wave_radius
 cleartext track 2
 client finished
 client write key
@@ -46528,6 +47001,7 @@ coefficient:
 cofactor
 cog_index
 cogliacci
+cogliacci_cosmic
 cogliacci_first_form_defeated
 cogs_radius
 cogs_radius_overclock
@@ -46595,6 +47069,7 @@ compressionAlgorithm
 concept
 cone_angle
 cone_damage_pct
+cone_fx_index
 cone_range
 cone_shaped
 configuration file routines
@@ -46671,6 +47146,8 @@ corrosive_breath_damage
 corrosive_breath_duration
 cosmetic_group_name
 cosmic
+cosmic_horrors_hit
+cosmic_intro
 cost
 cost_reduction_pct
 could not bind to the requested symbol name
@@ -46682,6 +47159,7 @@ could not unload the shared library
 count_limit
 countdown
 counter:
+counter_chance
 countersignature
 countryName
 country_code
@@ -46718,6 +47196,7 @@ craft_cost
 craftworks_id
 create_explosion_damage %g %g %g %g %.3f %.3f %.3f\n
 create_forged_spirit_on_hero_damage
+create_horror
 create_item_at_entity
 create_wards
 creation_date
@@ -46730,7 +47209,6 @@ creep_damage_heal_pct
 creep_dc_dire_melee_alt_3
 creep_hero_kill_credit
 creep_kills
-creep_kills_per_damage
 creep_level
 creep_tree_amp_pct
 creep_zombie_duration
@@ -47004,7 +47482,6 @@ damage_time
 damage_to_distance_pct
 damage_to_heal
 damage_tooltip
-damage_type
 damagebits
 damageratio
 damagetype_const
@@ -47020,10 +47497,13 @@ dark_carnival_has_played_event_game
 dark_carnival_hide_airlock_arrow
 dark_carnival_hide_direction_hint
 dark_carnival_intro_run_finished
+dark_carnival_lich_automaton_
 dark_carnival_lich_automaton_lich_frost_shield
+dark_carnival_life_stealer_automaton_
 dark_carnival_life_stealer_automaton_infest_ally
 dark_carnival_lock_item
 dark_carnival_mecha_donkey_explosion_giga
+dark_carnival_morphling_automaton_
 dark_carnival_morphling_automaton_morph
 dark_carnival_morphling_automaton_morph_
 dark_carnival_move_affix
@@ -47083,6 +47563,7 @@ dazzle_nothl_projection_end;dazzle_through_the_realm
 dcObject
 dc_bucket
 dc_event
+dc_morph_victory_loop
 dc_trio
 dcobject
 dd_ability_id
@@ -47090,8 +47571,10 @@ dd_index
 dead
 dead_hero
 death
+death_cinematic_hold
 death_cooldown
 death_count
+death_effect_duration
 death_effect_post
 death_effect_pre
 death_trigger
@@ -47200,6 +47683,9 @@ dest
 dest_item
 dest_slot
 dest_socket
+dest_x
+dest_y
+dest_z
 destination
 destinationIndicator
 destination_offset
@@ -47260,6 +47746,7 @@ digestAlgorithm
 digestAlgorithms
 digest_alg
 digest_enc_alg
+digesting
 digital envelope routines
 digitalSignature
 dimensions
@@ -47343,6 +47830,7 @@ divisions
 dmdName
 dmgInfo.GetDamage() <= 0
 dmg_mult
+dmg_pct_per_stack
 dmp1
 dmp1 not congruent to d
 dmq1
@@ -47452,6 +47940,9 @@ dota_creeps_no_spawning 0
 dota_creeps_no_spawning 1
 dota_creeps_no_spawning_disable
 dota_creeps_no_spawning_enable
+dota_dark_carnival_spawn_elite: failed to precache %s\n
+dota_dark_carnival_spawn_elite: failed to spawn %s\n
+dota_dark_carnival_spawn_elite: spawned %s as %s elite\n
 dota_dev grinder_heroes <group_number>\n
 dota_easybuy_chat
 dota_enable_new_player_shop 
@@ -47523,7 +48014,9 @@ dota_hud_error_cant_cast_on_self
 dota_hud_error_cant_target_lanterns
 dota_hud_error_cant_target_units
 dota_hud_error_cant_too_close_to_target
+dota_hud_error_cant_use_item_under_madness
 dota_hud_error_earth_spirit_already_bouldering
+dota_hud_error_eldritch_grasp_already_applied
 dota_hud_error_hoodwink_already_scurrying
 dota_hud_error_spirit_siphon_already_haunting
 dota_illusions_created
@@ -47622,6 +48115,7 @@ dragon_slave_speed
 dragon_slave_width_end
 dragon_slave_width_initial
 dragonform
+drain
 drain_id
 drain_rate_multiplier
 drink_duration
@@ -47830,6 +48324,7 @@ elder_titan_return_spirit;elder_titan_move_spirit
 eldritch_affix
 eldritch_affix_id
 eldritch_affix_level
+eldritch_grasp_hit
 eldritch_item
 electric
 electrical_interactions
@@ -47853,7 +48348,6 @@ emoticon_id_end
 emoticon_id_start
 emoticon_unlock
 emoticons
-empower_duration
 empowered_changed
 empowered_mana_break_debuff_duration
 empowered_mana_break_duration
@@ -47942,6 +48436,11 @@ engine routines
 engine section error
 engine->IsDedicatedServer()
 engines section error
+engorge_damage
+engorge_duration
+engorge_madness
+engorge_success_creep
+engorge_success_hero
 enhancedSearchGuide
 enhancement_options
 enhancements
@@ -48061,7 +48560,7 @@ escalating_sounds
 escalation_big_radius_per_cast
 escalation_damage_pct_per_cast
 escalation_medium_radius_per_cast
-escalation_radius_per_cast
+escalation_radius_pct_per_cast
 escalation_small_radius_per_cast
 escalation_speed_pct_per_cast
 escalation_speed_per_cast
@@ -48121,6 +48620,7 @@ event_jumps
 event_level
 event_level_action
 event_level_leaderboard_name
+event_midway_of_madness_boss_cogliacci_cogli_final_phase_reacts_all_characters
 event_npc_entindex
 event_npc_name
 event_npc_response
@@ -48350,7 +48850,6 @@ fear_origin_z
 feathers
 featured_charm_until
 fff?
-fff?Laning
 field missing
 field too large
 fieldID
@@ -48601,6 +49100,7 @@ flurry_pulse_attack
 flying_courier_only
 focused
 focusfire
+focusfire_duration
 follow_attachment
 follow_center
 follow_customorigin
@@ -48767,7 +49267,6 @@ gate_aghanim_02_close_anim
 gate_aghanim_02_closed
 gate_aghanim_02_open_anim
 gate_aghanim_02_portcullis_blend
-gaze_duration
 gc_status
 gcsdk_gcmessages.proto
 gcsystemmsgs.proto
@@ -48826,6 +49325,7 @@ give_candy_points_win_half_base
 give_candy_points_win_half_bonus_1
 give_candy_points_win_half_bonus_2
 give_courier
+give_item
 give_wolves_hightail
 giveagility
 givegold
@@ -48847,6 +49347,7 @@ global
 global 
 global::
 globalSymbol
+global_aura
 global_normal_points_leaderboard
 globname
 glyph_used_bad
@@ -48996,6 +49497,7 @@ grants_rewards_for_coop_bot_matches
 graph_is_public
 graph_param
 graph_states
+grasper
 graveyard_aura
 gray
 green
@@ -49098,6 +49600,9 @@ hairball
 halfhealth
 hammer
 hammerUniqueId
+hammer_count
+hammer_duration
+hammer_pause_duration
 hammer_preview_lighting
 hammer_solar_guardian_effectiveness_pct
 hammer_solar_guardian_radius
@@ -49398,12 +49903,41 @@ hop_off_height
 hop_off_speed
 hops_remaining
 horn
+horror_damage_max
+horror_damage_min
+horror_eject_range_max
+horror_eject_range_min
+horror_gold_bounty_max
+horror_gold_bounty_min
+horror_health
+horror_large
+horror_lesser_bounty_percent
+horror_lesser_damage_percent
+horror_lesser_health_percent
+horror_lesser_madness_on_hit
+horror_lifetime
+horror_overshoot_range
+horror_speed
+horror_split
+horror_split_on_death
+horror_split_range_max
+horror_split_range_min
+horror_target
+horror_xp_bounty
+horrors_per_hero
 host.txt
 hostname_changed
 hot_duration
 hour
 houseIdentifier
 howl_duration
+howling_mass
+howling_mass_ball_radius
+howling_mass_ball_vertical_offset
+howling_mass_cinematic_padding
+howling_mass_roll_in_allowance
+howling_mass_spawn_delay
+howling_mass_start_distance
 hp_cost
 hp_missing_per_extra_illusion_pct
 hp_restore_pct
@@ -49512,9 +50046,6 @@ ia5org
 iana
 ice_edge_path_offset
 ice_wall_damage_multiplier
-ice_wall_damage_pct
-ice_wall_duration
-ice_wall_slow_pct
 icicle_count
 icicle_damage
 icon
@@ -49855,6 +50386,7 @@ imgui_set_selection %i focus
 immediate
 immediate_cast
 immolate_tick
+immolation_primary_pct
 immortal
 immovable
 immunity_duration
@@ -49865,6 +50397,7 @@ impact_damage_buildings
 impact_damage_reduce
 impact_damage_units
 impact_damage_units_pct_health
+impact_madness
 impact_pct_damage_units
 impact_slow_duration
 impact_x
@@ -49907,6 +50440,7 @@ index too large
 index too small
 index,length,id,name,desc\n
 index,length,type,name,parent,index,creation,duration\n
+indicator_lead_time
 indirect %s missing valid serializer\n
 indirectCRL
 ineye
@@ -49936,7 +50470,6 @@ init failed
 initial
 initial_absorb_value
 initial_cannon_offset
-initial_cooldown
 initial_damage
 initial_lifetime
 initial_mangoes
@@ -50317,10 +50850,11 @@ item_dark_carnival_affix_event_npc_zappy_spell_amp
 item_dark_carnival_affix_item_extra_charge
 item_dark_carnival_affix_support_all
 item_dark_carnival_game_mode/dark_carnival_scroll_of_aghanim
-item_dark_carnival_goblins_greed_bag_of_gold
 item_dark_carnival_gold_bag_pickup
 item_dark_carnival_relic_
 item_dark_carnival_relic_wild_raptors_dive_ability
+item_dc_mango_tree
+item_dc_repair_kit
 item_def
 item_def%d
 item_def_index
@@ -50486,6 +51020,8 @@ keys not set
 kez_shadowhawk_passive
 kez_shodo_sai_ad
 kick "%s"\n
+kick_air_height
+kick_push_length
 kill eater
 kill eater 2
 kill eater score type
@@ -50505,6 +51041,7 @@ kill_roshan
 kill_threshold
 kill_threshold_pct
 kill_threshold_scepter
+kill_window
 killeater
 killed_by_target
 killedclass
@@ -50539,7 +51076,12 @@ knock_duration
 knockback_amp_duration
 knockback_duration_min
 knockback_enemies
+knockback_enemy_angle_variance
+knockback_enemy_distance
+knockback_enemy_duration
+knockback_enemy_height
 knockback_initial_height
+knockback_magnitude_variance
 knockback_max
 knockback_min
 knockback_pct
@@ -50619,7 +51161,6 @@ lane_top_pathcorner_goodguys_2b
 lane_top_pathcorner_goodguys_3
 lane_top_pathcorner_goodguys_4
 language
-large
 largo_largo_croak_01
 largo_largo_croak_03
 largo_largo_croak_22
@@ -50669,6 +51210,8 @@ launch_command
 launch_daggers_count
 launch_daggers_range
 launch_delay
+launch_dir_x
+launch_dir_y
 launch_event
 launch_global
 launch_missiles
@@ -50742,6 +51285,7 @@ light_capsule
 light_dynamic at [%d %d %d] has invalid exponent value (%d must be between %d and %d).\n
 light_omni2
 light_strike_array_delay_time
+light_strike_array_pct
 limbs
 limit_aim_angle
 limit_to_material_group
@@ -50978,6 +51522,9 @@ mac verify failure
 macAlgorithm
 mac_secret_length <= sizeof(hmac_pad)
 mac_size <= EVP_MAX_MD_SIZE
+madness_kill_other
+madness_kill_self
+madness_success
 madstone_limits
 madstone_no_limit_time
 madstone_primary
@@ -51129,6 +51676,7 @@ max_grants_if_unowned
 max_head_weight
 max_health_cost
 max_health_pct_heal_amount
+max_health_pct_reduction_per_insanity
 max_ilevel
 max_impact_time
 max_impale_captains
@@ -51138,6 +51686,7 @@ max_life_spawn_time
 max_lookouts
 max_madstone
 max_mana_as_damage_pct
+max_mana_pct_reduction_per_insanity
 max_mana_penalty_pct
 max_nether_wards
 max_offset
@@ -51199,6 +51748,7 @@ megameepo_top
 meld
 melee
 melee_attack
+melee_attack_range_pct
 melee_hit
 melee_hit_npc
 melee_hit_player
@@ -51231,6 +51781,8 @@ metal
 metamorph_aura_tooltip
 metamorphosis
 meteor_angle_spread
+meteor_burn_pct
+meteor_damage_pct
 meteor_distance_spread
 meteor_hammer_purchases
 method not supported
@@ -51258,11 +51810,13 @@ min_duration
 min_enemies_for_double_sleight
 min_hit_list_size
 min_ilevel
+min_impact_delay
 min_level
 min_life_spawn_time
 min_offset
 min_portal_offset
 min_reported_missed_snapshot_rate
+min_restore_pct
 min_skeleton_spawn
 min_slow
 min_spacing
@@ -51375,9 +51929,12 @@ models/heroes/abyssal_underlord/abyssal_underlord_portal_model.vmdl
 models/heroes/arc_warden/arc_warden.vmdl
 models/heroes/axe/axe.vmdl
 models/heroes/bard/bard_frog_base.vmdl
+models/heroes/bex/bex_base.vmdl
+models/heroes/bex/bex_ultimate.vmdl
 models/heroes/crystal_maiden/crystal_maiden.vmdl
 models/heroes/dark_seer/dark_seer.vmdl
 models/heroes/dark_willow/dark_willow_wisp.vmdl
+models/heroes/dawnbreaker/dawnbreaker.vmdl
 models/heroes/dazzle/dazzle.vmdl
 models/heroes/death_prophet/death_prophet_ghost.vmdl
 models/heroes/dragon_knight/dragon_knight_dragon.vmdl
@@ -51397,12 +51954,14 @@ models/heroes/lone_druid/true_form.vmdl
 models/heroes/lycan/lycan_wolf.vmdl
 models/heroes/lycan/summon_wolves_spirited.vmdl
 models/heroes/marci/marci_base.vmdl
+models/heroes/mars/mars.vmdl
 models/heroes/mars/mars_soldier.vmdl
 models/heroes/mirana/mirana.vmdl
 models/heroes/monkey_king/transform_invisiblebox.vmdl
 models/heroes/muerta/muerta_base.vmdl
 models/heroes/muerta/muerta_ult.vmdl
 models/heroes/nerubian_assassin/mound.vmdl
+models/heroes/oracle/oracle.vmdl
 models/heroes/pangolier/pangolier_gyroshell2.vmdl
 models/heroes/pedestal/effigy_pedestal_crownfall/effigy_pedestal_crownfall_dire.vmdl
 models/heroes/pedestal/effigy_pedestal_crownfall/effigy_pedestal_crownfall_radiant.vmdl
@@ -51461,6 +52020,7 @@ models/heroes/undying/undying_minion.vmdl
 models/heroes/ursa/ursa.vmdl
 models/heroes/venomancer/venomancer.vmdl
 models/heroes/void_spirit/void_spirit.vmdl
+models/heroes/windrunner/windrunner.vmdl
 models/heroes/wisp/wisp_additive.vmdl
 models/heroes/wisp/wisp_effigy.vmdl
 models/items/clinkz/clinkz_dark_carnival/clinkz_archer_dark_carnival.vmdl
@@ -51476,6 +52036,7 @@ models/items/lifestealer/ls_carnival/ls_carnival_gears.vmdl
 models/items/lifestealer/ls_carnival/ls_carnival_gears_alt.vmdl
 models/items/pugna/pugna_carnival/pugna_carnival_ward.vmdl
 models/items/ringmaster/cogliacci/coffin/cogliacci_coffin.vmdl
+models/items/ringmaster/cogliacci/cursed_cogliacci_base.vmdl
 models/items/ringmaster/cogliacci/pve/cogliacci_wheel.vmdl
 models/items/sniper/sniper_cape_immortal/sniper_cape_immortal_target_fx.vmdl
 models/particle/tiny_rocks.vmdl
@@ -51534,6 +52095,7 @@ models/props_gameplay/ti9_consumable_banner.vmdl
 models/props_gameplay/tpscroll01.vmdl
 models/props_items/mesh/monkey_king_bar_centered_model_02.vmdl
 models/props_plants/claypot03.vmdl
+models/props_structures/ancient_trigger001.vmdl
 models/props_structures/effigy_hitbox.vmdl
 models/props_tree/frostivus_tree.vmdl
 models/props_tree/furion_money_tree.vmdl
@@ -51851,6 +52413,29 @@ modifier_beastmaster_thunderhide_resummon_check
 modifier_beastmaster_wild_axes
 modifier_beastmaster_wild_axes_intrinsic
 modifier_berserker_troll_break
+modifier_bex_cosmic_horror_behavior
+modifier_bex_cosmic_horrors_rooted
+modifier_bex_eldritch_grasp
+modifier_bex_eldritch_grasp_latch
+modifier_bex_eldritch_grasp_pull
+modifier_bex_engorge
+modifier_bex_engorge_victim
+modifier_bex_howling_mass
+modifier_bex_howling_mass_ejection_knockback
+modifier_bex_howling_mass_force_ult_death_anim
+modifier_bex_howling_mass_horror_retaliate_tracker
+modifier_bex_howling_mass_transform
+modifier_bex_madness_debuff
+modifier_bex_madness_debuff_attack_logic
+modifier_bex_madness_debuff_projectile_override
+modifier_bex_madness_intrinsic
+modifier_bex_madness_tracker
+modifier_bex_shriek
+modifier_bex_shriek_radial
+modifier_bex_tendril_behavior
+modifier_bex_tendril_death
+modifier_bex_tendril_slow
+modifier_bex_unstoppable_madness_dc
 modifier_big_thunder_lizard_frenzy
 modifier_big_thunder_lizard_slam
 modifier_big_thunder_lizard_slam_thinker
@@ -52142,11 +52727,14 @@ modifier_crystal_maiden_let_it_go_slow
 modifier_crystal_maiden_let_it_go_thinker
 modifier_cyclone
 modifier_dagon
+modifier_dark_carnival_ability_attack_damage
 modifier_dark_carnival_aghanim_crystal_attack_active
 modifier_dark_carnival_aghanim_crystal_attack_debuff
 modifier_dark_carnival_aghanim_defeat_unkillable
 modifier_dark_carnival_aghanim_passive
 modifier_dark_carnival_aghanim_portal_spawn_effect
+modifier_dark_carnival_aghanim_revive_crystal
+modifier_dark_carnival_aghanim_revive_crystal_prisoner
 modifier_dark_carnival_aghanim_spell_swap
 modifier_dark_carnival_aghanim_spell_swap_crystal
 modifier_dark_carnival_aghanim_staff_beams_debuff
@@ -52184,12 +52772,17 @@ modifier_dark_carnival_channel_outpost
 modifier_dark_carnival_channel_outpost_channeling
 modifier_dark_carnival_cogliacci_borrowed_time_fx
 modifier_dark_carnival_cogliacci_bounce_ball
+modifier_dark_carnival_cogliacci_bounce_burn_thinker
+modifier_dark_carnival_cogliacci_bounce_burn_tick
 modifier_dark_carnival_cogliacci_box_chase
 modifier_dark_carnival_cogliacci_box_prisoner
 modifier_dark_carnival_cogliacci_box_slide
 modifier_dark_carnival_cogliacci_box_throw
 modifier_dark_carnival_cogliacci_clown_victory_pose
+modifier_dark_carnival_cogliacci_defeat
+modifier_dark_carnival_cogliacci_eldritch_death
 modifier_dark_carnival_cogliacci_ending_unkillable
+modifier_dark_carnival_cogliacci_howling_mass
 modifier_dark_carnival_cogliacci_impalement_dagger
 modifier_dark_carnival_cogliacci_passive
 modifier_dark_carnival_cogliacci_respawn_box
@@ -52201,6 +52794,7 @@ modifier_dark_carnival_cogliacci_spotlight_preview
 modifier_dark_carnival_cogliacci_spotlight_thinker
 modifier_dark_carnival_cogliacci_stolen_items
 modifier_dark_carnival_cogliacci_summon_box
+modifier_dark_carnival_cogliacci_transformation
 modifier_dark_carnival_cogliacci_transformation_heal
 modifier_dark_carnival_cogliacci_unicycle_escalation
 modifier_dark_carnival_cogliacci_unicycle_move
@@ -52232,21 +52826,45 @@ modifier_dark_carnival_elite_burning_aura
 modifier_dark_carnival_elite_burning_burn
 modifier_dark_carnival_elite_chest
 modifier_dark_carnival_elite_chest_opened
+modifier_dark_carnival_elite_clumsy
+modifier_dark_carnival_elite_clumsy_net
+modifier_dark_carnival_elite_clumsy_net_incoming
+modifier_dark_carnival_elite_decay
+modifier_dark_carnival_elite_decay_aura
+modifier_dark_carnival_elite_decay_recovery
+modifier_dark_carnival_elite_disable
+modifier_dark_carnival_elite_disable_debuff
+modifier_dark_carnival_elite_disable_wave
+modifier_dark_carnival_elite_explosive
+modifier_dark_carnival_elite_explosive_thinker
 modifier_dark_carnival_elite_flicker
 modifier_dark_carnival_elite_freezing
 modifier_dark_carnival_elite_freezing_frostbite
 modifier_dark_carnival_elite_freezing_slow
+modifier_dark_carnival_elite_frenzy
+modifier_dark_carnival_elite_frenzy_aura
+modifier_dark_carnival_elite_glimmer
+modifier_dark_carnival_elite_glimmer_invisible
 modifier_dark_carnival_elite_meteoric
 modifier_dark_carnival_elite_meteoric_land
 modifier_dark_carnival_elite_meteoric_thinker
+modifier_dark_carnival_elite_revival
+modifier_dark_carnival_elite_revival_reviving
+modifier_dark_carnival_elite_revival_skeleton
 modifier_dark_carnival_elite_shell
 modifier_dark_carnival_elite_shell_counterspell
 modifier_dark_carnival_elite_shock
 modifier_dark_carnival_elite_shock_bolt_thinker
 modifier_dark_carnival_elite_shock_slow
 modifier_dark_carnival_elite_shock_thinker
+modifier_dark_carnival_elite_stone
+modifier_dark_carnival_elite_stone_facing
+modifier_dark_carnival_elite_stone_gaze
+modifier_dark_carnival_elite_stone_stone
 modifier_dark_carnival_elite_swarm
 modifier_dark_carnival_elite_swarm_copy
+modifier_dark_carnival_elite_unstable
+modifier_dark_carnival_elite_unstable_fuse
 modifier_dark_carnival_enable_motion_control
 modifier_dark_carnival_escort_crystal_mined
 modifier_dark_carnival_escort_waypoint
@@ -52305,6 +52923,7 @@ modifier_dark_carnival_morphling_automaton_aether_remnant_pull
 modifier_dark_carnival_morphling_automaton_agi_mode
 modifier_dark_carnival_morphling_automaton_berserkers_rage
 modifier_dark_carnival_morphling_automaton_berserkers_rage_maim
+modifier_dark_carnival_morphling_automaton_bex_shriek
 modifier_dark_carnival_morphling_automaton_blast_off_leap
 modifier_dark_carnival_morphling_automaton_bullbelly_blitz
 modifier_dark_carnival_morphling_automaton_chakram_spiral
@@ -52324,12 +52943,22 @@ modifier_dark_carnival_morphling_automaton_earthshock_slow
 modifier_dark_carnival_morphling_automaton_earthshock_thinker
 modifier_dark_carnival_morphling_automaton_fervor
 modifier_dark_carnival_morphling_automaton_fervor_form
+modifier_dark_carnival_morphling_automaton_focus_fire
+modifier_dark_carnival_morphling_automaton_focus_fire_shot
+modifier_dark_carnival_morphling_automaton_fortunes_end_root
 modifier_dark_carnival_morphling_automaton_freezing_field
 modifier_dark_carnival_morphling_automaton_freezing_field_slow
 modifier_dark_carnival_morphling_automaton_ghost_ship_wake
 modifier_dark_carnival_morphling_automaton_ghost_ship_wake_slow
 modifier_dark_carnival_morphling_automaton_homing_missile
 modifier_dark_carnival_morphling_automaton_ion_shell_zone
+modifier_dark_carnival_morphling_automaton_madness_attack_logic
+modifier_dark_carnival_morphling_automaton_madness_debuff
+modifier_dark_carnival_morphling_automaton_madness_projectile_override
+modifier_dark_carnival_morphling_automaton_madness_timeout
+modifier_dark_carnival_morphling_automaton_madness_tracker
+modifier_dark_carnival_morphling_automaton_mars_soldier
+modifier_dark_carnival_morphling_automaton_mars_spear_volley
 modifier_dark_carnival_morphling_automaton_morph
 modifier_dark_carnival_morphling_automaton_morph_hoodwink_sharpshooter_aim
 modifier_dark_carnival_morphling_automaton_morph_snapfire_scatterblast_aim
@@ -52351,11 +52980,13 @@ modifier_dark_carnival_morphling_automaton_spark_wraith_slow
 modifier_dark_carnival_morphling_automaton_spark_wraith_thinker
 modifier_dark_carnival_morphling_automaton_spell_target_watch
 modifier_dark_carnival_morphling_automaton_star_storm_thinker
+modifier_dark_carnival_morphling_automaton_starbreaker
 modifier_dark_carnival_morphling_automaton_str_adaptive_strike_thinker
 modifier_dark_carnival_morphling_automaton_str_mode
 modifier_dark_carnival_morphling_automaton_the_calling_silence
 modifier_dark_carnival_morphling_automaton_the_calling_slow
 modifier_dark_carnival_morphling_automaton_the_calling_thinker
+modifier_dark_carnival_morphling_automaton_tidal_wave_push
 modifier_dark_carnival_morphling_automaton_ursa_overpower
 modifier_dark_carnival_morphling_automaton_venomous_gale_poison
 modifier_dark_carnival_morphling_automaton_waveform_invulnerable
@@ -52367,6 +52998,8 @@ modifier_dark_carnival_mystery_box_landmine
 modifier_dark_carnival_mystery_box_silence
 modifier_dark_carnival_mystery_box_tries
 modifier_dark_carnival_mystery_box_watching
+modifier_dark_carnival_naga_siren_ensnare_root
+modifier_dark_carnival_naga_siren_ensnare_thinker
 modifier_dark_carnival_nyx_assassin_impale
 modifier_dark_carnival_nyx_assassin_impale_targeted
 modifier_dark_carnival_nyx_assassin_spiked_carapace
@@ -52412,6 +53045,7 @@ modifier_dark_carnival_rolling_globe_mad_dash
 modifier_dark_carnival_rolling_globe_on_ball
 modifier_dark_carnival_rolling_globe_thinker
 modifier_dark_carnival_roshan_moving
+modifier_dark_carnival_rubick_portal_travel
 modifier_dark_carnival_run_activity_modifier
 modifier_dark_carnival_scroll_of_aghanim
 modifier_dark_carnival_shop_discount
@@ -52436,6 +53070,7 @@ modifier_dark_carnival_sven_automaton_self_stun
 modifier_dark_carnival_sven_automaton_stormbolt_hide
 modifier_dark_carnival_sven_automaton_warcry_orbit
 modifier_dark_carnival_sven_automaton_warcry_orbit_shield_damage_model
+modifier_dark_carnival_swarm_beetle_explosion
 modifier_dark_carnival_teleport_then_delete
 modifier_dark_carnival_tendril_of_beyond_death
 modifier_dark_carnival_tendril_of_beyond_passive
@@ -52540,6 +53175,7 @@ modifier_darkseer_normal_punch_illusion_thinker
 modifier_darkseer_wallofreplica_illusion
 modifier_datadriven
 modifier_dawnbreaker_break_of_dawn
+modifier_dawnbreaker_break_of_dawn_dc
 modifier_dawnbreaker_celestial_hammer_caster
 modifier_dawnbreaker_celestial_hammer_movement
 modifier_dawnbreaker_converge
@@ -53254,6 +53890,8 @@ modifier_item_dark_carnival_relic_blade_dance_swiftslash_cooldown
 modifier_item_dark_carnival_relic_blade_dance_swiftslash_invulnerability
 modifier_item_dark_carnival_relic_bladed_fletchettes
 modifier_item_dark_carnival_relic_blastfire_wraith
+modifier_item_dark_carnival_relic_bloated_bilesac
+modifier_item_dark_carnival_relic_bloated_bilesac_slow
 modifier_item_dark_carnival_relic_block_of_cheese
 modifier_item_dark_carnival_relic_bloody_stew
 modifier_item_dark_carnival_relic_bombastic_ordnance
@@ -53274,6 +53912,7 @@ modifier_item_dark_carnival_relic_captains_wheel_thinker
 modifier_item_dark_carnival_relic_caustic_finale
 modifier_item_dark_carnival_relic_caustic_finale_venom
 modifier_item_dark_carnival_relic_celestial_saddle
+modifier_item_dark_carnival_relic_celestial_saddle_haste
 modifier_item_dark_carnival_relic_chaotic_sacrifice
 modifier_item_dark_carnival_relic_chilling_cane
 modifier_item_dark_carnival_relic_claddish_cutlass
@@ -53290,9 +53929,12 @@ modifier_item_dark_carnival_relic_counter_helix_spin
 modifier_item_dark_carnival_relic_curiosity
 modifier_item_dark_carnival_relic_curiosity_counter
 modifier_item_dark_carnival_relic_curiosity_temporary
+modifier_item_dark_carnival_relic_curse_whistle
+modifier_item_dark_carnival_relic_curse_whistle_lifesteal
 modifier_item_dark_carnival_relic_damathryx_belt
 modifier_item_dark_carnival_relic_damathryx_belt_heal
 modifier_item_dark_carnival_relic_dancing_dragon
+modifier_item_dark_carnival_relic_dancing_dragon_strike
 modifier_item_dark_carnival_relic_dark_rift_scythe
 modifier_item_dark_carnival_relic_deadeye_flintlocks
 modifier_item_dark_carnival_relic_death_ward
@@ -53316,13 +53958,16 @@ modifier_item_dark_carnival_relic_emberfall_gauntlets_attack
 modifier_item_dark_carnival_relic_emberfall_gauntlets_burn
 modifier_item_dark_carnival_relic_enchantress_wisp
 modifier_item_dark_carnival_relic_enchantress_wisps
+modifier_item_dark_carnival_relic_engorgers_orb
 modifier_item_dark_carnival_relic_executioners_whetstone
 modifier_item_dark_carnival_relic_false_prophets_manuscripts
 modifier_item_dark_carnival_relic_false_prophets_manuscripts_buff
 modifier_item_dark_carnival_relic_fatal_bonds
 modifier_item_dark_carnival_relic_fatal_bonds_bond
 modifier_item_dark_carnival_relic_fatespinners_threads
+modifier_item_dark_carnival_relic_fertile_wraps
 modifier_item_dark_carnival_relic_fire_remnant
+modifier_item_dark_carnival_relic_fire_remnant_immolation
 modifier_item_dark_carnival_relic_fire_remnant_remnant
 modifier_item_dark_carnival_relic_fire_remnant_travel
 modifier_item_dark_carnival_relic_flak_bombs
@@ -53338,7 +53983,9 @@ modifier_item_dark_carnival_relic_frostbite_skull_stack
 modifier_item_dark_carnival_relic_frostbound_compass
 modifier_item_dark_carnival_relic_frosty_locket
 modifier_item_dark_carnival_relic_gatling_core
+modifier_item_dark_carnival_relic_gleaming_hammer
 modifier_item_dark_carnival_relic_goblins_greed
+modifier_item_dark_carnival_relic_goblins_greed_gold
 modifier_item_dark_carnival_relic_gorgons_gem
 modifier_item_dark_carnival_relic_gravediggers_cloak
 modifier_item_dark_carnival_relic_gummy_vitamin
@@ -53412,6 +54059,8 @@ modifier_item_dark_carnival_relic_prayer_beads
 modifier_item_dark_carnival_relic_proximity_mine
 modifier_item_dark_carnival_relic_proximity_mine_debuff
 modifier_item_dark_carnival_relic_proximity_mine_mine
+modifier_item_dark_carnival_relic_pulsar_explosion
+modifier_item_dark_carnival_relic_pulsar_explosion_hammer
 modifier_item_dark_carnival_relic_purification
 modifier_item_dark_carnival_relic_purification_burn
 modifier_item_dark_carnival_relic_purification_glow
@@ -53428,6 +54077,7 @@ modifier_item_dark_carnival_relic_red_mist_war_drum
 modifier_item_dark_carnival_relic_red_mist_war_drum_call
 modifier_item_dark_carnival_relic_resonant_uchigatana
 modifier_item_dark_carnival_relic_resounding_gong
+modifier_item_dark_carnival_relic_resounding_gong_madness
 modifier_item_dark_carnival_relic_restless_round
 modifier_item_dark_carnival_relic_restless_round_thinker
 modifier_item_dark_carnival_relic_revenant_charm
@@ -53448,7 +54098,7 @@ modifier_item_dark_carnival_relic_runic_infusion_next_illusion
 modifier_item_dark_carnival_relic_runic_infusion_next_regen
 modifier_item_dark_carnival_relic_runic_infusion_next_shield
 modifier_item_dark_carnival_relic_sanctified_shroud
-modifier_item_dark_carnival_relic_sanctified_shroud_evasion
+modifier_item_dark_carnival_relic_sanctified_shroud_barrier
 modifier_item_dark_carnival_relic_sawed_off_barrel
 modifier_item_dark_carnival_relic_scattering_prism
 modifier_item_dark_carnival_relic_sea_legs
@@ -53464,6 +54114,8 @@ modifier_item_dark_carnival_relic_shukuchi
 modifier_item_dark_carnival_relic_shukuchi_cooldown
 modifier_item_dark_carnival_relic_side_gunner
 modifier_item_dark_carnival_relic_smoldering_soul
+modifier_item_dark_carnival_relic_solar_battery
+modifier_item_dark_carnival_relic_solar_battery_active
 modifier_item_dark_carnival_relic_solar_mirror
 modifier_item_dark_carnival_relic_solar_mirror_burn_zone
 modifier_item_dark_carnival_relic_solar_mirror_chill
@@ -53494,12 +54146,15 @@ modifier_item_dark_carnival_relic_sun_beam_cooldown
 modifier_item_dark_carnival_relic_sunbreeze_twine
 modifier_item_dark_carnival_relic_sunburst_quiver
 modifier_item_dark_carnival_relic_sunburst_quiver_ally
+modifier_item_dark_carnival_relic_sunward_armor
 modifier_item_dark_carnival_relic_supernova
 modifier_item_dark_carnival_relic_supernova_egg
 modifier_item_dark_carnival_relic_supernova_hiding
 modifier_item_dark_carnival_relic_swan_song_score
 modifier_item_dark_carnival_relic_tag_team
 modifier_item_dark_carnival_relic_tag_team_debuff
+modifier_item_dark_carnival_relic_tag_team_launch
+modifier_item_dark_carnival_relic_tag_team_punch_visual
 modifier_item_dark_carnival_relic_tag_team_sigil
 modifier_item_dark_carnival_relic_tailwind
 modifier_item_dark_carnival_relic_tailwind_counter
@@ -53522,6 +54177,7 @@ modifier_item_dark_carnival_relic_veilwalkers_shroud
 modifier_item_dark_carnival_relic_warped_saw
 modifier_item_dark_carnival_relic_wheel_of_fortune
 modifier_item_dark_carnival_relic_whirling_death
+modifier_item_dark_carnival_relic_whirling_death_armor
 modifier_item_dark_carnival_relic_whirlwind_rig
 modifier_item_dark_carnival_relic_wild_raptors
 modifier_item_dark_carnival_relic_wild_raptors_summon_raptor
@@ -53530,9 +54186,14 @@ modifier_item_dark_carnival_relic_wingmans_badge_barrage
 modifier_item_dark_carnival_relic_wingmans_badge_wingman
 modifier_item_dark_carnival_relic_wisp_spirits
 modifier_item_dark_carnival_relic_wizards_staff
-modifier_item_dark_carnival_relic_wizards_staff_aura
+modifier_item_dark_carnival_relic_wizards_staff_burn
+modifier_item_dark_carnival_relic_wizards_staff_empower
 modifier_item_dark_carnival_unwavering_condition
 modifier_item_dc_acorn_shot_tome
+modifier_item_dc_aghanim_scepter
+modifier_item_dc_apex
+modifier_item_dc_arcanists_armor
+modifier_item_dc_arcanists_armor_barrier
 modifier_item_dc_ballista
 modifier_item_dc_bandits_arbalest
 modifier_item_dc_bronze_legion_gauntlets
@@ -53543,6 +54204,7 @@ modifier_item_dc_conjurers_catalyst_overheat
 modifier_item_dc_crusaders_sabatons
 modifier_item_dc_demolitionists_boots
 modifier_item_dc_devils_will
+modifier_item_dc_devils_will_mark
 modifier_item_dc_divine_regalia
 modifier_item_dc_elven_tunic
 modifier_item_dc_enchanted_quiver
@@ -53594,6 +54256,11 @@ modifier_item_dc_tranquil_boots_heal
 modifier_item_dc_trickster_cloak
 modifier_item_dc_trident
 modifier_item_dc_vambrace
+modifier_item_dc_vermillion_robe
+modifier_item_dc_vermillion_robe_armor_aura
+modifier_item_dc_vermillion_robe_flames
+modifier_item_dc_vindicators_axe
+modifier_item_dc_vindicators_axe_berserk
 modifier_item_defiant_shell_attack
 modifier_item_deity_blessing
 modifier_item_deity_blessing_choice
@@ -54840,6 +55507,8 @@ modifier_ogre_magi_frost_armor_slow
 modifier_ogre_magi_ignite
 modifier_ogre_magi_ignite_multicast
 modifier_ogre_magi_item_multicast
+modifier_ogre_magi_multicast_ability_draft
+modifier_ogre_magi_multicast_ability_draft_casts
 modifier_ogre_magi_school
 modifier_ogre_magi_smash_buff
 modifier_ogre_seal_flop
@@ -55224,6 +55893,13 @@ modifier_sandking_sand_storm_invisibility
 modifier_sandking_sand_storm_slow
 modifier_sandking_sand_storm_slow_aura_thinker
 modifier_sandking_sandstorm_blind
+modifier_sandstinger_burrowed
+modifier_sandstinger_burrowstrike
+modifier_sandstinger_burrowstrike_emerge
+modifier_sandstinger_burrowstrike_telegraph
+modifier_sandstinger_caustic_slow
+modifier_sandstinger_tail_slam
+modifier_sandstinger_unburrowing
 modifier_satyr_hellcaller_unholy_aura
 modifier_satyr_hellcaller_unholy_aura_bonus
 modifier_satyr_soulstealer_mana_burn
@@ -55396,6 +56072,8 @@ modifier_slark_shadow_dance_aura
 modifier_slark_shadow_dance_passive
 modifier_slark_shadow_dance_passive_regen
 modifier_slark_shadow_dance_visual
+modifier_slime_launcher_area_ignite_burn
+modifier_slime_launcher_area_ignite_thinker
 modifier_slithereen_crush
 modifier_smoke_of_deceit
 modifier_smoke_of_deceit_secondary_application_cooldown
@@ -56011,7 +56689,6 @@ modifier_windrunner_powershot_slow
 modifier_windrunner_powershot_slow_dc
 modifier_windrunner_shackle_shot
 modifier_windrunner_shackle_shot_dc
-modifier_windrunner_shackleshot_damage_amp_dc
 modifier_windrunner_shackleshot_self_damage_buff
 modifier_windrunner_shackleshot_self_damage_buff_dc
 modifier_windrunner_tailwind
@@ -56173,8 +56850,11 @@ multi_spawn
 multicast_2_times
 multicast_3_times
 multicast_4_times
+multicast_ability
 multicast_bloodlust_aoe
+multicast_count
 multicast_fireshield_aoe
+multicast_target
 multicastcount
 multikill
 multikill_2
@@ -56378,7 +57058,6 @@ negative
 nested asn1 error
 nested asn1 string
 net_debug_%s_%02d%02d%02d-%02d%02d%02d.csv
-net_speed
 net_worth
 nether_ward_gold_bounty
 nether_ward_target
@@ -56415,6 +57094,7 @@ next_goal_entindex
 next_lesson
 next_rarity
 next_room
+next_strike_distance
 nextupdate before thisupdate
 nian_channel_roar
 nian_channel_roar_water
@@ -56542,6 +57222,7 @@ no verify function configured
 noCheck
 noRevAvail
 no_attack_cooldown
+no_cc_effect_pct
 no_cooldown_hp_threshold
 no_dupe_loot_list_override
 no_effect_on_original
@@ -56656,6 +57337,9 @@ npc_dota_badguys_tower2_top
 npc_dota_badguys_tower3_bot
 npc_dota_badguys_tower3_mid
 npc_dota_badguys_tower3_top
+npc_dota_bex_cosmic_horror
+npc_dota_bex_cosmic_horror_lesser
+npc_dota_bex_tendril
 npc_dota_boss_aghanim_crystal
 npc_dota_boss_aghanim_spear
 npc_dota_bot_challenge_ancient_dire
@@ -56716,6 +57400,7 @@ npc_dota_dark_carnival_funhouse_event_npc_crumpy_souvenir
 npc_dota_dark_carnival_gaoler_lamp
 npc_dota_dark_carnival_morphling_aether_remnant
 npc_dota_dark_carnival_morphling_homing_missile
+npc_dota_dark_carnival_morphling_mars_soldier
 npc_dota_dark_carnival_morphling_venomancer_plague_ward
 npc_dota_dark_carnival_mystery_box_landmine
 npc_dota_dark_carnival_press_button
@@ -57159,6 +57844,7 @@ override list for game has grown to %d entries, consider using sorted list or ot
 override_attack_attachments
 override_hero
 overrideclass
+overshoot_distance
 overthrow
 overwhelmingodds
 overworld_id
@@ -57640,13 +58326,17 @@ particles/enemies/bubble_cannon.vpcf
 particles/enemies/calldown_marker.vpcf
 particles/enemies/calldown_marker_ring.vpcf
 particles/enemies/cleave_warning.vpcf
+particles/enemies/cogliacci/cogliacci_bounce_burn.vpcf
+particles/enemies/cogliacci/cogliacci_eldritch_death.vpcf
 particles/enemies/cogliacci/cogliacci_spotlight_arena.vpcf
 particles/enemies/cogliacci/cogliacci_spotlight_hook.vpcf
 particles/enemies/cogliacci/cogliacci_spotlight_lightshaft.vpcf
 particles/enemies/cogliacci/cogliacci_wheel_projectile_linear.vpcf
+particles/enemies/cogliacci/cogliacci_wheel_windup.vpcf
 particles/enemies/cogliacci/cogliacci_whip_aoe.vpcf
 particles/enemies/cosmic_roshan_roar.vpcf
 particles/enemies/darkmoon_creep_warning.vpcf
+particles/enemies/eldritch_ambient.vpcf
 particles/enemies/elite_meteoric_target.vpcf
 particles/enemies/elite_roar.vpcf
 particles/enemies/frog_mystic_bubble_lob.vpcf
@@ -57663,6 +58353,9 @@ particles/enemies/lifestealer_damage_counter_overhead.vpcf
 particles/enemies/pie_catapult_arced.vpcf
 particles/enemies/pie_catapult_death.vpcf
 particles/enemies/pie_catapult_projectile.vpcf
+particles/enemies/slime_launcher/slime_launcher_magma_impact.vpcf
+particles/enemies/slime_launcher/slime_launcher_magma_launch.vpcf
+particles/enemies/slime_launcher/slime_launcher_magma_pool.vpcf
 particles/enemies/snail_rock_arced.vpcf
 particles/enemies/snail_rock_cluster_arced.vpcf
 particles/enemies/splitting_horror/splitting_horror_eldritch_grasp.vpcf
@@ -57680,6 +58373,8 @@ particles/events/crownfall/survivors/imperia_portal_projectile.vpcf
 particles/events/dark_carnival/channel_outpost/dark_carnival_channel_outpost_link.vpcf
 particles/events/dark_carnival/event_npc_arrow.vpcf
 particles/events/dark_carnival/exit_threshold.vpcf
+particles/events/dark_carnival/souvenirs/kotl_wizards_staff_radiance.vpcf
+particles/events/dark_carnival/souvenirs/kotl_wizards_staff_radiance_owner.vpcf
 particles/events/dark_carnival_pve/overhead_numbers_pve.vpcf
 particles/events/frostivus/frostivus_hat_steal/frostivus_hat_steal_channelled_spell.vpcf
 particles/events/monster_hunter/hunt_complete_fail.vpcf
@@ -57837,6 +58532,7 @@ particles/items2_fx/terror_mask_effect.vpcf
 particles/items2_fx/urn_of_shadows.vpcf
 particles/items2_fx/urn_of_shadows_damage.vpcf
 particles/items2_fx/urn_of_shadows_heal.vpcf
+particles/items2_fx/vanguard_active.vpcf
 particles/items2_fx/vanguard_active_impact.vpcf
 particles/items2_fx/vanguard_active_launch.vpcf
 particles/items2_fx/veil_of_discord.vpcf
@@ -57950,6 +58646,7 @@ particles/items7_fx/archimedes_satchel_armor.vpcf
 particles/items7_fx/archimedes_satchel_speed.vpcf
 particles/items7_fx/misrule_focus.vpcf
 particles/items7_fx/misrule_focusbase_attack_ground_burnhit_minor.vpcf
+particles/items8_fx/consecrated_wraps_onhit.vpcf
 particles/items8_fx/consecrated_wraps_stack.vpcf
 particles/items8_fx/crellas_crozier_buff.vpcf
 particles/items8_fx/crellas_crozier_debuff.vpcf
@@ -58383,6 +59080,40 @@ particles/units/heroes/hero_beastmaster/beastmaster_shard_dive_blur.vpcf
 particles/units/heroes/hero_beastmaster/beastmaster_wildaxe.vpcf
 particles/units/heroes/hero_beastmaster/beastmaster_wildaxe_debuff.vpcf
 particles/units/heroes/hero_beastmaster/beastmaster_wildaxes_hit.vpcf
+particles/units/heroes/hero_bex
+particles/units/heroes/hero_bex/bex_attack_enemy.vpcf
+particles/units/heroes/hero_bex/bex_attack_return_follow.vpcf
+particles/units/heroes/hero_bex/bex_cosmic_horrors_death.vpcf
+particles/units/heroes/hero_bex/bex_cosmic_horrors_impact.vpcf
+particles/units/heroes/hero_bex/bex_cosmic_horrors_projectile.vpcf
+particles/units/heroes/hero_bex/bex_cosmic_horrors_root.vpcf
+particles/units/heroes/hero_bex/bex_cosmic_horrors_target.vpcf
+particles/units/heroes/hero_bex/bex_eldritch_grasp.vpcf
+particles/units/heroes/hero_bex/bex_eldritch_grasp_cast.vpcf
+particles/units/heroes/hero_bex/bex_engorge_capture.vpcf
+particles/units/heroes/hero_bex/bex_engorge_cast.vpcf
+particles/units/heroes/hero_bex/bex_engorge_digest_status.vpcf
+particles/units/heroes/hero_bex/bex_engorge_eject.vpcf
+particles/units/heroes/hero_bex/bex_engorge_eject_target.vpcf
+particles/units/heroes/hero_bex/bex_engorge_eject_target_status_effect.vpcf
+particles/units/heroes/hero_bex/bex_howling_mass_aura.vpcf
+particles/units/heroes/hero_bex/bex_howling_mass_damage.vpcf
+particles/units/heroes/hero_bex/bex_howling_mass_tendril.vpcf
+particles/units/heroes/hero_bex/bex_madness_debuff.vpcf
+particles/units/heroes/hero_bex/bex_madness_debuff_status_effect.vpcf
+particles/units/heroes/hero_bex/bex_madness_screenfx.vpcf
+particles/units/heroes/hero_bex/bex_rollingmass_cast.vpcf
+particles/units/heroes/hero_bex/bex_rollingmass_precast.vpcf
+particles/units/heroes/hero_bex/bex_rollingmass_shriek_aoe.vpcf
+particles/units/heroes/hero_bex/bex_rollingmass_shriek_constant.vpcf
+particles/units/heroes/hero_bex/bex_shriek.vpcf
+particles/units/heroes/hero_bex/bex_shriek_impact.vpcf
+particles/units/heroes/hero_bex/bex_tendril_death_status.vpcf
+particles/units/heroes/hero_bex/bex_tendril_from_beyond_projectile.vpcf
+particles/units/heroes/hero_bex/bex_tendril_ground.vpcf
+particles/units/heroes/hero_bex/bex_tendril_strike.vpcf
+particles/units/heroes/hero_bex/bex_tendril_strike_slow_debuff.vpcf
+particles/units/heroes/hero_bex/bex_tendril_strike_slow_impact.vpcf
 particles/units/heroes/hero_bloodseeker/bloodseeker_bloodbath.vpcf
 particles/units/heroes/hero_bloodseeker/bloodseeker_bloodrage.vpcf
 particles/units/heroes/hero_bloodseeker/bloodseeker_bloodritual_impact.vpcf
@@ -58426,6 +59157,7 @@ particles/units/heroes/hero_brewmaster/brewmaster_drunkenbrawler_crit.vpcf
 particles/units/heroes/hero_brewmaster/brewmaster_drunkenbrawler_evade.vpcf
 particles/units/heroes/hero_brewmaster/brewmaster_earth_death.vpcf
 particles/units/heroes/hero_brewmaster/brewmaster_fire_death.vpcf
+particles/units/heroes/hero_brewmaster/brewmaster_fire_immolation_child.vpcf
 particles/units/heroes/hero_brewmaster/brewmaster_hurl_boulder.vpcf
 particles/units/heroes/hero_brewmaster/brewmaster_liquid_courage.vpcf
 particles/units/heroes/hero_brewmaster/brewmaster_liquid_courage_projectile.vpcf
@@ -58571,6 +59303,7 @@ particles/units/heroes/hero_dark_willow/dark_willow_wisp_spell_channel.vpcf
 particles/units/heroes/hero_dark_willow/dark_willow_wisp_spell_debuff.vpcf
 particles/units/heroes/hero_dark_willow/dark_willow_wisp_spell_fear_debuff.vpcf
 particles/units/heroes/hero_dark_willow/dark_willow_wisp_spell_marker.vpcf
+particles/units/heroes/hero_dawnbreaker
 particles/units/heroes/hero_dawnbreaker/dawnbreaker_celestial_hammer_aoe_impact.vpcf
 particles/units/heroes/hero_dawnbreaker/dawnbreaker_celestial_hammer_grounded.vpcf
 particles/units/heroes/hero_dawnbreaker/dawnbreaker_celestial_hammer_projectile.vpcf
@@ -58863,6 +59596,9 @@ particles/units/heroes/hero_invoker/invoker_chaos_meteor_burn_debuff.vpcf
 particles/units/heroes/hero_invoker/invoker_chaos_meteor_fly.vpcf
 particles/units/heroes/hero_invoker/invoker_cold_snap.vpcf
 particles/units/heroes/hero_invoker/invoker_cold_snap_overhead.vpcf
+particles/units/heroes/hero_invoker/invoker_dc_madness_attack.vpcf
+particles/units/heroes/hero_invoker/invoker_dc_madness_debuff.vpcf
+particles/units/heroes/hero_invoker/invoker_dc_madness_debuff_status_effect.vpcf
 particles/units/heroes/hero_invoker/invoker_deafening_blast.vpcf
 particles/units/heroes/hero_invoker/invoker_deafening_blast_disarm_debuff.vpcf
 particles/units/heroes/hero_invoker/invoker_deafening_blast_knockback_debuff.vpcf
@@ -59084,6 +59820,7 @@ particles/units/heroes/hero_lina/lina_spell_laguna_blade.vpcf
 particles/units/heroes/hero_lina/lina_spell_laguna_blade_shard_units_hit.vpcf
 particles/units/heroes/hero_lina/lina_spell_laguna_blade_superheated.vpcf
 particles/units/heroes/hero_lina/lina_spell_light_strike_array.vpcf
+particles/units/heroes/hero_lina/lina_spell_light_strike_array_ray_team.vpcf
 particles/units/heroes/hero_lina/lina_supercharge_buff.vpcf
 particles/units/heroes/hero_lion/lion_hellandback_buff.vpcf
 particles/units/heroes/hero_lion/lion_spell_finger_of_death.vpcf
@@ -59179,6 +59916,7 @@ particles/units/heroes/hero_marci/marci_unleash_buff.vpcf
 particles/units/heroes/hero_marci/marci_unleash_cast.vpcf
 particles/units/heroes/hero_marci/marci_unleash_pulse.vpcf
 particles/units/heroes/hero_marci/marci_unleash_pulse_debuff.vpcf
+particles/units/heroes/hero_mars
 particles/units/heroes/hero_mars/mars_aghanim_shield_of_mars.vpcf
 particles/units/heroes/hero_mars/mars_arena_kill_buff_owner.vpcf
 particles/units/heroes/hero_mars/mars_arena_of_blood.vpcf
@@ -59403,6 +60141,7 @@ particles/units/heroes/hero_omniknight/omniknight_purification_recast_marker.vpc
 particles/units/heroes/hero_omniknight/omniknight_repel_cast.vpcf
 particles/units/heroes/hero_omniknight/omniknight_shard_hammer_of_purity_overhead_debuff.vpcf
 particles/units/heroes/hero_omniknight/omniknight_shard_hammer_of_purity_target.vpcf
+particles/units/heroes/hero_oracle
 particles/units/heroes/hero_oracle/oracle_false_promise_attacked.vpcf
 particles/units/heroes/hero_oracle/oracle_false_promise_cast.vpcf
 particles/units/heroes/hero_oracle/oracle_false_promise_cast_enemy.vpcf
@@ -59418,6 +60157,7 @@ particles/units/heroes/hero_oracle/oracle_fortune_cast_tgt.vpcf
 particles/units/heroes/hero_oracle/oracle_fortune_channel.vpcf
 particles/units/heroes/hero_oracle/oracle_fortune_dmg.vpcf
 particles/units/heroes/hero_oracle/oracle_fortune_prj.vpcf
+particles/units/heroes/hero_oracle/oracle_fortune_purge.vpcf
 particles/units/heroes/hero_oracle/oracle_major_arcana.vpcf
 particles/units/heroes/hero_oracle/oracle_purifyingflames_cast.vpcf
 particles/units/heroes/hero_oracle/oracle_purifyingflames_hit.vpcf
@@ -60117,6 +60857,7 @@ particles/units/heroes/hero_weaver/weaver_swarm_projectile.vpcf
 particles/units/heroes/hero_weaver/weaver_threads_of_fates_established.vpcf
 particles/units/heroes/hero_weaver/weaver_threads_of_fates_setup.vpcf
 particles/units/heroes/hero_weaver/weaver_timelapse.vpcf
+particles/units/heroes/hero_windrunner
 particles/units/heroes/hero_windrunner/windrunner_focusfire.vpcf
 particles/units/heroes/hero_windrunner/windrunner_focusfire_attack.vpcf
 particles/units/heroes/hero_windrunner/windrunner_focusfire_hit.vpcf
@@ -60441,6 +61182,12 @@ plague_ward
 plant_observer_wards
 plant_sentry_wards
 plasma
+plate_model_scale
+plate_spacing_x
+plate_spacing_y
+plate_think_interval
+plate_trigger_radius
+plate_yaw
 play_agility_hero
 play_bot_matches
 play_event_game_matches
@@ -60611,6 +61358,7 @@ pool_damage_pct
 pool_tick_rate
 population
 port_restrict_to_literal
+portal_destination_spread
 portal_health_pct
 portrait_activity
 portrait_background_camera
@@ -60648,6 +61396,7 @@ postmatch_increments
 posxyz
 pouncehithero
 power
+power_pct
 power_reduce
 powershot
 powershot_slow
@@ -60787,6 +61536,7 @@ projectile_max_time
 projectile_multiplier
 projectile_range
 projectile_scale
+projectile_travel_time
 projectile_vision_tick_rate
 projectilefx
 projectiles_fired
@@ -60862,10 +61612,15 @@ published_file_id
 pudge_crit
 pugna_automaton
 pull_angle
+pull_damage
 pull_damage_pct
 pull_distance_pct
 pull_end_x
 pull_end_y
+pull_loc_x
+pull_loc_y
+pull_loc_z
+pull_madness
 pull_offset
 pull_start_x
 pull_start_y
@@ -60901,6 +61656,7 @@ pure_pierce_debuff
 purge
 purge_ability
 purge_damage
+purge_duration
 purge_npc
 purge_on_cast
 purge_slow_duration
@@ -61078,6 +61834,7 @@ rcBuildRegionsMonotone: Out of memory 'src' (%d).
 rcBuildRegionsMonotone: Out of memory 'sweeps' (%d).
 rcFilterNonWalkableSurface: Out of memory 'dist / relX / relY' (%d).
 rcRasterizeTriangles: Out of memory.
+reached_aghanim
 reactive_tip
 reactive_tip_stop
 reactive_tips
@@ -61526,11 +62283,14 @@ rsqrt
 rubick_arcana
 rubick_arcana_follower
 rubick_hidden
+rubick_pressure_plate_prop_%d_%d
 rubick_telekinesis_land;rubick_telekinesis_land_self
+rubick_trade_item
 rum_allies_radius
 run length compression
 run_away
 run_duration
+run_over_madness_fx_duration
 rune_
 rune_arcane
 rune_doubledamage
@@ -61567,6 +62327,7 @@ samples_use_time
 sand_storm_max_distance_from_caster
 sand_storm_move_speed_bonus_when_outside_radius
 sand_storm_slow
+sandking_rubyspire_burrowstrike
 sange_amp_applied
 sanguivore_multiplier
 saturate
@@ -61775,6 +62536,7 @@ scripts/trophies_staging.vdata
 scripts/ward_locations.txt
 scripts\vscripts\bots
 scripts_dedicated/customgamesecretkey.txt
+scroll_of_aghanim_cost
 scsv received when renegotiating
 scurry
 scuttle_dagger_damage
@@ -61826,6 +62588,8 @@ secondary_bolt_interval
 secondary_empty
 secondary_grants
 secondary_projectile_speed
+secondary_projectile_time_max
+secondary_projectile_time_min
 secondary_slow_duration
 secondary_starfall_damage_percent
 secondary_targets
@@ -62129,6 +62893,7 @@ shard_cooldown_reduction
 shard_cooldown_reduction_pct
 shard_damage_pct_from_ward
 shard_delay_reduction
+shard_dps_pct
 shard_drink
 shard_duel_damage_bonus
 shard_enrage_duration
@@ -62168,6 +62933,7 @@ sharpshooter
 sharpshooter_damage_pct
 sharpshooter_hit
 sharpshooter_power
+shattered_scepter
 sheep_duration
 shell_count
 shell_game
@@ -62177,6 +62943,7 @@ shield_duration
 shield_largeblock
 shield_largerecentdamage
 shield_per_damage_pct
+shield_per_hero
 shieldbash_heroeshit
 shieldbash_killedinvis
 shieldbash_whiff
@@ -62203,7 +62970,6 @@ short header
 short line
 short read
 shot_cooldown
-shot_damage
 shot_slow_duration
 shot_speed
 shot_vision_duration
@@ -62295,7 +63061,6 @@ single_kill
 single_shot
 single_spotlight_radius_scale
 single_strike
-skeleton_count
 skeleton_offset
 skeleton_offset_min
 skeletons_created
@@ -62316,6 +63081,7 @@ skip_model_combine
 skip_teleport_gesture
 sky_urb01
 slam
+slam_duration
 slashdir_x
 slashdir_y
 slashes_duration
@@ -62378,9 +63144,13 @@ socket_hammer
 socket_hammer_safe
 sockets
 solar_guardian_end
+solar_guardian_pct
+solar_guardian_radius_pct
 sold
 soldier_%d
 soldier_attack_range
+soldier_distance
+soldier_interval
 soldier_spawn_duration
 solidclass
 somevalue
@@ -62413,12 +63183,15 @@ soundevents/game_sounds_heroes/game_sounds_arc_warden.vsndevts
 soundevents/game_sounds_heroes/game_sounds_axe.vsndevts
 soundevents/game_sounds_heroes/game_sounds_batrider.vsndevts
 soundevents/game_sounds_heroes/game_sounds_beastmaster.vsndevts
+soundevents/game_sounds_heroes/game_sounds_bex.vsndevts
+soundevents/game_sounds_heroes/game_sounds_brewmaster.vsndevts
 soundevents/game_sounds_heroes/game_sounds_bristleback.vsndevts
 soundevents/game_sounds_heroes/game_sounds_broodmother.vsndevts
 soundevents/game_sounds_heroes/game_sounds_clinkz.vsndevts
 soundevents/game_sounds_heroes/game_sounds_crystalmaiden.vsndevts
 soundevents/game_sounds_heroes/game_sounds_dark_seer.vsndevts
 soundevents/game_sounds_heroes/game_sounds_dark_willow.vsndevts
+soundevents/game_sounds_heroes/game_sounds_dawnbreaker.vsndevts
 soundevents/game_sounds_heroes/game_sounds_dazzle.vsndevts
 soundevents/game_sounds_heroes/game_sounds_doombringer.vsndevts
 soundevents/game_sounds_heroes/game_sounds_dragon_knight.vsndevts
@@ -62448,6 +63221,7 @@ soundevents/game_sounds_heroes/game_sounds_monkey_king.vsndevts
 soundevents/game_sounds_heroes/game_sounds_morphling.vsndevts
 soundevents/game_sounds_heroes/game_sounds_muerta.vsndevts
 soundevents/game_sounds_heroes/game_sounds_ogre_magi.vsndevts
+soundevents/game_sounds_heroes/game_sounds_oracle.vsndevts
 soundevents/game_sounds_heroes/game_sounds_phoenix.vsndevts
 soundevents/game_sounds_heroes/game_sounds_pugna.vsndevts
 soundevents/game_sounds_heroes/game_sounds_ringmaster.vsndevts
@@ -62498,6 +63272,7 @@ souvenir
 souvenir_augment
 souvenirs_chosen
 space not built
+spark_damage_pct
 spawn
 spawn group
 spawnKeys
@@ -62513,6 +63288,7 @@ spawn_group_unload
 spawn_in_alternate_loadout_only
 spawn_in_loadout_only
 spawn_pit_on_cast
+spawn_projectile_speed
 spawn_skeleton_on_origin
 spawn_wearable_item_defs
 spawn_zombie_on_attack
@@ -62607,6 +63383,7 @@ spell_absorb
 spell_amp_pct
 spell_amp_percent
 spell_aoe
+spell_damage_threshold
 spell_dodge
 spell_generated_attack
 spend_points_event
@@ -62959,6 +63736,7 @@ strict_ehandle
 strike_count
 strike_delay
 strike_flat_damage
+strike_interval_distance
 strike_separation
 strike_spacing
 string too short
@@ -62974,7 +63752,6 @@ struct
 struct %s, fields: %s\n
 structure_damage_mod
 stump
-stun_damage_amp_duration
 stun_on_explosion
 stunned
 stuns
@@ -63020,6 +63797,7 @@ suggestions
 suicide_kill_count
 suicide_kills
 suicide_squad
+summon_damage_multiplier
 summon_distance
 summon_duration
 summon_health_pct
@@ -63027,6 +63805,8 @@ summon_mana_pct
 summoned_unit
 summoner
 summoning
+sun_strike_burn_duration
+sun_strike_damage_pct
 super_special_quartero_antique
 super_sprint
 super_tickets_required
@@ -63247,6 +64027,7 @@ teamplay_round_start
 teams
 teamshowcase_itemdef_index
 tease
+telegraph_duration
 telegraph_to_enemies
 telephoneNumber
 teleport_fx_level_action
@@ -63301,6 +64082,12 @@ template_fakedoor_street3
 template_fakedoor_wagon
 template_fakedoor_wagon2
 tempvar:%d
+tentacle_duration
+tentacle_initial_rest_length_mult
+tentacle_max_distance
+tentacle_min_distance
+tentacle_pull_delay
+tentacle_strength_ramp_time
 terrain_particle_effect
 terrorize
 tethered
@@ -63427,6 +64214,7 @@ tokens
 tolerance_degrees
 tombstone_bunker_cd
 tome
+tome_of_aghanim_cost
 too large
 too long
 too many iterations
@@ -63459,6 +64247,7 @@ total_gold_override
 total_ignite_damage
 total_max_heal
 total_strikes
+total_waves
 totem
 tournament_drops
 tournament_drops_rare
@@ -63517,8 +64306,16 @@ transform_casts
 transform_delay
 transform_duration
 transformation
+transformation_heal_delay
+transformation_min_ascension
 transformation_time
+transformation_vo_delay
 transformation_wheel_health_pct
+transformed_extra_wait_after_cast
+transformed_intro_cinematic_padding
+transformed_intro_delay
+transformed_spawn_rate_pct
+transformed_wheels_pct
 transition %.2f
 transition volume not found
 transition volume passed
@@ -64216,7 +65013,9 @@ wave_angle_offset
 wave_ball_count
 wave_ball_interval
 wave_behind_bounce_phase
+wave_circles
 wave_cooldown
+wave_depth
 wave_duration
 wave_extra_land_distance
 wave_fan_angle
@@ -64225,6 +65024,7 @@ wave_length
 wave_spiral_behind_offset_radius_pct
 wave_spiral_front_offset_radius_pct
 wave_yaw_jitter
+waveform
 weapon pistol rifle survivor common_male
 weapon_ar2
 weapon_rpg
@@ -64418,6 +65218,7 @@ yellow
 yes - via input
 yield_token
 yielding
+you_win
 zPos
 zealots
 zero_value

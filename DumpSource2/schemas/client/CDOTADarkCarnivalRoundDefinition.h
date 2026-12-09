@@ -5,7 +5,7 @@ class CDOTADarkCarnivalRoundDefinition
 	CUtlVector< CUtlString > m_vecEncounterNames;
 	// MPropertyDescription = "Play this round in the previous round's room, starting as soon as the previous round completes with no round summary or airlock. Only supported for the final rounds of the game"
 	bool m_bContinuesPreviousRoom;
-	// MPropertyDescription = "On ascension levels where Cogliacci transforms, each boss gains a random elite type allowed on bosses once it drops to the game mode's m_nBossEliteHealthPct health"
+	// MPropertyDescription = "On ascension levels where Cogliacci transforms, each boss gains a random elite type from its m_mapBossEliteTypes entry once it drops to the game mode's m_nBossEliteHealthPct health"
 	bool m_bBossesBecomeElite;
 	// MPropertyDescription = "Minimum max health for a trash elite (DarkCarnivalTrashRatio > 0) promoted in this round, before ascension health percent. The elite's flat bonus health is raised to reach it; 0 disables"
 	float32 m_flEliteTrashHealthFloor;
@@ -37,4 +37,6 @@ class CDOTADarkCarnivalRoundDefinition
 	float32 m_flAffixRollsFactor; // = 2.5
 	// MPropertyDescription = "Highest allowable affix rarity roll this shop phase"
 	int32 m_nMaxAffixLevelRoll; // = -1
+	// MPropertyDescription = "Re-roll cost in this round's shop before per-use increases"
+	int32 m_nRerollBaseCost;
 };

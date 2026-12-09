@@ -15,4 +15,6 @@ class DarkCarnivalScheduledAirlockEventNPC_t
 	CUtlVector< int32 > m_vecSecondReturnVisitRounds;
 	// MPropertyDescription = "This event NPC only appears at this ascension level or higher"
 	int32 m_nMinAscensionLevel;
+	// MPropertyDescription = "This event NPC only appears in games whose map includes the hidden Aghanim room"
+	bool m_bRequiresHiddenRound;
 };

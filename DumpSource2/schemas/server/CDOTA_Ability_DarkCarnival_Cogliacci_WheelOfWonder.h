@@ -14,6 +14,7 @@ class CDOTA_Ability_DarkCarnival_Cogliacci_WheelOfWonder : public CDOTABaseAbili
 	float32 wheel_wave_interval;
 	float32 rear_wheel_distance;
 	float32 m_flWheelLineLength;
+	bool m_bTransformedWaves;
 	float32 m_flWheelCountPct;
 	float32 m_flEscalationPct;
 	float32 m_flCastEscalationPct;

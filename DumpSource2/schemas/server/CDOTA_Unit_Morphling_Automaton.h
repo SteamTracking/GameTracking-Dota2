@@ -9,6 +9,8 @@ class CDOTA_Unit_Morphling_Automaton : public CDOTA_BaseNPC_CreatureDC
 	bool m_bEnraged;
 	int32 m_nMorphsThisCycle;
 	int32 m_nNextMorphIndex;
+	int32 m_nMorphsCompleted;
+	bool m_bTidalWavePending;
 	int32 m_nStrRingIndex;
 	bool m_bStrRingPending;
 	GameTime_t m_StrRingImpactTime;

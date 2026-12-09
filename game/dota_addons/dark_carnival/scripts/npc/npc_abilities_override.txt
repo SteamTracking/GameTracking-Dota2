@@ -87,6 +87,38 @@
 		}
 	}
 
+	"item_meteor_hammer"
+	{
+		"AbilityChannelTime"			"1"
+		"AbilityValues"
+		{
+			"max_duration"
+			{
+				"value"		"1"
+			}
+		}
+	}
+
+	"item_starforge"
+	{
+		"AbilityChannelTime"			"1"
+		"AbilityValues"
+		{
+			"impact_damage_units"
+			{
+				"value"		"300"
+			}
+			"impact_damage_units_pct_health"
+			{
+				"value"		"0"
+			}
+			"max_duration"
+			{
+				"value"		"1"
+			}
+		}
+	}
+
 	"kez_talon_toss"
 	{
 		"AbilityValues"
@@ -98,15 +130,22 @@
 
 	"kez_kazurai_katana"
 	{
+		"AbilityCooldown"				"12 10 8 6"
 		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
 	}
 
 	"kez_echo_slash"
 	{
+		"AbilityCooldown"				"18 16 14 12"
 		"AbilityValues"
 		{
 			"backward_strikes"			"0"
 		}
+	}
+
+	"kez_falcon_rush"
+	{
+		"AbilityCooldown"				"18 16 14 12"
 	}
 
 	"kez_ravens_veil"
@@ -122,6 +161,7 @@
 
 	"kez_shodo_sai"
 	{
+		"AbilityCooldown"				"12 10 8 6"
 		"AbilityValues"
 		{
 			"parry_only_heroes"			"0"
@@ -154,7 +194,7 @@
 		{
 			"AbilityChargeRestoreTime"
 			{
-				"value"							"25"
+				"value"							"25 23 21 19"
 				"special_bonus_unique_sniper_2"	"-20"
 			}
 		}
@@ -176,7 +216,7 @@
 		{
 			"damage_pct"
 			{
-				"value"								"75"
+				"value"								"45 55 65 75"
 			}
 			"buffed_attacks"
 			{
@@ -379,6 +419,7 @@
 
 	"techies_suicide"
 	{
+		"IsCastableWhileHidden"			"1"
 		"AbilityValues"
 		{
 			"AbilityCooldown" 	"20 18 16 14"
@@ -404,6 +445,7 @@
 			}
 
 			"duration"					"15 17 19 21"
+			"high_damage_speech_threshold"	"700"
 		}
 	}
 
@@ -1017,7 +1059,7 @@
 		{
 			"can_cast_ground"	"0"
 			"friendly_target_only"	"0"
-			"AbilityCooldown"	"9"
+			"AbilityCooldown"	"9 8.5 8 7.5"
 			"AbilityManaCost"	"100 110 120 130"
 
 			"damage_per_second"
@@ -1078,7 +1120,7 @@
 		{
 			"damage"
 			{
-				"value"							"500 650 800"
+				"value"							"450 600 750"
 			}
 			"AbilityCooldown"
 			{
@@ -1099,7 +1141,7 @@
 
 			"AbilityCooldown"
 			{
-				"value"		"30"
+				"value"		"25"
 			}
 		}
 	}
@@ -1207,6 +1249,15 @@
 		}
 	}
 
+	// no_cc_effect_pct is applied by modifier_absolute_no_cc
+	"dazzle_innate_weave"
+	{
+		"AbilityValues"
+		{
+			"no_cc_effect_pct"	"50"
+		}
+	}
+
 	// Dazzle uses dazzle_nothl_projection_dc in Dark Carnival
 	"dazzle_nothl_projection_end"
 	{
@@ -1265,6 +1316,19 @@
 		}
 	}
 
+	"ursa_enrage"
+	{
+		"AbilityValues"
+		{
+			"AbilityCooldown"
+			{
+				"value"					"45 40 35"
+				"special_bonus_scepter"	"=30"
+			}
+			"damage_reduction"			"30 40 50"
+		}
+	}
+
 	"keeper_of_the_light_illuminate"
 	{
 		"AbilityManaCost"	"0"
@@ -1289,8 +1353,13 @@
 		{
 			"AbilityCooldown"
 			{
-				"value"			"30 26 22 18"
+				"value"			"24 20 16 12"
 			}
+
+			"mana_restore"
+			{
+				"value"			"125 200 275 350"
+			}	
 		}
 	}
 
@@ -1300,8 +1369,144 @@
 		"AbilityManaCost"	"0"
 		"AbilityValues"
 		{
-			"AbilityCooldown"	"85 80 75"
+			"AbilityCooldown"	"60 50 40"
 			"AbilityManaCost"	"75 125 175"
+			"duration"	"30 35 40"
 		}
+	}
+
+	"dawnbreaker_fire_wreath"
+	{
+		"AbilityManaCost"	"0"
+		"AbilityValues"
+		{
+			"AbilityManaCost"	"110"
+		}
+	}
+
+	"dawnbreaker_celestial_hammer"
+	{
+		"AbilityCooldown"	"0"
+		"AbilityManaCost"	"0"
+		"AbilityValues"
+		{
+			"AbilityCooldown"	"18 16 14 12"
+			"AbilityManaCost"	"100 110 120 130"
+		}
+	}
+
+	"dawnbreaker_solar_guardian"
+	{
+		"AbilityManaCost"	"0"
+		"AbilityValues"
+		{
+			"AbilityManaCost"	"150 200 250"
+			"AbilityCooldown"
+			{
+				"value"		"60 50 40"
+				"special_bonus_unique_dawnbreaker_solar_guardian_cooldown"		"-20"
+			}
+			"scepter_aura_duration"
+			{
+				"special_bonus_scepter"		"3"
+			}
+		}
+	}
+
+	"bex_cosmic_horrors"
+	{
+		"AbilityManaCost"	"0"
+		"AbilityValues"
+		{
+			"AbilityManaCost"	"90 110 130 150"
+		}
+	}
+
+	"bex_eldritch_grasp"
+	{
+		"AbilityUnitTargetTeam"	"DOTA_UNIT_TARGET_TEAM_BOTH"
+		"AbilityManaCost"	"0"
+		"AbilityValues"
+		{
+			"AbilityManaCost"	"80 90 100 110"
+		}
+	}
+
+	"bex_shriek"
+	{
+		"AbilityManaCost"	"0"
+		"AbilityValues"
+		{
+			"AbilityManaCost"	"100 110 120 130"
+		}
+	}
+
+	"bex_howling_mass"
+	{
+		"AbilityManaCost"	"0"
+		"AbilityValues"
+		{
+			"AbilityManaCost"	"200 275 350"
+			"AbilityCooldown"
+			{
+				"value"		"75 65 55"
+			}
+			"horror_release_threshold"
+			{
+				"value"						"275"
+				"special_bonus_shard"		"+0"
+				"affix_percent_reduction"	"1"
+			}
+		}
+	}
+
+	"bex_engorge"
+	{
+		"AbilityCooldown"	"0"
+		"AbilityManaCost"	"0"
+		"AbilityValues"
+		{
+			"AbilityCooldown"	"35"
+			"AbilityManaCost"	"100"
+		}
+	}
+
+	"bex_madness"
+	{
+		"AbilityValues"
+		{
+			"absolute_no_cc_damage"
+			{
+				"value"					"100"
+				"hero_levelup"			"+20"
+				"levelup_interval"		"1"
+			}
+		}
+	}
+
+	"bex_tendril"
+	{
+		"AbilityValues"
+		{
+			"attack_rate_tooltip"
+			{
+				"affix_percent_reduction"	"1"
+			}
+		}
+	}
+
+	"seasonal_dark_carnival_balloon"
+	{
+		"AbilityCooldown"				"3"
+	}
+
+	"seasonal_dark_carnival_firework"
+	{
+		"AbilityCooldown"				"3"
+	}
+
+	"seasonal_dark_carnival_pie"
+	{
+		"AbilityCooldown"				"3"
 	}
 }

@@ -364,6 +364,14 @@ CDOTA_Ability_Beastmaster_Summon_Raptor
 
 CDOTA_Ability_BerserkerTroll_Break
 
+CDOTA_Ability_Bex_EldritchGrasp
+
+CDOTA_Ability_Bex_Engorge
+
+CDOTA_Ability_Bex_Shriek
+
+CDOTA_Ability_Bex_UnstoppableMadness_DC
+
 CDOTA_Ability_BigThunderLizard_Wardrums
 
 CDOTA_Ability_BlackDragon_DragonhideAura
@@ -480,6 +488,8 @@ CDOTA_Ability_DarkCarnival_CosmicRoshan_Roar
 
 CDOTA_Ability_DarkCarnival_DeathProphet_SpiritSiphon
 
+CDOTA_Ability_DarkCarnival_EventNPC_RubickPortal
+
 CDOTA_Ability_DarkCarnival_FacelessVoid_TimeWalk
 
 CDOTA_Ability_DarkCarnival_FacelessVoid_TimeZoneBolt
@@ -584,7 +594,11 @@ CDOTA_Ability_Dark_Seer_Quick_Wit
 
 CDOTA_Ability_Dark_Willow_Pixie_Dust
 
+CDOTA_Ability_Dawnbreaker_BreakOfDawn_DC
+
 CDOTA_Ability_Dawnbreaker_Celestial_Hammer
+
+CDOTA_Ability_Dawnbreaker_Luminosity_DC
 
 CDOTA_Ability_Dazzle_NothlProjection
 	CHandle< CBaseEntity> m_hAbilitySoulEntity (sent as: ehandle)
@@ -1143,6 +1157,8 @@ CDOTA_Ability_Techies_StasisTrap
 
 CDOTA_Ability_Techies_StickyBomb
 
+CDOTA_Ability_Techies_Suicide_Launch_DC
+
 CDOTA_Ability_TemplarAssassin_InnerPeace
 
 CDOTA_Ability_Tinker_DeployTurrets
@@ -1302,6 +1318,7 @@ CDOTA_DarkCarnival_ChannelOutpost
 
 CDOTA_DarkCarnival_FunhouseEventNPC
 	DarkCarnivalPlayerEventOptions_t m_vecPlayerEventOptions
+	bool m_bOptionalObjectiveReward
 
 CDOTA_DarkCarnival_FunhouseEventNPC_AugmentSmith
 
@@ -1403,6 +1420,7 @@ CDOTA_DarkCarnival_GameMode
 	int m_nCombatXPRolledOverIntoRound
 	CHandle< C_DOTA_BaseNPC > m_vecBosses (sent as: ehandle)
 	CHandle< C_DOTA_BaseNPC > m_vecStolenItemCarriers (sent as: ehandle)
+	CHandle< C_DOTA_BaseNPC > m_vecPointerEventNPCs (sent as: ehandle)
 	CHandle< C_DOTA_BaseNPC > m_vecStaggeringUnits (sent as: ehandle)
 	CHandle< C_DOTA_Item > m_vecStolenItems (sent as: ehandle)
 	DarkCarnivalEliteObjective_t m_vecEliteObjectives
@@ -1411,6 +1429,7 @@ CDOTA_DarkCarnival_GameMode
 	float m_flBossIntroCameraYaw
 	bool m_bBossIntroCameraYawOverride
 	float m_flBossIntroCameraBlendDuration
+	bool m_bBossIntroCameraHeld
 	bool m_bBossCinematicShowBossBar
 	GameTime_t m_flBossIntroStartTime (sent as: float32)
 	VectorWS m_vIntroCameraPosition
@@ -1542,7 +1561,14 @@ CDOTA_Item_Conjurers_Catalyst
 
 CDOTA_Item_DC_Acorn_Shot_Tome
 
+CDOTA_Item_DC_AghanimScepter
+
 CDOTA_Item_DC_AmbientSorcery
+
+CDOTA_Item_DC_Apex
+	int m_iStat
+
+CDOTA_Item_DC_Arcanists_Armor
 
 CDOTA_Item_DC_Ballista
 
@@ -1694,6 +1720,10 @@ CDOTA_Item_DC_Unknown_Antique
 CDOTA_Item_DC_Vambrace
 	int m_iStat
 
+CDOTA_Item_DC_Vermillion_Robe
+
+CDOTA_Item_DC_Vindicators_Axe
+
 CDOTA_Item_DC_WandOfTheBrine
 
 CDOTA_Item_DC_WatchersGaze
@@ -1709,6 +1739,8 @@ CDOTA_Item_DarkCarnival_Affix
 CDOTA_Item_DarkCarnival_EnchantmentPaper
 
 CDOTA_Item_DarkCarnival_FragileEgg
+
+CDOTA_Item_DarkCarnival_GoblinsGreed_BagOfGold
 
 CDOTA_Item_DarkCarnival_HugeStuffedAnimal
 
@@ -1751,6 +1783,8 @@ CDOTA_Item_DarkCarnival_Relic_BladeDance
 CDOTA_Item_DarkCarnival_Relic_BladedFletchettes
 
 CDOTA_Item_DarkCarnival_Relic_BlastfireWraith
+
+CDOTA_Item_DarkCarnival_Relic_BloatedBilesac
 
 CDOTA_Item_DarkCarnival_Relic_BlockOfCheese
 
@@ -1796,6 +1830,8 @@ CDOTA_Item_DarkCarnival_Relic_CounterHelix
 
 CDOTA_Item_DarkCarnival_Relic_Curiosity
 
+CDOTA_Item_DarkCarnival_Relic_CurseWhistle
+
 CDOTA_Item_DarkCarnival_Relic_DamathryxBelt
 
 CDOTA_Item_DarkCarnival_Relic_DancingDragon
@@ -1826,6 +1862,8 @@ CDOTA_Item_DarkCarnival_Relic_EmberfallGauntlets
 
 CDOTA_Item_DarkCarnival_Relic_EnchantressWisps
 
+CDOTA_Item_DarkCarnival_Relic_EngorgersOrb
+
 CDOTA_Item_DarkCarnival_Relic_ExecutionersWhetstone
 
 CDOTA_Item_DarkCarnival_Relic_FalseProphetsManuscripts
@@ -1833,6 +1871,8 @@ CDOTA_Item_DarkCarnival_Relic_FalseProphetsManuscripts
 CDOTA_Item_DarkCarnival_Relic_FatalBonds
 
 CDOTA_Item_DarkCarnival_Relic_FatespinnersThreads
+
+CDOTA_Item_DarkCarnival_Relic_FertileWraps
 
 CDOTA_Item_DarkCarnival_Relic_FireRemnant
 
@@ -1853,6 +1893,8 @@ CDOTA_Item_DarkCarnival_Relic_FrostboundCompass
 CDOTA_Item_DarkCarnival_Relic_FrostyLocket
 
 CDOTA_Item_DarkCarnival_Relic_GatlingCore
+
+CDOTA_Item_DarkCarnival_Relic_GleamingHammer
 
 CDOTA_Item_DarkCarnival_Relic_GoblinsGreed
 
@@ -1940,6 +1982,8 @@ CDOTA_Item_DarkCarnival_Relic_PrayerBeads
 
 CDOTA_Item_DarkCarnival_Relic_ProximityMine
 
+CDOTA_Item_DarkCarnival_Relic_PulsarExplosion
+
 CDOTA_Item_DarkCarnival_Relic_Purification
 
 CDOTA_Item_DarkCarnival_Relic_Pyrebrand
@@ -2002,6 +2046,8 @@ CDOTA_Item_DarkCarnival_Relic_SideGunner
 
 CDOTA_Item_DarkCarnival_Relic_SmolderingSoul
 
+CDOTA_Item_DarkCarnival_Relic_SolarBattery
+
 CDOTA_Item_DarkCarnival_Relic_SolarMirror
 
 CDOTA_Item_DarkCarnival_Relic_SpareCoil
@@ -2037,6 +2083,8 @@ CDOTA_Item_DarkCarnival_Relic_SunBeam
 CDOTA_Item_DarkCarnival_Relic_SunbreezeTwine
 
 CDOTA_Item_DarkCarnival_Relic_SunburstQuiver
+
+CDOTA_Item_DarkCarnival_Relic_SunwardArmor
 
 CDOTA_Item_DarkCarnival_Relic_Supernova
 
@@ -2083,6 +2131,8 @@ CDOTA_Item_DarkCarnival_Relic_WizardsStaff
 CDOTA_Item_DarkCarnival_ScrollOfAghanim
 
 CDOTA_Item_DarkCarnival_SocketTool
+
+CDOTA_Item_DarkCarnival_SocketTool_Cleanse
 
 CDOTA_Item_DarkCarnival_SocketTool_Duplicate
 
@@ -2238,6 +2288,10 @@ CDOTA_Item_Recipe_Clumsy_Net
 
 CDOTA_Item_Recipe_Crimson_Guard
 
+CDOTA_Item_Recipe_DC_Apex
+
+CDOTA_Item_Recipe_DC_Arcanists_Armor
+
 CDOTA_Item_Recipe_DC_Ballista
 
 CDOTA_Item_Recipe_DC_Bandits_Arbalest
@@ -2325,6 +2379,10 @@ CDOTA_Item_Recipe_DC_Trickster_Cloak
 CDOTA_Item_Recipe_DC_Trident
 
 CDOTA_Item_Recipe_DC_Vambrace
+
+CDOTA_Item_Recipe_DC_Vermillion_Robe
+
+CDOTA_Item_Recipe_DC_Vindicators_Axe
 
 CDOTA_Item_Recipe_DC_WandOfTheBrine
 
@@ -2555,6 +2613,8 @@ CDOTA_Unit_Announcer
 
 CDOTA_Unit_Announcer_Killing_Spree
 
+CDOTA_Unit_Bex_CosmicHorror
+
 CDOTA_Unit_CustomGameAnnouncer
 
 CDOTA_Unit_CustomGameAnnouncerAghanim
@@ -2580,6 +2640,8 @@ CDOTA_Unit_DarkCarnival_FrogShaman
 CDOTA_Unit_DarkCarnival_Gaoler
 
 CDOTA_Unit_DarkCarnival_MonkeyKing
+
+CDOTA_Unit_DarkCarnival_NagaSiren
 
 CDOTA_Unit_DarkCarnival_NyxAssassin
 
@@ -2670,7 +2732,11 @@ CDOTA_Unit_RangedClown
 
 CDOTA_Unit_RangedClown_Flamethrower
 
+CDOTA_Unit_Sandstinger
+
 CDOTA_Unit_Side_Gunner
+
+CDOTA_Unit_SlimeLauncher
 
 CDOTA_Unit_SnailTrebuchet
 
@@ -3995,6 +4061,18 @@ C_DOTA_Ability_Beastmaster_ThunderhideDrum
 
 C_DOTA_Ability_Beastmaster_WildAxes
 
+C_DOTA_Ability_Bex_CosmicHorrors
+
+C_DOTA_Ability_Bex_HowlingMass
+
+C_DOTA_Ability_Bex_Madness
+
+C_DOTA_Ability_Bex_ShriekStop
+
+C_DOTA_Ability_Bex_Tendril
+
+C_DOTA_Ability_Bex_Tendril_Strike
+
 C_DOTA_Ability_BigThunderLizard_Frenzy
 
 C_DOTA_Ability_BigThunderLizard_Slam
@@ -4817,9 +4895,13 @@ C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_ArcWardenSparkWraith
 
 C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_AxeCullingBlade
 
+C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_BexShriek
+
 C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_CrystalMaidenFreezingField
 
 C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_DarkSeerIonShell
+
+C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_DawnbreakerStarbreaker
 
 C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_DazzlePoisonTouch
 
@@ -4843,6 +4925,10 @@ C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_LinaDragonSlave
 
 C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_MarciDispose
 
+C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_MarsSoldierSpear
+
+C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_MarsSpear
+
 C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_MiranaStarStorm
 
 C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_Modes
@@ -4853,9 +4939,13 @@ C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphArcWardenSparkWraith
 
 C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphAxeCullingBlade
 
+C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphBexShriek
+
 C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphCrystalMaidenFreezingField
 
 C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphDarkSeerIonShell
+
+C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphDawnbreakerStarbreaker
 
 C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphDazzlePoisonTouch
 
@@ -4879,9 +4969,13 @@ C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphLinaDragonSlave
 
 C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphMarciDispose
 
+C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphMarsSpear
+
 C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphMiranaStarStorm
 
 C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphMuertaTheCalling
+
+C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphOracleFortunesEnd
 
 C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphSnapfireScatterblast
 
@@ -4901,7 +4995,11 @@ C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphVenomancerPlagueWard
 
 C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphVoidSpiritAetherRemnant
 
+C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_MorphWindrunnerFocusFire
+
 C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_MuertaTheCalling
+
+C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_OracleFortunesEnd
 
 C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_SnapfireScatterblast
 
@@ -4914,6 +5012,8 @@ C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_StrAdaptiveStrike
 C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_StrWaveform
 
 C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_TechiesBlastOff
+
+C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_TidalWave
 
 C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_TimbersawChakram
 
@@ -4929,9 +5029,13 @@ C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_VenomancerVenomousGale
 
 C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_VoidSpiritAetherRemnant
 
+C_DOTA_Ability_DarkCarnival_MorphlingAutomaton_WindrunnerFocusFire
+
 C_DOTA_Ability_DarkCarnival_MysteryBox_Arena
 
 C_DOTA_Ability_DarkCarnival_MysteryBox_Open
+
+C_DOTA_Ability_DarkCarnival_NagaSiren_Ensnare
 
 C_DOTA_Ability_DarkCarnival_PlayerBattle_Arena
 
@@ -4974,6 +5078,8 @@ C_DOTA_Ability_DarkCarnival_SvenAutomaton_GodsStrength
 C_DOTA_Ability_DarkCarnival_SvenAutomaton_StormHammer
 
 C_DOTA_Ability_DarkCarnival_SvenAutomaton_WarcryOrbit
+
+C_DOTA_Ability_DarkCarnival_SwarmBeetle_Explosion
 
 C_DOTA_Ability_DarkCarnival_TideAutomaton_AnchorSmash
 
@@ -6176,6 +6282,14 @@ C_DOTA_Ability_SandKing_SandStorm
 
 C_DOTA_Ability_Sand_King_Scorpion_Strike
 
+C_DOTA_Ability_Sandstinger_Burrow
+
+C_DOTA_Ability_Sandstinger_BurrowStrike
+
+C_DOTA_Ability_Sandstinger_Stinger
+
+C_DOTA_Ability_Sandstinger_TailSlam
+
 C_DOTA_Ability_SatyrHellcaller_Shockwave
 
 C_DOTA_Ability_SatyrHellcaller_UnholyAura
@@ -6278,6 +6392,8 @@ C_DOTA_Ability_Slark_EssenceShift
 C_DOTA_Ability_Slark_Fish_Bait
 
 C_DOTA_Ability_Slark_Pounce
+
+C_DOTA_Ability_SlimeLauncher_AreaIgnite
 
 C_DOTA_Ability_Slithereen_Riptide
 
@@ -9347,6 +9463,10 @@ C_DOTA_Unit_Broodmother_Spiderling
 C_DOTA_Unit_Broodmother_Web
 
 C_DOTA_Unit_Cogliacci
+	bool m_bTransformed
+	GameTime_t m_flFrustrationGestureStartTime (sent as: float32)
+
+C_DOTA_Unit_Cogliacci_HowlingMass
 
 C_DOTA_Unit_Courier
 	PlayerID_t m_nSoleControllingPlayer (sent as: int32)
@@ -9378,6 +9498,8 @@ C_DOTA_Unit_Hero_Beastmaster_Boar
 C_DOTA_Unit_Hero_Beastmaster_Hawk
 
 C_DOTA_Unit_Hero_Beastmaster_Thunderhide
+
+C_DOTA_Unit_Hero_Bex
 
 C_DOTA_Unit_Hero_Bloodseeker
 
@@ -10677,6 +10799,7 @@ DarkCarnivalPlayerData_t
 
 DarkCarnivalPlayerEventOptions_t
 	bool m_bInteracted
+	bool m_bShowPointer
 	DarkCarnivalEventOption_t m_vecEventOptions
 
 DarkCarnivalPlayerStageObjectives_t

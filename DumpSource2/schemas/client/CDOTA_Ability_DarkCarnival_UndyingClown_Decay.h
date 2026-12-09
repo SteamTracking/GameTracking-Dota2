@@ -1,6 +1,6 @@
 class CDOTA_Ability_DarkCarnival_UndyingClown_Decay : public C_DOTABaseAbility
 {
-	int32 decay_damage;
+	float32 attack_damage_pct;
 	float32 decay_duration;
 	float32 radius;
 	float32 delay;

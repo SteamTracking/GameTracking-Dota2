@@ -85,7 +85,7 @@
         "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_ROOT_DISABLES"
         "IsOnCastBar"                   "0"
         "AbilitySound"                  "Hero_QueenOfPain.Blink_in"
-        "AbilityUnitDamageType"         "DAMAGE_TYPE_PURE"
+        "AbilityUnitDamageType"         "DAMAGE_TYPE_PHYSICAL"
 
 
         // Casting
@@ -111,7 +111,7 @@
         {
             "speed"                      "1300 1400 1500 1600 1700 1800"
             "hit_radius"                 "225"
-            "damage"                      "1400 1600 1800 2000 2200 2400"
+            "damage"                      "1820 2080 2340 2600 2860 3120"
             "knockback_duration"          "0.55 0.6 0.65 0.7 0.75 0.8"
             "knockback_distance"          "90 100 110 120 130 140"
             "knockback_height"            "90 100 110 120 130 140"
@@ -133,8 +133,8 @@
             "tick_interval"               "1.0"
             "slow_percent"                "100"
             "slow_duration"               "0.55 0.6 0.65 0.7 0.75 0.8"
-            "escalation_speed_pct_per_cast"   "6"
-            "escalation_damage_pct_per_cast"  "6"
+            "escalation_speed_pct_per_cast"   "4"
+            "escalation_damage_pct_per_cast"  "4"
         }
     }
 
@@ -322,8 +322,8 @@
             "home_leash_radius"                "1800"
 
             // Escalation
-            "escalation_speed_per_cast"        "6"
-            "escalation_radius_per_cast"       "6"
+            "escalation_speed_per_cast"        "5"
+            "escalation_radius_pct_per_cast"   "2.5"
 
             "single_spotlight_radius_scale"    "1.5"
             "pattern_radius"                   "550"
@@ -334,6 +334,8 @@
             "hook_width"                       "175"
             "hook_head_offset"                 "280"
             "hook_damage"                      "1800 1950 2100 2250 2400 2550"
+            "summon_damage_multiplier"         "2"
+            "transformed_spotlight_heal_reduction_pct"    "50"
         }
     }
 
@@ -389,7 +391,7 @@
             "rear_wheel_distance"                           "400"
 
             // Escalation
-            "wheels_escalation_per_cast_pct"                "10"
+            "wheels_escalation_per_cast_pct"                "8"
 
             // Transformed
             "transformed_wheels_pct"                        "100"
@@ -505,7 +507,7 @@
             "roll_max_distance"          "4000"
 
             // Escalation
-            "fall_speed_escalation_per_cast_pct"    "10"
+            "fall_speed_escalation_per_cast_pct"    "8"
 
             "new_behavior"               "1"
             "new_behavior_sweep_ball_count"     "15"
@@ -611,6 +613,7 @@
         {
             "transform_delay"                                   "3.0"
             "extra_wait_after_cast"                             "1.2 1.15 1.1 1.05 1.0 0.95"
+            "transformed_extra_wait_after_cast"                 "1.2 0.86 0.52 0.18 -0.16 -0.5"
             "heal_duration"                                     "5.0"
             "heal_interval"                                     "0"
             "home_tolerance"                                    "50"
@@ -636,9 +639,15 @@
             "howling_mass_resistance_power"                     "2.0"
             "howling_mass_ball_radius"                          "130"
             "howling_mass_ball_vertical_offset"                 "-20"
-            "howling_mass_engorge_timeout"                      "2.0"
+            "howling_mass_run_over_radius"                      "200"
+            "howling_mass_run_through_distance"                 "1200"
+            "howling_mass_pause_distance"                       "400"
+            "howling_mass_pause_duration"                       "3.5"
+            "howling_mass_spawn_delay"                          "3.75"
+            "transformation_heal_delay"                         "7.0"
             "howling_mass_cinematic_padding"                    "1.0"
-            "death_explosion_radius"                            "400"
+            "death_effect_duration"                             "3.0"
+            "run_over_madness_fx_duration"                      "2.0"
             "death_cinematic_hold"                              "1.5"
             "camera_blend_duration"                             "2.5"
             "victory_box_delay"                                 "1.0"
@@ -649,6 +658,9 @@
             "victory_banish_door_depth"                         "400"
             "victory_end_hold"                                  "1.0"
             "victory_vo_delay"                                  "2.0"
+            "transformation_vo_delay"                           "0.5"
+            "transformed_intro_delay"                           "2.0"
+            "transformed_intro_cinematic_padding"               "0.5"
             "clearing_wave_radius"                              "500"
             "clearing_wave_knockback_duration"                  "0.5"
             "clearing_wave_knockback_height"                    "75"

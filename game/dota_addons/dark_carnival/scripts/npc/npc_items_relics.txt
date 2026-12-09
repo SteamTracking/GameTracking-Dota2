@@ -44,7 +44,7 @@
 			"corrosive_duration"				"0"
 			"corrosive_damage_per_second"		"0"
 
-			"ranged_splash_damage_pct"			"50"
+			"ranged_splash_damage_pct"			"35"
 			"ranged_splash_radius"				
 			{
 				"value"							"275"
@@ -228,8 +228,8 @@
 				"value"		"700"
 			}
 			"latch_speed"				"1000"
-			"tether_heal_amp"			"60"
-			"tether_mana_amp"			"60"
+			"tether_heal_amp"			"40"
+			"tether_mana_amp"			"40"
 			"self_bonus"				"0"
 			"tether_attack_damage_pct"
 			{
@@ -703,6 +703,7 @@
 				"value"			"35"
 				"special_bonus_unique_kunkka_2"		"+75"
 			}
+			"str_damage_pct"				"150"
 			"cleave_damage"				
 			{
 				"value"								"150"
@@ -792,7 +793,7 @@
 				"value"					"5"
 				"hero_levelup"			"5"
 			}
-			"dive_damage_strength_pct"	"50"
+			"dive_damage_strength_pct"	"60"
 
 			"dive_radius"
 			{
@@ -1375,6 +1376,14 @@
 			"movement_slow_pct"										"10"
 			"attack_speed_slow"										"40"
 			"physical_damage_amp_pct"								"10"
+			"punch_chance_pct"										"20"
+			"punch_crit_pct"										"250"
+			"air_time"												"1.0"
+			"punch_air_height"										"650"
+			"kick_chance_pct"										"5"
+			"kick_crit_pct"											"150"
+			"kick_air_height"										"360"
+			"kick_push_length"										"1200"
 		}
 	}
 
@@ -1484,7 +1493,7 @@
 				"value"								"10"
 				"DamageTypeTooltip"					"DAMAGE_TYPE_MAGICAL"
 			}
-			"int_damage_pct"										"40"
+			"int_damage_pct"										"50"
 			"proc_chance_pct"										"50"
 			"jump_count"											"6"
 			"radius"
@@ -1560,6 +1569,7 @@
 			"swiftslash_attack_speed"								"50"
 			"swiftslash_radius"										"425"
 			"swiftslash_attack_rate_multiplier"						"1.4"
+			"post_swiftslash_invulnerability_duration"				"0.3"
 		}
 	}
 
@@ -1816,10 +1826,10 @@
 		{
 			"tree_distance"
 			{
-				"value"					"300"
+				"value"					"400"
 				"affix_percent_reduction"	"1"
 			}
-			"acorn_bounce_pct"			"30"
+			"acorn_bounce_pct"			"25"
 			"acorn_range"				"500"
 		}
 	}
@@ -1848,7 +1858,7 @@
 		"AbilityValues"
 		{
 			"spell_amp_per_captain"		"1"
-			"max_spell_amp_per_round"	"3"
+			"max_spell_amp_per_round"	"5"
 		}
 	}
 
@@ -1904,7 +1914,7 @@
 		"AbilityValues"
 		{
 			"bonus_duration"			"1"
-			"heal_pct"					"30"
+			"heal_pct"					"50"
 			"counter_duration_pct"		"50"
 		}
 	}
@@ -1939,6 +1949,7 @@
 				"affected_by_aoe_increase"	"1"
 			}
 			"burn_interval"				"0.5"
+			"max_health_regen_pct"		"1"
 		}
 	}
 
@@ -2618,6 +2629,7 @@
 		"AbilityValues"
 		{
 			"illusion_duration"			"12"
+			"incoming_damage_multiplier"	"2"
 		}
 	}
 
@@ -2701,7 +2713,7 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"attack_damage_pct"			"50"
+			"attack_damage_pct"			"40"
 			"trail_duration"			"4"
 			"burn_interval"				"0.5"
 			"trail_radius"				"50"
@@ -2733,7 +2745,9 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"wingman_count"				"1"
+			"wingman_count"				"2"
+			"max_spawned_wingmen"		"4"
+			"max_rocket_fx_per_tick"	"3"
 		}
 	}
 
@@ -2761,6 +2775,8 @@
 		"AbilityValues"
 		{
 			"bonus_cast_range"			"100"
+			"strike_interval_distance"	"250"
+			"light_strike_array_pct"	"50"
 		}
 	}
 
@@ -2930,7 +2946,8 @@
 		"AbilityValues"
 		{
 			"lifesteal_pct"				"100"
-			"image_raptor_factor_pct"	"25"
+			"image_radius_pct"			"25"
+			"image_damage_pct"			"100"
 			"slash_distance"			"250"
 			"image_slash_delay"			"1.0"
 			"image_duration"			"1.5"
@@ -3199,6 +3216,7 @@
 			"bonus_movespeed_pct"		"20"
 			"captain_kill_extension"	"2"
 			"kill_extension"			"0.10000"
+			"max_bonus_duration_pct"	"200"
 		}
 	}
 
@@ -3227,6 +3245,7 @@
 		{
 			"passenger_radius"			"300"
 			"heal_pct"					"50"
+			"bonus_cast_range"			"400"
 		}
 	}
 
@@ -3418,6 +3437,7 @@
 		{
 			"captain_agility_gain"			"3"
 			"captain_damage_gain"			"30"
+			"max_stacks_per_round"			"5"
 			"cast_point_reduction_pct"	"5"
 			"max_cast_point_reduction_pct"	"50"
 			"cone_damage_pct"				"60"
@@ -3727,7 +3747,7 @@
 			"captain_strength_multiplier"	"3"
 			"barrier_strength_multiplier"	"5"
 			"barrier_duration"				"10"
-			"max_model_scale_pct"			"200"
+			"max_model_scale_pct"			"150"
 			"max_model_scale_strength"		"100"
 		}
 	}
@@ -3868,7 +3888,7 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"damage_per_kill_pct"			"2"
+			"damage_per_kill_pct"			"3"
 		}
 	}
 
@@ -4170,6 +4190,7 @@
 		{
 			"duration_per_kill"					"0.1"
 			"duration_per_captain_kill"			"2"
+			"max_bonus_duration_pct"			"200"
 		}
 	}
 
@@ -4196,7 +4217,7 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"mana_cost"							"50"
+			"mana_cost"							"60"
 			"trigger_casts"						"5"
 			"trigger_window"					"2"
 			"frenzy_duration"					"3"
@@ -4233,6 +4254,7 @@
 			"active_duration"					"7"
 			"duration_per_taunt"				"0.1"
 			"armor_per_taunt"					"0.5"
+			"max_bonus_duration_pct"			"200"
 			"taunted_attack_counter"			"2"
 		}
 	}
@@ -4368,12 +4390,12 @@
 			"illusion_duration"				"7"
 			"illusion_damage_out_pct"
 			{
-				"value"							"-40"
+				"value"							"-60"
 				"CalculateSpellDamageTooltip"	"0"
 			}
 			"tooltip_illusion_damage"
 			{
-				"value"							"60"
+				"value"							"40"
 				"CalculateSpellDamageTooltip"	"0"
 				"DamageTypeTooltip"				"DAMAGE_TYPE_NONE"
 			}
@@ -4505,7 +4527,11 @@
 			}
 			"tree_damage_scale"				"16"
 			"duration"						"6"
-			"attribute_per_unit"			"1"
+			"damage_per_armor"				"10"
+			"armor_max_stacks"				"10"
+			"armor_stack_duration"			"10"
+			"armor_per_stack"				"1"
+			"hp_regen_per_stack"			"0.5"
 		}
 	}
 
@@ -4668,11 +4694,22 @@
 				"value"							"450"
 				"affected_by_aoe_increase"		"1"
 			}
-			"damage"
+			"remnant_primary_pct"
 			{
-				"value"							"180"
+				"value"							"500"
 				"DamageTypeTooltip"				"DAMAGE_TYPE_MAGICAL"
 			}
+			"immolation_radius"
+			{
+				"value"							"300"
+				"affected_by_aoe_increase"		"1"
+			}
+			"immolation_primary_pct"
+			{
+				"value"							"50"
+				"DamageTypeTooltip"				"DAMAGE_TYPE_MAGICAL"
+			}
+			"immolation_tick_interval"		"0.5"
 		}
 	}
 
@@ -4824,6 +4861,7 @@
 		"AbilityValues"
 		{
 			"push_damage_multiplier"		"1.5"
+			"bonus_knockback_radius"		"75"
 		}
 	}
 
@@ -4851,6 +4889,9 @@
 		"AbilityValues"
 		{
 			"bonus_charges"				"2"
+			"bonus_damage"				"40"
+			"bonus_attack_range"		"40"
+			"melee_attack_range_pct"	"25"
 		}
 	}
 
@@ -4882,6 +4923,7 @@
 				"value"					"3"
 				"show_absolute_values"	"0"
 			}
+			"spark_damage_pct"		"100"
 		}
 	}
 
@@ -4908,7 +4950,7 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"additional_duration"		"6"
+			"additional_duration"		"3"
 		}
 	}
 
@@ -5057,6 +5099,7 @@
 		{
 			"bonus_speed_per_charge"		"25"
 			"max_charges"					"2"
+			"min_distance"					"2000"
 		}
 	}
 
@@ -5289,7 +5332,7 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"icicle_damage_pct"				"80"
+			"icicle_damage_pct"				"100"
 			"icicle_speed"					"1200"
 			"icicle_width"					"100"
 			"icicle_distance"
@@ -5298,6 +5341,8 @@
 				"affected_by_aoe_increase"		"1"
 			}
 			"cold_snap_bounce_radius"		"500"
+			"ice_wall_damage_pct"			"50"
+			"ice_wall_slow_pct"				"50"
 		}
 	}
 
@@ -5325,6 +5370,14 @@
 		"AbilityValues"
 		{
 			"radial_count"					"12"
+			"confusion_duration_pct"			"150"
+			"confusion_damage_pct"			"25"
+			"confusion_attack_speed"			"100"
+			"confusion_attack_range_bonus"		"150"
+			"confusion_attack_range_min"		"600"
+			"confusion_movement_speed_pct"		"35"
+			"confusion_force_attack_buffer"	"200"
+			"confusion_fake_self_attack_lifetime"	"0.8"
 		}
 	}
 
@@ -5358,7 +5411,9 @@
 				"value"							"700"
 				"affected_by_aoe_increase"		"1"
 			}
-			"attack_damage_pct"				"75"
+			"attack_damage_pct"				"100"
+			"sun_strike_damage_pct"			"20"
+			"sun_strike_burn_duration"		"3"
 			"bonus_burn_duration"			"0"
 			"bonus_alacrity_duration"		"3"
 		}
@@ -5414,9 +5469,14 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"ice_wall_slow_pct"				"50"
-			"ice_wall_damage_pct"			"50"
-			"ice_wall_duration"				"3"
+			"meteor_damage_pct"				"75"
+			"meteor_burn_pct"				"100"
+			"meteor_burn_duration"			"3"
+			"sun_strike_bonus_radius"		"200"
+			"sun_strike_delay"				"0.5"
+			"sun_strike_charges"			"2"
+			"charge_cooldown"				"0.1"
+			"charge_think_interval"			"0.5"
 		}
 	}
 
@@ -5444,7 +5504,7 @@
 		"AbilityValues"
 		{
 			"crit_chance"					"30"
-			"crit_multiplier"				"350"
+			"crit_multiplier"				"400"
 		}
 	}
 
@@ -5471,8 +5531,8 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"reflect_damage_pct"			"200"
-			"radius"						"600"
+			"reflect_damage_pct"			"300"
+			"radius"						"700"
 			"min_damage_threshold"			"5"
 		}
 	}
@@ -5500,7 +5560,7 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"efficacy_pct"					"100"
+			"efficacy_pct"					"75"
 		}
 	}
 
@@ -5557,6 +5617,8 @@
 		"AbilityValues"
 		{
 			"solar_bind_duration"			"4"
+			"move_speed_pct"				"20"
+			"move_speed_duration"			"4"
 		}
 	}
 
@@ -5583,8 +5645,8 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"evasion_pct"			"100"
-			"duration_pct"			"200"
+			"duration_pct"			"150"
+			"barrier_pct"			"75"
 		}
 	}
 
@@ -5638,8 +5700,12 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"health_restoration_pct"			"15"
-			"aura_radius"			"1200"
+			"base_damage"				"10"
+			"int_damage_pct"			"15"
+			"radius"					"250"
+			"tick_interval"				"0.2"
+			"empower_pct"				"50"
+			"empower_duration"			"6"
 		}
 	}
 
@@ -5667,8 +5733,8 @@
 
 		"AbilityValues"
 		{
-			"damage_amp_per_hero"			"12"
-			"creep_tree_amp_pct"			"25"
+			"damage_amp_per_hero"			"20"
+			"creep_tree_amp_pct"			"10"
 			"buff_duration"					"7"
 		}
 	}
@@ -5682,7 +5748,7 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityTextureName"			"item_dark_carnival_game_mode/dark_carnival_relic_behemoths_sinew"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_IGNORE_MUTED"
 
 		// Item Info
 		//-------------------------------------------------------------------------------------------------------------
@@ -5696,10 +5762,8 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"creep_kills_per_damage"		"1"
-			"damage_per_marked_kill"		"5"
-			"mark_duration"					"4"
-			"one_tooltip"					"1"
+			"damage_per_marked_kill"		"8"
+			"mark_duration"					"3"
 		}
 	}
 
@@ -5726,8 +5790,8 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"attack_damage_pct"				"60"
-			"ally_radius"					"400"
+			"attack_damage_pct"				"70"
+			"global_aura"					"1"
 		}
 	}
 
@@ -5755,8 +5819,9 @@
 
 		"AbilityValues"
 		{
-			"whirlwind_duration_multiplier"	"0.5"
-			"attacks_per_second"			"9 10 11"
+			"whirlwind_duration_multiplier"	"0.75"
+			"whirlwind_pct_tooltip"			"75"
+			"attacks_per_second"			"10 11 12"
 			"bonus_range"					"150"
 		}
 	}
@@ -5815,7 +5880,7 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"bonus_knockback_distance"			"0"
+			"bonus_radius"					"0"
 		}
 	}
 
@@ -5877,6 +5942,244 @@
 		"AbilityValues"
 		{
 			"ring_count"					"2"
+			"bonus_duration"				"0"
+		}
+	}
+
+	//=================================================================================================================
+	// DC Relic - Gleaming Hammer
+	//=================================================================================================================
+	"item_dark_carnival_relic_gleaming_hammer"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"file://{images}/spellicons/dawnbreaker_celestial_hammer.png"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"4000"
+		"ItemSellable"					"0"
+
+		"ItemIsNeutralPassiveDrop"		"1"
+		"MaxLevel"						"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"solar_guardian_pct"				"40"
+			"solar_guardian_radius_pct"			"50"
+			"hammer_duration"					"10"
+		}
+	}
+
+	//=================================================================================================================
+	// DC Relic - Sunward Armor
+	//=================================================================================================================
+	"item_dark_carnival_relic_sunward_armor"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"file://{images}/spellicons/dawnbreaker_fire_wreath.png"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityCooldown"				"0.5"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"4000"
+		"ItemSellable"					"0"
+
+		"ItemIsNeutralPassiveDrop"		"1"
+		"MaxLevel"						"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"counter_chance"					"17"
+			"spell_damage_threshold"			"100"
+		}
+	}
+
+	//=================================================================================================================
+	// DC Relic - Pulsar Explosion
+	//=================================================================================================================
+	"item_dark_carnival_relic_pulsar_explosion"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"file://{images}/spellicons/dawnbreaker_solar_guardian.png"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"4000"
+		"ItemSellable"					"0"
+
+		"ItemIsNeutralPassiveDrop"		"1"
+		"MaxLevel"						"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"hammer_count"						"8"
+			"hammer_pause_duration"				"1"
+			"break_of_dawn_duration"			"8"
+		}
+	}
+
+	//=================================================================================================================
+	// DC Relic - Solar Battery
+	//=================================================================================================================
+	"item_dark_carnival_relic_solar_battery"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"file://{images}/spellicons/dawnbreaker_luminosity.png"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"4000"
+		"ItemSellable"					"0"
+
+		"ItemIsNeutralPassiveDrop"		"1"
+		"MaxLevel"						"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"mana_cost"							"75"
+			"cooldown"							"15"
+			"duration"							"5"
+			"attack_speed"						"100"
+		}
+	}
+
+	//=================================================================================================================
+	// DC Relic - Bex Bloated Bilesac
+	//=================================================================================================================
+	"item_dark_carnival_relic_bloated_bilesac"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"file://{images}/spellicons/bex_cosmic_horrors.png"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"4000"
+		"ItemSellable"					"0"
+
+		"ItemIsNeutralPassiveDrop"		"1"
+		"MaxLevel"						"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"impact_pct"						"100"
+			"slow_pct"							"100"
+			"slow_duration"						"0.2"
+			"lesser_horror_pct"					"50"
+		}
+	}
+
+	//=================================================================================================================
+	// DC Relic - Bex Fertile Wraps
+	//=================================================================================================================
+	"item_dark_carnival_relic_fertile_wraps"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"file://{images}/spellicons/bex_eldritch_grasp.png"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"4000"
+		"ItemSellable"					"0"
+
+		"ItemIsNeutralPassiveDrop"		"1"
+		"MaxLevel"						"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"spawn_chance"						"50"
+		}
+	}
+
+	//=================================================================================================================
+	// DC Relic - Bex Curse Whistle
+	//=================================================================================================================
+	"item_dark_carnival_relic_curse_whistle"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"file://{images}/spellicons/bex_shriek.png"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"4000"
+		"ItemSellable"					"0"
+
+		"ItemIsNeutralPassiveDrop"		"1"
+		"MaxLevel"						"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"lifesteal_pct"						"40"
+			"buff_duration"						"3"
+		}
+	}
+
+	//=================================================================================================================
+	// DC Relic - Bex Engorger's Orb
+	//=================================================================================================================
+	"item_dark_carnival_relic_engorgers_orb"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"file://{images}/spellicons/bex_howling_mass.png"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"4000"
+		"ItemSellable"					"0"
+
+		"ItemIsNeutralPassiveDrop"		"1"
+		"MaxLevel"						"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"aoe_per_kill"						"1"
+			"captain_duration"					"1"
+			"unit_duration"						"0.1"
+			"max_bonus_duration_pct"			"200"
+			"kill_radius"
+			{
+				"value"							"600"
+				"affected_by_aoe_increase"		"1"
+			}
 		}
 	}
 }

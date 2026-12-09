@@ -23,6 +23,7 @@ class CDOTA_Modifier_CrystalMaiden_FreezingField_DC : public CDOTA_Buff
 	float32 m_flCastRange;
 	float32 m_flCenterMoveSpeed;
 	VectorWS m_vCenterGoal;
+	VectorWS m_vCenterTarget;
 	CHandle< CBaseEntity > m_hCenter;
 	ParticleIndex_t m_nFXIndex;
 	CUtlVector< CHandle< CBaseEntity > > m_hHitEntities;

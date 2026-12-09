@@ -1,0 +1,37 @@
+class CDOTA_Modifier_DarkCarnival_Cogliacci_HowlingMass : public CDOTA_Buff
+{
+	float32 m_flBallRadius;
+	float32 m_flBallZDelta;
+	GameTime_t m_flLastTentacleLaunchTime;
+	Vector m_vVelocity;
+	float32 m_flWobblePhase;
+	VectorWS m_vStartPosition;
+	VectorWS m_vDestination;
+	int32 m_nStage;
+	bool m_bRolling;
+	bool m_bArrived;
+	bool m_bRanOver;
+	GameTime_t m_flPauseEndTime;
+	float32 howling_mass_run_over_radius;
+	float32 howling_mass_run_through_distance;
+	float32 howling_mass_pause_distance;
+	float32 howling_mass_pause_duration;
+	float32 howling_mass_arrive_distance;
+	float32 howling_mass_tentacle_spring_k;
+	float32 howling_mass_constant_movement_force;
+	float32 howling_mass_resistance_coefficient;
+	float32 howling_mass_resistance_power;
+	float32 howling_mass_max_velocity;
+	float32 howling_mass_tentacle_cooldown;
+	float32 howling_mass_wobble_fade_start;
+	float32 howling_mass_wobble_fade_range;
+	float32 howling_mass_wobble_amplitude;
+	float32 howling_mass_wobble_period;
+	float32 howling_mass_wobble_jitter;
+	float32 howling_mass_tentacle_min_distance;
+	float32 howling_mass_tentacle_max_distance;
+	float32 howling_mass_tentacle_duration;
+	float32 howling_mass_tentacle_pull_delay;
+	float32 howling_mass_tentacle_strength_ramp_time;
+	float32 howling_mass_tentacle_initial_rest_length_mult;
+};

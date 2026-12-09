@@ -23,6 +23,7 @@ class CDOTA_DarkCarnival_GameMode : public C_DOTABaseGameMode
 	int32 m_nCombatXPRolledOverIntoRound;
 	C_NetworkUtlVectorBase< CHandle< C_DOTA_BaseNPC > > m_vecBosses;
 	C_NetworkUtlVectorBase< CHandle< C_DOTA_BaseNPC > > m_vecStolenItemCarriers;
+	C_NetworkUtlVectorBase< CHandle< C_DOTA_BaseNPC > > m_vecPointerEventNPCs;
 	C_NetworkUtlVectorBase< CHandle< C_DOTA_BaseNPC > > m_vecStaggeringUnits;
 	C_NetworkUtlVectorBase< CHandle< C_DOTA_Item > > m_vecStolenItems;
 	C_UtlVectorEmbeddedNetworkVar< DarkCarnivalEliteObjective_t > m_vecEliteObjectives;
@@ -31,6 +32,7 @@ class CDOTA_DarkCarnival_GameMode : public C_DOTABaseGameMode
 	float32 m_flBossIntroCameraYaw;
 	bool m_bBossIntroCameraYawOverride;
 	float32 m_flBossIntroCameraBlendDuration;
+	bool m_bBossIntroCameraHeld;
 	bool m_bBossCinematicShowBossBar;
 	GameTime_t m_flBossIntroStartTime;
 	VectorWS m_vIntroCameraPosition;
@@ -53,6 +55,7 @@ class CDOTA_DarkCarnival_GameMode : public C_DOTABaseGameMode
 	bool m_bBossIntroCameraYawApplied;
 	float32 m_flBossIntroCameraAppliedYaw;
 	bool m_bBossIntroCameraOverridesUsed;
+	bool m_bBossIntroCameraHeldApplied;
 	float64 m_flBossIntroCameraBlendStartTime;
 	float32 m_flBossIntroCameraBlendLength;
 	float32 m_flBossIntroCameraBlendStartHeight;

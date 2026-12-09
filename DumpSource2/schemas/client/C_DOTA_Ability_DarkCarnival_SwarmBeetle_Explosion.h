@@ -1,0 +1,3 @@
+class C_DOTA_Ability_DarkCarnival_SwarmBeetle_Explosion : public C_DOTA_Ability_DarkCarnival_MechaDonkey_Explosion
+{
+};

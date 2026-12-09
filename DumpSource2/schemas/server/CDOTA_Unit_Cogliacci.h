@@ -23,5 +23,16 @@ class CDOTA_Unit_Cogliacci : public CDOTA_BaseNPC_CreatureDCBoss
 	bool m_bUsesTransformedHealth;
 	bool m_bHasEndingCameraYaw;
 	float32 m_flEndingCameraYaw;
+	bool m_bEndingSceneStarted;
+	bool m_bHowlingMassRanOver;
+	bool m_bAwaitingTransformedIntro;
+	bool m_bTransformedIntroStarted;
+	bool m_bTransformationHealComplete;
+	GameTime_t m_flTransformationReactionEndTime;
+	GameTime_t m_flTransformedIntroStartTime;
+	GameTime_t m_flTransformedIntroEndTime;
 	GameTime_t m_BoxBreakWaitEndTime;
+	ParticleIndex_t m_nRunOverMadnessFX;
+	bool m_bTransformed;
+	GameTime_t m_flFrustrationGestureStartTime;
 };

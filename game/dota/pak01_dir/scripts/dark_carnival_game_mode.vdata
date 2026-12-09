@@ -37,6 +37,29 @@
 		m_nLimitedTimeOfferLateRoundMinItemCost = 1200
 		m_flPriceDiscount = 20
 		m_nSouvenirPickTimeLimit = 30
+		m_mapEventNPCPointerIcons = 
+		{
+			npc_dota_dark_carnival_funhouse_event_npc_augment_smith = panorama:"file://{images}/events/dark_carnival/pve/icons/npc_pointer_icon_augment_smith.png"
+			npc_dota_dark_carnival_funhouse_event_npc_augment_tuner = panorama:"file://{images}/events/dark_carnival/pve/icons/npc_pointer_icon_augment_tuner.png"
+			npc_dota_dark_carnival_funhouse_event_npc_bashy = panorama:"file://{images}/events/dark_carnival/pve/icons/npc_pointer_icon_bashy.png"
+			npc_dota_dark_carnival_funhouse_event_npc_crumpy_souvenir = panorama:"file://{images}/events/dark_carnival/pve/icons/npc_pointer_icon_crumpy_souvenir.png"
+			npc_dota_dark_carnival_funhouse_event_npc_ditto = panorama:"file://{images}/events/dark_carnival/pve/icons/npc_pointer_icon_ditto.png"
+			npc_dota_dark_carnival_funhouse_event_npc_door_prize = panorama:"file://{images}/events/dark_carnival/pve/icons/npc_pointer_icon_door_prize.png"
+			npc_dota_dark_carnival_funhouse_event_npc_doozy = panorama:"file://{images}/events/dark_carnival/pve/icons/npc_pointer_icon_doozy.png"
+			npc_dota_dark_carnival_funhouse_event_npc_egg_keeper = panorama:"file://{images}/events/dark_carnival/pve/icons/npc_pointer_icon_egg_keeper.png"
+			npc_dota_dark_carnival_funhouse_event_npc_funhouse_shopkeeper = panorama:"file://{images}/events/dark_carnival/pve/icons/npc_pointer_icon_funhouse_shopkeeper.png"
+			npc_dota_dark_carnival_funhouse_event_npc_life_broker = panorama:"file://{images}/events/dark_carnival/pve/icons/npc_pointer_icon_life_broker.png"
+			npc_dota_dark_carnival_funhouse_event_npc_ogre_magi = panorama:"file://{images}/events/dark_carnival/pve/icons/npc_pointer_icon_ogre_magi.png"
+			npc_dota_dark_carnival_funhouse_event_npc_rubick = panorama:"file://{images}/events/dark_carnival/pve/icons/npc_pointer_icon_rubick.png"
+			npc_dota_dark_carnival_funhouse_event_npc_scrappy = panorama:"file://{images}/events/dark_carnival/pve/icons/npc_pointer_icon_scrappy.png"
+			npc_dota_dark_carnival_funhouse_event_npc_scroll_dealer = panorama:"file://{images}/events/dark_carnival/pve/icons/npc_pointer_icon_scroll_dealer.png"
+			npc_dota_dark_carnival_funhouse_event_npc_splashy = panorama:"file://{images}/events/dark_carnival/pve/icons/npc_pointer_icon_splashy.png"
+			npc_dota_dark_carnival_funhouse_event_npc_tonko = panorama:"file://{images}/events/dark_carnival/pve/icons/npc_pointer_icon_tonko.png"
+			npc_dota_dark_carnival_funhouse_event_npc_tubby = panorama:"file://{images}/events/dark_carnival/pve/icons/npc_pointer_icon_tubby.png"
+			npc_dota_dark_carnival_funhouse_event_npc_zappy = panorama:"file://{images}/events/dark_carnival/pve/icons/npc_pointer_icon_zappy.png"
+		}
+		m_EventNPCPointerParticle = resource_name:"particles/events/dark_carnival/event_npc_arrow_sparkles.vpcf"
+		m_EventNPCPointerObjectiveRewardParticle = resource_name:"particles/events/dark_carnival/event_npc_arrow_hearts.vpcf"
 		m_vecRoundNameLocTokens = 
 		[
 			"DarkCarnival_RoundName_Stage1_1",
@@ -60,6 +83,20 @@
 		m_flPreviousAirlockZapMaxHealthPct = 20.0
 		m_vecAirlockButtonTimerDurations = [ 0.0, 45.0, 90.0, 180.0 ]
 		m_nAirlockButtonTimerWarningSeconds = 10
+		m_nAirlockFloodBonusLevels = 1
+		m_flAirlockFloodSpawnInterval = 5.0
+		m_flAscensionZeroRoshanBaseMoveSpeed = 200.0
+		m_nAscensionZeroNoAirlockFloodLevelUpEncounters = 3
+		m_flAscensionZeroAirlockFloodBonusSpawnInterval = 5.0
+		m_nAscensionZeroReducedEnemyCombatRounds = 3
+		m_flAscensionZeroEnemyCountPct = -10.0
+		m_flEventRoundSetupTimeout = 45.0
+		m_flEventRoundCompleteTimeout = 15.0
+		m_flEventRoundCompleteForceTeleportDelay = 3.0
+		m_flAirlockLeapMinSpeed = 2000.0
+		m_flAirlockLeapMaxDuration = 1.5
+		m_flAirlockLeapAcceleration = 8000.0
+		m_flBossStartTimeout = 10.0
 		m_LimitedTimeOfferItems = 
 		{
 			m_vecItemNames = 
@@ -98,7 +135,56 @@
 			m_vecItemNames = 
 			[
 				"item_dark_carnival_socket_tool_upgrade",
+				"item_dark_carnival_socket_tool_cleanse",
 			]
+		}
+		m_mapLimitedTimeOfferUpgrades = 
+		{
+			item_blink = 
+			{
+				m_mapHeroToUpgrade = 
+				{
+					npc_dota_hero_largo = "item_overwhelming_blink"
+					npc_dota_hero_snapfire = "item_arcane_blink"
+					npc_dota_hero_venomancer = "item_arcane_blink"
+				}
+			}
+			item_force_staff = 
+			{
+				m_mapHeroToUpgrade = 
+				{
+					npc_dota_hero_axe = "item_dc_force_boots"
+					npc_dota_hero_dawnbreaker = "item_dc_force_boots"
+					npc_dota_hero_kez = "item_dc_force_boots"
+					npc_dota_hero_kunkka = "item_dc_force_boots"
+					npc_dota_hero_legion_commander = "item_dc_force_boots"
+					npc_dota_hero_marci = "item_dc_force_boots"
+					npc_dota_hero_mars = "item_dc_force_boots"
+					npc_dota_hero_spirit_breaker = "item_dc_force_boots"
+					npc_dota_hero_troll_warlord = "item_dc_force_boots"
+					npc_dota_hero_ursa = "item_dc_force_boots"
+					npc_dota_hero_void_spirit = "item_dc_force_boots"
+				}
+			}
+			item_aether_lens = 
+			{
+				m_mapHeroToUpgrade = 
+				{
+					npc_dota_hero_axe = "item_dc_telescope"
+					npc_dota_hero_dawnbreaker = "item_dc_telescope"
+					npc_dota_hero_gyrocopter = "item_dc_telescope"
+					npc_dota_hero_kez = "item_dc_telescope"
+					npc_dota_hero_kunkka = "item_dc_telescope"
+					npc_dota_hero_legion_commander = "item_dc_telescope"
+					npc_dota_hero_marci = "item_dc_telescope"
+					npc_dota_hero_mars = "item_dc_telescope"
+					npc_dota_hero_spirit_breaker = "item_dc_telescope"
+					npc_dota_hero_troll_warlord = "item_dc_telescope"
+					npc_dota_hero_ursa = "item_dc_telescope"
+					npc_dota_hero_void_spirit = "item_dc_telescope"
+					npc_dota_hero_windrunner = "item_dc_telescope"
+				}
+			}
 		}
 		m_mapLimitedTimeSlotTypeToWeight = 
 		{
@@ -157,7 +243,6 @@
 		m_nInnateMeleeDamageBlockAmount = 10
 		m_nInnateMeleeDamageBlockPerLevel = 2
 		m_nInnateMeleeDamageBlockPerLevelPerAscension = 1
-		m_nRerollStartingCost = 75
 		m_nRerollEscalatingCost = 15
 		m_nRerollQuadraticCost = 5
 		m_nMaxEnemiesAlive = 100
@@ -354,6 +439,15 @@
 				m_nMinAscensionLevel = 1
 			},
 			{
+				m_sEventNPCName = "npc_dota_dark_carnival_funhouse_event_npc_rubick"
+				m_flSpawnChance = 25.0
+				m_vecRounds = [ 1 ]
+				m_bReturnVisit = true
+				m_nReturnVisitRoundDelay = 12
+				m_nMinAscensionLevel = 5
+				m_bRequiresHiddenRound = true
+			},
+			{
 				m_sEventNPCName = "npc_dota_dark_carnival_funhouse_event_npc_life_broker"
 				m_flSpawnChance = 100.0
 				m_vecRounds = 
@@ -389,7 +483,7 @@
 					9, 10,
 				]
 				m_bReturnVisit = true
-				m_nReturnVisitRoundDelay = 3
+				m_nReturnVisitRoundDelay = 2
 			},
 		]
 		m_vecRounds = 
@@ -410,6 +504,7 @@
 				m_nCrateBonusChickenGold = 500
 				m_nShopMinItemCost = 0
 				m_nShopMaxItemCost = 1000
+				m_nRerollBaseCost = 50
 				m_flAffixRollsFactor = 2.5
 				m_nMaxAffixLevelRoll = 1
 				m_bEnchantmentScrollVendor = true
@@ -445,6 +540,7 @@
 				m_nCrateBonusChickenGold = 750
 				m_nShopMinItemCost = 0
 				m_nShopMaxItemCost = 2000
+				m_nRerollBaseCost = 50
 				m_flAffixRollsFactor = 2.5
 				m_bEnchantmentScrollVendor = true
 				m_vecBreakableDrops = 
@@ -479,6 +575,7 @@
 				m_nCrateBonusChickenGold = 1050
 				m_nShopMinItemCost = 0
 				m_nShopMaxItemCost = 3000
+				m_nRerollBaseCost = 50
 				m_flAffixRollsFactor = 2.5
 				m_bEnchantmentScrollVendor = true
 				m_vecBreakableDrops = 
@@ -513,6 +610,7 @@
 				m_nCrateBonusChickenGold = 1300
 				m_nShopMinItemCost = 0
 				m_nShopMaxItemCost = 3000
+				m_nRerollBaseCost = 50
 				m_flAffixRollsFactor = 2.5
 				m_vecBreakableDrops = 
 				[
@@ -545,6 +643,7 @@
 				m_nEventFirstPlaceGold = 200
 				m_nShopMinItemCost = 0
 				m_nShopMaxItemCost = 4000
+				m_nRerollBaseCost = 125
 				m_flAffixRollsFactor = 2.5
 				m_bEnchantmentScrollVendor = true
 				m_vecEncounterNames = 
@@ -568,6 +667,7 @@
 				m_nCrateBonusChickenGold = 1850
 				m_nShopMinItemCost = 0
 				m_nShopMaxItemCost = 6000
+				m_nRerollBaseCost = 125
 				m_flAffixRollsFactor = 2.5
 				m_bEnchantmentScrollVendor = true
 				m_vecBreakableDrops = 
@@ -602,6 +702,7 @@
 				m_nCrateBonusChickenGold = 2100
 				m_nShopMinItemCost = 0
 				m_nShopMaxItemCost = 10000
+				m_nRerollBaseCost = 125
 				m_flAffixRollsFactor = 2.5
 				m_bEnchantmentScrollVendor = true
 				m_vecBreakableDrops = 
@@ -636,6 +737,7 @@
 				m_nCrateBonusChickenGold = 2400
 				m_nShopMinItemCost = 0
 				m_nShopMaxItemCost = 10000
+				m_nRerollBaseCost = 125
 				m_flAffixRollsFactor = 2.5
 				m_bEnchantmentScrollVendor = true
 				m_vecBreakableDrops = 
@@ -669,6 +771,7 @@
 				m_nCrateBonusChickenGold = 2650
 				m_nShopMinItemCost = 0
 				m_nShopMaxItemCost = 10000
+				m_nRerollBaseCost = 125
 				m_flAffixRollsFactor = 2.5
 				m_vecBreakableDrops = 
 				[
@@ -701,6 +804,7 @@
 				m_nEventFirstPlaceGold = 400
 				m_nShopMinItemCost = 0
 				m_nShopMaxItemCost = 10000
+				m_nRerollBaseCost = 200
 				m_flAffixRollsFactor = 2.5
 				m_bEnchantmentScrollVendor = true
 				m_vecBreakableDrops = 
@@ -735,6 +839,7 @@
 				m_nCrateBonusChickenGold = 3200
 				m_nShopMinItemCost = 0
 				m_nShopMaxItemCost = 10000
+				m_nRerollBaseCost = 200
 				m_flAffixRollsFactor = 2.5
 				m_bEnchantmentScrollVendor = true
 				m_vecBreakableDrops = 
@@ -769,6 +874,7 @@
 				m_nCrateBonusChickenGold = 3450
 				m_nShopMinItemCost = 0
 				m_nShopMaxItemCost = 10000
+				m_nRerollBaseCost = 200
 				m_flAffixRollsFactor = 2.5
 				m_bEnchantmentScrollVendor = true
 				m_vecBreakableDrops = 
@@ -786,6 +892,7 @@
 				[
 					"combat_12_clown_confluence",
 					"combat_12_cosmic_voids",
+					"combat_12_gaolers",
 				]
 				m_vecAirlockEventNPCs = 
 				[
@@ -801,6 +908,7 @@
 				m_nCrateBonusChickenGold = 3750
 				m_nShopMinItemCost = 0
 				m_nShopMaxItemCost = 10000
+				m_nRerollBaseCost = 200
 				m_flAffixRollsFactor = 2.5
 				m_bEnchantmentScrollVendor = true
 				m_vecBreakableDrops = 
@@ -832,6 +940,7 @@
 				m_nCrateBonusChickenGold = 4000
 				m_nShopMinItemCost = 0
 				m_nShopMaxItemCost = 10000
+				m_nRerollBaseCost = 200
 				m_flAffixRollsFactor = 2.5
 				m_vecBreakableDrops = 
 				[
@@ -868,6 +977,26 @@
 				m_vecEncounterNames = 
 				[
 					"combat_16_cogliacci_transformed",
+				]
+			},
+			{
+				m_bNoCombatRewards = true
+				m_nPerPlayerXPPool = 0
+				m_nPerPlayerGoldPool = 0
+				m_vecBreakableDrops = 
+				[
+					{
+						m_sItemName = "item_dark_carnival_health_potion"
+						m_nWeight = 2
+					},
+					{
+						m_sItemName = "item_dark_carnival_mana_potion"
+						m_nWeight = 3
+					},
+				]
+				m_vecEncounterNames = 
+				[
+					"combat_15_aghanim",
 				]
 			},
 		]
@@ -959,6 +1088,76 @@
 		m_nEliteChestTomePrimaryStat = 5
 		m_nEliteChestTomeUniversalStat = 2
 		m_nBossEliteHealthPct = 50
+		m_mapBossEliteTypes = 
+		{
+			npc_dota_lich_automaton = 
+			{
+				m_vecEliteTypes = 
+				[
+					"EEnemyEliteType_Shock",
+					"EEnemyEliteType_Burning",
+					"EEnemyEliteType_Freezing",
+					"EEnemyEliteType_Meteoric",
+				]
+			}
+			npc_dota_life_stealer_automaton = 
+			{
+				m_vecEliteTypes = 
+				[
+					"EEnemyEliteType_ExtraFast",
+					"EEnemyEliteType_Shock",
+					"EEnemyEliteType_Burning",
+					"EEnemyEliteType_Freezing",
+					"EEnemyEliteType_Meteoric",
+					"EEnemyEliteType_Flicker",
+				]
+			}
+			npc_dota_morphling_automaton = 
+			{
+				m_vecEliteTypes = 
+				[
+					"EEnemyEliteType_ExtraFast",
+					"EEnemyEliteType_Shock",
+					"EEnemyEliteType_Burning",
+					"EEnemyEliteType_Freezing",
+					"EEnemyEliteType_Meteoric",
+					"EEnemyEliteType_Flicker",
+				]
+			}
+			npc_dota_pugna_automaton = 
+			{
+				m_vecEliteTypes = 
+				[
+					"EEnemyEliteType_Shock",
+					"EEnemyEliteType_Freezing",
+					"EEnemyEliteType_Meteoric",
+				]
+			}
+			npc_dota_sven_automaton = 
+			{
+				m_vecEliteTypes = 
+				[
+					"EEnemyEliteType_ExtraFast",
+					"EEnemyEliteType_Shock",
+					"EEnemyEliteType_Burning",
+					"EEnemyEliteType_Freezing",
+					"EEnemyEliteType_Meteoric",
+					"EEnemyEliteType_Flicker",
+				]
+			}
+			npc_dota_tidehunter_automaton = 
+			{
+				m_vecEliteTypes = 
+				[
+					"EEnemyEliteType_ExtraFast",
+					"EEnemyEliteType_Shock",
+					"EEnemyEliteType_Burning",
+					"EEnemyEliteType_Freezing",
+					"EEnemyEliteType_Meteoric",
+					"EEnemyEliteType_Flicker",
+				]
+			}
+		}
 		m_ElitesPerAct = 
 		{
 			m_vecExpectedElites = [ 0.0, 1.0, 2.0 ]

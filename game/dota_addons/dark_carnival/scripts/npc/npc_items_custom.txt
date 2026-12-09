@@ -149,6 +149,31 @@
 	}
 
 	//=================================================================================================================
+	// DC - Socket Tool - Cleanse
+	//=================================================================================================================
+	"item_dark_carnival_socket_tool_cleanse"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"BaseClass"						"item_dark_carnival_socket_tool_cleanse"
+		"AbilityTextureName"			"item_dark_carnival_game_mode/dark_carnival_socket_tool_cleanse"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1000"
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"1"
+		"ItemDroppable"					"1"
+		"ItemStackable"					"1"
+		"ItemInitialCharges"			"1"
+		"ItemRequiresCharges"			"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemQuality"					"consumable"
+	}
+
+	//=================================================================================================================
 	// Bag of Gold
 	//=================================================================================================================
 	"item_bag_of_gold"
@@ -191,8 +216,6 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"BaseClass"						"item_bag_of_gold"	
-		"AbilityName"					"item_bag_of_gold"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK"
 		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
 		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO"
@@ -215,8 +238,6 @@
 		"ItemInitialCharges"			"1"
 		"ItemKillable"					"0"
 		"ItemRecipe"					"0"
-
-		"RewardAllHeroes"				"0"
 	}
 
 	//=================================================================================================================
@@ -3146,6 +3167,7 @@
 			"bonus_damage_per_kill"			"2"
 			"bonus_damage_per_assist"		"1"
 			"max_damage"					"35"
+			"creep_hero_kill_credit"		"1"
 			"bonus_armor"					"8"
 			"bonus_regen"					"8"
 			"stone_duration"				"4.0"
@@ -3387,6 +3409,258 @@
 			"bonus_mana_regen"				"3"
 			"bonus_armor"					"6"
 			"bonus_attack_speed"			"20"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Apex
+	//=================================================================================================================
+	"item_recipe_dc_apex"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"3000"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_apex"
+		"ItemRequirements"
+		{
+			"01"						"item_dc_vambrace;item_reaver"
+			"02"						"item_dc_vambrace;item_mystic_staff"
+			"03"						"item_dc_vambrace;item_eagle"
+		}
+	}
+
+	//=================================================================================================================
+	// Apex
+	//=================================================================================================================
+	"item_dc_apex"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"apex"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"7800"
+		"ItemShopTags"					"damage;int;agi;str"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_primary_stat"			"15"
+			"bonus_secondary_stat"			"10"
+			"bonus_health"					"175"
+			"bonus_health_regen"			"3"
+			"bonus_max_mana_percentage"		"10"
+			"bonus_mana_regen"				"3"
+			"bonus_armor"					"6"
+			"bonus_attack_speed"			"20"
+			"primary_stat"					"75"
+			"primary_stat_universal"		"40"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Arcanist's Armor
+	//=================================================================================================================
+	"item_recipe_dc_arcanists_armor"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1500"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_arcanists_armor"
+		"ItemRequirements"
+		{
+			"01"						"item_consecrated_wraps;item_pipe;item_buckler"
+		}
+	}
+
+	//=================================================================================================================
+	// Arcanist's Armor
+	//=================================================================================================================
+	"item_dc_arcanists_armor"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"force_field"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"SpellDispellableType"			"SPELL_DISPELLABLE_YES"
+		"FightRecapLevel"				"2"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCooldown"				"50.0"
+		"AbilityManaCost"				"150"
+		"AbilityCastRange"				"1200"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"8250"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"1"
+		"ItemKillable"					"0"
+		"ItemInitialCharges"			"3"
+		"ItemDisplayCharges"			"1"
+		"ItemRequiresCharges"			"0"
+		"ItemQuality"					"epic"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+
+			"bonus_health"							"250"
+			"bonus_all_stats"						"5"
+			"armor"									"5"
+			"health_regen"							"15"
+			"magic_resistance"						"30"
+
+			"movement_speed_pct_on_stack_gain"		"15"
+			"stack_threshold_damage"				"0"
+			"duration"								"5"
+			"barrier_per_stack"						"120"
+			"damage_must_be_player_owned_or_roshan"	"0"
+			"wraps_max_stacks"						"3"
+			"wraps_stack_restore_time"				"4"
+
+			
+			"barrier_block"							"425"
+			"barrier_block_creep"					"425"
+			"barrier_duration"						"8.0"
+			"active_reflection_pct"					"25"
+			"barrier_radius"
+			{
+				"value"								"1200"
+				"affected_by_aoe_increase"			"1"
+			}
+
+		
+			
+
+			"bonus_aoe_radius"
+			{
+				"value"								"1200"
+				"affected_by_aoe_increase"			"1"
+			}
+			"bonus_aoe_armor"						"5"
+			"bonus_aoe_mres"						"10"
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Vindicator's Axe
+	//=================================================================================================================
+	"item_recipe_dc_vindicators_axe"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"250"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_vindicators_axe"
+		"ItemRequirements"
+		{
+			"01"						"item_mask_of_madness;item_demon_edge;item_yasha"
+		}
+	}
+
+	//=================================================================================================================
+	// Vindicator's Axe
+	//=================================================================================================================
+	"item_dc_vindicators_axe"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"vindicators_axe"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
+		"SpellDispellableType"			"SPELL_DISPELLABLE_YES"
+		"FightRecapLevel"				"1"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCooldown"				"16.0"
+		"AbilityManaCost"				"25"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"6250"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"ItemQuality"					"epic"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			// Mask of Madness + Demon Edge + Yasha
+			"bonus_damage"							"60"
+			"bonus_attack_speed"					"30"
+			"lifesteal_percent"						"22"
+			"bonus_agility"							"20"
+			"movement_speed_percent_bonus"			"9"
+
+			// Berserk
+			"berserk_bonus_attack_speed"			"100"
+			"berserk_bonus_movement_speed_melee"	"12"
+			"berserk_bonus_movement_speed"			"6"
+			"berserk_slow_resist_melee"				"30"
+			"berserk_slow_resist"					"15"
+			"berserk_duration"						"6.0"
+
+			// Vengeance
+			"vengeance_bonus_damage"				"30"
+			"vengeance_bonus_armor"					"20"
 		}
 	}
 
@@ -4349,6 +4623,130 @@
 	}
 
 	//=================================================================================================================
+	// Shattered Scepter
+	//=================================================================================================================
+	"item_dc_aghanim_scepter"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"ultimate_scepter_tease2"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"4200"
+		"ItemPurchasable"				"0"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_all_stats"
+			{
+				"value"						"10"
+				"apply_stat_bonus"			"1"
+			}
+			"bonus_health"
+			{
+				"value"						"175"
+				"apply_stat_bonus"			"1"
+			}
+			"bonus_mana"
+			{
+				"value"						"175"
+				"apply_stat_bonus"			"1"
+			}
+		}
+	}
+
+	//=================================================================================================================
+	// Mango Tree (basic inventory copy of the neutral item)
+	//=================================================================================================================
+	"item_dc_mango_tree"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"BaseClass"						"item_mango_tree"
+		"AbilityTextureName"			"mango_tree"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_POINT"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastRange"				"200"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+		"ItemQuality"					"consumable"
+		"ItemPurchasable"				"0"
+		"ItemInitialCharges"			"1"
+		"ItemPermanent"					"0"
+		"ItemSellable"					"0"
+		"IsTempestDoubleClonable"		"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"seconds"					"60"
+		}
+	}
+
+	//=================================================================================================================
+	// Repair Kit (basic inventory copy of the neutral item)
+	//=================================================================================================================
+	"item_dc_repair_kit"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"BaseClass"						"item_repair_kit"
+		"AbilityTextureName"			"repair_kit"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK | DOTA_ABILITY_BEHAVIOR_SUPPRESS_ASSOCIATED_CONSUMABLE"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_BUILDING"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastRange"				"600"
+		"AbilityCooldown"				"60.0"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"0"
+		"ItemQuality"					"consumable"
+		"ItemPurchasable"				"0"
+		"ItemInitialCharges"			"3"
+		"ItemPermanent"					"0"
+		"ItemSellable"					"0"
+		"IsTempestDoubleClonable"		"0"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"duration"					"30"
+			"heal_percent"				"40"
+			"armor_bonus"				"10"
+			"hp_regen"					"25"
+		}
+	}
+
+	//=================================================================================================================
 	// Recipe: Minotaur Horn
 	//=================================================================================================================
 	"item_recipe_dc_minotaur_horn"
@@ -4810,7 +5208,7 @@
 
 	//=================================================================================================================
 	// Devil's Will
-	// Base stats are a hypothetical Dagon level 6. Each Captain killed by its blast adds progress; leveling up only
+	// Base stats are a hypothetical Dagon level 6. Each Captain that dies within kill_window of its blast adds progress; leveling up only
 	// increases damage and cast range bonus. The current level is stored as the item's charges.
 	//=================================================================================================================
 	"item_dc_devils_will"
@@ -4871,6 +5269,7 @@
 			"cast_range_bonus_per_level"	"30"
 			"captain_kills_first_level"		"1"
 			"captain_kills_increase"		"1"
+			"kill_window"					"3"
 			"current_level"
 			{
 				"value"						"1"
@@ -4881,6 +5280,114 @@
 				"value"						"1"
 				"dynamic_value"				"true"
 			}
+		}
+	}
+
+	//=================================================================================================================
+	// Recipe: Vermillion Robe
+	//=================================================================================================================
+	"item_recipe_dc_vermillion_robe"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"Model"							"models/props_gameplay/recipe.vmdl"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"1000"
+
+		// Recipe
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_dc_vermillion_robe"
+		"ItemRequirements"
+		{
+			"01"						"item_radiance;item_crimson_guard"
+		}
+	}
+
+	//=================================================================================================================
+	// Vermillion Robe
+	// Radiance + Crimson Guard. The Guard active also detonates a burst of flame dealing a percentage of the caster's
+	// max health as magical damage to enemies in the Guard radius, after a short delay (the Year Beast robe's blast).
+	//=================================================================================================================
+	"item_dc_vermillion_robe"
+	{
+
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityTextureName"			"item_dark_carnival_game_mode/vermillion_robe"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"			"SPELL_DISPELLABLE_YES"
+
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCooldown"				"30.000000"
+		"AbilityCastRange"				"1200"
+		"AbilityManaCost"				"75"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"9425"
+		"ItemPurchasable"				"1"
+		"ItemStackable"					"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_NOT_SHAREABLE"
+		"ItemPermanent"					"0"
+		"ItemKillable"					"0"
+		"ItemQuality"					"epic"
+		"IsAntique"						"1"
+		"ExcludeInCraftables"				"1"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			// Crimson Guard
+			"bonus_health"					"300"
+			"bonus_health_regen"			"10"
+			"bonus_armor"					"6"
+			"block_damage_melee"			"75"
+			"block_damage_ranged"			"50"
+			"block_chance"					"60"
+			"duration"						"7"
+			"bonus_aoe_radius"
+			{
+				"value"						"1200"
+				"affected_by_aoe_increase"	"1"
+			}
+			"block_damage_active"			"70"
+			"block_chance_active"			"100"
+			"block_penalty_ranged"			"25"
+			"max_hp_pct"					"2.0"
+			"add_nostack_debuff"			"0"
+			"armor_aura_radius"
+			{
+				"value"						"1200"
+				"affected_by_aoe_increase"	"1"
+			}
+			"bonus_aoe_armor"				"2"
+
+			// Radiance
+			"bonus_damage"					"60"
+			"evasion"						"25"
+			"aura_damage"					"75"
+			"aura_damage_illusions"			"35"
+			"blind_pct"						"0"
+			"stacks_across_casters"			"1"
+			"aura_radius"
+			{
+				"value"						"650"
+				"affected_by_aoe_increase"	"1"
+			}
+
+			// Vermillion Robe
+			"nuke_base_damage"				"200"
+			"nuke_max_hp_pct"				"10"
+			"nuke_delay"					"0"
 		}
 	}
 
