@@ -128,8 +128,10 @@ class CDOTADarkCarnivalGameModeDefinition
 	int32 m_nNumLimitedTimeOffers;
 	// MPropertyDescription = "Items that Limited Time Offers roll from"
 	DarkCarnivalItemPool_t m_LimitedTimeOfferItems;
-	// MPropertyDescription = "Augment tools that Limited Time Offers roll from"
-	DarkCarnivalItemPool_t m_LimitedTimeOfferAugmentTools;
+	// MPropertyDescription = "Augment upgraders that Limited Time Offers roll from"
+	DarkCarnivalItemPool_t m_LimitedTimeOfferAugmentUpgraders;
+	// MPropertyDescription = "Augment cleansers that Limited Time Offers roll from once eldritch augments are unlocked"
+	DarkCarnivalItemPool_t m_LimitedTimeOfferAugmentCleansers;
 	// MPropertyDescription = "Buying a Limited Time Offer item when neither it nor any of its upgrades are in the hero's item pool adds one upgrade to that pool. Items with multiple upgrades choose it from here, keyed by item name"
 	CUtlOrderedMap< CUtlString, DarkCarnivalLimitedTimeOfferUpgrades_t > m_mapLimitedTimeOfferUpgrades;
 	CUtlOrderedMap< EDarkCarnivalLimitedTimeSlotType, float32 > m_mapLimitedTimeSlotTypeToWeight;
