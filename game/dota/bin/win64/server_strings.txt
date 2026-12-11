@@ -701,6 +701,7 @@
 #dota_hud_error_swap_source_no_gold
 #dota_hud_error_swap_target_no_gold
 #dota_hud_error_target_cannot_be_moved
+#dota_hud_error_target_cant_take_items
 #dota_hud_error_target_invulnerable
 #dota_hud_error_target_magic_immune
 #dota_hud_error_target_out_of_range
@@ -4542,6 +4543,7 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Dawnbreaker_Celestial_Hammer_Thinker@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Dawnbreaker_Converge@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Dawnbreaker_Converge_Thinker@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Dawnbreaker_FireWreath_IgnoreCelestialHammer@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Dawnbreaker_Fire_Wreath_Attack_Bonus@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Dawnbreaker_Fire_Wreath_Caster@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Dawnbreaker_Fire_Wreath_Magic_Immunity_Tooltip@@@@
@@ -4552,6 +4554,7 @@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Dawnbreaker_Luminosity@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Dawnbreaker_Luminosity_Attack_Buff@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Dawnbreaker_Luminosity_Blaze_Buff@@@@
+.?AV?$CModifierFactory@VCDOTA_Modifier_Dawnbreaker_SolarGuardian_DebuffImmune_DC@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Dawnbreaker_Solar_Guardian_After_Land@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Dawnbreaker_Solar_Guardian_AirTime@@@@
 .?AV?$CModifierFactory@VCDOTA_Modifier_Dawnbreaker_Solar_Guardian_Disable@@@@
@@ -10559,6 +10562,7 @@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bOverrideNoiseStrength@CEnvVolumetricFogVolume@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bOverrideSunLightStrength@CEnvVolumetricFogVolume@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bOverrideTintColor@CEnvVolumetricFogVolume@@@@
+.?AV?$CNetworkVarBase@_NVNetworkVar_m_bOwesLifeForRevive@DarkCarnivalPlayerData_t@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bOwnerModelChanged@CDOTAWearableItem@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bPauseEnabled@CDOTABaseGameMode@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bPaused@CSceneEntity@@@@
@@ -17764,6 +17768,7 @@
 .?AVCDOTA_Modifier_Dawnbreaker_Celestial_Hammer_Thinker@@
 .?AVCDOTA_Modifier_Dawnbreaker_Converge@@
 .?AVCDOTA_Modifier_Dawnbreaker_Converge_Thinker@@
+.?AVCDOTA_Modifier_Dawnbreaker_FireWreath_IgnoreCelestialHammer@@
 .?AVCDOTA_Modifier_Dawnbreaker_Fire_Wreath_Attack_Bonus@@
 .?AVCDOTA_Modifier_Dawnbreaker_Fire_Wreath_Caster@@
 .?AVCDOTA_Modifier_Dawnbreaker_Fire_Wreath_Magic_Immunity_Tooltip@@
@@ -17774,6 +17779,7 @@
 .?AVCDOTA_Modifier_Dawnbreaker_Luminosity@@
 .?AVCDOTA_Modifier_Dawnbreaker_Luminosity_Attack_Buff@@
 .?AVCDOTA_Modifier_Dawnbreaker_Luminosity_Blaze_Buff@@
+.?AVCDOTA_Modifier_Dawnbreaker_SolarGuardian_DebuffImmune_DC@@
 .?AVCDOTA_Modifier_Dawnbreaker_Solar_Guardian_After_Land@@
 .?AVCDOTA_Modifier_Dawnbreaker_Solar_Guardian_AirTime@@
 .?AVCDOTA_Modifier_Dawnbreaker_Solar_Guardian_Disable@@
@@ -25929,6 +25935,7 @@ Attempted to spawn a not-spawnable entity classname "%s"!\n
 Attempted to use non-precached material %s\n
 Attempting to ban already-banned hero: %s!\n
 Attempting to ban already-selected hero: %s!\n
+Attempting to ban protected hero: %s!\n
 Attempting to call GetNearbyHeroes() on enemies when filtering by bot mode!
 Attempting to create a hero too early, GameRules has not been created yet!.\n
 Attempting to create a unit too early, GameRules has not been created yet!.\n
@@ -35600,7 +35607,6 @@ Hero_Bex.Madness.Attack
 Hero_Bex.Madness.Target
 Hero_Bex.Madness.Trigger
 Hero_Bex.Madness.Trigger.FP
-Hero_Bex.Madness.Warning
 Hero_Bex.Shriek.Cast
 Hero_Bex.Shriek.End
 Hero_Bex.Shriek.Impact
@@ -53183,6 +53189,7 @@ modifier_dawnbreaker_converge
 modifier_dawnbreaker_converge_thinker
 modifier_dawnbreaker_fire_wreath_attack_bonus
 modifier_dawnbreaker_fire_wreath_caster
+modifier_dawnbreaker_fire_wreath_ignore_celestial_hammer
 modifier_dawnbreaker_fire_wreath_magic_immunity_tooltip
 modifier_dawnbreaker_fire_wreath_slow
 modifier_dawnbreaker_fire_wreath_smash_stun
@@ -53193,6 +53200,7 @@ modifier_dawnbreaker_luminosity_attack_buff
 modifier_dawnbreaker_luminosity_blaze_buff
 modifier_dawnbreaker_solar_guardian_after_land
 modifier_dawnbreaker_solar_guardian_air_time
+modifier_dawnbreaker_solar_guardian_debuff_immune_dc
 modifier_dawnbreaker_solar_guardian_disable
 modifier_dawnbreaker_solar_guardian_evasion
 modifier_dawnbreaker_solar_guardian_landing_stun
@@ -64327,6 +64335,7 @@ translation
 trap_bonus_damage
 trap_duration
 trap_fade_time
+travel_damage_radius
 travel_time
 traveldist
 treant_armor

@@ -7,4 +7,5 @@ class CDOTA_Modifier_Dawnbreaker_BreakOfDawn_DC : public CDOTA_Buff
 	bool heal_amp;
 	float32 m_flHealthLost;
 	GameTime_t m_flNextDecayTime;
+	GameTime_t m_flDoubleMaxStacksEndTime;
 };

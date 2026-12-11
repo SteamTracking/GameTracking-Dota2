@@ -6,6 +6,7 @@ class DarkCarnivalPlayerData_t
 	CUtlVectorEmbeddedNetworkVar< DarkCarnivalShopItemStatus_t > m_vecRecipes;
 	CUtlVectorEmbeddedNetworkVar< DarkCarnivalRelicStatus_t > m_vecRelics;
 	int32 m_nRespawnsLeft;
+	bool m_bOwesLifeForRevive;
 	int32 m_nRerollCost;
 	int32 m_nFreeRerollsRemaining;
 	bool m_bTomePurchasedThisRound;
@@ -50,7 +51,6 @@ class DarkCarnivalPlayerData_t
 	int32 m_nCarnivalTicketsEarned;
 	CUtlVector< AbilityID_t > m_vecSeenSouvenirs;
 	bool m_bLoadingFinished;
-	bool m_bOwesLifeForRevive;
 	CHandle< CBaseEntity > m_hAugmentSmithHeldItem;
 	bool m_bEggKeeperDoubleOrNothing;
 	bool m_bWonEggKeeperDoubleOrNothing;

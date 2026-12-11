@@ -8347,6 +8347,7 @@ CDOTA_Modifier_Dawnbreaker_Celestial_Hammer_Movement
 CDOTA_Modifier_Dawnbreaker_Celestial_Hammer_Thinker
 CDOTA_Modifier_Dawnbreaker_Converge
 CDOTA_Modifier_Dawnbreaker_Converge_Thinker
+CDOTA_Modifier_Dawnbreaker_FireWreath_IgnoreCelestialHammer
 CDOTA_Modifier_Dawnbreaker_Fire_Wreath_Attack_Bonus
 CDOTA_Modifier_Dawnbreaker_Fire_Wreath_Caster
 CDOTA_Modifier_Dawnbreaker_Fire_Wreath_Magic_Immunity_Tooltip
@@ -8357,6 +8358,7 @@ CDOTA_Modifier_Dawnbreaker_Hearthfire_Thinker
 CDOTA_Modifier_Dawnbreaker_Luminosity
 CDOTA_Modifier_Dawnbreaker_Luminosity_Attack_Buff
 CDOTA_Modifier_Dawnbreaker_Luminosity_Blaze_Buff
+CDOTA_Modifier_Dawnbreaker_SolarGuardian_DebuffImmune_DC
 CDOTA_Modifier_Dawnbreaker_Solar_Guardian_After_Land
 CDOTA_Modifier_Dawnbreaker_Solar_Guardian_AirTime
 CDOTA_Modifier_Dawnbreaker_Solar_Guardian_Disable
@@ -28881,7 +28883,6 @@ Play a recorded demo file (.dem ).  Options: start=<tick> end=<tick> timescale=<
 Play a sound at a specified volume.
 Play a sound.
 Play an arbitrary speech VCD as if it were coming out of the local player.
-Play an audio warning when this madness threshold is crossed.
 Play demos in demo sequence.
 Play footstep sound for players
 Play for N ticks (default=1) and then pause.
@@ -36820,6 +36821,7 @@ clearall
 cleardraw
 cleave
 cleave_angle
+cleave_attacks
 cleave_damage
 cleave_damage_pct
 cleave_damage_percent
@@ -39442,7 +39444,6 @@ dota_hero_bex_gib_color_default
 dota_hero_bex_gib_color_howling_mass
 dota_hero_blob_ball_radius
 dota_hero_blob_ball_vertical_offset
-dota_hero_blob_madness_audio_warning_threshold
 dota_hero_blob_madness_on_attack_override
 dota_hero_blob_radial_shriek_debug
 dota_hero_blob_tentacle_attach_point_debug
@@ -51440,7 +51441,6 @@ m_bForceExpired
 m_bForceFacing
 m_bForceIdle
 m_bForceInvisBonus
-m_bForceKillWhenThinkEnds
 m_bForceLoopingAnimation
 m_bForceMaterialCombine
 m_bForceNavIgnore
@@ -52822,6 +52822,7 @@ m_bRemoveIllusionsOnDeath
 m_bRemoveOnCompletion
 m_bRemoveOnDeath
 m_bRemoveOverlaps
+m_bRemoveWhenThinkEnds
 m_bRemovedByEnemy
 m_bRender3DSkybox
 m_bRenderBackface
@@ -55569,6 +55570,7 @@ m_flDofTiltToGround
 m_flDotInputMax
 m_flDotInputMin
 m_flDotProductMax
+m_flDoubleMaxStacksEndTime
 m_flDraftingBanningTimeOverride
 m_flDraftingHeroPickSelectTimeOverride
 m_flDragAtPlane
@@ -59003,6 +59005,7 @@ m_hTransientCastItem
 m_hTransitionSourcePath
 m_hTrap
 m_hTrapConnection
+m_hTravelDamagedUnits
 m_hTree
 m_hTreeDisguiseEnt
 m_hTreeFireThinker
@@ -66735,7 +66738,7 @@ madness_on_hit
 madness_per_second
 madness_recovery_delay
 madness_recovery_rate
-madness_warning_threshold
+mage_slayer_duration
 magic_amp
 magic_amp_max
 magic_amp_min

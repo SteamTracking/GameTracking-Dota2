@@ -5,5 +5,4 @@ class CDOTA_Modifier_DarkCarnival_MorphlingAutomaton_MadnessTracker : public CDO
 	float32 max_madness;
 	float32 madness_recovery_delay;
 	float32 madness_recovery_rate;
-	float32 madness_warning_threshold;
 };

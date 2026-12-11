@@ -6,6 +6,7 @@ class DarkCarnivalPlayerData_t
 	C_UtlVectorEmbeddedNetworkVar< DarkCarnivalShopItemStatus_t > m_vecRecipes;
 	C_UtlVectorEmbeddedNetworkVar< DarkCarnivalRelicStatus_t > m_vecRelics;
 	int32 m_nRespawnsLeft;
+	bool m_bOwesLifeForRevive;
 	int32 m_nRerollCost;
 	int32 m_nFreeRerollsRemaining;
 	bool m_bTomePurchasedThisRound;

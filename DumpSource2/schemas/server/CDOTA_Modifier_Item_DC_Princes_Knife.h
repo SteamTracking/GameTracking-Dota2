@@ -8,6 +8,7 @@ class CDOTA_Modifier_Item_DC_Princes_Knife : public CDOTA_Buff_Item
 	float32 hex_duration;
 	float32 cc_immune_damage;
 	float32 burn_duration;
+	float32 mage_slayer_duration;
 	CUtlVector< AttackRecord_t > m_ProcAttackRecords;
 	int32 m_nProcTick;
 };
