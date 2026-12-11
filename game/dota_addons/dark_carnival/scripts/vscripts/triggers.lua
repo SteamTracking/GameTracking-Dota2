@@ -6,8 +6,12 @@ function OnStartTouch( trigger )
 
 	local event = {}
 	event["trigger_name"] = triggerName
-	event["activator_entindex"] = trigger.activator:GetEntityIndex()
-	event["caller_entindex"] = trigger.caller:GetEntityIndex()
+	if trigger.activator ~= nil then
+		event["activator_entindex"] = trigger.activator:GetEntityIndex()
+	end
+	if trigger.caller ~= nil then
+		event["caller_entindex"] = trigger.caller:GetEntityIndex()
+	end
 	FireGameEvent( "trigger_start_touch", event )
 end
 

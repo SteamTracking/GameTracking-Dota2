@@ -3516,6 +3516,8 @@
 #DOTA_RP_PLAYING_AGHANIMS_MATCH_PREGAME
 #DOTA_RP_PLAYING_AS
 #DOTA_RP_PLAYING_DARK_CARNIVAL_MATCH
+#DOTA_RP_PLAYING_DARK_CARNIVAL_MATCH_INSANITY
+#DOTA_RP_PLAYING_DARK_CARNIVAL_MATCH_INSANITY_STAGE
 #DOTA_RP_PLAYING_DARK_CARNIVAL_MATCH_STAGE
 #DOTA_RP_PLAYING_DIRETIDE_MATCH
 #DOTA_RP_PLAYING_DIRETIDE_MATCH_PREGAME
@@ -6635,7 +6637,7 @@ $ent_renderbounds
 (0.1s interval)
 (0:%.2d)
 (0x%08X)'??'
-(?333?DOTADarkCarnivalOverworldOpenTokenTrader
+(?333?DOTAEventDebugResetEventAction
 (ACTIVE)
 (CLIENT) Inventory:\n
 (Client) 
@@ -6884,7 +6886,9 @@ $ent_renderbounds
 .$$BY05H
 .$$BY05V?$CStrongHandle@UInfoForResourceTypeIMaterial2@@@@
 .$$BY07E
+.$$BY07M
 .$$BY07V?$CHandle@VC_DotaSubquestBase@@@@
+.$$BY07VAbilityID_t@@
 .$$BY07VVectorWS@@
 .$$BY08VAbilityID_t@@
 .$$BY09C
@@ -15847,6 +15851,7 @@ $ent_renderbounds
 .?AV?$CNetworkArrayBase@M$03HVNetworkVar_m_arrForceSubtickMoveWhen@CPlayer_MovementServices@@@@
 .?AV?$CNetworkArrayBase@M$04HVNetworkVar_m_fSuggestedAbilityWeights@DataTeamPlayer_t@@@@
 .?AV?$CNetworkArrayBase@M$04HVNetworkVar_m_iSuggestedLaneWeights@C_DOTA_DataNonSpectator@@@@
+.?AV?$CNetworkArrayBase@M$07HVNetworkVar_m_fSuggestedTalentWeights@DataTeamPlayer_t@@@@
 .?AV?$CNetworkArrayBase@M$09HVNetworkVar_m_flSuggestedHeroesWeights@DataTeamPlayer_t@@@@
 .?AV?$CNetworkArrayBase@M$0BE@HVNetworkVar_m_flSuggestedWardWeights@C_DOTA_DataNonSpectator@@@@
 .?AV?$CNetworkArrayBase@M$0BI@HVNetworkVar_m_flOutpostTimes@C_DOTAGamerules@@@@
@@ -15871,6 +15876,7 @@ $ent_renderbounds
 .?AV?$CNetworkArrayBase@V?$Vec2D@M@@$0GE@HVNetworkVar_m_vPossibleWardPlacement@C_DOTA_DataNonSpectator@@@@
 .?AV?$CNetworkArrayBase@V?$Vec3D@M@@$03HVNetworkVar_m_vServerControlPoints@C_ParticleSystem@@@@
 .?AV?$CNetworkArrayBase@VAbilityID_t@@$04HVNetworkVar_m_iSuggestedAbilities@DataTeamPlayer_t@@@@
+.?AV?$CNetworkArrayBase@VAbilityID_t@@$07HVNetworkVar_m_iSuggestedTalents@DataTeamPlayer_t@@@@
 .?AV?$CNetworkArrayBase@VAbilityID_t@@$08HVNetworkVar_m_nOptions@NeutralArtifactPoolState_t@@@@
 .?AV?$CNetworkArrayBase@VAbilityID_t@@$08HVNetworkVar_m_vecChoices@C_DOTA_Item_TierToken@@@@
 .?AV?$CNetworkArrayBase@VAbilityID_t@@$0CE@HVNetworkVar_m_vecEnhancementChoices@PlayerNeutralChoices_t@@@@
@@ -39031,6 +39037,7 @@ AbilityID_t[15]
 AbilityID_t[50 * 3]
 AbilityID_t[50]
 AbilityID_t[5]
+AbilityID_t[8]
 AbilityID_t[DOTA_NEUTRAL_ITEM_TIER_CHOICES]
 AbilityID_t[DOTA_NUM_NEUTRAL_TIERS * DOTA_NEUTRAL_ITEM_TIER_CHOICES]
 AbilityIcon
@@ -48485,6 +48492,7 @@ DOTADarkCarnivalNodeDebugShowDialogue
 DOTADarkCarnivalNodeDebugShowEncounter
 DOTADarkCarnivalNodeDebugShowNarration
 DOTADarkCarnivalOverworldMap
+DOTADarkCarnivalOverworldOpenTokenTrader
 DOTADarkCarnivalOverworldPage
 DOTADarkCarnivalPVEInfoPopup
 DOTADarkCarnivalPickRandomHero
@@ -48757,7 +48765,6 @@ DOTAEventDebugGrantEventAction
 DOTAEventDebugGrantEventPoints
 DOTAEventDebugPage
 DOTAEventDebugReloadAllEvents
-DOTAEventDebugResetEventAction
 DOTAEventDebugResetEventState
 DOTAEventGoal
 DOTAEventGoalTooltip
@@ -82924,6 +82931,7 @@ float[10]
 float[20]
 float[2]
 float[5]
+float[8]
 float[DAMAGE_RECEIVED_TYPE_COUNT]
 float[DOTA_MAX_TEAM]
 float[DOTA_POSSIBLE_WARD_PLACEMENT_COUNT]

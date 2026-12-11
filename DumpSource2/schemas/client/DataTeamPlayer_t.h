@@ -61,6 +61,8 @@ class DataTeamPlayer_t
 	int32[24] m_nKillsPerOpposingTeamMember;
 	AbilityID_t[5] m_iSuggestedAbilities;
 	float32[5] m_fSuggestedAbilityWeights;
+	AbilityID_t[8] m_iSuggestedTalents;
+	float32[8] m_fSuggestedTalentWeights;
 	AbilityID_t[15] m_iSuggestedPregameItems;
 	AbilityID_t[50] m_iSuggestedItemSequence;
 	AbilityID_t[150] m_iSuggestedItemSequenceVariants;
