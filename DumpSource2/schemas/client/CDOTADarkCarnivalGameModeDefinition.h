@@ -168,6 +168,8 @@ class CDOTADarkCarnivalGameModeDefinition
 	float32 m_flAirlockFloodSpawnInterval; // = 5
 	// MPropertyDescription = "Ascension 0: base move speed for Roshan"
 	float32 m_flAscensionZeroRoshanBaseMoveSpeed; // = 200
+	// MPropertyDescription = "Radius of the true sight aura every boss unit gets"
+	float32 m_flBossTrueSightRadius; // = 3500
 	// MPropertyDescription = "Ascension 0: rounds before this one remove m_nAirlockFloodBonusLevels from airlock flood enemies and add m_flAscensionZeroAirlockFloodBonusSpawnInterval to the flood spawn interval"
 	int32 m_nAscensionZeroNoAirlockFloodLevelUpEncounters; // = 3
 	// MPropertyDescription = "Ascension 0: seconds added to m_flAirlockFloodSpawnInterval during the first m_nAscensionZeroNoAirlockFloodLevelUpEncounters rounds"
