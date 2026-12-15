@@ -71,6 +71,7 @@ class CDOTA_DarkCarnival_GameMode : public CDOTABaseGameMode
 	bool m_bCogliacciFirstFormDefeated;
 	bool m_bAdvanceGameState;
 	GameTime_t m_flGameStateStartTime;
+	GameTime_t m_flWaitingForPlayerStartTime;
 	float32 m_flAirlockButtonTimerProgress;
 	GameTime_t m_flAirlockButtonTimerLastUpdateTime;
 	bool m_bEventRoundSetupForced;
@@ -108,7 +109,7 @@ class CDOTA_DarkCarnival_GameMode : public CDOTABaseGameMode
 	CHandle< CDOTA_Unit_CustomGameAnnouncerCogliacci > m_hAnnouncer;
 	GameTime_t m_flAnnouncerHeroPickStartTime;
 	int32 m_nAnnouncerEnemyAppearsRound;
-	uint32 m_nAnnouncerReadyLinesSpoken;
+	bool m_bAnnouncerSpokeWaitingLine;
 	bool m_bAnnouncerSpokePickScreenWaiting;
 	bool m_bAnnouncerSaferoomLinePending;
 	GameTime_t m_flHeroConversationEndTime;
