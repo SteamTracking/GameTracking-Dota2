@@ -348,5 +348,9 @@ class CDOTADarkCarnivalGameModeDefinition
 	int32 m_nShardPrice; // = 1400
 	// MPropertyDescription = "Cost for purchasing an Aghanim's Scepter"
 	int32 m_nScepterPrice; // = 4000
+	// MPropertyDescription = "Minimum ascension for hidden round to be generated"
+	int32 m_nHiddenRoundMinAscension; // = 5
+	// MPropertyDescription = "Odds of the bonus hidden round being generated"
+	float32 m_flHiddenRoundChance;
 	CUtlVector< CDOTADarkCarnivalRoundDefinition > m_vecRounds;
 };

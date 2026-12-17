@@ -6,4 +6,5 @@ class CDOTA_Modifier_DarkCarnival_SummoningBox : public CDOTA_Buff
 	int32 m_nTempViewer;
 	int32 m_nModelScale;
 	bool m_bRespawnCage;
+	bool m_bContainsElite;
 };

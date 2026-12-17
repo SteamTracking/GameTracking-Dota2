@@ -7,4 +7,5 @@ class CDOTA_Modifier_DarkCarnival_UnicycleRace_Drop : public CDOTA_Buff
 	VectorWS m_vSinkStart;
 	GameTime_t m_SinkStartTime;
 	float32 m_flSinkDuration;
+	bool m_bCollected;
 };
