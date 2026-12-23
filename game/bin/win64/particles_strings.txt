@@ -1130,11 +1130,12 @@ CKV3TransferInterface_PulseEnum_Load
 CONTENT ERROR: Unable to find %s '%s' in model '%s' referenced in particle system '%s'\n
 CP %d
 CParticleCollection::AllocateSharedGPUBufferSlots Slot %d BDAOffset %d: %s\n
-CParticleCollection::EvaluatePerFrameGPUSimulationState(3895): 
+CParticleCollection::EvaluatePerFrameGPUSimulationState(3901): 
 CParticleCollection::GenerateSortedIndexList
 CParticleCollection::InitializeNewParticles
 CParticleCollection::SetControlPointOrientationFLU
 CParticleCollection::Term [%p]: %s\n
+CParticleCollection::~CParticleCollection
 CParticleCollection::~CParticleCollection [%p]\n
 CParticleCollectionBindingInstance::HACK_UnusedBinding
 CParticleFloatInput::MEmitKV3TransferPreLoadFn failed\n
@@ -1606,6 +1607,7 @@ Implicit: skipped bricks %u (%02u%%) fully inside, %u (%02u%%) fully outside\n
 Implicit: verts per cell
 ImplicitVertexWithColor_t
 ImplicitVertex_t
+Improper delete/cleanup on particle '%s'
 Indicate Test Failure
 Indicate that a checkpoint has been reached.
 Indicates a test failure if Value is false.
@@ -2497,6 +2499,7 @@ m_hCursorOnOtherGraph
 m_nActiveCase
 m_nCurrentWakeIndex
 m_nYieldToken
+m_pParticleMgr == nullptr
 m_szEffect
 manual_animation_frame
 materials/dev/gpu_particles_initialize.vmat
